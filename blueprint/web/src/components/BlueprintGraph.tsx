@@ -21,7 +21,6 @@ const FILTER_STATUSES: Array<'all' | NodeStatus> = [
   'all',
   'verified',
   'ready',
-  'compiler_gap',
   'planned',
   'axiom',
   'definition',
