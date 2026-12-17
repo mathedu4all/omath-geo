@@ -1,0 +1,7 @@
+theorem isosceles_trapezoid_judgment_base_angle(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : trapezoid(A, B, C, D), eqangle(∠D:A:B, ∠A:D:C)
+  conclude  : cong(A-B, C-D)
+  topic     : quadrilateral, trapezoid, congruence
+  kind      : theorem

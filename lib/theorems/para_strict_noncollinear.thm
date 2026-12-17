@@ -1,0 +1,8 @@
+theorem para_strict_noncollinear(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : para(line(A, B), line(C, D), mode:strict)
+  conclude  : ncoll(A, B, C), ncoll(A, B, D)
+  topic     : parallel
+  kind       : definition
+  ref       : hartshorne=none

@@ -1,0 +1,4 @@
+schema: 1
+name: Power of a point is independent of the secant (undirected lengths)
+template: ∵ two secants through {P} meet ⊙{O} at {A},{B} and {C},{D} respectively ∴ {P}{A}·{P}{B} = {P}{C}·{P}{D}
+status: draft

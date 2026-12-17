@@ -1,0 +1,6 @@
+schema: 1
+name: 等距的两点连线垂直于线段
+template: |-
+  ∵ {A}、{C} 都到 {B}、{D} 等距，{A} ≠ {C}，{B} ≠ {D}
+  ∴ {A}{C} ⟂ {B}{D}
+status: reviewed

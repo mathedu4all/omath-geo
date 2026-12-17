@@ -1,0 +1,6 @@
+schema: 1
+name: Line images are transitive under composition of transformations
+template: |-
+  ∵ transformation {U} is {T2} followed by {T1}, line {L1} is the image of line {L0} under {T2}, and line {L2} is the image of line {L1} under {T1}
+  ∴ line {L2} is the image of line {L0} under {U}
+status: draft

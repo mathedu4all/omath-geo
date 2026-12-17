@@ -1,0 +1,13 @@
+theorem third_angles_theorem(A, B, C, D, E, F)
+  objects   :
+    point A, B, C, D, E, F
+  premise   : ncoll(A, B, C), ncoll(D, E, F)
+  premise   : eqangle(∠A:B:C, ∠D:E:F), eqangle(∠B:A:C, ∠E:D:F)
+  conclude  : eqangle(∠B:C:A, ∠E:F:D)
+  topic     : triangle, angle
+  kind      : theorem
+  proof     :
+    prove : eqangle(∠B:C:A, ∠E:F:D)
+    step s1 : ∠A:B:C + ∠B:C:A + ∠C:A:B = 180 by triangle_angle_sum [h1]
+    step s2 : ∠D:E:F + ∠E:F:D + ∠F:D:E = 180 by triangle_angle_sum [h2]
+    step s3 : eqangle(∠B:C:A, ∠E:F:D) by algebra [s1, s2, h3, h4]

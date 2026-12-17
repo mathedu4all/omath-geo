@@ -1,0 +1,6 @@
+schema: 1
+name: Triangle similarity criterion (SAS)
+template: |-
+  ∵ {A}{B}/{D}{E}={A}{C}/{D}{F}, and ∠{B}{A}{C}=∠{E}{D}{F}
+  ∴ △{A}{B}{C} ∽ △{D}{E}{F} (SAS)
+status: draft

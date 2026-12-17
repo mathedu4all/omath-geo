@@ -1,0 +1,6 @@
+schema: 1
+name: A convex quadrilateral with four congruent sides is a rhombus
+template: |-
+  ∵ the four sides of a convex quadrilateral are congruent
+  ∴ it is a rhombus
+status: draft

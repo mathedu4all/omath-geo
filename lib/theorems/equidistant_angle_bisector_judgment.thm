@@ -1,0 +1,26 @@
+theorem equidistant_angle_bisector_judgment(P, A, B, C)
+  objects   :
+    point P, A, B, C
+  premise : dist(P, line(B, A)) = dist(P, line(B, C))
+  premise : interior(P, ∠A:B:C)
+  conclude : eqangle(∠A:B:P, ∠P:B:C)
+  topic     : angle_bisector, distance
+  kind : theorem
+  proof     :
+    prove : eqangle(∠A:B:P, ∠P:B:C)
+    step i1 : sameSide(P, C, line(B, A)) by interior_sides [h2]
+    step i2 : sameSide(P, A, line(B, C)) by interior_sides [h2]
+    step i3 : ncoll(B, A, P) by same_side_noncollinear [i1]
+    step i4 : ncoll(B, C, P) by same_side_noncollinear [i2]
+    point Q : foot(P, line(B, A))
+    point R : foot(P, line(B, C))
+    step s1 : dist(P, line(B, A)) = |P-Q| by point_line_distance_def [Q]
+    step s2 : dist(P, line(B, C)) = |P-R| by point_line_distance_def [R]
+    step s3 : cong(P-Q, P-R) by algebra [h1, s1, s2]
+    step s4 : ∠P:Q:B = 90 by perpendicular_property_angle [Q]
+    step s5 : ∠P:R:B = 90 by perpendicular_property_angle [R]
+    step s6 : cong(B-P, B-P) by segment_reflexive []
+    step s7 : congtri(B:P:Q, B:P:R) by congruent_triangle_judgment_hsr [s4, s5, s6, s3]
+    step s8 : eqangle(∠P:B:Q, ∠P:B:R) by congruent_triangle_property_angle_equal [s7]
+    step s9 : ∠A:B:C = ∠A:B:P + ∠P:B:C by angle_sum_split [h2]
+    step s10 : eqangle(∠A:B:P, ∠P:B:C) by algebra [s8, s9, Q, R, h2]

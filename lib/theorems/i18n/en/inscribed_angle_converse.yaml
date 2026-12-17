@@ -1,0 +1,4 @@
+schema: 1
+name: Equal angles on the same side imply concyclic (converse of the inscribed angle theorem)
+template: ∵ {P}, {Q}, {S} lie on circle {W}, and {X} is on the same side of {P}{Q} as {S} with ∠{P}{X}{Q} = ∠{P}{S}{Q}, ∴ {X} lies on circle {W}
+status: draft

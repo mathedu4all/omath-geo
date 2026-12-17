@@ -1,0 +1,4 @@
+schema: 1
+name: 弦到圆心距离相等则弦全等
+template: 同圆中，弦到圆心的距离相等则两弦全等。
+status: reviewed

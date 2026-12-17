@@ -1,0 +1,6 @@
+schema: 1
+name: 勾股不等式（锐角）
+template: |-
+  ∵ △{A}{B}{C} 中 {B}{C}² + {C}{A}² > {A}{B}²
+  ∴ ∠{A}{C}{B} < 90°
+status: reviewed

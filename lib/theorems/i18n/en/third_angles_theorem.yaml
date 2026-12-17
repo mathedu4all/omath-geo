@@ -1,0 +1,6 @@
+schema: 1
+name: Third angles theorem
+template: |-
+  ∵ two pairs of corresponding angles of two triangles are equal
+  ∴ the third pair of corresponding angles is also equal
+status: draft

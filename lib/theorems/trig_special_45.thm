@@ -1,0 +1,25 @@
+theorem trig_special_45(A, B, C)
+  objects   :
+    point A, B, C
+  premise   : ∠A:B:C = 90
+  premise   : ∠B:A:C = 45
+  conclude  : sin(∠B:A:C) = cos(∠B:A:C)
+  topic     : right_triangle, trigonometry
+  kind      : theorem
+  ref       : source=Larson, Geometry, Section 9.7
+  proof     :
+    prove : sin(∠B:A:C) = cos(∠B:A:C)
+    step n0a : ∠A:B:C > 0                        by algebra [h1]
+    step n0b : 180 > ∠A:B:C                      by algebra [h1]
+    step n0 : ncoll(A, B, C)                     by angle_range_noncollinear [n0a, n0b]
+    step n1 : ¬same_point(C, A)                  by ncoll_distinct [n0]
+    step n2 : |A-C| > 0                          by distinct_points_positive_length [n1]
+    step n3 : |A-C| ≠ 0                          by algebra [n2]
+    step c1_s0 : perp(line(B, A), line(B, C)) by perpendicular_judgment_angle [h1]
+    step c1_s1 : cos(∠B:A:C) * |A-C| = |A-B| by trig_right_triangle_def [c1_s0]
+    step c1_s2 : |A-C| * sin(∠B:A:C) = |B-C| by trig_right_triangle_def [c1_s0]
+    step c1_s3 : (∠A:B:C + ∠B:C:A) + ∠C:A:B = 180 by triangle_angle_sum [h1, h2]
+    step c1_s4 : ∠B:C:A = 45 by algebra [h1, h2, c1_s3]
+    step c1_s5 : eqangle(∠B:A:C, ∠B:C:A) by algebra [h2, c1_s4]
+    step c1_s6 : cong(B-A, B-C) by isosceles_triangle_judgment_angle_equal [c1_s5]
+    step c1_s7 : sin(∠B:A:C) = cos(∠B:A:C) by algebra [c1_s1, c1_s2, c1_s6, n3]

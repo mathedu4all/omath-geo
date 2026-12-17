@@ -1,0 +1,8 @@
+theorem power_of_point_secants_unsigned(P, A, B, C, D, O, W)
+  objects   :
+    point P, A, B, C, D, O
+    circle W
+  premise   : isCentre(O, W), onCircle(A, W), onCircle(B, W), onCircle(C, W), onCircle(D, W), ¬same_point(A, B), ¬same_point(C, D), coll(P, A, B), coll(P, C, D)
+  conclude  : |P-A| * |P-B| = |P-C| * |P-D|
+  topic     : circle
+  kind      : theorem

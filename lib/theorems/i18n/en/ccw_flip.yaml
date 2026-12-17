@@ -1,0 +1,6 @@
+schema: 1
+name: Orientation dichotomy
+template: |-
+  ∵ {A}, {B}, {C} are not collinear and not in counterclockwise order
+  ∴ {A}, {C}, {B} are in counterclockwise order
+status: draft

@@ -1,0 +1,6 @@
+schema: 1
+name: The circumcenter of a right triangle is the midpoint of the hypotenuse
+template: |-
+  ∵ ∠{A}{C}{B} = 90° and {O} is the circumcenter of △{A}{B}{C}
+  ∴ {O} is the midpoint of {A}{B}
+status: draft

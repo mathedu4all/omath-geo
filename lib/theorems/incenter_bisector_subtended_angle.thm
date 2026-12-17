@@ -1,0 +1,10 @@
+theorem incenter_bisector_subtended_angle(A, B, C, I)
+  objects   :
+    point A, B, C, I
+  premise   : ncoll(A, B, C)
+  premise   : interior(I, ∠A:B:C) ∧ interior(I, ∠A:C:B)
+  premise   : isAngleBisector(line(A, I), ∠B:A:C)
+  premise   : 2 * ∠B:I:C = 180 + ∠B:A:C
+  conclude  : isAngleBisector(line(B, I), ∠A:B:C) ∧ isAngleBisector(line(C, I), ∠A:C:B)
+  topic     : triangle, angle_bisector, angle
+  kind      : theorem

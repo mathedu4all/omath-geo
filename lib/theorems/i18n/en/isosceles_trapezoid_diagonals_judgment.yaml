@@ -1,0 +1,6 @@
+schema: 1
+name: Diagonal criterion for an isosceles trapezoid
+template: |-
+  ∵ the two diagonals of the trapezoid are congruent
+  ∴ the two legs are congruent
+status: draft

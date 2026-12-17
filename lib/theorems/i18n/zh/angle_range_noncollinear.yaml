@@ -1,0 +1,6 @@
+schema: 1
+name: 角在开区间内则三点不共线
+template: |-
+  ∵ 0° < ∠{A}{B}{C} < 180°
+  ∴ {A}、{B}、{C} 三点不共线
+status: reviewed

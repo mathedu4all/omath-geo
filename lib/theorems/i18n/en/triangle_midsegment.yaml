@@ -1,0 +1,6 @@
+schema: 1
+name: Triangle midsegment theorem
+template: |-
+  ∵ {P} and {Q} are the midpoints of sides {A}{B} and {A}{C} of △{A}{B}{C} respectively
+  ∴ {P}{Q} ∥ {B}{C} and {P}{Q} = {B}{C}/2
+status: draft

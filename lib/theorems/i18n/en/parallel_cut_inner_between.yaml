@@ -1,0 +1,6 @@
+schema: 1
+name: If one endpoint of a segment parallel to a side lies between the endpoints of a side, so does the other
+template: |-
+  ∵ {D} lies between {A} and {B}, {E} lies on line {A}{C}, and {D}{E} ∥ {B}{C}
+  ∴ {E} lies between {A} and {C}
+status: draft

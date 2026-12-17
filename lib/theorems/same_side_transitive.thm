@@ -1,0 +1,8 @@
+theorem same_side_transitive(A, P, Q, L)
+  objects   :
+    point A, P, Q
+    line L
+  premise   : sameSide(A, P, L), sameSide(A, Q, L)
+  conclude  : sameSide(P, Q, L)
+  topic     : line
+  kind       : theorem

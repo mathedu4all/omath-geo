@@ -1,0 +1,6 @@
+schema: 1
+name: A point collinear with two points of a line lies on that line
+template: |-
+  ∵ {X} and {Y} lie on {L}, and {P} is collinear with {X} and {Y}
+  ∴ {P} lies on {L}
+status: draft

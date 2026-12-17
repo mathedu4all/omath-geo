@@ -1,0 +1,6 @@
+schema: 1
+name: Circle image under a transformation that replaces a circle with the same circle
+template: |-
+  ∵ circle {D} is the image of circle {W1} under transformation {U}, and circles {D} and {W2} are the same circle
+  ∴ circle {W2} is the image of circle {W1} under {U}
+status: draft

@@ -1,0 +1,4 @@
+schema: 1
+name: 垂径定理逆定理
+template: 若一条弦是另一条弦的垂直平分线，则该弦为直径。
+status: reviewed

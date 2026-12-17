@@ -1,0 +1,6 @@
+schema: 1
+name: Power of a point (secants)
+template: |-
+  ∵ two secants through {P} meet ⊙{O} at {A}, {B} and {C}, {D} respectively
+  ∴ {P}{A}·{P}{B} = {P}{C}·{P}{D}
+status: draft

@@ -1,0 +1,6 @@
+schema: 1
+name: Perimeter ratio of similar triangles
+template: |-
+  ∵ △{K}{L}{M} ∽ △{P}{Q}{R}
+  ∴ the perimeter ratio equals the ratio of corresponding sides, e.g. C(△{P}{Q}{R}) / C(△{K}{L}{M}) = {P}{Q} / {K}{L}
+status: draft

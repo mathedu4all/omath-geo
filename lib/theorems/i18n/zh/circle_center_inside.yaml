@@ -1,0 +1,6 @@
+schema: 1
+name: 圆心在圆内
+template: |-
+  ∵ {O} 是圆 {W} 的圆心
+  ∴ {O} 在圆 {W} 内
+status: draft

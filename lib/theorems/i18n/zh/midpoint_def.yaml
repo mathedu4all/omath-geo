@@ -1,0 +1,6 @@
+schema: 1
+name: 中点定义
+template: |-
+  ∵ {M} 是 {A}{B} 的中点
+  ∴ {A}{M}={M}{B}
+status: reviewed

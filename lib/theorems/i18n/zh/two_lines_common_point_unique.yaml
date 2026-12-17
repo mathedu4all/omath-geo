@@ -1,0 +1,6 @@
+schema: 1
+name: 相异直线公共点唯一
+template: |-
+  ∵ {A}{B} 与 {C}{D} 是相异直线，{P}、{Q} 同时在两条直线上
+  ∴ {P} 与 {Q} 是同一点
+status: reviewed

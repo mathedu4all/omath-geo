@@ -1,0 +1,6 @@
+schema: 1
+name: 两直线平行，同位角相等
+template: |-
+  ∵ {l} ∥ {m}，∠{A}{B}{C} 与 ∠{D}{E}{F} 是同位角
+  ∴ ∠{A}{B}{C}=∠{D}{E}{F}
+status: reviewed

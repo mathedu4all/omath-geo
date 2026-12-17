@@ -1,0 +1,6 @@
+schema: 1
+name: An affine point image preserves non-collinearity
+template: |-
+  ∵ {A1}, {B1}, {C1} are the images of {A}, {B}, {C} under transformation {T}, and {A}, {B}, {C} are not collinear
+  ∴ {A1}, {B1}, {C1} are not collinear
+status: draft

@@ -1,0 +1,6 @@
+schema: 1
+name: Order transfers across an equal ratio
+template: |-
+  ∵ {A}{B} : {C}{D} = {E}{F} : {G}{H}, {A}{B} > {C}{D}, and {G}{H} > 0
+  ∴ {E}{F} > {G}{H}
+status: draft

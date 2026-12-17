@@ -1,0 +1,6 @@
+schema: 1
+name: A segment crossing a line at a point has its endpoints on opposite sides
+template: |-
+  ∵ {B} lies between {A} and {C}, {B} lies on line {B}{E}, and {A} is not on that line
+  ∴ {A} and {C} lie on opposite sides of line {B}{E}
+status: draft

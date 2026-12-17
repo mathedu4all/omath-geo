@@ -1,0 +1,6 @@
+schema: 1
+name: 顺时针一侧时有向角是周角减无向角
+template: |-
+  ∵ {A}、{C} 相对 {V} 按顺时针排列
+  ∴ 有向角 ∡{A}{V}{C} = 360° − ∠{A}{V}{C}
+status: reviewed

@@ -1,0 +1,16 @@
+theorem perps_to_two_sides_not_parallel(A, B, C, P, Q, R, S)
+  objects   :
+    point A, B, C, P, Q, R, S
+  premise   : perp(line(P, Q), line(A, B)), perp(line(R, S), line(B, C)), ncoll(A, B, C)
+  conclude  : ¬para(line(P, Q), line(R, S), mode:strict)
+  topic     : triangle, parallel, perpendicular
+  kind      : theorem
+  proof     :
+    prove : ¬para(line(P, Q), line(R, S), mode:strict)
+    case c1 : para(line(P, Q), line(R, S), mode:strict)
+      step a1 : perp(line(A, B), line(R, S)) by perp_parallel_transfer [c1, h1]
+      step a2 : coll(B, A, C)                by perpendicular_unique    [a1, h2]
+      contradiction                          by contradicts             [a2, h3]
+    case c2 : ¬para(line(P, Q), line(R, S), mode:strict)
+      derive ¬para(line(P, Q), line(R, S), mode:strict)
+    prove : ¬para(line(P, Q), line(R, S), mode:strict) by cases [c1, c2] covers excluded_middle(para(line(P, Q), line(R, S), mode:strict))

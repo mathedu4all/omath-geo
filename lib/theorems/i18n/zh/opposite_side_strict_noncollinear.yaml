@@ -1,0 +1,6 @@
+schema: 1
+name: 严格异侧的点不在直线上
+template: |-
+  ∵ {A}、{B} 在直线 {P}{Q} 两侧（均不在直线上）
+  ∴ {A}、{P}、{Q} 不共线，{B}、{P}、{Q} 不共线
+status: draft

@@ -1,0 +1,6 @@
+schema: 1
+name: An affine point image preserves strict betweenness
+template: |-
+  ∵ {A1}, {B1}, {C1} are the images of {A}, {B}, {C} under transformation {T}, and {B} lies between {A} and {C}
+  ∴ {B1} lies between {A1} and {C1}
+status: draft

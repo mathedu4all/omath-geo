@@ -1,0 +1,6 @@
+schema: 1
+name: Transitivity of same-sidedness
+template: |-
+  ∵ {P} and {Q} both lie on the same side of line {l} as {A}
+  ∴ {P} and {Q} lie on the same side of line {l}
+status: draft

@@ -1,0 +1,32 @@
+theorem triangle_angle_sum(A, B, C)
+  objects   :
+    point A, B, C
+  premise   : ncoll(A, B, C)
+  conclude  : ∠A:B:C + ∠B:C:A + ∠C:A:B = 180
+  topic     : triangle
+  kind       : theorem
+  proof     :
+    line  BC         : line(B, C)
+    line  XY         : parallel_through(A, BC)
+    point Y          : point_on_line(XY, constraint: sameSide(Y, C, line(A,B)) ∧ ncoll(Y, A, B))
+    point X          : extend(Y, A)
+    prove : ∠A:B:C + ∠B:C:A + ∠B:A:C = 180
+    // ── 推理段 ──
+    step q1 : sameSide(B, C, line(A, Y))   by para_strict_same_side          [BC, XY, Y]
+    step q2 : interior(C, ∠B:A:Y)          by interior_from_two_sides        [Y, q1]
+    step q3 : ¬sameSide(B, Y, line(A, C), boundary: include)
+                                           by interior_opposite_sides        [q2]
+    step q4 : ¬sameSide(Y, X, line(A, B))  by segment_crosses_line_opposite_side [X, Y]
+    step q5 : ¬sameSide(C, X, line(A, B))  by same_side_opposite_side        [Y, q4]
+    step a1 : alternate_interior(∠X:A:B, ∠C:B:A, line(A, B)) by alternate_interior_on_segment [q5, X, Y, h1]
+    step a2 : alternate_interior(∠Y:A:C, ∠B:C:A, line(A, C)) by alternate_interior_on_segment [q3, q1, h1]
+    step pX : para(line(A, X), line(B, C), mode:strict) by para_line_extend [BC, XY, Y, X]
+    step pY : para(line(A, Y), line(C, B), mode:strict) by para_line_extend [BC, XY, Y]
+    step s1 : eqangle(∠X:A:B, ∠A:B:C)  by parallel_property_alternate_interior_angle [pX, h1, a1]
+    step s2 : eqangle(∠C:A:Y, ∠B:C:A)  by parallel_property_alternate_interior_angle [pY, h1, a2]
+    step s3a: ∠X:A:B + ∠B:A:Y = 180     by straight_angle                            [X, Y, XY]
+    step s3b: ∠B:A:Y = ∠B:A:C + ∠C:A:Y  by angle_sum_split                           [q2]
+    step s3 : ∠X:A:B + ∠B:A:C + ∠C:A:Y = 180
+                                        by algebra                                   [s3a, s3b]
+    step s4 : ∠A:B:C + ∠B:A:C + ∠B:C:A = 180
+                                        by algebra                                   [s1, s2, s3]

@@ -1,0 +1,6 @@
+schema: 1
+name: 内错角相等，两直线平行
+template: |-
+  ∵ ∠{A}{B}{C} 与 ∠{D}{E}{F} 是内错角且相等
+  ∴ {A}{B} ∥ {D}{E}
+status: reviewed

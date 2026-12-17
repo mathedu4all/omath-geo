@@ -1,0 +1,11 @@
+theorem area_ratio_cevian(A, B, C, D, E)
+  objects   :
+    point A, B, C, D, E
+  premise   : coll(B, C, D)
+  premise   : ¬coll(B, C, A)
+  premise   : coll(A, D, E)
+  premise   : D ≠ C
+  premise   : E ≠ A
+  conclude  : area(A:B:E) / area(A:C:E) = |B-D| / |C-D|
+  topic     : area, segment
+  kind      : theorem

@@ -1,0 +1,6 @@
+schema: 1
+name: 相同圆的圆心相同
+template: |-
+  ∵ 圆 {W1} 与圆 {W2} 是同一个圆，{O1}、{O2} 分别是它们的圆心
+  ∴ {O1} 与 {O2} 重合
+status: draft

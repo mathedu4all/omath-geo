@@ -1,0 +1,6 @@
+schema: 1
+name: 三角形三条内角平分线共点（内心）
+template: |-
+  ∵ {I} 到 {A}{B}、{B}{C}、{C}{A} 三边等距且在 ∠{C}{A}{B} 内部
+  ∴ {I} 也在 ∠{C}{A}{B} 的平分线 {L3} 上
+status: reviewed

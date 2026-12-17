@@ -1,0 +1,6 @@
+schema: 1
+name: 等腰梯形对角线全等
+template: |-
+  ∵ {A}{B}{C}{D} 是等腰梯形
+  ∴ 两条对角线全等
+status: reviewed

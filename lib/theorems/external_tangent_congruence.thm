@@ -1,0 +1,22 @@
+theorem external_tangent_congruence(S, R, T, W)
+  objects   :
+    point S, R, T
+    circle W
+  premise   : tangent(line(S, R), W, R), tangent(line(S, T), W, T)
+  conclude  : cong(S-R, S-T)
+  topic     : circle
+  kind      : theorem
+  proof     :
+    point O : circle_center(W)
+    prove : cong(S-R, S-T)
+    step t1 : onCircle(R, W)              by tangent_def [h3]
+    step t2 : onCircle(T, W)              by tangent_def [h4]
+    step r1 : perp(line(S, R), O-R)       by tangent_property_perp_radius [h3, O]
+    step r2 : perp(line(S, T), O-T)       by tangent_property_perp_radius [h4, O]
+    step a1 : ∠S:R:O = 90                by perpendicular_property_angle [r1]
+    step a2 : ∠S:T:O = 90                by perpendicular_property_angle [r2]
+    step h1 : cong(O-R, O-T)              by circle_radius_cong [t1, t2, O]
+    step h2 : cong(S-O, S-O)              by segment_reflexive []
+    step c1 : congtri(S:R:O, S:T:O)       by congruent_triangle_judgment_hsr [a1, a2, h2, h1]
+    step c2 : cong(S-R, S-T)              by congruent_triangle_property_line_equal [c1]
+    derive cong(S-R, S-T)

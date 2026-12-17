@@ -1,0 +1,6 @@
+schema: 1
+name: 同旁内角位形判据
+template: |-
+  ∵ {C}、{F} 分别在 {B}、{E} 处朝内，{A}、{D} 在截线 {B}{E} 同侧
+  ∴ ∠{A}{B}{C} 与 ∠{D}{E}{F} 是同旁内角
+status: reviewed

@@ -1,0 +1,6 @@
+schema: 1
+name: An affine map preserves strictly opposite sides
+template: |-
+  ∵ {P} and {Q} lie strictly on opposite sides of line {L}, and {P1}, {Q1}, line {L1} are the images of {P}, {Q}, {L} under transformation {T}
+  ∴ {P1} and {Q1} lie strictly on opposite sides of line {L1}
+status: draft

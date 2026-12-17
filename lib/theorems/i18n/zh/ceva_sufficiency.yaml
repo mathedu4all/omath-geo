@@ -1,0 +1,4 @@
+schema: 1
+name: 塞瓦定理（充分性）
+template: 三角形ABC的三个有向比AF/FB、BD/DC、CE/EA的乘积为1，则三条cevian线AD、BE、CF共点或平行。
+status: reviewed

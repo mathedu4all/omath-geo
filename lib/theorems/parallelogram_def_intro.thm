@@ -1,0 +1,7 @@
+theorem parallelogram_def_intro(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : para(A-B, C-D, mode:strict), para(B-C, D-A, mode:strict), ncoll(A, B, C)
+  conclude  : parallelogram(A, B, C, D)
+  topic     : parallelogram
+  kind       : definition

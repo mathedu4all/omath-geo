@@ -1,0 +1,6 @@
+schema: 1
+name: 对边内部的点在角内部
+template: |-
+  ∵ {D} 在边 {B}{C} 内部，△{A}{B}{C} 非退化
+  ∴ {D} 在 ∠{B}{A}{C} 内部
+status: reviewed

@@ -1,0 +1,6 @@
+schema: 1
+name: Two lines perpendicular to the same line are parallel
+template: |-
+  ∵ {P}{R} ⊥ {P}{S} and {S}{T} ⊥ {P}{S}
+  ∴ {P}{R} ∥ {S}{T}
+status: draft

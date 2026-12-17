@@ -1,0 +1,7 @@
+theorem reflection_isometry(A, B, C, A2, B2, C2, P, Q)
+  objects   :
+    point A, B, C, A2, B2, C2, P, Q
+  premise   : reflection(A, A2, line(P, Q)), reflection(B, B2, line(P, Q)), reflection(C, C2, line(P, Q))
+  conclude  : cong(A-B, A2-B2), eqangle(∠A:B:C, ∠A2:B2:C2)
+  topic     : transformation, congruence
+  kind      : axiom

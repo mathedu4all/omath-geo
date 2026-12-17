@@ -1,0 +1,6 @@
+schema: 1
+name: 三角形三边的垂直平分线共点（外心定理）
+template: |-
+  ∵ {O} 在 {A}{B}、{B}{C} 的垂直平分线上，{L3} 是 {C}{A} 的垂直平分线
+  ∴ {O} 也在 {L3} 上
+status: reviewed

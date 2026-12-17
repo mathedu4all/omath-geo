@@ -1,0 +1,6 @@
+schema: 1
+name: 严格异侧到 GeoCoq TS 的语义桥
+template: |-
+  ∵ {P}、{Q} 关于直线 {AB} 严格异侧且均不在线上
+  ∴ GeoCoq TS({AB}; {P}, {Q})
+status: reviewed

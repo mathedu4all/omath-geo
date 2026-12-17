@@ -1,0 +1,4 @@
+schema: 1
+name: Three common points determine a circle
+template: ∵ two circles {W1}, {W2} share three non-collinear points {A}, {B}, {C}, ∴ the two circles coincide.
+status: draft

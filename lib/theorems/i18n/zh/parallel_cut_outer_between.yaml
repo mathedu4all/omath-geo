@@ -1,0 +1,6 @@
+schema: 1
+name: 平行截线一端越过顶点，另一端也越过顶点
+template: |-
+  ∵ {A} 在 {D}、{B} 之间，{E} 在直线 {A}{C} 上，{D}{E} ∥ {B}{C}
+  ∴ {A} 在 {E}、{C} 之间
+status: reviewed

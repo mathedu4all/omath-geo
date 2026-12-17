@@ -1,0 +1,16 @@
+theorem circles_common_diameter_equal(A, B, O1, O2, W1, W2)
+  objects   :
+    point A, B, O1, O2
+    circle W1, W2
+  premise   : isCentre(O1, W1), isCentre(O2, W2)
+  premise   : midp(O1, A, B), midp(O2, A, B)
+  premise   : onCircle(A, W1), onCircle(A, W2)
+  conclude  : sameCircle(W1, W2)
+  topic     : circle
+  kind      : theorem
+  proof     :
+    prove : sameCircle(W1, W2)
+    step s1 : same_point(O1, O2) by midpoint_unique [h3, h4]
+    step s2 : isCentre(O1, W2) by same_point_substitute [s1, h2]
+    step s3 : sameCircle(W1, W2) by sameCircle_from_common_center_point [h1, s2, h5, h6]
+    derive sameCircle(W1, W2)

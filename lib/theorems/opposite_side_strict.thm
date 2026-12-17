@@ -1,0 +1,8 @@
+theorem opposite_side_strict(A, B, P, Q)
+  objects   :
+    point A, B, P, Q
+  premise   : ¬sameSide(A, B, line(P, Q)), ncoll(A, P, Q), ncoll(B, P, Q)
+  conclude  : ¬sameSide(A, B, line(P, Q), boundary: include)
+  topic     : line
+  kind       : definition
+  ref       : hartshorne=none

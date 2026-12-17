@@ -1,0 +1,6 @@
+schema: 1
+name: The endpoints of a major arc are distinct
+template: |-
+  ∵ arc {A}{B} of circle {W} exceeds 180°
+  ∴ {A} ≠ {B}
+status: draft

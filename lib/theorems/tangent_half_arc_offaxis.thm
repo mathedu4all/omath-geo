@@ -1,0 +1,51 @@
+theorem tangent_half_arc_offaxis(O, W, A, T, X)
+  objects   :
+    point O, A, T, X
+    circle W
+  premise   : isCentre(O, W), onCircle(A, W), onCircle(X, W)
+  premise   : perp(line(A, T), line(A, O)), ccw(O, A, T), ncoll(A, O, X)
+  conclude  : arc(W, A, X) = 2 * ∠T:A:X
+  topic     : circle, inscribed_angle
+  kind       : theorem
+  ref       : hartshorne=none
+  proof     :
+    point  T2        : reflect_point(T, A)
+    prove : arc(W, A, X) = 2 * ∠T:A:X
+    step s1 : ∠T:A:O = 90                      by perpendicular_property_angle [h4]
+    step s2 : cong(O-A, O-X)                   by circle_radius_cong           [h2, h3, h1]
+    step s3 : eqangle(∠O:A:X, ∠O:X:A)          by isosceles_triangle_property_angle_equal [s2, h6]
+    step s4 : ∠O:A:X + ∠A:X:O + ∠X:O:A = 180   by triangle_angle_sum           [h6]
+    step s5 : arc(W, A, X) = ∡A:O:X            by central_angle_def            [h1, h2, h3]
+    case c1 : sameSide(X, T, line(A, O))
+      step k1 : ccw(O, A, X)                   by same_side_ccw                [c1, h5]
+      step k2 : ∡A:O:X = ∠A:O:X                by directed_angle_projection    [k1]
+      step k3 : sameSide(X, O, line(A, T))     by circle_tangent_half          [h1, h2, h3, h4, c1]
+      step k4 : interior(X, ∠O:A:T)            by interior_from_two_sides      [c1, k3]
+      step k5 : ∠O:A:T = ∠O:A:X + ∠X:A:T       by angle_sum_split              [k4]
+      step k6 : arc(W, A, X) = 2 * ∠T:A:X      by algebra                      [s1, s3, s4, s5, k2, k5]
+      derive arc(W, A, X) = 2 * ∠T:A:X
+    case c2 : ¬sameSide(X, T, line(A, O))
+      step m0 : ¬sameSide(X, T, line(A, O), boundary: include)
+                                               by opposite_side_strict         [c2, h6, h4]
+      step m1 : ccw(A, O, X)                   by opposite_side_ccw            [m0, h5]
+      step m2 : ∡A:O:X = 360 - ∠A:O:X          by directed_angle_projection_reflex [m1]
+      step m3 : ¬sameSide(T, T2, line(A, O))   by segment_crosses_line_opposite_side [T2, h4]
+      step m5a : ¬same_point(A, T)             by perp_endpoints_distinct        [h4]
+      step m5b : |A-T| > 0                     by distinct_points_positive_length [m5a]
+      step m5c : cong(T-A, A-T2)               by midpoint_def                    [T2]
+      step m5d : |A-T2| > 0                    by algebra                        [m5b, m5c]
+      step m5e : ¬same_point(A, T2)            by positive_length_distinct       [m5d]
+      step m5 : perp(line(A, T2), line(A, O))  by perp_line_extend               [h4, T2, m5e]
+      step m5f : ∠T2:A:O = 90                  by perpendicular_property_angle   [m5]
+      step m5g : ∠T2:A:O > 0                   by algebra                        [m5f]
+      step m5h : 180 > ∠T2:A:O                 by algebra                        [m5f]
+      step m5i : ncoll(T2, A, O)               by angle_range_noncollinear       [m5g, m5h]
+      step m4 : sameSide(X, T2, line(A, O))    by plane_separation_two_classes   [h4, h6, T2, c2, m3, m5i]
+      step m6 : sameSide(X, O, line(A, T2))    by circle_tangent_half          [h1, h2, h3, m5, m4]
+      step m7 : interior(X, ∠O:A:T2)           by interior_from_two_sides      [m4, m6]
+      step m8 : ∠O:A:T2 = ∠O:A:X + ∠X:A:T2     by angle_sum_split              [m7]
+      step m9 : ∠T2:A:O = 90                   by perpendicular_property_angle [m5]
+      step ma : ∠T:A:X + ∠X:A:T2 = 180         by straight_angle               [T2, m6]
+      step mb : arc(W, A, X) = 2 * ∠T:A:X      by algebra                      [s3, s4, s5, m2, m8, m9, ma]
+      derive arc(W, A, X) = 2 * ∠T:A:X
+    prove : arc(W, A, X) = 2 * ∠T:A:X by cases [c1, c2] covers excluded_middle(sameSide(X, T, line(A, O)))

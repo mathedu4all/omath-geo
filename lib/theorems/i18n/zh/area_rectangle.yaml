@@ -1,0 +1,6 @@
+schema: 1
+name: 矩形面积等于长乘宽
+template: |-
+  ∵ {A}{B}{C}{D} 是矩形
+  ∴ [{A}{B}{C}{D}] = {A}{B} · {B}{C}
+status: reviewed

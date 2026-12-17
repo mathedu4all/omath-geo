@@ -1,0 +1,8 @@
+theorem perpendicular_property_angle(P, F, X, Y)
+  objects   :
+    point P, F, X, Y
+  premise   : perp(P-F, X-Y), coll(X, F, Y)
+  conclude  : ∠P:F:X = 90, ∠P:F:Y = 90
+  topic     : perpendicular
+  kind       : definition
+  ref       : hartshorne=euclid.definition.10

@@ -1,0 +1,6 @@
+schema: 1
+name: 垂直的线段两端不重合
+template: |-
+  ∵ {A}{B} ⊥ {C}{D}
+  ∴ {A}、{B} 不重合，{C}、{D} 不重合
+status: draft

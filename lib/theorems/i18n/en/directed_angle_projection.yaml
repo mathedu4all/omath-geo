@@ -1,0 +1,6 @@
+schema: 1
+name: On the counterclockwise side the directed angle equals the undirected angle
+template: |-
+  ∵ {A} and {C} are in counterclockwise order about {V}
+  ∴ the directed angle ∡{A}{V}{C} equals ∠{A}{V}{C}
+status: draft

@@ -1,0 +1,4 @@
+schema: 1
+name: A parallel cut gives proportional whole segments
+template: ∵ {D} lies on line {A}{B}, {E} lies on line {A}{C}, and {D}{E} ∥ {B}{C}, ∴ {A}{B}/{A}{D} = {A}{C}/{A}{E}
+status: draft

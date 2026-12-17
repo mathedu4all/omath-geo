@@ -1,0 +1,24 @@
+theorem equidistant_chords_reverse(O, W, A, B, C, D, M, N)
+  objects   :
+    point O, A, B, C, D, M, N
+    circle W
+  premise : isCentre(O, W), onCircle(A, W), onCircle(B, W), onCircle(C, W), onCircle(D, W)
+  premise : midp(M, A, B), midp(N, C, D), coll(A, B, M), coll(C, D, N), perp(O-M, line(A, B)), perp(O-N, line(C, D))
+  premise : dist(O, line(A, B)) = dist(O, line(C, D))
+  conclude : cong(A-B, C-D)
+  topic     : circle
+  kind : theorem
+  proof     :
+    prove : cong(A-B, C-D)
+    step p0 : cong(O-A, O-C) by circle_radius_cong [h4, h6, h3]
+    step h1 : |A-B| = 2 * |A-M| by midpoint_def [h8]
+    step h2 : |C-D| = 2 * |C-N| by midpoint_def [h9]
+    step p9 : dist(O, line(A, B)) = |O-M| by point_line_distance_def [h10, h12]
+    step p10 : dist(O, line(C, D)) = |O-N| by point_line_distance_def [h11, h13]
+    step p5 : cong(O-M, O-N) by algebra [h14, p9, p10]
+    step a1 : ∠O:M:A = 90 by perpendicular_property_angle [h12, h10]
+    step a2 : ∠O:N:C = 90 by perpendicular_property_angle [h13, h11]
+    step p6 : |O-A|^2 = |O-M|^2 + |M-A|^2 by pythagorean_theorem [a1]
+    step p7 : |O-C|^2 = |O-N|^2 + |N-C|^2 by pythagorean_theorem [a2]
+    step p8 : |A-M| = |C-N| by algebra [p0, p5, p6, p7]
+    derive cong(A-B, C-D) by algebra [p8, h1, h2]

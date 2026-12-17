@@ -1,0 +1,6 @@
+schema: 1
+name: 中线长公式（Apollonius 定理）
+template: |-
+  ∵ {M} 是 {B}{C} 的中点
+  ∴ {A}{B}² + {A}{C}² = 2{A}{M}² + 2{B}{M}²
+status: reviewed

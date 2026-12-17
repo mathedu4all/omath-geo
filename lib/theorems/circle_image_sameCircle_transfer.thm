@@ -1,0 +1,8 @@
+theorem circle_image_sameCircle_transfer(U, W1, D, W2)
+  objects   :
+    circle W1, D, W2
+    transform U
+  premise   : circleImage(D, U, W1), sameCircle(D, W2)
+  conclude  : circleImage(W2, U, W1)
+  topic     : circle, transformation
+  kind      : definition

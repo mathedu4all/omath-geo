@@ -1,0 +1,6 @@
+schema: 1
+name: 等角三角形为等边三角形
+template: |-
+  ∵ {A}、{B}、{C} 三点不共线，∠{A}{B}{C} = ∠{A}{C}{B}
+  ∴ {A}{B} = {A}{C}
+status: draft

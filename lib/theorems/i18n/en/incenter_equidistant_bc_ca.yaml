@@ -1,0 +1,6 @@
+schema: 1
+name: The incenter is equidistant from the other two sides
+template: |-
+  ∵ {A}, {B}, {C} are not collinear, and {P} lies inside ∠{A}{B}{C}, ∠{B}{C}{A}, ∠{C}{A}{B} and on their bisectors {L1}, {L2}, {L3}
+  ∴ {P} is equidistant from lines {B}{C} and {C}{A}
+status: draft

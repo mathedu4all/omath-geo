@@ -1,0 +1,6 @@
+schema: 1
+name: A square has four equal sides
+template: |-
+  ∵ {A}{B}{C}{D} is a square
+  ∴ {A}{B} = {B}{C} = {C}{D} = {D}{A}
+status: draft

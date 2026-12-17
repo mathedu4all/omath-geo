@@ -1,0 +1,7 @@
+theorem midpoint_judgment_cong(M, A, B)
+  objects   :
+    point M, A, B
+  premise   : cong(A-M, B-M), between(A, M, B)
+  conclude  : midp(M, A, B)
+  topic     : segment
+  kind       : definition

@@ -1,0 +1,9 @@
+theorem opposite_side_crossing_between(E, G, P, Q, X)
+  objects   :
+    point E, G, P, Q, X
+  premise   : ¬sameSide(E, G, line(P, Q), boundary: include)
+  premise   : coll(P, Q, X), coll(E, G, X)
+  conclude  : between(E, X, G)
+  topic     : line
+  kind       : theorem
+  ref       : hartshorne=hartshorne.prop.7.1b

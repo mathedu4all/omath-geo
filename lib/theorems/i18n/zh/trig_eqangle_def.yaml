@@ -1,0 +1,6 @@
+schema: 1
+name: 等角的正弦、余弦相等
+template: |-
+  ∵ ∠{A}{B}{C} = ∠{D}{E}{F}
+  ∴ sin∠{A}{B}{C} = sin∠{D}{E}{F}，cos∠{A}{B}{C} = cos∠{D}{E}{F}
+status: draft

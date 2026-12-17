@@ -1,0 +1,4 @@
+schema: 1
+name: Area ratio of parallelograms between parallel lines
+template: Let ABCD and EFGH be parallelograms with AB and EF on one line and CD and GH on a parallel line. Then area(ABCD)/area(EFGH) = AB/EF.
+status: draft

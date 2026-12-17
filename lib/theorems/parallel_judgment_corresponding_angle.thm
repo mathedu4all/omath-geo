@@ -1,0 +1,8 @@
+theorem parallel_judgment_corresponding_angle(A, B, C, D, E, F)
+  objects   :
+    point A, B, C, D, E, F
+  premise   : corresponding(∠A:B:C, ∠D:E:F, line(B, E)), eqangle(∠A:B:C, ∠D:E:F)
+  premise   : ncoll(A, B, E), ncoll(D, B, E)
+  conclude  : para(line(A, B), line(D, E), mode:strict)
+  topic     : parallel
+  kind       : axiom

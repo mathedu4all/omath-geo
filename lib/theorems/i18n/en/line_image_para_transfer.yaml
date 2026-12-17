@@ -1,0 +1,6 @@
+schema: 1
+name: Line image preserves strict parallelism
+template: |-
+  ∵ lines {L1} and {M1} are the images of lines {L} and {M} under transformation {T}, and {L} ∥ {M} (distinct)
+  ∴ {L1} ∥ {M1} (distinct)
+status: draft

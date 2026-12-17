@@ -1,0 +1,33 @@
+theorem congruent_triangle_judgment_saa(A, B, C, D, E, F)
+  objects   :
+    point A, B, C, D, E, F
+  premise   : eqangle(∠B:A:C, ∠E:D:F), eqangle(∠A:B:C, ∠D:E:F), cong(B-C, E-F)
+  premise   : ncoll(A, B, C)
+  conclude  : congtri(A:B:C, D:E:F)
+  topic     : congruence
+  kind       : theorem
+  ref       : euclid=I.26
+  proof     :
+    prove : congtri(A:B:C, D:E:F)
+    case c1 : cong(A-B, D-E)
+      step u1 : congtri(A:B:C, D:E:F)
+                            by congruent_triangle_judgment_asa    [h1, c1, h2, h4]
+      derive congtri(A:B:C, D:E:F)
+    case c2 : |A-B| > |D-E|
+      point H : point_on_segment(B, A) constraint: |B-H| = |D-E|
+      step t1 : congtri(H:B:C, D:E:F)
+                            by congruent_triangle_judgment_sas    [h2, h3, H]
+      step t2 : eqangle(∠B:H:C, ∠E:D:F)
+                            by congruent_triangle_property_angle_equal [t1]
+      step t3 : ∠C:H:B > ∠C:A:H            by exterior_angle_inequality [H, h4]
+      contradiction                         by contradicts          [t2, t3, h1]
+    case c3 : |D-E| > |A-B|
+      point K : point_on_segment(E, D) constraint: |E-K| = |A-B|
+      step v1 : congtri(K:E:F, A:B:C)
+                            by congruent_triangle_judgment_sas    [h2, h3, K, h4]
+      step v2 : eqangle(∠E:K:F, ∠B:A:C)
+                            by congruent_triangle_property_angle_equal [v1]
+      step v3 : ∠F:K:E > ∠F:D:K            by exterior_angle_inequality [K, v1]
+      contradiction                         by contradicts          [v2, v3, h1]
+    prove : congtri(A:B:C, D:E:F)
+            by cases [c1, c2, c3]  covers trichotomy(|A-B|, |D-E|)

@@ -1,0 +1,28 @@
+theorem parallel_judgment_same_side_interior(A, B, C, D, E, F)
+  objects   :
+    point A, B, C, D, E, F
+  premise   : same_side_interior(∠A:B:C, ∠D:E:F, line(B, E)), ∠A:B:C + ∠D:E:F = 180
+  premise   : ncoll(A, B, E), ncoll(D, B, E)
+  conclude  : para(line(A, B), line(D, E), mode:strict)
+  topic     : parallel
+  kind       : theorem
+  proof     :
+    point A2         : extend(A, B)
+    prove : para(line(A, B), line(D, E), mode:strict)
+    step u1 : sameSide(A, D, line(B, E))   by same_side_interior_def [h1, h3, h4]
+    step u2 : coll(B, E, C)                by same_side_interior_def [h1, h3, h4]
+    step u3 : coll(B, E, F)                by same_side_interior_def [h1, h3, h4]
+    step u4 : ¬between(C, B, E)            by same_side_interior_def [h1, h3, h4]
+    step u5 : |B-C| > 0                    by same_side_interior_def [h1, h3, h4]
+    step u6 : ¬between(F, E, B)            by same_side_interior_def [h1, h3, h4]
+    step u7 : |E-F| > 0                    by same_side_interior_def [h1, h3, h4]
+    step n1 : ncoll(C, B, A)              by collinear_point_off_line             [h3, u2, u5]
+    step s1 : ∠A:B:C + ∠A2:B:C = 180      by straight_angle                       [A2, n1]
+    step s2 : eqangle(∠A2:B:C, ∠D:E:F)    by algebra                              [s1, h2]
+    step x1 : ¬sameSide(A, A2, line(B, E)) by segment_crosses_line_opposite_side  [A2, h3]
+    step x2 : ¬sameSide(D, A2, line(B, E)) by same_side_opposite_side             [u1, x1]
+    step n2 : ncoll(A2, B, E)             by collinear_point_off_line             [h3, A2]
+    step x3 : alternate_interior(∠A2:B:C, ∠D:E:F, line(B, E))
+                                          by alternate_interior_from_position     [x2, u2, u3, n2, h4, u4, u5, u6, u7]
+    step s3 : para(line(A2, B), line(D, E), mode:strict) by parallel_judgment_alternate_interior_angle [s2, x3, n2, h4]
+    step s4 : para(line(A, B), line(D, E), mode:strict) by para_line_extend                    [s3, A2]

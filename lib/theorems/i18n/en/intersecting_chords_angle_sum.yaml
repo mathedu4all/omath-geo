@@ -1,0 +1,6 @@
+schema: 1
+name: Angle between two chords meeting inside a circle
+template: |-
+  ∵ chords {A}{C} and {B}{D} meet at {E} inside the circle, and A, B, C, D are in counterclockwise order
+  ∴ 2∠{D}{E}{C} = arc {C}{D} + arc {A}{B}; 2∠{B}{E}{C} = arc {D}{A} + arc {B}{C}
+status: draft

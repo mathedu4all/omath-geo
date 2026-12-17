@@ -1,0 +1,6 @@
+schema: 1
+name: The endpoints of a strict betweenness are distinct
+template: |-
+  ∵ {M} lies strictly between {A} and {B}
+  ∴ {A} and {B} are distinct
+status: draft

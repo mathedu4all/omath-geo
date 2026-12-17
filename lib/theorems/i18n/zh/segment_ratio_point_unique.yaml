@@ -1,0 +1,6 @@
+schema: 1
+name: 线段内按给定比值的分点唯一
+template: |-
+  ∵ {X}、{Y} 都在 {A}{C} 之间，且 {A}{X}:{X}{C} = {A}{Y}:{Y}{C}
+  ∴ {X} 与 {Y} 是同一个点
+status: reviewed

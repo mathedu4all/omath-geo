@@ -1,0 +1,6 @@
+schema: 1
+name: A vertex of a parallelogram lies inside the opposite angle
+template: |-
+  ∵ {A}{B}{C}{D} is a parallelogram
+  ∴ {C} lies in the interior of ∠{B}{A}{D}
+status: draft

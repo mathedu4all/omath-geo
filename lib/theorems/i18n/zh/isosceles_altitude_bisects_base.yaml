@@ -1,0 +1,6 @@
+schema: 1
+name: 三线合一（高 ⟹ 中线）
+template: |-
+  ∵ {A}{B} = {A}{C}，{A}{D} ⊥ {B}{C} 于 {D}
+  ∴ {D} 是 {B}{C} 的中点
+status: reviewed

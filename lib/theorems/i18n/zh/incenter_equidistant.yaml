@@ -1,0 +1,6 @@
+schema: 1
+name: 内心到三边等距
+template: |-
+  ∵ {P} 在三条内角平分线上
+  ∴ {P} 到三边所在直线的距离相等
+status: reviewed

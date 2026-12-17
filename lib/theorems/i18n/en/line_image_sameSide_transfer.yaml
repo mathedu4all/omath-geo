@@ -1,0 +1,6 @@
+schema: 1
+name: An affine map preserves same-sidedness
+template: |-
+  ∵ {P} and {Q} lie on the same side of line {L}, and {P1}, {Q1}, line {L1} are the images of {P}, {Q}, {L} under transformation {T}
+  ∴ {P1} and {Q1} lie on the same side of line {L1}
+status: draft

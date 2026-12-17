@@ -1,0 +1,6 @@
+schema: 1
+name: 同侧且张角更小的点在角内部
+template: |-
+  ∵ {P}、{C} 在直线 {A}{B} 同侧，∠{A}{B}{P} < ∠{A}{B}{C}
+  ∴ {P} 在 ∠{A}{B}{C} 内部
+status: reviewed

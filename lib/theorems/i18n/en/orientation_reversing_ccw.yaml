@@ -1,0 +1,6 @@
+schema: 1
+name: An orientation-reversing map flips counterclockwise order
+template: |-
+  ∵ transformation {T} reverses orientation, {A1}, {B1}, {C1} are the images of {A}, {B}, {C} under {T}, and {A}→{B}→{C} is counter-clockwise
+  ∴ {A1}→{C1}→{B1} is counter-clockwise
+status: draft

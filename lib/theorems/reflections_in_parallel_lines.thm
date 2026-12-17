@@ -1,0 +1,14 @@
+theorem reflections_in_parallel_lines(K, M, FK, FM, U, P, A, A2)
+  objects   :
+    point P, A, A2
+    line K, M
+    transform FK, FM, U
+  premise   : para(K, M, mode: strict)
+  premise   : reflectionTransform(FK, K), reflectionTransform(FM, M)
+  premise   : compositionOf(U, FM, FK)
+  premise   : onLine(P, K), pointImage(A2, U, A)
+  conclude  : translationTransform(U)
+  conclude  : perp(A-A2, K), perp(A-A2, M)
+  conclude  : |A-A2| = 2 * dist(P, M)
+  topic     : transformation, parallel, perpendicular, distance
+  kind      : theorem

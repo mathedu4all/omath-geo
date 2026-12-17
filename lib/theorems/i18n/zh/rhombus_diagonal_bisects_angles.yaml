@@ -1,0 +1,6 @@
+schema: 1
+name: 菱形的对角线平分角
+template: |-
+  ∵ {A}{B}{C}{D} 是菱形
+  ∴ 两条对角线分别平分一对对角
+status: reviewed

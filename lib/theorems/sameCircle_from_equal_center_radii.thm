@@ -1,0 +1,9 @@
+theorem sameCircle_from_equal_center_radii(O, A, B, W1, W2)
+  objects   :
+    point O, A, B
+    circle W1, W2
+  premise   : isCentre(O, W1), isCentre(O, W2)
+  premise   : onCircle(A, W1), onCircle(B, W2), cong(O-A, O-B)
+  conclude  : sameCircle(W1, W2)
+  topic     : circle
+  kind      : definition

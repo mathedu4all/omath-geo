@@ -1,0 +1,6 @@
+schema: 1
+name: The distance from a point to a line is the length of the perpendicular
+template: |-
+  ∵ {Q} is the foot of the perpendicular from {P} to {A}{B}
+  ∴ d({P}, {A}{B}) = {P}{Q}
+status: draft

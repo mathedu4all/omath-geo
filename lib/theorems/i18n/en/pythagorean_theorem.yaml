@@ -1,0 +1,6 @@
+schema: 1
+name: Pythagorean theorem
+template: |-
+  ∵ in △{A}{B}{C}, ∠{A}{C}{B} = 90°
+  ∴ {A}{B}² = {B}{C}² + {C}{A}²
+status: draft

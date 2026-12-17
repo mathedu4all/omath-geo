@@ -1,0 +1,4 @@
+schema: 1
+name: 欧拉线定理
+template: ∵ {O}、{G}、{H} 分别为 △{A}{B}{C} 的外心、重心、垂心 ∴ {O}、{G}、{H} 共线且 |{G}{H}| = 2·|{O}{G}|
+status: draft

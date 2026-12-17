@@ -1,0 +1,6 @@
+schema: 1
+name: 居间关系的交换
+template: |-
+  ∵ {P} 在 {A}、{G} 之间，{G} 在 {A}、{D} 之间
+  ∴ {G} 在 {P}、{D} 之间，且 {P} 在 {A}、{D} 之间
+status: reviewed

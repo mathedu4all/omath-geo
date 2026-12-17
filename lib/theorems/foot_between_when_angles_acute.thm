@@ -1,0 +1,8 @@
+theorem foot_between_when_angles_acute(A, B, C, H)
+  objects   :
+    point A, B, C, H
+  premise   : ncoll(A, B, C), coll(A, H, B), perp(C-H, A-B)
+  premise   : 90 > ∠C:A:B, 90 > ∠C:B:A
+  conclude  : between(A, H, B)
+  topic     : right_triangle, distance
+  kind       : theorem

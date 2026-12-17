@@ -1,0 +1,6 @@
+schema: 1
+name: 圆幂定理（切割线）
+template: |-
+  ∵ {P}{T} 切 ⊙{O} 于 {T}，过 {P} 的割线交圆于 {A}、{B}
+  ∴ {P}{T}² = {P}{A}·{P}{B}
+status: reviewed

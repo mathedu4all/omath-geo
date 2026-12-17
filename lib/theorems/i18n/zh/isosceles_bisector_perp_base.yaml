@@ -1,0 +1,6 @@
+schema: 1
+name: 三线合一（顶角平分线垂直于底边）
+template: |-
+  ∵ {A}{B} = {A}{C}，{A}{D} 平分 ∠{B}{A}{C}
+  ∴ {A}{D} ⊥ {B}{C}
+status: reviewed

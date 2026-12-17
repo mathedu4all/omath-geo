@@ -1,0 +1,6 @@
+schema: 1
+name: 对角线把四边形分成两个三角形，面积相加
+template: |-
+  ∵ {A}{C} 是简单四边形 {A}{B}{C}{D} 的对角线
+  ∴ [{A}{B}{C}{D}] = [{A}{B}{C}] + [{A}{C}{D}]
+status: reviewed

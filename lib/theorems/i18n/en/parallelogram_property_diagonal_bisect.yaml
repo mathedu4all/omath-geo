@@ -1,0 +1,6 @@
+schema: 1
+name: The diagonals of a parallelogram bisect each other
+template: |-
+  ∵ {A}{B}{C}{D} is a parallelogram and {M} is the intersection of the diagonals
+  ∴ {M} is the midpoint of both {A}{C} and {B}{D}
+status: draft

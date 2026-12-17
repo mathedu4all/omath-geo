@@ -1,0 +1,4 @@
+schema: 1
+name: 角平分线定理（有向外分比充要）
+template: 设D在直线BC上，A不在BC上。则AB/AC = - directed(BD)/directed(DC) 当且仅当 AD 平分三角形ABC的外角A。
+status: reviewed

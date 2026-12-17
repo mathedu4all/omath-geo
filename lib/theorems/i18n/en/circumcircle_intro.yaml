@@ -1,0 +1,6 @@
+schema: 1
+name: Introducing the circumcircle relation
+template: |-
+  ∵ {A}, {B}, {C} are not collinear and all lie on circle {W}
+  ∴ circle {W} is the circumcircle of {A}, {B}, {C}
+status: draft

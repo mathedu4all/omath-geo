@@ -1,0 +1,6 @@
+schema: 1
+name: Three-in-one (the apex bisector is perpendicular to the base)
+template: |-
+  ∵ {A}{B} = {A}{C} and {A}{D} bisects ∠{B}{A}{C}
+  ∴ {A}{D} ⊥ {B}{C}
+status: draft

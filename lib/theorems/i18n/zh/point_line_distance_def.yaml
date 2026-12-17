@@ -1,0 +1,6 @@
+schema: 1
+name: 点到直线的距离等于垂线段长
+template: |-
+  ∵ {Q} 是 {P} 到 {A}{B} 的垂足
+  ∴ d({P}, {A}{B}) = {P}{Q}
+status: reviewed

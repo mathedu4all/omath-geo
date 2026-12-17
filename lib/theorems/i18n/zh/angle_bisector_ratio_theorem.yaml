@@ -1,0 +1,6 @@
+schema: 1
+name: 角平分线定理（内分比）
+template: |-
+  ∵ {A}{D} 平分 ∠{B}{A}{C}，{D} 在 {B}{C} 上
+  ∴ {A}{B} : {A}{C} = {D}{B} : {D}{C}
+status: reviewed

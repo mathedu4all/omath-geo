@@ -1,0 +1,6 @@
+schema: 1
+name: Circumcenter theorem (the circumcenter is equidistant from the three vertices)
+template: |-
+  ∵ {O} lies on the perpendicular bisectors of {A}{B} and {B}{C}
+  ∴ {O}{A} = {O}{C}, i.e. {O} is equidistant from the three vertices
+status: draft

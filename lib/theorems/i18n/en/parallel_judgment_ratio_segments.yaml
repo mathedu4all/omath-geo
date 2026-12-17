@@ -1,0 +1,6 @@
+schema: 1
+name: Equal ratios imply parallel lines (converse of the basic proportionality theorem)
+template: |-
+  ∵ {A}{D}:{D}{B} = {A}{E}:{E}{C}, {D} lies on {A}{B}, and {E} lies on {A}{C}
+  ∴ {D}{E} ∥ {B}{C}
+status: draft

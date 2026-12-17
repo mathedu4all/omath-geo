@@ -1,0 +1,4 @@
+schema: 1
+name: Triangle altitudes concurrency (existence)
+template: ∵ {A}, {B}, {C} are noncollinear ∴ the three altitudes of △{A}{B}{C} are concurrent
+status: draft

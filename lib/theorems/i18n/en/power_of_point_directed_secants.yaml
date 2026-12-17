@@ -1,0 +1,4 @@
+schema: 1
+name: Directed power of a point is independent of the secant
+template: ∵ two directed secants through {P} meet ⊙{O} at {A},{B} and {C},{D} respectively ∴ the two directed products are equal
+status: draft

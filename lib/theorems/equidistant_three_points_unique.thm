@@ -1,0 +1,20 @@
+theorem equidistant_three_points_unique(A, B, C, O, P)
+  objects   :
+    point A, B, C, O, P
+  premise   : ncoll(A, B, C)
+  premise   : cong(O-A, O-B), cong(O-A, O-C)
+  premise   : cong(P-A, P-B), cong(P-A, P-C)
+  conclude  : same_point(O, P)
+  topic     : triangle, circle, perp_bisector
+  kind      : theorem
+  proof     :
+    prove : same_point(O, P)
+    case c1 : same_point(O, P)
+      derive same_point(O, P)
+    case c2 : ¬same_point(O, P)
+      step d1 : |O-P| > 0 by distinct_points_positive_length [c2]
+      step s1 : perp(line(O, P), line(A, B)) by equidistant_pair_perp [h2, h4, h1, d1]
+      step s2 : perp(line(O, P), line(A, C)) by equidistant_pair_perp [h3, h5, h1, d1]
+      step s3 : coll(A, B, C) by perpendicular_unique [s1, s2]
+      contradiction by contradicts [h1, s3]
+    prove : same_point(O, P) by cases [c1, c2] covers excluded_middle(same_point(O, P))

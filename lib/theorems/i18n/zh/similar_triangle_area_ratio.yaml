@@ -1,0 +1,6 @@
+schema: 1
+name: 相似三角形的面积比
+template: |-
+  ∵ △{K}{L}{M} ∽ △{P}{Q}{R}
+  ∴ 面积之比等于对应边之比的平方，如 S(△{P}{Q}{R}) / S(△{K}{L}{M}) = ({P}{Q} / {K}{L})²
+status: draft

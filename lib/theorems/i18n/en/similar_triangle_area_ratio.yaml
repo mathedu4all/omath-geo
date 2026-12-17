@@ -1,0 +1,6 @@
+schema: 1
+name: Area ratio of similar triangles
+template: |-
+  ∵ △{K}{L}{M} ∽ △{P}{Q}{R}
+  ∴ the area ratio is the square of the ratio of corresponding sides, e.g. S(△{P}{Q}{R}) / S(△{K}{L}{M}) = ({P}{Q} / {K}{L})²
+status: draft

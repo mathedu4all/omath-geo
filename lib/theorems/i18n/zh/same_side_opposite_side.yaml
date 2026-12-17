@@ -1,0 +1,6 @@
+schema: 1
+name: 与同侧点异侧者，与该点也异侧
+template: |-
+  ∵ {B} 与 {A} 在直线 {l} 同侧，{C} 与 {A} 异侧
+  ∴ {B}、{C} 在 {l} 异侧
+status: reviewed

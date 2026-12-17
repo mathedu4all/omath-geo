@@ -1,0 +1,6 @@
+schema: 1
+name: 等距变换的合成仍为等距变换
+template: |-
+  ∵ 变换 {U} 是先作 {T2}、再作 {T1} 的复合，{T1}、{T2} 都是等距变换
+  ∴ {U} 是等距变换
+status: draft

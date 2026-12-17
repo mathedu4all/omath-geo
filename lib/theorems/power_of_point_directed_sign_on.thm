@@ -1,0 +1,8 @@
+theorem power_of_point_directed_sign_on(P, A, B, O, W)
+  objects   :
+    point P, A, B, O
+    circle W
+  premise   : isCentre(O, W), onCircle(P, W), onCircle(A, W), onCircle(B, W), coll(P, A, B)
+  conclude  : dlen(P, A, A, B) * dlen(P, B, A, B) = 0
+  topic     : circle
+  kind      : theorem

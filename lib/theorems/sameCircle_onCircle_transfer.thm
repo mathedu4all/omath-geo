@@ -1,0 +1,8 @@
+theorem sameCircle_onCircle_transfer(W1, W2, X)
+  objects   :
+    point X
+    circle W1, W2
+  premise   : sameCircle(W1, W2), onCircle(X, W1)
+  conclude  : onCircle(X, W2)
+  topic     : circle
+  kind      : definition

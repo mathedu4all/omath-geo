@@ -1,0 +1,6 @@
+schema: 1
+name: A point on the same side with a smaller angle lies inside the angle
+template: |-
+  ∵ {P} and {C} lie on the same side of line {A}{B}, and ∠{A}{B}{P} < ∠{A}{B}{C}
+  ∴ {P} lies in the interior of ∠{A}{B}{C}
+status: draft

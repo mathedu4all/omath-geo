@@ -1,0 +1,6 @@
+schema: 1
+name: Stewart 恒等式（点在线段内部）
+template: |-
+  ∵ {D}、{A} 都在 {B}、{C} 之间
+  ∴ {A}{B}²·{D}{C} + {A}{C}²·{B}{D} = {B}{C}·({A}{D}² + {B}{D}·{D}{C})
+status: draft

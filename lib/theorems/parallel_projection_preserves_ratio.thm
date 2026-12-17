@@ -1,0 +1,22 @@
+theorem parallel_projection_preserves_ratio(A, B, C, D, E, F)
+  objects   :
+    point A, B, C, D, E, F
+  premise   : coll(A, B, C), coll(D, E, F)
+  premise   : para(line(A, D), line(B, E), mode:strict), para(line(B, E), line(C, F), mode:strict)
+  conclude  : eqratio(A-B, B-C, D-E, E-F)
+  topic     : parallel, similarity
+  kind      : theorem
+  proof     :
+    prove : eqratio(A-B, B-C, D-E, E-F)
+    step n1 : ncoll(B, E, A)                      by para_strict_noncollinear [h3]
+    step n2 : ncoll(B, E, D)                      by para_strict_noncollinear [h3]
+    step n3 : ncoll(B, E, C)                      by para_strict_noncollinear [h4]
+    step n4 : ncoll(B, E, F)                      by para_strict_noncollinear [h4]
+    step s1 : area(A:B:E) = area(D:B:E)           by parallel_equal_area [h3]
+    step s2 : area(C:B:E) = area(F:B:E)           by parallel_equal_area [h4]
+    step s3 : area(A:B:E) / area(C:B:E) = |A-B| / |B-C|
+                                                  by triangle_area_ratio_shared_base [h1, n1, n3]
+    step s4 : area(D:B:E) / area(F:B:E) = |D-E| / |E-F|
+                                                  by triangle_area_ratio_shared_base [h2, n2, n4]
+    step s5 : eqratio(A-B, B-C, D-E, E-F)         by algebra [s1, s2, s3, s4, n3, n4]
+    derive eqratio(A-B, B-C, D-E, E-F)

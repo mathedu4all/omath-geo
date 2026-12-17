@@ -1,0 +1,6 @@
+schema: 1
+name: 异侧连线的交点在两点之间
+template: |-
+  ∵ {E}、{G} 在直线 {P}{Q} 异侧，{X} 同时在直线 {P}{Q} 和直线 {E}{G} 上
+  ∴ {X} 在 {E}、{G} 之间
+status: reviewed

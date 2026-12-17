@@ -1,0 +1,6 @@
+schema: 1
+name: A quadrilateral with four right angles is a rectangle
+template: |-
+  ∵ all four angles of quadrilateral {A}{B}{C}{D} are right angles
+  ∴ {A}{B}{C}{D} is a rectangle
+status: draft

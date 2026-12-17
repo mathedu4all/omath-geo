@@ -1,0 +1,6 @@
+schema: 1
+name: 同弧所对的圆周角相等
+template: |-
+  ∵ {P}、{Q} 在 ⊙ 上同弧 {A}{B} 所对的一侧
+  ∴ ∠{A}{P}{B} = ∠{A}{Q}{B}
+status: reviewed

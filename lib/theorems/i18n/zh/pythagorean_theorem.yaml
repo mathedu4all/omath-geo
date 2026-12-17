@@ -1,0 +1,6 @@
+schema: 1
+name: 勾股定理
+template: |-
+  ∵ △{A}{B}{C} 中 ∠{A}{C}{B} = 90°
+  ∴ {A}{B}² = {B}{C}² + {C}{A}²
+status: reviewed

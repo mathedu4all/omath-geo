@@ -1,0 +1,14 @@
+theorem isosceles_bisector_bisects_base(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : cong(A-B, A-C), ncoll(A, B, C), between(B, D, C), eqangle(∠B:A:D, ∠D:A:C)
+  conclude  : midp(D, B, C)
+  topic     : isosceles_triangle
+  kind       : theorem
+  ref       : hartshorne=none
+  proof     :
+    prove : midp(D, B, C)
+    step s1 : cong(A-D, A-D)            by segment_reflexive                       []
+    step s2 : congtri(A:B:D, A:C:D)     by congruent_triangle_judgment_sas         [h4, h3, h1, s1, h2]
+    step s3 : cong(B-D, C-D)            by congruent_triangle_property_line_equal  [s2]
+    step s4 : midp(D, B, C)             by midpoint_judgment_coll          [h3, s3, h2]

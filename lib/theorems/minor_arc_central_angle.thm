@@ -1,0 +1,9 @@
+theorem minor_arc_central_angle(A, B, O, W)
+  objects   :
+    point A, B, O
+    circle W
+  premise   : isCentre(O, W), onCircle(A, W), onCircle(B, W)
+  premise   : arc(W, A, B) < 180
+  conclude  : arc(W, A, B) = ∠A:O:B
+  topic     : circle, inscribed_angle
+  kind      : definition

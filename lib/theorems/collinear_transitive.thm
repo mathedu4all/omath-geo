@@ -1,0 +1,8 @@
+theorem collinear_transitive(A, M, O, C)
+  objects   :
+    point A, M, O, C
+  premise   : coll(A, M, O), coll(A, M, C), |A-M| > 0
+  conclude  : coll(A, O, C)
+  topic     : line
+  kind       : axiom
+  ref       : hartshorne=hilbert.I1

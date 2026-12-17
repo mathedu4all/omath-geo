@@ -1,0 +1,26 @@
+theorem apollonius_theorem(A, B, C, M)
+  objects   :
+    point A, B, C, M
+  premise   : midp(M, B, C), ncoll(A, B, C)
+  conclude  : |A-B|^2 + |A-C|^2 = 2 * |A-M|^2 + 2 * |B-M|^2
+  topic     : triangle, segment
+  kind       : theorem
+  proof     :
+    prove : |A-B|^2 + |A-C|^2 = 2 * |A-M|^2 + 2 * |B-M|^2
+    step s1  : ¬same_point(B, C) by ncoll_distinct [h2]
+    step s2  : |B-C| > 0 by distinct_points_positive_length [s1]
+    step s3  : between(B, M, C) by midpoint_between [h1, s2]
+    step s4  : cong(B-M, C-M) by midpoint_def [h1]
+    step s4b : coll(B, M, C) by midpoint_def [h1]
+    step s4c : |B-C| = |B-M| * 2 by midpoint_def [h1]
+    step s5  : |M-B| > 0 by algebra [s2, s4c]
+    step s6  : |M-C| > 0 by algebra [s5, s4]
+    step s7  : ncoll(M, B, A) by collinear_point_off_line [h2, s4b, s5]
+    step s8  : ncoll(M, C, A) by collinear_point_off_line [h2, s4b, s6]
+    step s9  : |A-B|^2 = |B-M|^2 + |M-A|^2 - 2 * cos(∠B:M:A) * |B-M| * |M-A|
+                                        by law_of_cosines [s7]
+    step s10 : |A-C|^2 = |C-M|^2 + |M-A|^2 - 2 * cos(∠C:M:A) * |C-M| * |M-A|
+                                        by law_of_cosines [s8]
+    step s11 : cos(∠A:M:B) = -cos(∠A:M:C) by trig_supplementary_def [s3]
+    step s12 : |A-B|^2 + |A-C|^2 = 2 * |A-M|^2 + 2 * |B-M|^2
+                                        by algebra [s9, s10, s11, s4]

@@ -1,0 +1,6 @@
+schema: 1
+name: 三角形面积公式（底×高÷2）
+template: |-
+  ∵ {A}{H} ⊥ {B}{C}，{H} 在 {B}{C} 上
+  ∴ [{A}{B}{C}] = {B}{C} · {A}{H} ÷ 2
+status: reviewed

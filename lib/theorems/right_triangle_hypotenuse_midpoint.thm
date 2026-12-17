@@ -1,0 +1,15 @@
+theorem right_triangle_hypotenuse_midpoint(A, B, C, M)
+  objects   :
+    point A, B, C, M
+  premise   : ∠A:C:B = 90, midp(M, A, B)
+  conclude  : cong(M-A, M-C)
+  topic     : triangle, circle
+  kind      : theorem
+  proof     :
+    prove : cong(M-A, M-C)
+    step s1 : |A-B|^2 = |B-C|^2 + |C-A|^2 by pythagorean_theorem [h1]
+    step s2 : |C-A|^2 + |C-B|^2 = 2 * |C-M|^2 + 2 * |A-M|^2 by apollonius_theorem [h2, h1]
+    step s3 : |A-B| = 2 * |A-M| by midpoint_def [h2]
+    step s4 : |M-A|^2 = |M-C|^2 by algebra [s1, s2, s3]
+    step s5 : cong(M-A, M-C) by algebra [s4]
+    derive cong(M-A, M-C)

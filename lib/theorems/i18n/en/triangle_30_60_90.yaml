@@ -1,0 +1,6 @@
+schema: 1
+name: 30°-60°-90° triangle
+template: |-
+  ∵ ∠{A}{B}{C} = 90° and ∠{B}{A}{C} = 30°
+  ∴ {A}{C} = 2·{B}{C} and {A}{B}² = 3·{B}{C}²
+status: draft

@@ -1,0 +1,6 @@
+schema: 1
+name: Semantic bridge from GeoCoq TS to strictly opposite sides
+template: |-
+  ∵ {P} and {Q} lie on opposite sides of line {A}{B} (neither on the line)
+  ∴ {P} and {Q} lie strictly on opposite sides of line {A}{B}
+status: draft

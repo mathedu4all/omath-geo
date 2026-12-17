@@ -1,0 +1,6 @@
+schema: 1
+name: Unfolding corresponding angles
+template: |-
+  ∵ ∠{A}{B}{C} and ∠{D}{E}{F} are corresponding angles on the transversal {B}{E}, and {A}, {D} are off the transversal
+  ∴ {C}, {F} lie on the transversal, {A}, {D} lie on the same side of it, and of the two rays along it one points inward and the other outward
+status: draft

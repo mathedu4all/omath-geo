@@ -1,0 +1,6 @@
+schema: 1
+name: 两条严格异侧关系推出角内部
+template: |-
+  ∵ {B}、{P} 关于 {AC} 严格异侧，且 {A}、{C} 关于 {BP} 严格异侧
+  ∴ {P} 在 ∠{A}{B}{C} 内部
+status: reviewed

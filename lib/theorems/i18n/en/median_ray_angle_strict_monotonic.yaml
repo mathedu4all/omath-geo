@@ -1,0 +1,6 @@
+schema: 1
+name: Moving along a median toward the base strictly increases the subtended angle
+template: |-
+  ∵ {A}, {B}, {D} are not collinear, {M} is the midpoint of {A}{B}, and {C} lies between {D} and {M}
+  ∴ ∠{A}{C}{B} > ∠{A}{D}{B}
+status: draft

@@ -1,0 +1,21 @@
+theorem rhombus_judgment_diagonal_bisects_angle(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : parallelogram(A, B, C, D)
+  premise   : eqangle(∠B:A:C, ∠C:A:D)
+  premise   : ncoll(A, B, C)
+  conclude  : cong(A-B, B-C)
+  topic     : quadrilateral, parallelogram, congruence
+  kind       : theorem
+  proof     :
+    prove : cong(A-B, B-C)
+    step s1 : ¬sameSide(B, D, line(A, C)) by parallelogram_diagonal_opposite_side [h1]
+    step s2 : alternate_interior(∠B:C:A, ∠D:A:C, line(C, A))
+                                              by alternate_interior_on_segment [s1, h3]
+    step s3 : para(line(B, C), line(D, A), mode:strict)
+                                              by parallelogram_def [h1]
+    step s4 : eqangle(∠B:C:A, ∠D:A:C)
+                                              by parallel_property_alternate_interior_angle [s3, s2]
+    step s5 : eqangle(∠B:A:C, ∠B:C:A) by eqangle_transitive [h2, s4]
+    step s6 : cong(B-A, B-C) by isosceles_triangle_judgment_angle_equal [s5, h3]
+    step s7 : cong(A-B, B-C) by algebra [s6]

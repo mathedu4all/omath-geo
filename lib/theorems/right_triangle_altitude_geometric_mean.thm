@@ -1,0 +1,13 @@
+theorem right_triangle_altitude_geometric_mean(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : ∠A:C:B = 90, coll(A, D, B), perp(line(C, D), line(A, B))
+  conclude  : |C-D|^2 = |A-D| * |B-D|
+  topic     : right_triangle, similarity
+  kind      : theorem
+  proof     :
+    prove : |C-D|^2 = |A-D| * |B-D|
+    step s1 : simtri(C:B:D, A:C:D)         by right_triangle_altitude_similar   [h1, h2, h3]
+    step s2 : eqratio(C-D, A-D, B-D, C-D)  by similar_triangle_property_ratio   [s1]
+    step s3 : |C-D|^2 = |A-D| * |B-D|      by algebra                           [s2]
+    derive |C-D|^2 = |A-D| * |B-D|

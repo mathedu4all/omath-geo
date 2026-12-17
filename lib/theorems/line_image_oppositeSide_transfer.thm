@@ -1,0 +1,11 @@
+theorem line_image_oppositeSide_transfer(T, P, Q, P1, Q1, L, L1)
+  objects   :
+    point P, Q, P1, Q1
+    line L, L1
+    transform T
+  premise   : ¬sameSide(P, Q, L, boundary: include)
+  premise   : pointImage(P1, T, P), pointImage(Q1, T, Q)
+  premise   : lineImage(L1, T, L)
+  conclude  : ¬sameSide(P1, Q1, L1, boundary: include)
+  topic     : transformation
+  kind      : definition

@@ -1,0 +1,8 @@
+theorem angle_sum_split(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : interior(D, ∠A:B:C)
+  conclude  : ∠A:B:C = ∠A:B:D + ∠D:B:C
+  topic     : angle
+  kind       : definition
+  ref       : hartshorne=hartshorne.def.angle_sum

@@ -1,0 +1,17 @@
+theorem rhombus_diagonals_perpendicular(A, B, C, D, M)
+  objects   :
+    point A, B, C, D, M
+  premise   : parallelogram(A, B, C, D), cong(A-B, B-C)
+  premise   : coll(A, M, C), coll(B, M, D)
+  conclude  : ∠A:M:B = 90
+  topic     : quadrilateral, parallelogram, perpendicular
+  kind       : theorem
+  proof     :
+    prove : ∠A:M:B = 90
+    step s1 : midp(M, A, C)          by parallelogram_property_diagonal_bisect [h1, h3, h4]
+    step s2 : cong(A-M, C-M)         by midpoint_def                           [s1]
+    step s3 : cong(B-M, B-M)         by segment_reflexive                      []
+    step s4 : congtri(A:B:M, C:B:M)  by congruent_triangle_judgment_sss   [h2, s2, s3]
+    step s5 : eqangle(∠A:M:B, ∠C:M:B) by congruent_triangle_property_angle_equal [s4]
+    step s6 : ∠A:M:B + ∠B:M:C = 180  by straight_angle                         [s1]
+    step s7 : ∠A:M:B = 90            by algebra                                [s5, s6]

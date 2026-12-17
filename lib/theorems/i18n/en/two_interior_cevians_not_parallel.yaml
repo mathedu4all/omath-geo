@@ -1,0 +1,4 @@
+schema: 1
+name: Two cevians inside a triangle are not parallel
+template: In △ABC, if D lies between B and C and E lies between C and A, then AD and BE are not parallel.
+status: draft

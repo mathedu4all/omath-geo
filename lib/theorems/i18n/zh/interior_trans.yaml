@@ -1,0 +1,6 @@
+schema: 1
+name: 角内部的传递
+template: |-
+  ∵ {P} 在 ∠{A}{B}{Q} 内部，{Q} 在 ∠{A}{B}{C} 内部
+  ∴ {P} 在 ∠{A}{B}{C} 内部
+status: reviewed

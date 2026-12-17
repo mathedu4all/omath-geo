@@ -1,0 +1,6 @@
+schema: 1
+name: 夹角为直角 ⟹ 垂直
+template: |-
+  ∵ ∠{P}{F}{X}=90°
+  ∴ {P}{F} ⊥ {X}{Y}
+status: reviewed

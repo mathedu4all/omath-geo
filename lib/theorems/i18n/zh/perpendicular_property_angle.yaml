@@ -1,0 +1,6 @@
+schema: 1
+name: 垂足处成直角
+template: |-
+  ∵ {P}{F} ⊥ {X}{Y}，{F} 在 {X}{Y} 上
+  ∴ ∠{P}{F}{X}=90°
+status: reviewed

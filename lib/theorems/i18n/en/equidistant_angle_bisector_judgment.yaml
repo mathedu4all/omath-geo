@@ -1,0 +1,4 @@
+schema: 1
+name: A point inside an angle equidistant from both sides lies on the bisector
+template: ∵ {P} lies in the interior of ∠{A}{B}{C} and is equidistant from the two sides, ∴ ∠{A}{B}{P}=∠{P}{B}{C}
+status: draft

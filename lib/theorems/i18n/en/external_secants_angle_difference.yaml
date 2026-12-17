@@ -1,0 +1,6 @@
+schema: 1
+name: Angle between two secants from an outside point
+template: |-
+  ∵ two secants are drawn from {P} outside the circle, with near intersections {U}, {Z} and far intersections {X}, {Y}
+  ∴ 2∠{X}{P}{Y} = arc {X}{Y} − arc {Z}{U}
+status: draft

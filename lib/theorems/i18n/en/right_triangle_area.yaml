@@ -1,0 +1,6 @@
+schema: 1
+name: The area of a right triangle is half the product of its legs
+template: |-
+  ∵ ∠{A}{H}{B} = 90°
+  ∴ [{A}{H}{B}] = {A}{H} · {H}{B} ÷ 2
+status: draft

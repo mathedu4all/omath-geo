@@ -1,0 +1,6 @@
+schema: 1
+name: A parallelogram with a pair of adjacent sides equal is a rhombus
+template: |-
+  ∵ {A}{B}{C}{D} is a parallelogram and {A}{B}={B}{C}
+  ∴ {A}{B}{C}{D} is a rhombus
+status: draft

@@ -1,0 +1,6 @@
+schema: 1
+name: Uniqueness of the middle point (Hilbert B3)
+template: |-
+  ∵ {B} lies between {A} and {C}
+  ∴ {A} does not lie between {B} and {C}, and {C} does not lie between {A} and {B}
+status: draft

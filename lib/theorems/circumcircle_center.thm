@@ -1,0 +1,8 @@
+theorem circumcircle_center(A, B, C, O, W)
+  objects   :
+    point A, B, C, O
+    circle W
+  premise   : isCircumcenter(O, A, B, C), circumcircleOf(W, A, B, C)
+  conclude  : isCentre(O, W)
+  topic     : triangle, circle
+  kind      : definition

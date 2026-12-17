@@ -1,0 +1,8 @@
+theorem midpoint_between(M, A, B)
+  objects   :
+    point M, A, B
+  premise   : midp(M, A, B), |A-B| > 0
+  conclude  : between(A, M, B)
+  topic     : segment
+  kind      : theorem
+  ref       : hartshorne=none

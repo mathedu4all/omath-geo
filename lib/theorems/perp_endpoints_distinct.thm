@@ -1,0 +1,8 @@
+theorem perp_endpoints_distinct(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : perp(A-B, C-D)
+  conclude  : ¬same_point(A, B), ¬same_point(C, D)
+  topic     : perpendicular
+  kind       : definition
+  ref       : hartshorne=none

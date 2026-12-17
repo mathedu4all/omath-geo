@@ -1,0 +1,7 @@
+theorem collinear_triangle_area_zero(A, B, C)
+  objects   :
+    point A, B, C
+  premise   : coll(A, B, C)
+  conclude  : area(A:B:C) = 0
+  topic     : area
+  kind      : definition

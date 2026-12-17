@@ -1,0 +1,24 @@
+theorem perpendicular_chord_bisector_converse(O, W, L, R, T, M)
+  objects   :
+    point O, R, T, M
+    line L
+    circle W
+  premise   : isCentre(O, W), onCircle(R, W), onCircle(T, W)
+  premise   : isPerpBisector(L, R, T), midp(M, R, T)
+  premise   : |R-T| > 0
+  conclude  : onLine(O, L)
+  topic     : circle
+  kind      : theorem
+  proof     :
+    prove : onLine(O, L)
+    case c1 : same_point(O, M)
+      step s1 : onLine(M, L) by perp_bisector_def [h4, h5]
+      step s2 : onLine(O, L) by same_point_substitute [s1, c1]
+      derive onLine(O, L)
+    case c2 : ¬same_point(O, M)
+      step p1 : cong(O-R, O-T) by circle_radius_cong [h1, h2, h3]
+      step s3 : |M-O| > 0 by distinct_points_positive_length [c2]
+      step p2 : perp(O-M, R-T) by equidistant_perp_bisector_judgment [p1, h5, s3]
+      step p3 : onLine(O, L) by perp_bisector_unique [h4, h5, p2]
+      derive onLine(O, L)
+    prove : onLine(O, L) by cases [c1, c2] covers excluded_middle(same_point(O, M))

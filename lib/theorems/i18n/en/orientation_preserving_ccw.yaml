@@ -1,0 +1,6 @@
+schema: 1
+name: An orientation-preserving map preserves counterclockwise order
+template: |-
+  ∵ transformation {T} preserves orientation, {A1}, {B1}, {C1} are the images of {A}, {B}, {C} under {T}, and {A}→{B}→{C} is counter-clockwise
+  ∴ {A1}→{B1}→{C1} is counter-clockwise
+status: draft

@@ -1,0 +1,6 @@
+schema: 1
+name: 相异两直线至多交于一点
+template: |-
+  ∵ {A} 不在直线 {P}{Q} 上，{D} 在直线 {A}{P} 上且 {D} ≠ {P}
+  ∴ {D} 不在直线 {P}{Q} 上
+status: reviewed

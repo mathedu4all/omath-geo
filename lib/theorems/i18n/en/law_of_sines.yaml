@@ -1,0 +1,6 @@
+schema: 1
+name: Law of sines
+template: |-
+  ∵ {A}, {B}, {C} are not collinear
+  ∴ in △{A}{B}{C}, {B}{C}·sin∠{A}{B}{C} = {C}{A}·sin∠{B}{A}{C} and {C}{A}·sin∠{A}{C}{B} = {A}{B}·sin∠{A}{B}{C}
+status: draft

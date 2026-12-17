@@ -1,0 +1,6 @@
+schema: 1
+name: 平行四边形的顶点在对角内部
+template: |-
+  ∵ {A}{B}{C}{D} 是平行四边形
+  ∴ {C} 在 ∠{B}{A}{D} 内部
+status: reviewed

@@ -1,0 +1,6 @@
+schema: 1
+name: 三角形内部点的张角大于顶角
+template: |-
+  ∵ {P} 在 △{A}{B}{C} 内部
+  ∴ ∠{B}{P}{C} > ∠{B}{A}{C}
+status: reviewed

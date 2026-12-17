@@ -1,0 +1,6 @@
+schema: 1
+name: 与左侧点异侧即在右侧
+template: |-
+  ∵ {Z} 在有向直线 {X}{Y} 左侧，{W} 与 {Z} 严格异侧
+  ∴ {W} 在有向直线 {X}{Y} 右侧
+status: reviewed

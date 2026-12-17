@@ -1,0 +1,6 @@
+schema: 1
+name: 三角形三条高线共点（垂心）
+template: |-
+  ∵ {A}{H} ⟂ {B}{C}，{B}{H} ⟂ {A}{C}
+  ∴ {C}{H} ⟂ {A}{B}
+status: reviewed

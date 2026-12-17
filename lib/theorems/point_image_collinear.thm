@@ -1,0 +1,9 @@
+theorem point_image_collinear(T, A, B, C, A1, B1, C1)
+  objects   :
+    point A, B, C, A1, B1, C1
+    transform T
+  premise   : pointImage(A1, T, A), pointImage(B1, T, B), pointImage(C1, T, C)
+  premise   : coll(A, B, C)
+  conclude  : coll(A1, B1, C1)
+  topic     : transformation
+  kind      : definition

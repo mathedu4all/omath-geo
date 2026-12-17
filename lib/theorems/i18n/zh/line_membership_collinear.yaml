@@ -1,0 +1,6 @@
+schema: 1
+name: 命名直线上的点与定义点共线
+template: |-
+  ∵ {A}、{B}、{P} 都在直线 {L} 上且 {A}≠{B}
+  ∴ {A}、{B}、{P} 共线
+status: reviewed

@@ -1,0 +1,6 @@
+schema: 1
+name: Power of a point formula (power = OP² − r²)
+template: |-
+  ∵ a secant through {P} meets ⊙{O} at {A} and {B}, and {P} lies outside the circle
+  ∴ {P}{A}·{P}{B} = {O}{P}² − {O}{A}²
+status: draft

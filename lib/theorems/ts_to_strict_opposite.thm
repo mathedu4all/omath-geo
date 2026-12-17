@@ -1,0 +1,7 @@
+theorem ts_to_strict_opposite(A, B, P, Q)
+  objects   :
+    point A, B, P, Q
+  premise   : ts(A, B, P, Q)
+  conclude  : ¬sameSide(P, Q, line(A, B), boundary: include)
+  topic     : line
+  kind      : theorem

@@ -1,0 +1,6 @@
+schema: 1
+name: Angle between a tangent and a secant from an outside point
+template: |-
+  ∵ {P}{T} is a tangent, {P}{A}{B} is a secant, and A is the near intersection
+  ∴ 2∠{B}{P}{T} = arc {T}{B} − arc {A}{T}
+status: draft

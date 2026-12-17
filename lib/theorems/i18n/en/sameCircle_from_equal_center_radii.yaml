@@ -1,0 +1,6 @@
+schema: 1
+name: A common center and equal radii make the circles identical
+template: |-
+  ∵ {O} is the common center of circles {W1} and {W2}, {A} lies on circle {W1}, {B} lies on circle {W2}, and {O}{A} = {O}{B}
+  ∴ circles {W1} and {W2} are the same circle
+status: draft

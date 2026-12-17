@@ -1,0 +1,6 @@
+schema: 1
+name: Two strict opposite-side relations give an interior point
+template: |-
+  ∵ {B} and {P} lie strictly on opposite sides of {AC}, and {A} and {C} lie strictly on opposite sides of {BP}
+  ∴ {P} lies in the interior of ∠{A}{B}{C}
+status: draft

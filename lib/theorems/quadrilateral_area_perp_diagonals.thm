@@ -1,0 +1,20 @@
+theorem quadrilateral_area_perp_diagonals(A, B, C, D, P)
+  objects   :
+    point A, B, C, D, P
+  premise   : between(A, P, C), between(B, P, D)
+  premise   : perp(line(A, C), line(B, D))
+  conclude  : area(A:B:C:D) = |A-C| * |B-D| / 2
+  topic     : quadrilateral, area
+  kind       : theorem
+  proof     :
+    prove : area(A:B:C:D) = |A-C| * |B-D| / 2
+    step s1 : ¬sameSide(B, D, line(A, C), boundary: include)
+                                       by perpendicular_crossing_strict_opposite [h2, h1, h3]
+    step s3 : area(A:B:C:D) = area(A:B:C) + area(A:C:D)
+                                       by area_additivity_diagonal [s1]
+    step s6 : perp(line(B, P), line(A, C))  by perp_line_extend [h3, h2]
+    step s7 : perp(line(D, P), line(A, C))  by perp_line_extend [h3, h2]
+    step s8 : area(B:A:C) = |A-C| * |B-P| / 2   by triangle_area_base_height [h1, s6]
+    step s9 : area(D:A:C) = |A-C| * |D-P| / 2   by triangle_area_base_height [h1, s7]
+    step s10 : |B-P| + |P-D| = |B-D|    by segment_sum_split [h2]
+    step s11 : area(A:B:C:D) = |A-C| * |B-D| / 2   by algebra [s3, s8, s9, s10]

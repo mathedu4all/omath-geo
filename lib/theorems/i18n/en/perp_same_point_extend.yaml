@@ -1,0 +1,6 @@
+schema: 1
+name: Same-point substitution in a perpendicularity
+template: |-
+  ∵ {X} and {Y} coincide, and {L} ⊥ {A}{X}
+  ∴ {L} ⊥ {A}{Y}
+status: draft

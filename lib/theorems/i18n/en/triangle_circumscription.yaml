@@ -1,0 +1,6 @@
+schema: 1
+name: Existence of a triangle's circumcircle
+template: |-
+  ∵ {A}, {B}, {C} are not collinear
+  ∴ there is a circle W with center O that is the circumcircle of {A}, {B}, {C}
+status: draft

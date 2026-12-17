@@ -1,0 +1,4 @@
+schema: 1
+name: Introducing a point outside a circle
+template: ∵ {X} is neither inside nor on the circle, ∴ {X} lies outside circle {W}.
+status: draft

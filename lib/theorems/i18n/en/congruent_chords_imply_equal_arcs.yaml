@@ -1,0 +1,4 @@
+schema: 1
+name: Congruent chords give equal directed arcs
+template: In the same circle or congruent circles, congruent corresponding chords give equal corresponding directed minor arcs.
+status: draft

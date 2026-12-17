@@ -1,0 +1,11 @@
+theorem point_image_eqangle(T, A, B, C, A1, B1, C1, W1, W2)
+  objects   :
+    point A, B, C, A1, B1, C1
+    circle W1, W2
+    transform T
+  premise   : circleImage(W2, T, W1)
+  premise   : pointImage(A1, T, A), pointImage(B1, T, B), pointImage(C1, T, C)
+  premise   : ncoll(A, B, C)
+  conclude  : eqangle(∠A:B:C, ∠A1:B1:C1)
+  topic     : transformation
+  kind      : definition

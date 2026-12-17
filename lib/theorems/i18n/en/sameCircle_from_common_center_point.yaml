@@ -1,0 +1,6 @@
+schema: 1
+name: A common center and a point on both circles make the circles identical
+template: |-
+  ∵ {O} is the common center of circles {W1} and {W2}, and {A} lies on both circles
+  ∴ circles {W1} and {W2} are the same circle
+status: draft

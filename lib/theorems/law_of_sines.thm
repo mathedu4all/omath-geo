@@ -1,0 +1,17 @@
+theorem law_of_sines(A, B, C)
+  objects   :
+    point A, B, C
+  premise   : ncoll(A, B, C)
+  conclude  : |B-C| * sin(∠A:B:C) = |C-A| * sin(∠B:A:C)
+  conclude  : |C-A| * sin(∠A:C:B) = |A-B| * sin(∠A:B:C)
+  topic     : triangle, trigonometry
+  kind      : theorem
+  ref       : source=Larson, Geometry, Theorem 9.9 (Law of Sines)
+  proof     :
+    prove : |B-C| * sin(∠A:B:C) = |C-A| * sin(∠B:A:C)
+    prove : |C-A| * sin(∠A:C:B) = |A-B| * sin(∠A:B:C)
+    step s1 : area(A:B:C) = |B-C| * |C-A| * sin(∠B:C:A) / 2   by triangle_area_sas [h1]
+    step s2 : area(B:C:A) = |C-A| * |A-B| * sin(∠C:A:B) / 2   by triangle_area_sas [h1]
+    step s3 : area(C:A:B) = |A-B| * |B-C| * sin(∠A:B:C) / 2   by triangle_area_sas [h1]
+    step s4 : |B-C| * sin(∠A:B:C) = |C-A| * sin(∠B:A:C)       by algebra [s1, s2, s3, h1]
+    step s5 : |C-A| * sin(∠A:C:B) = |A-B| * sin(∠A:B:C)       by algebra [s1, s3, h1]

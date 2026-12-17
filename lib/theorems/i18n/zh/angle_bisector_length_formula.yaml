@@ -1,0 +1,6 @@
+schema: 1
+name: 内角平分线长公式
+template: |-
+  ∵ {A}{D} 平分 ∠{B}{A}{C}，{D} 在 {B}{C} 上
+  ∴ {A}{D}² = {A}{B}·{A}{C}·[1 − ({B}{C} ÷ ({A}{B}+{A}{C}))²]
+status: reviewed

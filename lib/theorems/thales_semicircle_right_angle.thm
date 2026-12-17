@@ -1,0 +1,22 @@
+theorem thales_semicircle_right_angle(A, B, C, O, W)
+  objects   :
+    point A, B, C, O
+    circle W
+  premise   : onCircle(A, W), onCircle(B, W), isCentre(O, W), midp(O, B, C), ncoll(A, B, C)
+  conclude  : ∠B:A:C = 90
+  topic     : circle, inscribed_angle
+  kind       : theorem
+  proof     :
+    prove : ∠B:A:C = 90
+    // ── 推理段 ──
+    step b0 : between(B, O, C)          by midpoint_between                         [h4, h5]
+    step i1 : interior(O, ∠B:A:C)       by interior_from_segment_point              [h5, b0]
+    step s1 : cong(O-A, O-B)            by circle_radius_cong                       [h1, h2, h3]
+    step m1 : cong(B-O, O-C)            by midpoint_def                             [h4]
+    step s2 : cong(O-A, O-C)            by algebra                                  [s1, m1]
+    step s3 : eqangle(∠O:B:A, ∠O:A:B)   by isosceles_triangle_property_angle_equal  [s1, h5]
+    step s4 : eqangle(∠O:C:A, ∠O:A:C)   by isosceles_triangle_property_angle_equal  [s2, h5]
+    step s5 : ∠A:B:C + ∠B:C:A + ∠C:A:B = 180
+                                        by triangle_angle_sum                       [h5]
+    step s8 : ∠C:A:B = ∠O:A:B + ∠O:A:C  by angle_sum_split                          [i1]
+    step s9 : ∠B:A:C = 90               by algebra                                  [s3, s4, s5, s8, b0]

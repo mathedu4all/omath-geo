@@ -1,0 +1,33 @@
+theorem parallelogram_property_diagonal_bisect(A, B, C, D, M)
+  objects   :
+    point A, B, C, D, M
+  premise   : parallelogram(A, B, C, D), coll(A, M, C), coll(B, M, D)
+  conclude  : midp(M, A, C), midp(M, B, D)
+  topic     : parallelogram
+  kind       : theorem
+  proof     :
+    prove : midp(M, A, C)
+    prove : midp(M, B, D)
+    step s1 : para(A-B, C-D, mode:strict)          by parallelogram_def       [h1]
+    step s2 : cong(A-B, C-D)          by parallelogram_property_opposite_cong       [h1]
+    step x1 : ¬sameSide(B, D, line(A, C)) by parallelogram_diagonal_opposite_side [h1]
+    step x2 : ¬sameSide(C, A, line(B, D)) by parallelogram_diagonal_opposite_side [h1]
+    step x3 : alternate_interior(∠B:A:C, ∠D:C:A, line(A, C))
+                                      by alternate_interior_on_segment          [x1, h1]
+    step x4 : alternate_interior(∠A:B:D, ∠C:D:B, line(B, D))
+                                      by alternate_interior_on_segment          [x2, h1]
+    step s3 : eqangle(∠B:A:C, ∠D:C:A) by parallel_property_alternate_interior_angle [s1, x3]
+    step s4 : eqangle(∠A:B:D, ∠C:D:B) by parallel_property_alternate_interior_angle [s1, x4]
+    step y1 : ¬sameSide(C, A, line(B, D), boundary: include)
+                                      by opposite_side_strict                      [x2, h1]
+    step y2 : between(C, M, A)        by opposite_side_crossing_between            [y1, h2, h3]
+    step y3 : ¬sameSide(B, D, line(A, C), boundary: include)
+                                      by opposite_side_strict                      [x1, h1]
+    step y4 : between(B, M, D)        by opposite_side_crossing_between            [y3, h2, h3]
+    step s3b: eqangle(∠B:A:M, ∠D:C:M) by algebra                                   [s3, y2]
+    step s4b: eqangle(∠A:B:M, ∠C:D:M) by algebra                                   [s4, y4]
+    step s5 : congtri(A:B:M, C:D:M)   by congruent_triangle_judgment_asa            [s3b, s2, s4b, y2, h1]
+    step s6 : cong(A-M, C-M)          by congruent_triangle_property_line_equal     [s5]
+    step s7 : midp(M, A, C)           by midpoint_judgment_cong                     [s6, y2]
+    step s8 : cong(B-M, D-M)          by congruent_triangle_property_line_equal     [s5]
+    step s9 : midp(M, B, D)           by midpoint_judgment_cong                     [s8, y4]

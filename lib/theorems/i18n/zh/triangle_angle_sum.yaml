@@ -1,0 +1,6 @@
+schema: 1
+name: 三角形内角和定理
+template: |-
+  ∵ △{A}{B}{C}
+  ∴ ∠{A}{B}{C} + ∠{B}{C}{A} + ∠{C}{A}{B} = 180°
+status: reviewed

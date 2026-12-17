@@ -1,0 +1,6 @@
+schema: 1
+name: 直角三角形的锐角三角比
+template: |-
+  ∵ {A}{B} ⊥ {B}{C}
+  ∴ cos∠{B}{A}{C}·{A}{C} = {A}{B}，sin∠{B}{A}{C}·{A}{C} = {B}{C}
+status: draft

@@ -1,0 +1,15 @@
+theorem opposite_sides_not_parallel(B, D, P, Q)
+  objects   :
+    point B, D, P, Q
+  premise   : ¬sameSide(B, D, line(P, Q))
+  conclude  : ¬para(line(P, Q), line(B, D), mode:strict)
+  topic     : line, parallel
+  kind      : theorem
+  proof     :
+    prove : ¬para(line(P, Q), line(B, D), mode:strict)
+    case c1 : para(line(P, Q), line(B, D), mode:strict)
+      step a1 : sameSide(B, D, line(P, Q))   by para_strict_same_side [c1]
+      contradiction                          by contradicts           [a1, h1]
+    case c2 : ¬para(line(P, Q), line(B, D), mode:strict)
+      derive ¬para(line(P, Q), line(B, D), mode:strict)
+    prove : ¬para(line(P, Q), line(B, D), mode:strict) by cases [c1, c2] covers excluded_middle(para(line(P, Q), line(B, D), mode:strict))

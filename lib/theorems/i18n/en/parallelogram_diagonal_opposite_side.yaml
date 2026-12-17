@@ -1,0 +1,6 @@
+schema: 1
+name: A diagonal of a parallelogram separates the other two vertices
+template: |-
+  ∵ {A}{B}{C}{D} is a parallelogram
+  ∴ {B} and {D} lie on opposite sides of diagonal {A}{C}
+status: draft

@@ -1,0 +1,6 @@
+schema: 1
+name: 弦切角是所夹弧的一半（不在直径上的点）
+template: |-
+  ∵ {A}{T} 切 ⊙{W} 于 {A}，{X} 在圆上且不在直径 {A}{O} 上
+  ∴ 弧{A}{X} = 2∠{T}{A}{X}
+status: reviewed

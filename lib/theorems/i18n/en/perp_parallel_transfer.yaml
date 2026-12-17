@@ -1,0 +1,6 @@
+schema: 1
+name: Perpendicularity transfers along parallel lines
+template: |-
+  ∵ {A1}{A2} ∥ {B1}{B2} and {C1}{C2} ⟂ {A1}{A2}
+  ∴ {C1}{C2} ⟂ {B1}{B2}
+status: draft

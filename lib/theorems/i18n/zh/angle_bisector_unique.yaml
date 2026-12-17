@@ -1,0 +1,6 @@
+schema: 1
+name: 角内部与两臂等夹角的点在角平分线上
+template: |-
+  ∵ {P} 在 ∠{A}{B}{C} 内部且 ∠{P}{B}{A} = ∠{P}{B}{C}
+  ∴ {P} 在 ∠{A}{B}{C} 的平分线 {L} 上
+status: reviewed

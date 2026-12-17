@@ -1,0 +1,6 @@
+schema: 1
+name: Pythagorean inequality theorem (acute)
+template: |-
+  ∵ in △{A}{B}{C}, {B}{C}² + {C}{A}² > {A}{B}²
+  ∴ ∠{A}{C}{B} < 90°
+status: draft

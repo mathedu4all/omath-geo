@@ -1,0 +1,6 @@
+schema: 1
+name: The center of an image circle is the image of the original center
+template: |-
+  ∵ circle {W2} is the image of circle {W1} under transformation {T}, {O2} is the image of {O1} under {T}, and {O1} is the center of circle {W1}
+  ∴ {O2} is the center of circle {W2}
+status: draft

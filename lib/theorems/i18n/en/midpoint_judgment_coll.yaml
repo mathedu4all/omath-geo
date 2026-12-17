@@ -1,0 +1,6 @@
+schema: 1
+name: A collinear equidistant point is the midpoint
+template: |-
+  ∵ {A}, {M}, {B} are collinear, {A}{M} = {B}{M}, and {A} ≠ {B}
+  ∴ {M} is the midpoint of {A}{B}
+status: draft

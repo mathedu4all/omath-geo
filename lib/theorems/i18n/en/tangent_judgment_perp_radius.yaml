@@ -1,0 +1,6 @@
+schema: 1
+name: A line through the end of a radius and perpendicular to it is tangent
+template: |-
+  ∵ {T} lies on ⊙{O} and {L} ⊥ {O}{T}
+  ∴ {L} is tangent to ⊙{O}, with point of tangency {T}
+status: draft

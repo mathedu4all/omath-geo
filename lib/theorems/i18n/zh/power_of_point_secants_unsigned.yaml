@@ -1,0 +1,4 @@
+schema: 1
+name: 圆幂割线无关性（无向长度阶段）
+template: ∵ 过 {P} 的两条割线分别交 ⊙{O} 于 {A},{B} 与 {C},{D} ∴ {P}{A}·{P}{B} = {P}{C}·{P}{D}
+status: reviewed

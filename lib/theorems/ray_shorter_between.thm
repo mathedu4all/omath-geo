@@ -1,0 +1,8 @@
+theorem ray_shorter_between(A, X, Y)
+  objects   :
+    point A, X, Y
+  premise   : coll(A, X, Y), ¬between(X, A, Y), |A-Y| > |A-X|, |A-X| > 0
+  conclude  : between(A, X, Y)
+  topic     : segment
+  kind      : theorem
+  ref       : hartshorne=none

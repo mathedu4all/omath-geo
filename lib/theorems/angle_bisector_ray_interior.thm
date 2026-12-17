@@ -1,0 +1,8 @@
+theorem angle_bisector_ray_interior(P, A, B, C, L)
+  objects   :
+    point P, A, B, C
+    ray L
+  premise   : isAngleBisector(L, ∠A:B:C), onRay(P, L), onLine(P, L), ¬same_point(P, B)
+  conclude  : interior(P, ∠A:B:C)
+  topic     : angle_bisector, angle
+  kind      : definition

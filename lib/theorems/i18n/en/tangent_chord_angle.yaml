@@ -1,0 +1,6 @@
+schema: 1
+name: A tangent-chord angle equals the inscribed angle on the same arc
+template: |-
+  ∵ {P}{T} is tangent to the circle at {T}
+  ∴ ∠{P}{T}{A}=∠{P}{B}{T}
+status: draft

@@ -1,0 +1,13 @@
+theorem pappus_theorem(A, B, C, A', B', C', l, l', P, Q, R)
+  objects   :
+    point A, B, C, A', B', C', P, Q, R
+    line l, l'
+  premise   : onLine(A, l) ∧ onLine(B, l) ∧ onLine(C, l)
+  premise   : onLine(A', l') ∧ onLine(B', l') ∧ onLine(C', l')
+  premise   : ¬same_point(A, B') ∨ ¬same_point(A', B) ∨ ¬same_point(A, C') ∨ ¬same_point(A', C) ∨ ¬same_point(B, C') ∨ ¬same_point(B', C)
+  premise   : coll(A, B', P) ∧ coll(A', B, P)
+  premise   : coll(A, C', Q) ∧ coll(A', C, Q)
+  premise   : coll(B, C', R) ∧ coll(B', C, R)
+  conclude  : coll(P, Q, R)
+  topic     : line
+  kind      : theorem

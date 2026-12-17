@@ -1,0 +1,13 @@
+theorem vertical_angle_equal(A, B, C, D, P)
+  objects   :
+    point A, B, C, D, P
+  premise   : between(A, P, C), between(B, P, D), ncoll(A, P, B)
+  conclude  : eqangle(∠A:P:B, ∠C:P:D)
+  topic     : angle
+  kind       : theorem
+  ref       : euclid=I.15
+  proof     :
+    prove : eqangle(∠A:P:B, ∠C:P:D)
+    step s1 : ∠A:P:B + ∠B:P:C = 180   by straight_angle   [h1, h3]
+    step s2 : ∠B:P:C + ∠C:P:D = 180   by straight_angle   [h2, h3, h1]
+    step s3 : eqangle(∠A:P:B, ∠C:P:D) by algebra          [s1, s2]

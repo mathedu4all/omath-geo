@@ -1,0 +1,32 @@
+theorem cyclic_quadrilateral_opposite_supplementary(A, B, C, D, W)
+  objects   :
+    point A, B, C, D
+    circle W
+  premise   : onCircle(A, W), onCircle(B, W), onCircle(C, W), onCircle(D, W), ¬sameSide(B, D, line(A, C), boundary: include)
+  conclude  : ∠D:A:B + ∠B:C:D = 180
+  topic     : circle, cyclic_quadrilateral
+  kind       : theorem
+  proof     :
+    point O          : circle_center(W)
+    prove : ∠D:A:B + ∠B:C:D = 180
+    case c1 : ccw(A, B, C)
+      step o1 : ccw(A, B, D) by cyclic_quad_orientation_positive [h1, h4, h2, h3, h5, c1]
+      step o2 : ccw(C, D, B) by cyclic_quad_orientation_positive_other [h1, h4, h2, h3, h5, c1]
+      step p1 : arc(W, B, D) = 2 * ∠D:A:B by inscribed_angle_half_arc [O, h1, h2, h4, o1]
+      step p2 : arc(W, D, B) = 2 * ∠B:C:D by inscribed_angle_half_arc [O, h3, h4, h2, o2]
+      step p0 : ts(A, C, B, D) by strict_opposite_to_ts [h5]
+      step pz : ¬same_point(B, D) by ts_points_distinct [p0]
+      step p3 : arc(W, B, D) + arc(W, D, B) = 360 by arc_complement [h4, h2, pz]
+      step p4 : ∠D:A:B + ∠B:C:D = 180 by algebra [p1, p2, p3]
+      derive ∠D:A:B + ∠B:C:D = 180
+    case c2 : ¬ccw(A, B, C)
+      step n_o1 : ccw(A, D, B) by cyclic_quad_orientation_negative [h1, h4, h2, h3, h5, c2]
+      step n_o2 : ccw(C, B, D) by cyclic_quad_orientation_negative_other [h1, h4, h2, h3, h5, c2]
+      step m1 : arc(W, D, B) = 2 * ∠D:A:B by inscribed_angle_half_arc [O, h1, h4, h2, n_o1]
+      step m2 : arc(W, B, D) = 2 * ∠B:C:D by inscribed_angle_half_arc [O, h3, h2, h4, n_o2]
+      step n0 : ts(A, C, B, D) by strict_opposite_to_ts [h5]
+      step nz : ¬same_point(B, D) by ts_points_distinct [n0]
+      step m3 : arc(W, D, B) + arc(W, B, D) = 360 by arc_complement [h4, h2, nz]
+      step m4 : ∠D:A:B + ∠B:C:D = 180 by algebra [m1, m2, m3]
+      derive ∠D:A:B + ∠B:C:D = 180
+    prove : ∠D:A:B + ∠B:C:D = 180 by cases [c1, c2] covers excluded_middle(ccw(A, B, C))

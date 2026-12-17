@@ -1,0 +1,6 @@
+schema: 1
+name: Opposite to a left-side point means on the right
+template: |-
+  ∵ {Z} lies to the left of the directed line {X}{Y}, and {W} lies strictly on the opposite side from {Z}
+  ∴ {W} lies to the right of the directed line {X}{Y}
+status: draft

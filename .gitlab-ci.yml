@@ -1,0 +1,38 @@
+stages:
+  - verify
+  - sync
+
+verify-python:
+  stage: verify
+  image: python:3.12-slim
+  tags:
+    - k8s-runner
+  variables:
+    PIP_INDEX_URL: "https://mirrors.aliyun.com/pypi/simple/"
+    PIP_TRUSTED_HOST: "mirrors.aliyun.com"
+  before_script:
+    - pip install --quiet pyyaml sympy
+  script:
+    - python3 scripts/check_i18n.py
+    - python3 scripts/audit_axioms.py --check
+    - python3 scripts/gen_dsl_doc.py --check
+
+github_sync:
+  stage: sync
+  image: alpine:3.20
+  tags:
+    - k8s-runner
+  needs:
+    - verify-python
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $GITHUB_KEY
+  script:
+    - apk add --no-cache openssh-client git
+    - mkdir -p ~/.ssh && chmod 700 ~/.ssh
+    - ssh-keyscan github.com > ~/.ssh/known_hosts
+    - chmod 644 ~/.ssh/known_hosts
+    - printf '%s\n' "$GITHUB_KEY" > ~/.ssh/github.key
+    - chmod 400 ~/.ssh/github.key
+    - git remote remove github 2>/dev/null || true
+    - git remote add github git@github.com:mathedu4all/omath-geo.git
+    - GIT_SSH_COMMAND='ssh -i ~/.ssh/github.key -o IdentitiesOnly=yes' git push -f github HEAD:refs/heads/main --tags

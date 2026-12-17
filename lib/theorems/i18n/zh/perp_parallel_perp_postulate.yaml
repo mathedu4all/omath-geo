@@ -1,0 +1,6 @@
+schema: 1
+name: 垂线平行公设
+template: |-
+  ∵ 两条基准线平行，且两条直线分别垂直于它们
+  ∴ 两条垂线平行
+status: reviewed

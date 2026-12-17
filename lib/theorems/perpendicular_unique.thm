@@ -1,0 +1,9 @@
+theorem perpendicular_unique(A, B, C, m)
+  objects   :
+    point A, B, C
+    line m
+  premise   : perp(line(A, B), m), perp(line(A, C), m)
+  conclude  : coll(A, B, C)
+  topic     : perpendicular
+  kind       : definition
+  ref       : hartshorne=none

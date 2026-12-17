@@ -1,0 +1,7 @@
+theorem parallel_bases_triangle_area_ratio(P, Q, R, S, T, U)
+  objects   :
+    point P, Q, R, S, T, U
+  premise   : coll(P, Q, S), coll(P, Q, T), para(line(P, Q), line(R, U), mode:strict)
+  conclude  : area(P:Q:R) / area(S:T:U) = |P-Q| / |S-T|
+  topic     : area, parallel
+  kind      : theorem

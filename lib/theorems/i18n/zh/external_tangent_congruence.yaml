@@ -1,0 +1,6 @@
+schema: 1
+name: 从圆外一点引出的两条切线段相等
+template: |-
+  ∵ {S}{R}、{S}{T} 分别与 ⊙{O} 相切于 {R}、{T}
+  ∴ {S}{R} = {S}{T}
+status: reviewed

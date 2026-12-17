@@ -1,0 +1,6 @@
+schema: 1
+name: Right triangle similarity theorem
+template: |-
+  ∵ in right △{A}{B}{C}, ∠{A}{C}{B} = 90° and altitude {C}{D} ⊥ {A}{B} at {D}
+  ∴ △{C}{B}{D} ~ △{A}{B}{C}, △{A}{C}{D} ~ △{A}{B}{C}, and △{C}{B}{D} ~ △{A}{C}{D}
+status: draft

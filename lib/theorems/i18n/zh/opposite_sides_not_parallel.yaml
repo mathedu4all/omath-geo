@@ -1,0 +1,6 @@
+schema: 1
+name: 不同侧两点的连线与该直线不平行
+template: |-
+  ∵ {B}、{D} 不在直线 {P}{Q} 的同侧
+  ∴ 直线 {B}{D} 与直线 {P}{Q} 不平行
+status: draft

@@ -1,0 +1,14 @@
+theorem perpendicular_bisector_property_angle(P, M, A, B, L)
+  objects   :
+    point P, M, A, B
+    line L
+  premise   : isPerpBisector(L, A, B), onLine(P, L), midp(M, A, B)
+  conclude  : eqangle(∠P:M:A, ∠P:M:B)
+  topic     : perp_bisector
+  kind       : theorem
+  proof     :
+    prove : eqangle(∠P:M:A, ∠P:M:B)
+    step s1 : perp(P-M, A-B)             by perp_bisector_property   [h1, h3, h2]
+    step s2a: ∠P:M:A = 90                by perpendicular_property_angle [s1, h3]
+    step s2b: ∠P:M:B = 90                by perpendicular_property_angle [s1, h3]
+    step s3 : eqangle(∠P:M:A, ∠P:M:B)    by algebra                  [s2a, s2b]

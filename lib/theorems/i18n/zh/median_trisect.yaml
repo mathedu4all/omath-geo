@@ -1,0 +1,6 @@
+schema: 1
+name: 中线三等分定理（重心 2:1）
+template: |-
+  ∵ {D}、{E} 分别是 {B}{C}、{A}{C} 的中点，{G} 是中线 {A}{D} 与 {B}{E} 的交点
+  ∴ {A}{G} = 2·{G}{D}，{B}{G} = 2·{G}{E}
+status: reviewed

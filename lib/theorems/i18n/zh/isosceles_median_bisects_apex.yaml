@@ -1,0 +1,6 @@
+schema: 1
+name: 三线合一（中线 ⟹ 顶角平分线）
+template: |-
+  ∵ {A}{B} = {A}{C}，{D} 是 {B}{C} 的中点
+  ∴ {A}{D} 平分 ∠{B}{A}{C}
+status: reviewed

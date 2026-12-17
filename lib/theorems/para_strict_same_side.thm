@@ -1,0 +1,8 @@
+theorem para_strict_same_side(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : para(line(A, B), line(C, D), mode:strict)
+  conclude  : sameSide(C, D, line(A, B))
+  topic     : parallel, line
+  kind       : theorem
+  ref       : hartshorne=none

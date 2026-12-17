@@ -1,0 +1,6 @@
+schema: 1
+name: 补角的正弦与余弦
+template: |-
+  ∵ {D} 在 {B}、{C} 之间
+  ∴ sin∠{A}{D}{B} = sin∠{A}{D}{C}，cos∠{A}{D}{B} = −cos∠{A}{D}{C}
+status: draft

@@ -1,0 +1,6 @@
+schema: 1
+name: 反定向变换的逆仍反定向
+template: |-
+  ∵ 变换 {U} 是 {T} 的逆变换，{T} 反转定向
+  ∴ {U} 反转定向
+status: draft

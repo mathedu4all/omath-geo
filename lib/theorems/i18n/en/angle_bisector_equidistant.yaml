@@ -1,0 +1,6 @@
+schema: 1
+name: A point on an angle bisector is equidistant from the two sides
+template: |-
+  ∵ {L} bisects ∠{A}{B}{C}, {P} lies on {L} and {P}≠{B}
+  ∴ {P} is equidistant from the lines containing the two sides
+status: draft

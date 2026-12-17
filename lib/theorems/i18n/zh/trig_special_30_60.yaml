@@ -1,0 +1,6 @@
+schema: 1
+name: 30°、60° 的特殊三角比
+template: |-
+  ∵ ∠{A}{B}{C} = 90°，∠{B}{A}{C} = 30°
+  ∴ sin∠{B}{A}{C} = 1/2，cos∠{B}{C}{A} = 1/2
+status: draft

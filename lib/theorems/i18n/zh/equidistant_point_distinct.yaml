@@ -1,0 +1,6 @@
+schema: 1
+name: 到相异两点等距的点异于两端
+template: |-
+  ∵ {P}{A} = {P}{B}，{A} ≠ {B}
+  ∴ {P} ≠ {A}
+status: draft

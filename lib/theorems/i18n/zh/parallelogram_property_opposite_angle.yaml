@@ -1,0 +1,6 @@
+schema: 1
+name: 平行四边形对角相等
+template: |-
+  ∵ {A}{B}{C}{D} 是平行四边形
+  ∴ ∠{D}{A}{B} = ∠{B}{C}{D}，∠{A}{B}{C} = ∠{C}{D}{A}
+status: reviewed

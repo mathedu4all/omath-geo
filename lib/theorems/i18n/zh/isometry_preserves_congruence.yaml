@@ -1,0 +1,6 @@
+schema: 1
+name: 等距变换保持线段全等
+template: |-
+  ∵ {T} 是等距变换，{A1}、{B1}、{C1}、{D1} 分别是 {A}、{B}、{C}、{D} 在 {T} 下的像，{A}{B} = {C}{D}
+  ∴ {A1}{B1} = {C1}{D1}
+status: draft

@@ -1,0 +1,6 @@
+schema: 1
+name: 角内部的点把两臂分在两侧
+template: |-
+  ∵ {P} 在 ∠{A}{B}{C} 内部
+  ∴ {A}、{C} 在直线 {B}{P} 两侧
+status: reviewed

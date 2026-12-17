@@ -1,0 +1,4 @@
+schema: 1
+name: 正弦定理（外接圆直径形式）
+template: ∵ {W} 是 △{A}{B}{C} 的外接圆，圆心为 {O} ∴ |{B}{C}| = 2·|{O}{A}|·sin∠{B}{A}{C}
+status: draft

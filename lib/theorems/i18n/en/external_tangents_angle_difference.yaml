@@ -1,0 +1,6 @@
+schema: 1
+name: Angle between two tangents from an outside point
+template: |-
+  ∵ {P}{A} and {P}{B} are tangent to the circle at {A} and {B} respectively
+  ∴ 2∠{A}{P}{B} = major arc {B}{A} − minor arc {A}{B}
+status: draft

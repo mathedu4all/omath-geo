@@ -1,0 +1,6 @@
+schema: 1
+name: Two off-line points not on the same side are strictly on opposite sides
+template: |-
+  ∵ {A} and {B} are not on the same side of line {P}{Q}, and neither lies on line {P}{Q}
+  ∴ {A} and {B} lie strictly on opposite sides of line {P}{Q}
+status: draft

@@ -1,0 +1,6 @@
+schema: 1
+name: Corresponding angles from position (C inward, F outward)
+template: |-
+  ∵ {C} lies inward at {B}, {F} lies outward at {E}, and {A}, {D} lie on the same side of the transversal {B}{E}
+  ∴ ∠{A}{B}{C} and ∠{D}{E}{F} are corresponding angles
+status: draft

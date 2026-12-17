@@ -1,0 +1,6 @@
+schema: 1
+name: The centre of a circle lies inside it
+template: |-
+  ∵ {O} is the center of circle {W}
+  ∴ {O} lies inside circle {W}
+status: draft

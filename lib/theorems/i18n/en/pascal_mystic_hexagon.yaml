@@ -1,0 +1,4 @@
+schema: 1
+name: Pascal's hexagon theorem
+template: ∵ hexagon {A}{B}{C}{D}{E}{F} is inscribed in ⊙{W}, and the intersections of opposite sides are {P}, {Q}, {R} ∴ {P}, {Q}, {R} are collinear
+status: draft

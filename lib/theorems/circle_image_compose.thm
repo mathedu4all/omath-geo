@@ -1,0 +1,9 @@
+theorem circle_image_compose(U, T1, T2, W0, W1, W2)
+  objects   :
+    circle W0, W1, W2
+    transform U, T1, T2
+  premise   : compositionOf(U, T1, T2)
+  premise   : circleImage(W1, T2, W0), circleImage(W2, T1, W1)
+  conclude  : circleImage(W2, U, W0)
+  topic     : circle, transformation
+  kind      : definition

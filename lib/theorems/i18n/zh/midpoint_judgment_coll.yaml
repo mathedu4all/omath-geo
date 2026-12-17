@@ -1,0 +1,6 @@
+schema: 1
+name: 共线等距点是中点
+template: |-
+  ∵ {A}、{M}、{B} 三点共线，{A}{M} = {B}{M}，{A} ≠ {B}
+  ∴ {M} 是 {A}{B} 的中点
+status: draft

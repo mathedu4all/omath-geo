@@ -1,0 +1,6 @@
+schema: 1
+name: A parallelogram with congruent diagonals is a rectangle
+template: |-
+  ∵ the two diagonals of parallelogram {A}{B}{C}{D} are congruent
+  ∴ {A}{B}{C}{D} is a rectangle
+status: draft

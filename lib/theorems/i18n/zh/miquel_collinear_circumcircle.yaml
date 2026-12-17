@@ -1,0 +1,4 @@
+schema: 1
+name: 密克尔点共线在原外接圆上
+template: ∵ {M} 是 △{A}{B}{C} 关于 {X}、{Y}、{Z} 的密克尔点，{W} 是 △{A}{B}{C} 的外接圆，且 {X}、{Y}、{Z} 共线 ∴ {M} 在圆 {W} 上
+status: draft

@@ -1,0 +1,6 @@
+schema: 1
+name: Successive reflections in two parallel lines form a translation
+template: |-
+  ∵ lines {K} ∥ {M} (distinct), {FK} and {FM} are the reflections across {K} and {M}, {U} is {FK} followed by {FM}, {P} lies on {K}, and {A2} is the image of {A} under {U}
+  ∴ {U} is a translation, {A}{A2} is perpendicular to {K} and {M}, and {A}{A2} = 2 × the distance from {P} to {M}
+status: draft

@@ -1,0 +1,6 @@
+schema: 1
+name: 梯形中位线定理
+template: |-
+  ∵ {M}、{N} 分别是两腰中点
+  ∴ {M}{N} 平行于两底，且等于两底和的一半
+status: reviewed

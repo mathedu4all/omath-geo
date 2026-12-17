@@ -1,0 +1,6 @@
+schema: 1
+name: A segment on a perpendicular is perpendicular to the given line
+template: |-
+  ∵ {P} and {Q} lie on line {L}, and {L} ⊥ {M}
+  ∴ line {P}{Q} ⊥ {M}
+status: draft

@@ -1,0 +1,10 @@
+theorem orientation_preserving_ccw(T, A, B, C, A1, B1, C1)
+  objects   :
+    point A, B, C, A1, B1, C1
+    transform T
+  premise   : orientationPreserving(T)
+  premise   : pointImage(A1, T, A), pointImage(B1, T, B), pointImage(C1, T, C)
+  premise   : ccw(A, B, C)
+  conclude  : ccw(A1, B1, C1)
+  topic     : transformation
+  kind      : definition

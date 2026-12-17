@@ -1,0 +1,8 @@
+theorem circle_center_inside(O, W)
+  objects   :
+    point O
+    circle W
+  premise   : isCentre(O, W)
+  conclude  : inCircle(O, W)
+  topic     : circle
+  kind      : definition

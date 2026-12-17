@@ -1,0 +1,9 @@
+theorem perp_same_point_extend(L, A, X, Y)
+  objects   :
+    point A, X, Y
+    line L
+  premise   : same_point(X, Y), perp(L, line(A, X))
+  conclude  : perp(L, line(A, Y))
+  topic     : perpendicular, line
+  kind       : definition
+  ref        : hartshorne=none

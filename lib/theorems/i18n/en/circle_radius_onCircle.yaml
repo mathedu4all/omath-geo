@@ -1,0 +1,6 @@
+schema: 1
+name: A point whose distance from the center equals the radius lies on the circle
+template: |-
+  ∵ {O} is the center of circle {W}, {A} lies on circle {W}, and {O}{A} = {O}{X}
+  ∴ {X} lies on circle {W}
+status: draft

@@ -1,0 +1,6 @@
+schema: 1
+name: Two points on the same ray lie on the same side of the line
+template: |-
+  ∵ {X} and {Y} lie on the same ray from {V}, and {X} is not on line {V}{W}
+  ∴ {X} and {Y} lie on the same side of line {V}{W}
+status: draft

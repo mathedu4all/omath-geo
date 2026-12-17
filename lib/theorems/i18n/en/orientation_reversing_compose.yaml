@@ -1,0 +1,6 @@
+schema: 1
+name: Composing orientation-reversing with orientation-preserving still reverses orientation
+template: |-
+  ∵ transformation {U} is {T2} followed by {T1}, {T1} reverses orientation, and {T2} preserves orientation
+  ∴ {U} reverses orientation
+status: draft

@@ -1,0 +1,6 @@
+schema: 1
+name: Supplementary same-side interior angles imply parallel lines
+template: |-
+  ∵ ∠{A}{B}{C} and ∠{D}{E}{F} are same-side interior angles and are supplementary
+  ∴ {A}{B} ∥ {D}{E}
+status: draft

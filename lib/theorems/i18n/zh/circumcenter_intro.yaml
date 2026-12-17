@@ -1,0 +1,6 @@
+schema: 1
+name: 到三个不共线顶点等距的点是外心
+template: |-
+  ∵ {A}、{B}、{C} 三点不共线，{O}{A} = {O}{B} = {O}{C}
+  ∴ {O} 是 △{A}{B}{C} 的外心
+status: draft

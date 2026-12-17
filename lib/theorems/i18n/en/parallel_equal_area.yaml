@@ -1,0 +1,6 @@
+schema: 1
+name: Triangles on the same base with equal heights have equal areas
+template: |-
+  ∵ {B}{C} ∥ {D}{E}
+  ∴ [{B}{D}{E}] = [{C}{D}{E}]
+status: draft

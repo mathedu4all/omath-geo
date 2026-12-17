@@ -1,0 +1,6 @@
+schema: 1
+name: Opposite angles of a parallelogram are equal
+template: |-
+  ∵ {A}{B}{C}{D} is a parallelogram
+  ∴ ∠{D}{A}{B} = ∠{B}{C}{D} and ∠{A}{B}{C} = ∠{C}{D}{A}
+status: draft

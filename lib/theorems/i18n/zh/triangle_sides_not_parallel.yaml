@@ -1,0 +1,6 @@
+schema: 1
+name: 三角形两边所在直线不平行
+template: |-
+  ∵ {A}、{B}、{C} 三点不共线
+  ∴ 直线 {A}{B} 与直线 {A}{C} 不平行（也不重合）
+status: draft

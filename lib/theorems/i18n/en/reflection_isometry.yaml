@@ -1,0 +1,6 @@
+schema: 1
+name: A reflection preserves segments and angles
+template: |-
+  ∵ the images of {A}, {B}, {C} under the same reflection are {A2}, {B2}, {C2}
+  ∴ corresponding segments are congruent and corresponding angles are equal
+status: draft

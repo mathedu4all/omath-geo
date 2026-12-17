@@ -1,0 +1,4 @@
+schema: 1
+name: Collinear Menelaus points put Miquel point on circumcircle
+template: ∵ {M} is the Miquel point of △{A}{B}{C} for {X}, {Y}, {Z}, {W} is the circumcircle of △{A}{B}{C}, and {X}, {Y}, {Z} are collinear ∴ {M} lies on {W}
+status: draft

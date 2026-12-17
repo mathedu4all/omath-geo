@@ -1,0 +1,6 @@
+schema: 1
+name: A secant and a tangent do not coincide
+template: |-
+  ∵ P, A, B are collinear with A, B on the circle, and PT is tangent to the circle at T
+  ∴ △PAT is non-degenerate
+status: draft

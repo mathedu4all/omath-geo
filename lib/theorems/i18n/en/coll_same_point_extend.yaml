@@ -1,0 +1,6 @@
+schema: 1
+name: Collinearity extends through an identical point
+template: |-
+  ∵ {A}, {B}, {Y} are collinear, and {X} and {Y} are the same point
+  ∴ {A}, {B}, {X} are also collinear
+status: draft

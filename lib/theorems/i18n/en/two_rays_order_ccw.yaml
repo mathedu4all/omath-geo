@@ -1,0 +1,6 @@
+schema: 1
+name: Near and far points on two rays determine the other side's orientation
+template: |-
+  ∵ {U} lies between {P} and {X}, {Z} lies between {P} and {Y}, and {U}→{X}→{Y} is counter-clockwise
+  ∴ {Y}→{Z}→{U} is counter-clockwise
+status: draft

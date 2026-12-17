@@ -1,0 +1,12 @@
+theorem rhombus_def_intro(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : parallelogram(A, B, C, D)
+  premise   : cong(A-B, B-C)
+  conclude  : rhombus(A, B, C, D)
+  topic     : quadrilateral, parallelogram, congruence
+  kind      : theorem
+  proof     :
+    prove : rhombus(A, B, C, D)
+    step s6 : rhombus(A, B, C, D)
+                                              by rhombus_definition_satisfaction [h1, h2]

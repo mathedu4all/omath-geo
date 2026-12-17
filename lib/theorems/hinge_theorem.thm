@@ -1,0 +1,56 @@
+theorem hinge_theorem(A, B, C, D, E, F)
+  objects   :
+    point A, B, C, D, E, F
+  premise   : cong(A-B, D-E), cong(B-C, E-F), ncoll(A, B, C), ncoll(D, E, F)
+  premise   : ∠D:E:F > ∠A:B:C
+  conclude  : |D-F| > |A-C|
+  topic     : triangle, angle, segment
+  kind       : theorem
+  proof     :
+    prove : |D-F| > |A-C|
+    ray   n          : ray_at_angle(E, F, ∠A:B:C, select: same_side_as(D))
+    point G0         : point_on_ray(n)
+    circle Wd        : circle_center_point(E, D)
+    step c0 : inCircle(E, Wd)            by circle_center_inside            [Wd]
+    point G          : intersection(ray(E, G0), Wd, select: index=0)
+    step r1 : cong(E-D, E-G)             by circle_radius_cong              [Wd, G]
+    step r2 : ¬same_point(E, G)          by circle_interior_boundary_distinct [c0, G]
+    step r3 : |E-G| > 0                  by distinct_points_positive_length [r2]
+    step r4 : coll(G, E, G0)             by onRay_collinear_forward         [G]
+    step r5 : ¬between(G, E, G0)         by onRay_collinear_forward         [G]
+    step r6 : ncoll(E, F, G0)            by same_side_noncollinear          [G0]
+    step r7 : sameSide(G0, G, line(E, F)) by out_same_side                  [r4, r5, r3, r6]
+    step r8 : sameSide(D, G, line(E, F)) by same_side_transitive            [G0, r7]
+    step r10: eqangle(∠F:E:G, ∠A:B:C)   by angle_ray_transfer               [G0, G]
+    step i0 : ∠F:E:D > ∠F:E:G           by algebra                          [h8, r10]
+    step i1 : interior(G, ∠F:E:D)       by interior_from_smaller_angle      [r8, i0]
+    step i2 : sameSide(G, F, line(E, D)) by interior_sides                  [i1]
+    step r9 : cong(A-B, E-G)            by algebra                          [h4, r1]
+    step s1 : congtri(B:A:C, E:G:F)     by congruent_triangle_judgment_sas  [h6, r9, r10, h5]
+    step s2 : cong(A-C, G-F)            by congruent_triangle_property_line_equal [s1]
+    step s3 : cong(E-D, E-G)            by algebra                          [r1]
+    step m0 : ncoll(E, D, G)            by same_side_noncollinear           [i2]
+    step m1 : ¬same_point(D, G)         by ncoll_distinct                   [m0]
+    step m2 : |D-G| > 0                 by distinct_points_positive_length  [m1]
+    point M          : midpoint(D, G)
+    step m3 : between(D, M, G)          by midpoint_between                 [M, m2]
+    step m4 : cong(D-M, M-G)            by midpoint_def                     [M]
+    step b1 : eqangle(∠E:D:G, ∠E:G:D)   by isosceles_triangle_property_angle_equal [s3]
+    step b1b: eqangle(∠E:D:M, ∠E:G:M)   by algebra                          [b1, M, m3]
+    step b2 : congtri(D:E:M, G:E:M)     by congruent_triangle_judgment_sas  [i2, s3, b1b, m4]
+    step b3 : eqangle(∠D:E:M, ∠G:E:M)   by congruent_triangle_property_angle_equal [b2]
+    step h1 : interior(M, ∠D:E:G)       by interior_from_segment_point      [i2, m3]
+    step h2 : interior(M, ∠D:E:F)       by interior_trans                   [h1, i1]
+    step x1 : ¬sameSide(D, F, line(E, M), boundary: include) by interior_opposite_sides [h2]
+    step x2 : sameSide(M, G, line(E, D)) by interior_sides                  [h1]
+    step x3 : ncoll(E, D, M)            by same_side_noncollinear           [x2]
+    step x4 : ¬same_point(E, M)         by ncoll_distinct                   [x3]
+    step x5 : ¬para(line(E, M), line(D, F), mode:strict) by opposite_sides_not_parallel [x1, x4]
+    point H          : intersection(line(E, M), line(D, F), select: index(0))
+    step h3 : between(D, H, F)          by crossbar                         [h2, H]
+    step b4 : eqangle(∠D:E:H, ∠G:E:H)   by algebra                          [b3, H]
+    step b4a: cong(E-H, E-H)            by segment_reflexive                []
+    step b5 : congtri(E:D:H, E:G:H)     by congruent_triangle_judgment_sas  [h3, s3, b4, b4a]
+    step b6 : cong(D-H, G-H)            by congruent_triangle_property_line_equal [b5]
+    step u1 : |D-F| > |G-F|             by farthest_point_through_center    [h3, b6, i2]
+    step u2 : |D-F| > |A-C|             by algebra                          [u1, s2]

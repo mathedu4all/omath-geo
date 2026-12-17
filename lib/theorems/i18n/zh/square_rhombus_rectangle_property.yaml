@@ -1,0 +1,6 @@
+schema: 1
+name: 正方形兼具菱形和矩形性质
+template: |-
+  ∵ {A}{B}{C}{D} 是正方形
+  ∴ 四边全等且四角为直角
+status: reviewed

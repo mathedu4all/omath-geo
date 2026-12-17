@@ -1,0 +1,7 @@
+theorem simtri_noncollinear(A, B, C, D, E, F)
+  objects   :
+    point A, B, C, D, E, F
+  premise   : simtri(A:B:C, D:E:F)
+  conclude  : ncoll(A, B, C), ncoll(D, E, F)
+  topic     : similarity, triangle
+  kind       : definition

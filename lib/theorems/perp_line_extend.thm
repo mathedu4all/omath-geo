@@ -1,0 +1,8 @@
+theorem perp_line_extend(X, Y, Y2, Z, W)
+  objects   :
+    point X, Y, Y2, Z, W
+  premise   : perp(line(X, Y), line(Z, W)), coll(X, Y, Y2)
+  conclude  : perp(line(X, Y2), line(Z, W))
+  topic     : line
+  kind       : definition
+  ref       : hartshorne=none

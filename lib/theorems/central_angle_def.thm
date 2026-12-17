@@ -1,0 +1,8 @@
+theorem central_angle_def(O, B, C, W)
+  objects   :
+    point O, B, C
+    circle W
+  premise   : isCentre(O, W), onCircle(B, W), onCircle(C, W)
+  conclude  : arc(W, B, C) = ∡B:O:C
+  topic     : circle
+  kind       : definition

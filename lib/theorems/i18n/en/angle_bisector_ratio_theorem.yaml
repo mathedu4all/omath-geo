@@ -1,0 +1,6 @@
+schema: 1
+name: Angle bisector theorem (internal division)
+template: |-
+  ∵ {A}{D} bisects ∠{B}{A}{C} and {D} lies on {B}{C}
+  ∴ {A}{B} : {A}{C} = {D}{B} : {D}{C}
+status: draft

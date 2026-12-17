@@ -1,0 +1,8 @@
+theorem coll_same_point_extend(A, B, X, Y)
+  objects   :
+    point A, B, X, Y
+  premise   : coll(A, B, Y), same_point(X, Y)
+  conclude  : coll(A, B, X)
+  topic     : line
+  kind       : definition
+  ref       : hartshorne=none

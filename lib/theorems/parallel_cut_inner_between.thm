@@ -1,0 +1,16 @@
+theorem parallel_cut_inner_between(A, B, C, D, E)
+  objects   :
+    point A, B, C, D, E
+  premise   : between(A, D, B), coll(A, E, C), para(line(D, E), line(B, C), mode:strict), ncoll(A, B, C)
+  conclude  : between(A, E, C)
+  topic     : parallel, line
+  kind       : theorem
+  ref       : hartshorne=none
+  proof     :
+    prove : between(A, E, C)
+    step p1 : sameSide(B, C, line(D, E))       by para_strict_same_side             [h3]
+    step p2 : ¬sameSide(A, B, line(D, E))      by segment_crosses_line_opposite_side [h1, h3]
+    step p3 : ¬sameSide(C, A, line(D, E))      by same_side_opposite_side           [p1, p2]
+    step p4 : ¬sameSide(C, A, line(D, E), boundary: include)
+                                               by opposite_side_strict              [p3, h1, h3]
+    step p5 : between(C, E, A)                 by opposite_side_crossing_between    [p4, h2]

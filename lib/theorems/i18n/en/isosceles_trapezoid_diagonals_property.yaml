@@ -1,0 +1,6 @@
+schema: 1
+name: The diagonals of an isosceles trapezoid are congruent
+template: |-
+  ∵ {A}{B}{C}{D} is an isosceles trapezoid
+  ∴ the two diagonals are congruent
+status: draft

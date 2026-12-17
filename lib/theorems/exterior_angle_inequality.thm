@@ -1,0 +1,15 @@
+theorem exterior_angle_inequality(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : between(A, C, D), ncoll(A, B, C)
+  conclude  : ∠B:C:D > ∠C:A:B, ∠B:C:D > ∠A:B:C
+  topic     : triangle, angle
+  kind       : theorem
+  proof     :
+    prove : ∠B:C:D > ∠C:A:B
+    prove : ∠B:C:D > ∠A:B:C
+    step s1 : ∠B:C:D = ∠C:A:B + ∠A:B:C   by exterior_angle_theorem   [h1]
+    step s2 : ∠C:A:B > 0                 by noncollinear_angle_range [h2]
+    step s3 : ∠A:B:C > 0                 by noncollinear_angle_range [h2]
+    step s4 : ∠B:C:D > ∠C:A:B            by algebra                  [s1, s3]
+    step s5 : ∠B:C:D > ∠A:B:C            by algebra                  [s1, s2]

@@ -1,0 +1,29 @@
+theorem perp_bisector_equidistant(O, M, A, B, L)
+  objects   :
+    point O, M, A, B
+    line L
+  premise   : isPerpBisector(L, A, B), onLine(O, L), midp(M, A, B)
+  conclude  : cong(O-A, O-B)
+  topic     : perp_bisector
+  kind       : theorem
+  proof     :
+    prove : cong(O-A, O-B)
+    case c1 : same_point(O, M)
+      step a1 : cong(A-M, M-B) by midpoint_def [h3]
+      step a2 : cong(O-A, O-B) by same_point_substitute [a1, c1]
+      derive cong(O-A, O-B)
+    case c2 : ¬same_point(O, M)
+      step b2  : perp(line(M, O), line(A, B)) by perp_bisector_property [h1, h3, h2]
+      step b3  : coll(A, M, B) by midpoint_def [h3]
+      step b4  : ∠O:M:A = 90 by perpendicular_property_angle [b2, b3]
+      step b4b : ∠O:M:B = 90 by perpendicular_property_angle [b2, b3]
+      step b5  : ∠O:M:A > 0 by algebra [b4]
+      step b6  : 180 > ∠O:M:A by algebra [b4]
+      step b7  : ncoll(M, O, A) by angle_range_noncollinear [b5, b6]
+      step b8  : eqangle(∠O:M:A, ∠O:M:B) by algebra [b4, b4b]
+      step b9  : cong(M-A, M-B) by midpoint_def [h3]
+      step b10 : cong(M-O, M-O) by segment_reflexive []
+      step b11 : congtri(tri(M, O, A), tri(M, O, B)) by congruent_triangle_judgment_sas [b7, b10, b8, b9]
+      step b12 : cong(O-A, O-B) by congruent_triangle_property_line_equal [b11]
+      derive cong(O-A, O-B)
+    prove : cong(O-A, O-B) by cases [c1, c2] covers excluded_middle(same_point(O, M))

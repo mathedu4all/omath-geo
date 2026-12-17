@@ -1,0 +1,4 @@
+schema: 1
+name: Area ratio for points on a cevian
+template: Let D lie on line BC and A not on it. If E lies on line AD, then [ABE]/[ACE] = BD/CD.
+status: draft

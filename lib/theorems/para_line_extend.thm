@@ -1,0 +1,8 @@
+theorem para_line_extend(X, Y, Z, W, W2)
+  objects   :
+    point X, Y, Z, W, W2
+  premise   : para(line(X, Y), line(Z, W), mode:strict), coll(Z, W, W2)
+  conclude  : para(line(X, Y), line(Z, W2), mode:strict)
+  topic     : parallel
+  kind       : definition
+  ref       : hartshorne=none

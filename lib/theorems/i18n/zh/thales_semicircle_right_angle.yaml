@@ -1,0 +1,6 @@
+schema: 1
+name: 直径所对的圆周角是直角
+template: |-
+  ∵ {B}{C} 是 ⊙{O} 的直径，{A} 在 ⊙{O} 上
+  ∴ ∠{B}{A}{C} = 90°
+status: reviewed

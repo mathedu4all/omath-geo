@@ -1,0 +1,12 @@
+theorem euler_line(A, B, C, O, G, H, MA, MB)
+  objects   :
+    point A, B, C, O, G, H, MA, MB
+  premise   : ncoll(A, B, C)
+  premise   : isCircumcenter(O, A, B, C)
+  premise   : midp(MA, B, C)
+  premise   : midp(MB, C, A)
+  premise   : coll(A, MA, G) ∧ coll(B, MB, G)
+  premise   : perp(line(A, H), line(B, C)) ∧ perp(line(B, H), line(C, A))
+  conclude  : coll(O, G, H) ∧ |G-H| = 2 * |O-G|
+  topic     : triangle, circle, perpendicular
+  kind      : theorem

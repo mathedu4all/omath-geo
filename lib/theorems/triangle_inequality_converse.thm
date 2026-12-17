@@ -1,0 +1,16 @@
+theorem triangle_inequality_converse(A, B, C)
+  objects   :
+    point A, B, C
+  premise   : |A-B| + |B-C| > |A-C|, |B-C| + |C-A| > |A-B|, |C-A| + |A-B| > |B-C|
+  conclude  : ncoll(A, B, C)
+  topic     : triangle, segment
+  kind       : theorem
+  ref       : hartshorne=none
+  proof     :
+    prove : ncoll(A, B, C)
+    case c1 : ncoll(A, B, C)
+      derive ncoll(A, B, C)
+    case c2 : ¬ncoll(A, B, C)
+      step s1 : |B-C| ≥ |C-A| + |A-B|   by collinear_violates_triangle_inequality [c2, h1, h2]
+      contradiction                      by contradicts                            [h3, s1]
+    prove : ncoll(A, B, C) by cases [c1, c2] covers excluded_middle(ncoll(A, B, C))

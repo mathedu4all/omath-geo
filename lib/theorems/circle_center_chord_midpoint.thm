@@ -1,0 +1,15 @@
+theorem circle_center_chord_midpoint(O, W, D, F)
+  objects   :
+    point O, D, F
+    circle W
+  premise   : isCentre(O, W), onCircle(D, W), onCircle(F, W)
+  premise   : coll(D, O, F), |D-F| > 0
+  conclude  : midp(O, D, F)
+  topic     : circle
+  kind      : theorem
+  ref       : hartshorne=none
+  proof     :
+    prove : midp(O, D, F)
+    step s1 : cong(O-D, O-F) by circle_radius_cong [h1, h2, h3]
+    step s2 : midp(O, D, F)  by midpoint_judgment_coll [h4, s1, h5]
+    derive midp(O, D, F)

@@ -1,0 +1,8 @@
+theorem between_exchange(A, P, G, D)
+  objects   :
+    point A, P, G, D
+  premise   : between(A, P, G), between(A, G, D)
+  conclude  : between(P, G, D), between(A, P, D)
+  topic     : segment
+  kind       : axiom
+  ref       : hartshorne=hilbert.B1

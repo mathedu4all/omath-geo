@@ -1,0 +1,6 @@
+schema: 1
+name: 45°-45°-90° triangle
+template: |-
+  ∵ ∠{A}{B}{C} = 90° and ∠{B}{A}{C} = 45°
+  ∴ {A}{C}² = 2·{A}{B}²
+status: draft

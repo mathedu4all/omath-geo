@@ -1,0 +1,6 @@
+schema: 1
+name: A line separates the plane into only two sides (both opposite a common point ⟹ same side as each other)
+template: |-
+  ∵ {B} and {C} both lie on the opposite side of line {P}{Q} from {A}
+  ∴ {B} and {C} lie on the same side of line {P}{Q}
+status: draft

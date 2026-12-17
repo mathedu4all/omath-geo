@@ -1,0 +1,7 @@
+theorem interior_from_segment_point(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : ncoll(A, B, C), between(B, D, C)
+  conclude  : interior(D, ∠B:A:C)
+  topic     : angle
+  kind       : theorem

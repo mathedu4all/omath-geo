@@ -1,0 +1,25 @@
+theorem angle_bisector_equidistant(P, A, B, C, L)
+  objects   :
+    point P, A, B, C
+    line L
+  premise   : isAngleBisector(L, ∠A:B:C), onLine(P, L), |P-B| > 0
+  conclude  : dist(P, line(B, A)) = dist(P, line(B, C))
+  topic     : angle_bisector, distance
+  kind      : theorem
+  proof     :
+    prove : dist(P, line(B, A)) = dist(P, line(B, C))
+    step n0 : ¬same_point(P, B) by positive_length_distinct [h3]
+    step n1 : ncoll(P, B, A) by angle_bisector_point_off_side [h1, h2, n0]
+    step n2 : ncoll(P, B, C) by angle_bisector_point_off_side [h1, h2, n0]
+    point Q       : foot(P, line(B, A))
+    point R       : foot(P, line(B, C))
+    step s1 : eqangle(∠P:B:A, ∠P:B:C) by angle_bisector_property_angle_equal [h1, h2, h3]
+    step s2 : ∠P:Q:B = 90 by perpendicular_property_angle [Q]
+    step s3 : ∠P:R:B = 90 by perpendicular_property_angle [R]
+    step s4 : cong(B-P, B-P) by segment_reflexive []
+    step s5 : eqangle(∠Q:B:P, ∠R:B:P) by angle_ray_transfer [s1, Q, R]
+    step s6 : congtri(Q:B:P, R:B:P) by congruent_triangle_judgment_saa [s2, s3, s5, s4]
+    step s7 : cong(P-Q, P-R) by congruent_triangle_property_line_equal [s6]
+    step s8 : dist(P, line(B, A)) = |P-Q| by point_line_distance_def [Q]
+    step s9 : dist(P, line(B, C)) = |P-R| by point_line_distance_def [R]
+    step s10 : dist(P, line(B, A)) = dist(P, line(B, C)) by algebra [s7, s8, s9]

@@ -1,0 +1,6 @@
+schema: 1
+name: 30°-60°-90° 三角形
+template: |-
+  ∵ ∠{A}{B}{C} = 90°，∠{B}{A}{C} = 30°
+  ∴ {A}{C} = 2·{B}{C}，{A}{B}² = 3·{B}{C}²
+status: draft

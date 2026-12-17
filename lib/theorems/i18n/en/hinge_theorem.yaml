@@ -1,0 +1,6 @@
+schema: 1
+name: Hinge theorem (the larger included angle has the longer opposite side)
+template: |-
+  ∵ {A}{B} = {D}{E}, {B}{C} = {E}{F}, and ∠{D}{E}{F} > ∠{A}{B}{C}
+  ∴ {D}{F} > {A}{C}
+status: draft

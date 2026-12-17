@@ -1,0 +1,6 @@
+schema: 1
+name: 线段跨过截线上一点，两端异侧
+template: |-
+  ∵ {B} 在 {A}、{C} 之间且 {B} 在直线 {B}{E} 上，{A} 不在该直线上
+  ∴ {A}、{C} 在直线 {B}{E} 两侧
+status: reviewed

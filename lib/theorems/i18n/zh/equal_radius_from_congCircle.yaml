@@ -1,0 +1,6 @@
+schema: 1
+name: 圆全等定义（反向）
+template: |-
+  ∵ 圆 {W1} 与圆 {W2} 全等，{O1}、{O2} 分别是它们的圆心，{A} 在圆 {W1} 上，{B} 在圆 {W2} 上
+  ∴ {O1}{A} = {O2}{B}
+status: draft

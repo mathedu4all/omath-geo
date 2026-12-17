@@ -1,0 +1,6 @@
+schema: 1
+name: A rhombus has four congruent sides
+template: |-
+  ∵ a parallelogram has a pair of adjacent sides equal
+  ∴ all four sides are congruent
+status: draft

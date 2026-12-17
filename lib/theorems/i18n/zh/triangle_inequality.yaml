@@ -1,0 +1,6 @@
+schema: 1
+name: 三角形不等式
+template: |-
+  ∵ {A}{B}{C} 三点不共线
+  ∴ {A}{B} + {B}{C} > {A}{C}
+status: reviewed

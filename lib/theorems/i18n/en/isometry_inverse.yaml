@@ -1,0 +1,6 @@
+schema: 1
+name: The inverse of an isometry is an isometry
+template: |-
+  ∵ transformation {U} is the inverse of {T}, and {T} is an isometry
+  ∴ {U} is an isometry
+status: draft

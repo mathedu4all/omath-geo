@@ -1,0 +1,6 @@
+schema: 1
+name: A right angle at the foot of a perpendicular (line form)
+template: |-
+  ∵ {P}{F} ⊥ {L}, and {F}, {X} both lie on {L} and are distinct
+  ∴ ∠{P}{F}{X}=90°
+status: draft

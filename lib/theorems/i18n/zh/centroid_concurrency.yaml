@@ -1,0 +1,7 @@
+schema: 1
+name: 三角形三条中线共点（重心）
+template: |-
+  ∵ {D}、{E}、{F} 分别是 {B}{C}、{A}{C}、{A}{B} 的中点，
+  {G} 是中线 {A}{D} 与 {B}{E} 的交点
+  ∴ {G} 也在中线 {C}{F} 上
+status: reviewed

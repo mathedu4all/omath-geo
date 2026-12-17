@@ -1,0 +1,6 @@
+schema: 1
+name: 仿射点像保持严格居间
+template: |-
+  ∵ {A1}、{B1}、{C1} 分别是 {A}、{B}、{C} 在变换 {T} 下的像，{B} 在 {A}、{C} 之间
+  ∴ {B1} 在 {A1}、{C1} 之间
+status: draft

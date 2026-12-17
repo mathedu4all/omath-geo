@@ -1,0 +1,8 @@
+theorem angle_same_point_extend(X, Y, B, A)
+  objects   :
+    point X, Y, B, A
+  premise   : same_point(X, Y)
+  conclude  : eqangle(∠X:B:A, ∠Y:B:A)
+  topic     : angle, segment
+  kind       : definition
+  ref        : hartshorne=none

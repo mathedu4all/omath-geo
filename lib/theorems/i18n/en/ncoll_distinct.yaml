@@ -1,0 +1,6 @@
+schema: 1
+name: Three non-collinear points are pairwise distinct
+template: |-
+  ∵ {A}, {B}, {C} are not collinear
+  ∴ {A}, {B}, {C} are pairwise distinct
+status: draft

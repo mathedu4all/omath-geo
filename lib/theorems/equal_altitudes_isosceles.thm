@@ -1,0 +1,12 @@
+theorem equal_altitudes_isosceles(A, B, C, D, E)
+  objects   :
+    point A, B, C, D, E
+  premise   : ncoll(A, B, C)
+  premise   : coll(B, C, D)
+  premise   : perp(line(A, D), line(B, C))
+  premise   : coll(A, C, E)
+  premise   : perp(line(B, E), line(A, C))
+  premise   : |A-D| = |B-E|
+  conclude  : |A-C| = |B-C|
+  topic     : triangle, isosceles_triangle, perpendicular
+  kind      : theorem

@@ -1,0 +1,8 @@
+theorem segment_ratio_point_unique(A, C, X, Y)
+  objects   :
+    point A, C, X, Y
+  premise   : between(A, X, C), between(A, Y, C), eqratio(A-X, X-C, A-Y, Y-C)
+  conclude  : same_point(X, Y)
+  topic     : segment
+  kind       : definition
+  ref       : hartshorne=none

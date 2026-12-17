@@ -1,0 +1,6 @@
+schema: 1
+name: Stewart 恒等式（共线情形）
+template: |-
+  ∵ {D} 在 {B}、{C} 之间，{A}、{B}、{C} 共线
+  ∴ {A}{B}²·{D}{C} + {A}{C}²·{B}{D} = {B}{C}·({A}{D}² + {B}{D}·{D}{C})
+status: draft

@@ -1,0 +1,6 @@
+schema: 1
+name: 比例相等，两直线平行（基本比例定理的逆）
+template: |-
+  ∵ {A}{D}:{D}{B} = {A}{E}:{E}{C}，{D} 在 {A}{B} 上、{E} 在 {A}{C} 上
+  ∴ {D}{E} ∥ {B}{C}
+status: reviewed

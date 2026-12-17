@@ -1,0 +1,6 @@
+schema: 1
+name: Two lines perpendicular to parallel lines are parallel (converse)
+template: |-
+  ∵ {A1}{A2} ⟂ {C1}{C2}, {B1}{B2} ⟂ {D1}{D2}, and {A1}{A2} ∥ {B1}{B2}
+  ∴ {C1}{C2} ∥ {D1}{D2}
+status: draft

@@ -1,0 +1,6 @@
+schema: 1
+name: 直角三角形面积等于两直角边乘积的一半
+template: |-
+  ∵ ∠{A}{H}{B} = 90°
+  ∴ [{A}{H}{B}] = {A}{H} · {H}{B} ÷ 2
+status: reviewed

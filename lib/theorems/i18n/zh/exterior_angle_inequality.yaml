@@ -1,0 +1,6 @@
+schema: 1
+name: 外角大于任一内对角
+template: |-
+  ∵ ∠{B}{C}{D} 是 △{A}{B}{C} 的外角
+  ∴ ∠{B}{C}{D} > ∠{C}{A}{B} 且 ∠{B}{C}{D} > ∠{A}{B}{C}
+status: reviewed

@@ -1,0 +1,4 @@
+schema: 1
+name: Euler line theorem
+template: ∵ {O}, {G}, {H} are the circumcenter, centroid, and orthocenter of △{A}{B}{C} ∴ {O}, {G}, {H} are collinear and |{G}{H}| = 2·|{O}{G}|
+status: draft

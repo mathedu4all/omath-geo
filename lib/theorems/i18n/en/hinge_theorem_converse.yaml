@@ -1,0 +1,6 @@
+schema: 1
+name: Converse of the hinge theorem (the longer opposite side has the larger included angle)
+template: |-
+  ∵ {A}{B} = {D}{E}, {B}{C} = {E}{F}, and {D}{F} > {A}{C}
+  ∴ ∠{D}{E}{F} > ∠{A}{B}{C}
+status: draft

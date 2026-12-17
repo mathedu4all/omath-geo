@@ -1,0 +1,6 @@
+schema: 1
+name: 等边三角形为等角三角形
+template: |-
+  ∵ {A}{B} = {B}{C} = {C}{A}
+  ∴ ∠{A}{B}{C} = ∠{A}{C}{B}
+status: draft

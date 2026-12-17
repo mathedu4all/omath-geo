@@ -1,0 +1,6 @@
+schema: 1
+name: 同侧关系的传递性
+template: |-
+  ∵ {P}、{Q} 都与 {A} 在直线 {l} 同侧
+  ∴ {P}、{Q} 在直线 {l} 同侧
+status: reviewed

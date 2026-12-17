@@ -1,0 +1,48 @@
+theorem stewart_collinear_inner(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : between(B, D, C), between(B, A, C)
+  conclude  : |A-B|^2 * |D-C| + |A-C|^2 * |B-D| = |B-C| * (|A-D|^2 + |B-D| * |D-C|)
+  topic     : segment
+  kind       : theorem
+  ref        : hartshorne=none
+  proof     :
+    prove : |A-B|^2 * |D-C| + |A-C|^2 * |B-D| = |B-C| * (|A-D|^2 + |B-D| * |D-C|)
+    step t1 : |B-D| + |D-C| = |B-C|       by segment_sum_split [h1]
+    step t2 : ¬same_point(B, D)           by between_left_distinct [h1]
+    step t3 : ¬same_point(B, C)           by between_endpoints_distinct [h1]
+    step t4 : |B-C| > 0                   by distinct_points_positive_length [t3]
+    step t5 : coll(B, D, A)               by collinear_transitive [h1, h2, t4]
+    case i1 : between(A, B, D)
+      step k1 : ¬between(A, B, C)          by between_unique_middle [h2]
+      step k2 : ¬same_point(B, C)          by between_endpoints_distinct [h1]
+      step k3 : |B-C| > 0                  by distinct_points_positive_length [k2]
+      step k4 : between(D, B, C)           by line_separation_opposite_ray [i1, h2, k1, k3]
+      step k5 : ¬between(D, B, C)          by between_unique_middle [h1]
+      contradiction                        by contradicts [k4, k5]
+    case i2 : same_point(A, B)
+      step m1 : ¬same_point(B, A)          by between_left_distinct [h2]
+      contradiction                        by contradicts [i2, m1]
+    case i3 : between(B, A, D)
+      step p1 : between(A, D, C)           by between_exchange [i3, h1]
+      step p2 : |B-A| + |A-D| = |B-D|      by segment_sum_split [i3]
+      step p3 : |A-D| + |D-C| = |A-C|      by segment_sum_split [p1]
+      step p4 : |A-B|^2 * |D-C| + |A-C|^2 * |B-D| = |B-C| * (|A-D|^2 + |B-D| * |D-C|)
+                                           by algebra [t1, p2, p3]
+      derive |A-B|^2 * |D-C| + |A-C|^2 * |B-D| = |B-C| * (|A-D|^2 + |B-D| * |D-C|)
+    case i4 : same_point(A, D)
+      step q1 : |A-D| = 0                  by same_point_zero_length [i4]
+      step q2 : cong(A-B, D-B)             by length_same_point_extend [i4]
+      step q3 : cong(A-C, D-C)             by length_same_point_extend [i4]
+      step q4 : |A-B|^2 * |D-C| + |A-C|^2 * |B-D| = |B-C| * (|A-D|^2 + |B-D| * |D-C|)
+                                           by algebra [t1, q1, q2, q3]
+      derive |A-B|^2 * |D-C| + |A-C|^2 * |B-D| = |B-C| * (|A-D|^2 + |B-D| * |D-C|)
+    case i5 : between(B, D, A)
+      step r1 : between(D, A, C)           by between_exchange [i5, h2]
+      step r2 : |B-D| + |D-A| = |B-A|      by segment_sum_split [i5]
+      step r3 : |D-A| + |A-C| = |D-C|      by segment_sum_split [r1]
+      step r4 : |A-B|^2 * |D-C| + |A-C|^2 * |B-D| = |B-C| * (|A-D|^2 + |B-D| * |D-C|)
+                                           by algebra [t1, r2, r3]
+      derive |A-B|^2 * |D-C| + |A-C|^2 * |B-D| = |B-C| * (|A-D|^2 + |B-D| * |D-C|)
+    prove : |A-B|^2 * |D-C| + |A-C|^2 * |B-D| = |B-C| * (|A-D|^2 + |B-D| * |D-C|)
+            by cases [i1, i2, i3, i4, i5] covers point_position_on_line(A, B, D)

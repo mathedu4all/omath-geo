@@ -1,0 +1,56 @@
+theorem median_trisect(A, B, C, D, E, G)
+  objects   :
+    point A, B, C, D, E, G
+  premise   : ncoll(A, B, C)
+  premise   : midp(D, B, C), midp(E, A, C)
+  premise   : coll(A, D, G), coll(B, E, G)
+  conclude  : |A-G| = 2 * |G-D|, |B-G| = 2 * |G-E|
+  topic     : triangle
+  kind       : theorem
+  proof     :
+    prove : |A-G| = 2 * |G-D|
+    prove : |B-G| = 2 * |G-E|
+    point P : midpoint(G, A)
+    point Q : midpoint(G, B)
+    step p1 : ¬sameSide(A, C, line(E, B))  by segment_crosses_line_opposite_side [h3, h1]
+    step p2 : interior(D, ∠B:E:C)           by interior_from_segment_point       [h2, h1]
+    step p3 : sameSide(D, C, line(E, B))    by interior_sides                    [p2]
+    step p4 : ¬sameSide(D, A, line(E, B))   by same_side_opposite_side           [p3, p1]
+    step p5 : ¬sameSide(D, A, line(E, B), boundary: include)
+                                            by opposite_side_strict              [p4, h1]
+    step p6 : between(D, G, A)              by opposite_side_crossing_between    [p5, h4, h5]
+    step q1 : ¬sameSide(B, C, line(D, A))  by segment_crosses_line_opposite_side [h2, h1]
+    step q2 : interior(E, ∠A:D:C)           by interior_from_segment_point       [h3, h1]
+    step q3 : sameSide(E, C, line(D, A))    by interior_sides                    [q2]
+    step q4 : ¬sameSide(E, B, line(D, A))   by same_side_opposite_side           [q3, q1]
+    step q5 : ¬sameSide(E, B, line(D, A), boundary: include)
+                                            by opposite_side_strict              [q4, h1]
+    step q6 : between(E, G, B)              by opposite_side_crossing_between    [q5, h4, h5]
+    step r1 : between(P, G, D)              by between_exchange                  [P, p6]
+    step r2 : between(Q, G, E)              by between_exchange                  [Q, q6]
+    step n0 : ncoll(G, A, B)              by collinear_point_off_line  [h1, h4, h5, h2]
+    step m1 : para(line(D, E), line(B, A), mode:strict)  by triangle_midsegment     [h2, h3, h1]
+    step m2 : |D-E| = |B-A| / 2             by triangle_midsegment     [h2, h3, h1]
+    step m3 : para(line(Q, P), line(B, A), mode:strict)  by triangle_midsegment     [Q, P, n0]
+    step m4 : |Q-P| = |B-A| / 2             by triangle_midsegment     [Q, P, n0]
+    step n1 : ncoll(Q, P, A)              by para_strict_noncollinear  [m3]
+    step n2 : ncoll(D, E, B)              by para_strict_noncollinear  [m1]
+    step na : ncoll(D, E, A)              by para_strict_noncollinear  [m1]
+    step n3 : ncoll(D, P, Q)              by collinear_point_off_line  [n1, h4, h5, P, r1]
+    step n4 : ncoll(Q, E, D)              by collinear_point_off_line  [n2, h4, h5, Q, r2]
+    step t1 : para(line(D, E), line(Q, P), mode:strict)  by parallel_transitive     [m1, m3, n4, n3]
+    step c1 : cong(E-D, Q-P)                by algebra                 [m2, m4]
+    step u1 : ¬between(E, Q, G)             by between_unique_middle   [r2]
+    step u2 : ¬between(P, D, G)             by between_unique_middle   [r1]
+    step u3 : sameSide(E, G, line(Q, D))    by out_same_side           [u1, n4]
+    step u4 : sameSide(P, G, line(D, Q))    by out_same_side           [u2, n3]
+    step u5 : sameSide(E, P, line(D, Q))    by same_side_transitive    [u3, u4]
+    step t3 : parallelogram(E, D, Q, P)     by parallelogram_judgment_one_pair_cong_para [c1, t1, u5]
+    step s5 : midp(G, D, P) by parallelogram_property_diagonal_bisect [t3, h4, h5, P, Q]
+    step s6 : midp(G, E, Q) by parallelogram_property_diagonal_bisect [t3, h4, h5, P, Q]
+    step s7 : cong(D-G, G-P)             by midpoint_def                          [s5]
+    step s8 : cong(E-G, G-Q)             by midpoint_def                          [s6]
+    step s9 : |G-A| = 2 * |G-P|          by midpoint_def                          [P]
+    step s10: |G-B| = 2 * |G-Q|          by midpoint_def                          [Q]
+    step s11: |A-G| = 2 * |G-D|          by algebra                              [s7, s9]
+    step s12: |B-G| = 2 * |G-E|          by algebra                              [s8, s10]

@@ -1,0 +1,6 @@
+schema: 1
+name: 三角形外角定理
+template: |-
+  ∵ {D} 在 {A}{C} 的延长线上
+  ∴ ∠{B}{C}{D} = ∠{C}{A}{B} + ∠{A}{B}{C}
+status: reviewed

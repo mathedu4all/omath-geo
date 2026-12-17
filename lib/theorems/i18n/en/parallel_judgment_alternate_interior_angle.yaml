@@ -1,0 +1,6 @@
+schema: 1
+name: Equal alternate interior angles imply parallel lines
+template: |-
+  ∵ ∠{A}{B}{C} and ∠{D}{E}{F} are alternate interior angles and are equal
+  ∴ {A}{B} ∥ {D}{E}
+status: draft

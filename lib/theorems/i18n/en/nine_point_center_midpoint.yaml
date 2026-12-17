@@ -1,0 +1,4 @@
+schema: 1
+name: Nine-point center is midpoint of circumcenter and orthocenter
+template: ∵ {N} is the center of the nine-point circle {W} of △{A}{B}{C}, {O} is the circumcenter, and {H} is the orthocenter ∴ {N} is the midpoint of {O}{H}
+status: draft

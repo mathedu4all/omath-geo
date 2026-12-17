@@ -1,0 +1,6 @@
+schema: 1
+name: Unfolding the circumcenter relation
+template: |-
+  ∵ {O} is the circumcenter of △{A}{B}{C}
+  ∴ {A}, {B}, {C} are not collinear, and {O}{A} = {O}{B} = {O}{C}
+status: draft

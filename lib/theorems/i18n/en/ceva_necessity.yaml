@@ -1,0 +1,4 @@
+schema: 1
+name: Ceva's theorem (necessity)
+template: If the three cevians AD, BE, CF of triangle ABC are concurrent or parallel, then the product of the directed ratios AF/FB, BD/DC, CE/EA is 1.
+status: draft

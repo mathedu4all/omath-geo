@@ -1,0 +1,6 @@
+schema: 1
+name: 射影定理（直角边）
+template: |-
+  ∵ Rt△{A}{B}{C} 中 ∠{A}{C}{B} = 90°，{C}{D} ⊥ {A}{B} 于 {D}
+  ∴ {B}{C}² = {B}{D} · {A}{B}，{A}{C}² = {A}{D} · {A}{B}
+status: reviewed

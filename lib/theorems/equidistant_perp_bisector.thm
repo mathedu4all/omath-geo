@@ -1,0 +1,22 @@
+theorem equidistant_perp_bisector(O, M, A, B, L)
+  objects   :
+    point O, M, A, B
+    line L
+  premise   : cong(O-A, O-B), midp(M, A, B), isPerpBisector(L, A, B), |A-B| > 0
+  conclude  : onLine(O, L)
+  topic     : perp_bisector
+  kind      : theorem
+  proof     :
+    prove : onLine(O, L)
+    case c1 : same_point(O, M)
+      step s1 : onLine(M, L) by perp_bisector_def [h3, h2]
+      step s2 : onLine(O, L) by same_point_substitute [s1, c1]
+      derive onLine(O, L)
+    case c2 : ¬same_point(O, M)
+      step s3 : |M-O| > 0 by distinct_points_positive_length [c2]
+      step s4 : perp(O-M, A-B)
+                            by equidistant_perp_bisector_judgment [h1, h2, s3]
+      step s5 : onLine(O, L)
+                            by perp_bisector_unique [h3, h2, s4]
+      derive onLine(O, L)
+    prove : onLine(O, L) by cases [c1, c2] covers excluded_middle(same_point(O, M))

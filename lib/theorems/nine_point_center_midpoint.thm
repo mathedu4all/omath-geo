@@ -1,0 +1,13 @@
+theorem nine_point_center_midpoint(A, B, C, MA, MB, MC, O, H, N, W)
+  objects   :
+    point A, B, C, MA, MB, MC, O, H, N
+    circle W
+  premise   : ncoll(A, B, C)
+  premise   : midp(MA, B, C) ∧ midp(MB, C, A) ∧ midp(MC, A, B)
+  premise   : isCircumcenter(O, A, B, C)
+  premise   : perp(line(A, H), line(B, C)) ∧ perp(line(B, H), line(C, A))
+  premise   : circumcircleOf(W, MA, MB, MC)
+  premise   : isCentre(N, W)
+  conclude  : midp(N, O, H)
+  topic     : circle, triangle, segment
+  kind      : theorem

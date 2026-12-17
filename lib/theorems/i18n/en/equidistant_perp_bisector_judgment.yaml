@@ -1,0 +1,6 @@
+schema: 1
+name: A point equidistant from a segment's endpoints lies on its perpendicular bisector (criterion)
+template: |-
+  ∵ {O}{A} = {O}{C} and {M} is the midpoint of {A}{C}
+  ∴ {O}{M} ⟂ {A}{C}
+status: draft

@@ -1,0 +1,6 @@
+schema: 1
+name: Median trisection theorem (centroid divides medians 2:1)
+template: |-
+  ∵ {D} and {E} are the midpoints of {B}{C} and {A}{C}, and {G} is the intersection of medians {A}{D} and {B}{E}
+  ∴ {A}{G} = 2·{G}{D} and {B}{G} = 2·{G}{E}
+status: draft

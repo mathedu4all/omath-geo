@@ -1,0 +1,6 @@
+schema: 1
+name: 对角线垂直的四边形面积
+template: |-
+  ∵ {P} 在 {A}{C} 与 {B}{D} 之间的交点处，且 {A}{C} ⊥ {B}{D}
+  ∴ S({A}{B}{C}{D}) = {A}{C}·{B}{D} / 2
+status: draft

@@ -1,0 +1,6 @@
+schema: 1
+name: 弦切角是所夹弧的一半
+template: |-
+  ∵ {A}{T} 切 ⊙{W} 于 {A}，{X} 是圆上异于 {A} 的点
+  ∴ 弧{A}{X} = 2∠{T}{A}{X}
+status: reviewed

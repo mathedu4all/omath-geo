@@ -1,0 +1,4 @@
+schema: 1
+name: Triangle area inradius formula
+template: ∵ {I} is the incenter of △{A}{B}{C} and {D} is the foot from {I} to {B}{C} ∴ 2·area({A}{B}{C}) = |{I}{D}|·(|{A}{B}| + |{B}{C}| + |{C}{A}|)
+status: draft

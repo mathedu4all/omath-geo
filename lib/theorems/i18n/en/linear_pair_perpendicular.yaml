@@ -1,0 +1,6 @@
+schema: 1
+name: Linear pair perpendicularity theorem
+template: |-
+  ∵ the two angles of a linear pair are equal
+  ∴ the two intersecting lines are perpendicular
+status: draft

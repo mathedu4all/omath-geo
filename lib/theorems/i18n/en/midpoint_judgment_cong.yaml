@@ -1,0 +1,6 @@
+schema: 1
+name: A point on a segment equidistant from its endpoints is the midpoint
+template: |-
+  ∵ {M} lies on {A}{B} and {A}{M} = {B}{M}
+  ∴ {M} is the midpoint of {A}{B}
+status: draft

@@ -1,0 +1,6 @@
+schema: 1
+name: For collinear points, one of the triangle inequalities must be non-strict
+template: |-
+  ∵ {A}, {B}, {C} are collinear, and {A}{B}+{B}{C}>{A}{C}, {B}{C}+{C}{A}>{A}{B}
+  ∴ {B}{C} ≥ {C}{A}+{A}{B}
+status: draft

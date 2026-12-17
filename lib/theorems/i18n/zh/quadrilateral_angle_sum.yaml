@@ -1,0 +1,6 @@
+schema: 1
+name: 凸四边形内角和 360°
+template: |-
+  ∵ {A}{B}{C}{D} 是凸四边形
+  ∴ ∠{D}{A}{B}+∠{A}{B}{C}+∠{B}{C}{D}+∠{C}{D}{A}=360°
+status: reviewed

@@ -1,0 +1,6 @@
+schema: 1
+name: Triangle congruence criterion (SSS)
+template: |-
+  ∵ {A}{B}={D}{E}, {B}{C}={E}{F}, {C}{A}={F}{D}
+  ∴ △{A}{B}{C} ≌ △{D}{E}{F} (SSS)
+status: draft

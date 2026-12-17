@@ -1,0 +1,6 @@
+schema: 1
+name: 凸四边形对角互补判定共圆
+template: |-
+  ∵ {A}{B}{C}{D} 是凸四边形且 ∠{D}{A}{B} + ∠{B}{C}{D} = 180°
+  ∴ {D} 也在 △{A}{B}{C} 的外接圆上，即四点共圆
+status: reviewed

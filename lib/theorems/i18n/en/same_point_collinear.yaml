@@ -1,0 +1,6 @@
+schema: 1
+name: Two coincident points are collinear with any third point
+template: |-
+  ∵ {O} and {P} coincide
+  ∴ {O}, {P}, {M} are collinear
+status: draft

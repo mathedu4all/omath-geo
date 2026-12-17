@@ -1,0 +1,6 @@
+schema: 1
+name: 线段上到两端等距的点是中点
+template: |-
+  ∵ {M} 在 {A}{B} 上且 {A}{M} = {B}{M}
+  ∴ {M} 是 {A}{B} 的中点
+status: reviewed

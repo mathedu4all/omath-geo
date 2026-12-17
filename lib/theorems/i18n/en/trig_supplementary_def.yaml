@@ -1,0 +1,6 @@
+schema: 1
+name: Sine and cosine of supplementary angles
+template: |-
+  ∵ {D} lies between {B} and {C}
+  ∴ sin∠{A}{D}{B} = sin∠{A}{D}{C} and cos∠{A}{D}{B} = −cos∠{A}{D}{C}
+status: draft

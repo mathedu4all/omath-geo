@@ -1,0 +1,29 @@
+theorem equidistant_perp_bisector_judgment(O, M, A, C)
+  objects   :
+    point O, M, A, C
+  premise   : cong(O-A, O-C), midp(M, A, C)
+  premise   : |M-O| > 0, |A-C| > 0
+  conclude  : perp(O-M, A-C)
+  topic     : perp_bisector
+  kind       : theorem
+  proof     :
+    prove : perp(O-M, A-C)
+    step s1 : cong(A-M, M-C)             by midpoint_def                    [h2]
+    step s2 : coll(A, M, C)              by midpoint_def                    [h2]
+    step d1 : between(A, M, C)           by midpoint_between                [h2, h4]
+    case c1 : coll(A, M, O)
+      step k1 : coll(A, O, C)                 by collinear_transitive           [c1, s2, d1]
+      step k2 : midp(O, A, C)                 by midpoint_judgment_coll [k1, h1, d1]
+      step k3 : eqratio(A-O, O-C, A-M, M-C)   by algebra                        [k2, s1, d1]
+      step k4 : same_point(O, M)              by segment_ratio_point_unique     [k2, d1, k3]
+      step k5 : |O-M| = 0                     by same_point_zero_length         [k4]
+      contradiction                           by contradicts                    [k5, h3]
+    case c2 : ¬coll(A, M, O)
+      step s3 : cong(M-O, M-O)             by segment_reflexive               []
+      step s4 : congtri(O:A:M, O:C:M)      by congruent_triangle_judgment_sss [h1, s1, s3, c2]
+      step s5 : eqangle(∠O:M:A, ∠O:M:C)    by congruent_triangle_property_angle_equal [s4]
+      step s6 : ∠A:M:O + ∠O:M:C = 180      by straight_angle                  [d1, c2]
+      step s7 : ∠O:M:A = 90                by algebra                         [s5, s6]
+      step s8 : perp(O-M, A-C)             by perpendicular_judgment_angle    [s7, s2]
+      derive perp(O-M, A-C)
+    prove : perp(O-M, A-C) by cases [c1, c2] covers excluded_middle(coll(A, M, O))

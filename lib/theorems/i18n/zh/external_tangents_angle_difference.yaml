@@ -1,0 +1,6 @@
+schema: 1
+name: 圆外两切线角定理
+template: |-
+  ∵ {P}{A}、{P}{B} 分别切圆于 {A}、{B}
+  ∴ 2∠{A}{P}{B}=优弧{B}{A}-劣弧{A}{B}
+status: reviewed

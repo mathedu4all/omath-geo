@@ -1,0 +1,8 @@
+theorem same_point_zero_length(X, Y)
+  objects   :
+    point X, Y
+  premise   : same_point(X, Y)
+  conclude  : |X-Y| = 0
+  topic     : segment
+  kind       : definition
+  ref       : hartshorne=none

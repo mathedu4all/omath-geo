@@ -1,0 +1,4 @@
+schema: 1
+name: 全等圆的圆心角相等则所对小弧相等
+template: 在同圆或全等圆中，对应圆心角相等，则所对小弧相等。
+status: reviewed

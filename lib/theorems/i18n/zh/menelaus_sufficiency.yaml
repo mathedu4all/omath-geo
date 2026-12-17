@@ -1,0 +1,4 @@
+schema: 1
+name: 梅涅劳斯定理充分性
+template: For nonvertex points D, E, F on the extended sides BC, CA, AB of triangle ABC, if the product of directed ratios AF/FB, BD/DC, and CE/EA is -1, then D, E, F are collinear.
+status: reviewed

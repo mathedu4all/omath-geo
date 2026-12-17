@@ -1,0 +1,36 @@
+theorem triangle_circumscription(A, B, C)
+  objects   :
+    point A, B, C
+  premise   : ncoll(A, B, C)
+  conclude  : exists (point O, circle W) : ncoll(A, B, C) ∧ isCentre(O, W) ∧ circumcircleOf(W, A, B, C)
+  topic     : triangle, circle
+  kind      : theorem
+  proof     :
+    point A, B, C    : ncoll(A, B, C)
+    premise h1 : ncoll(A, B, C)
+    point M1         : midpoint(A, B)
+    point M2         : midpoint(B, C)
+    line  k1         : perp_bisector(A, B)
+    line  k2         : perp_bisector(B, C)
+    point N1         : point_on_line(k1)  constraint: ¬same_point(N1, M1)
+    point N2         : point_on_line(k2)  constraint: ¬same_point(N2, M2)
+    prove : exists (point Z, circle V) : ncoll(A, B, C) ∧ isCentre(Z, V) ∧ circumcircleOf(V, A, B, C)
+    step s1  : onLine(M1, k1)                       by perp_bisector_def        [k1, M1]
+    step s2  : onLine(M2, k2)                       by perp_bisector_def        [k2, M2]
+    step t1  : perp(line(N1, M1), line(A, B))       by perp_bisector_property   [k1, M1, N1]
+    step t2  : perp(line(N2, M2), line(B, C))       by perp_bisector_property   [k2, M2, N2]
+    step s3  : ¬para(line(N1, M1), line(N2, M2), mode:strict)
+                                                    by perps_to_two_sides_not_parallel [t1, t2, h1]
+    point O          : intersection(line(N1, M1), line(N2, M2), select: index=0)
+    step s4  : onLine(O, k1)                        by line_membership_from_collinear [s1, N1, O]
+    step s5  : onLine(O, k2)                        by line_membership_from_collinear [s2, N2, O]
+    step s6  : cong(O-A, O-B)                       by perp_bisector_equidistant [k1, s4, M1]
+    step s7  : cong(O-B, O-C)                       by perp_bisector_equidistant [k2, s5, M2]
+    step s8  : cong(O-A, O-C)                       by algebra                  [s6, s7]
+    step d1  : ¬same_point(A, B)                    by ncoll_distinct           [h1]
+    step s9  : ¬same_point(O, A)                    by equidistant_point_distinct [s6, d1]
+    circle W         : circle_center_point(O, A)
+    step s10 : onCircle(B, W)                       by circle_radius_onCircle   [W, s6]
+    step s11 : onCircle(C, W)                       by circle_radius_onCircle   [W, s8]
+    step s12 : circumcircleOf(W, A, B, C)           by circumcircle_intro       [h1, W, s10, s11]
+    step e0  : exists (point O, circle W) : ncoll(A, B, C) ∧ isCentre(O, W) ∧ circumcircleOf(W, A, B, C) by exists_intro [O, W, s12, h1]

@@ -1,0 +1,6 @@
+schema: 1
+name: The measure of a minor arc equals the undirected central angle
+template: |-
+  ∵ {A} and {B} lie on circle {W} (with center {O}), and arc {A}{B} is less than 180°
+  ∴ arc {A}{B} = ∠{A}{O}{B}
+status: draft

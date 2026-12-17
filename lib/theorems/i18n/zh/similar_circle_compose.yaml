@@ -1,0 +1,6 @@
+schema: 1
+name: 圆相似映射的合成与圆像替换
+template: |-
+  ∵ 圆 {W1} 与圆 {T} 相似，圆 {T} 与圆 {D} 相似，圆 {D} 与圆 {W2} 是同一个圆
+  ∴ 圆 {W1} 与圆 {W2} 相似
+status: draft

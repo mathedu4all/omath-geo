@@ -1,0 +1,6 @@
+schema: 1
+name: 四边全等的凸四边形是菱形
+template: |-
+  ∵ 凸四边形四边全等
+  ∴ 它是菱形
+status: reviewed

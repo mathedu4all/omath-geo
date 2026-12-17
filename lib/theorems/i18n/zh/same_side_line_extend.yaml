@@ -1,0 +1,6 @@
+schema: 1
+name: 同侧关系沿共线延伸
+template: |-
+  ∵ {X}、{Y} 在直线 {P}{Q} 同侧，{P}、{Q}、{R} 共线
+  ∴ {X}、{Y} 在直线 {P}{R} 同侧
+status: reviewed

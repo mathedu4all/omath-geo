@@ -1,0 +1,6 @@
+schema: 1
+name: 射线上点共线且不在反方向
+template: |-
+  ∵ {X} 在射线 {M}{C} 上
+  ∴ {X}、{M}、{C} 共线，且 {M} 不在 {X}、{C} 之间
+status: draft

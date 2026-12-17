@@ -1,0 +1,9 @@
+theorem corresponding_from_position(A, B, C, D, E, F)
+  objects   :
+    point A, B, C, D, E, F
+  premise   : coll(B, E, C), coll(B, E, F), sameSide(A, D, line(B, E)), ncoll(A, B, E)
+  premise   : ncoll(D, B, E), ¬between(C, B, E), |B-C| > 0, between(B, E, F)
+  conclude  : corresponding(∠A:B:C, ∠D:E:F, line(B, E))
+  topic     : angle
+  kind       : definition
+  ref       : hartshorne=none

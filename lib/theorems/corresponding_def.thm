@@ -1,0 +1,9 @@
+theorem corresponding_def(A, B, C, D, E, F)
+  objects   :
+    point A, B, C, D, E, F
+  premise   : corresponding(∠A:B:C, ∠D:E:F, line(B, E)), ncoll(A, B, E), ncoll(D, B, E)
+  conclude  : coll(B, E, C), coll(B, E, F), sameSide(A, D, line(B, E)), |B-C| > 0, |E-F| > 0
+  conclude  : between(C, B, E) ∨ between(B, E, F), ¬between(C, B, E) ∨ ¬between(B, E, F)
+  topic     : angle
+  kind       : definition
+  ref       : hartshorne=none

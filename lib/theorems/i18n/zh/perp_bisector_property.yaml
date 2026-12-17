@@ -1,0 +1,6 @@
+schema: 1
+name: 垂直平分线上的点与中点连线垂直于原线段
+template: |-
+  ∵ {L} 是 {A}{B} 的垂直平分线，{M} 是中点，{P} 在 {L} 上
+  ∴ {P}{M} ⊥ {A}{B}
+status: reviewed

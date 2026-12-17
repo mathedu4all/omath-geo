@@ -1,0 +1,7 @@
+theorem isosceles_trapezoid_diagonals_property(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : trapezoid(A, B, C, D), cong(A-B, C-D)
+  conclude  : cong(A-C, B-D)
+  topic     : quadrilateral, trapezoid, congruence
+  kind      : theorem

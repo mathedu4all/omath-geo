@@ -1,0 +1,20 @@
+theorem parallel_cut_whole_ratio(A, B, C, D, E)
+  objects   :
+    point A, B, C, D, E
+  premise   : coll(A, D, B), coll(A, E, C), para(line(D, E), line(B, C), mode:strict), ncoll(A, B, C)
+  conclude  : eqratio(A-B, A-D, A-C, A-E)
+  topic     : parallel, similarity
+  kind      : theorem
+  proof     :
+    prove : eqratio(A-B,A-D,A-C,A-E)
+    step n1 : ncoll(B,C,D) by para_strict_noncollinear [h3]
+    step n2 : ncoll(B,C,E) by para_strict_noncollinear [h3]
+    step s1 : eqratio(A-D,D-B,A-E,E-C)
+      by parallel_lines_proportional_segments [h1, h2, h3, h4]
+    step s2 : area(D:B:C)/area(A:B:C) = |D-B|/|B-A|
+      by triangle_area_ratio_shared_base [h1, h3]
+    step s3 : area(E:C:B)/area(A:C:B) = |E-C|/|C-A|
+      by triangle_area_ratio_shared_base [h2, h3]
+    step s4 : area(D:B:C) = area(E:B:C) by parallel_equal_area [h3]
+    step s5 : eqratio(D-B,A-B,E-C,A-C) by algebra [s2, s3, s4, h4]
+    step s6 : eqratio(A-B,A-D,A-C,A-E) by algebra [s1, s5, n1, n2]

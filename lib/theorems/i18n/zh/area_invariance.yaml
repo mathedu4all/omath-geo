@@ -1,0 +1,6 @@
+schema: 1
+name: 全等三角形面积相等
+template: |-
+  ∵ △{A}{B}{C} ≌ △{D}{E}{F}
+  ∴ [{A}{B}{C}] = [{D}{E}{F}]
+status: reviewed

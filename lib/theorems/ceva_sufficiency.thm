@@ -1,0 +1,17 @@
+theorem ceva_sufficiency(A, B, C, D, E, F)
+  objects   :
+    point A, B, C, D, E, F
+  premise : ncoll(A, B, C)
+  premise : coll(B, C, D)
+  premise : coll(C, A, E)
+  premise : coll(A, B, F)
+  premise : ¬same_point(D, B)
+  premise : ¬same_point(D, C)
+  premise : ¬same_point(E, C)
+  premise : ¬same_point(E, A)
+  premise : ¬same_point(F, A)
+  premise : ¬same_point(F, B)
+  premise : (dlen(A, F, A, B) / dlen(F, B, A, B)) * (dlen(B, D, B, C) / dlen(D, C, B, C)) * (dlen(C, E, C, A) / dlen(E, A, C, A)) = 1
+  conclude : para(line(A, D), line(B, E)) ∧ para(line(A, D), line(C, F)) ∨ exists (point P) : coll(A, D, P) ∧ coll(B, E, P) ∧ coll(C, F, P)
+  topic     : triangle, line, segment
+  kind : theorem

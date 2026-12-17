@@ -1,0 +1,4 @@
+schema: 1
+name: A point strictly inside a chord lies inside the circle
+template: If both endpoints of a chord lie on a circle, a point strictly between them lies inside the circle.
+status: draft

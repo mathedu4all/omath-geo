@@ -1,0 +1,7 @@
+theorem orientation_preserving_inverse(U, T)
+  objects   :
+    transform U, T
+  premise   : inverseOf(U, T), orientationPreserving(T)
+  conclude  : orientationPreserving(U)
+  topic     : transformation
+  kind      : definition

@@ -1,0 +1,7 @@
+theorem trig_supplementary_def(A, D, B, C)
+  objects   :
+    point A, D, B, C
+  premise   : between(B, D, C)
+  conclude  : sin(∠A:D:B) = sin(∠A:D:C), cos(∠A:D:B) = -cos(∠A:D:C)
+  topic     : trigonometry, angle
+  kind       : definition

@@ -1,0 +1,6 @@
+schema: 1
+name: The point equidistant from three non-collinear points is unique
+template: |-
+  ∵ {A}, {B}, {C} are not collinear, {O}{A} = {O}{B} = {O}{C}, and {P}{A} = {P}{B} = {P}{C}
+  ∴ {O} and {P} coincide
+status: draft

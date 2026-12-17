@@ -1,0 +1,6 @@
+schema: 1
+name: A similarity preserves points on a circle
+template: |-
+  ∵ circle {W2} is the image of circle {W1} under transformation {T}, {X2} is the image of {X1} under {T}, and {X1} lies on circle {W1}
+  ∴ {X2} lies on circle {W2}
+status: draft

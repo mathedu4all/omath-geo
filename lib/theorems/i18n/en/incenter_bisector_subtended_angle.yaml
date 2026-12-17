@@ -1,0 +1,4 @@
+schema: 1
+name: Incenter characterization via bisector and subtended angle
+template: ∵ {I} is interior to △{A}{B}{C}, {A}{I} bisects ∠{B}{A}{C}, and ∠{B}{I}{C} = 90° + ∠{B}{A}{C}/2 ∴ {B}{I} bisects ∠{A}{B}{C} and {C}{I} bisects ∠{A}{C}{B}
+status: draft

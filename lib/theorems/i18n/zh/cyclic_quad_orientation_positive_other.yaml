@@ -1,0 +1,6 @@
+schema: 1
+name: 圆内接四边形正向传播（第二结论）
+template: |-
+  ∵ {A}{B}{C}{D} 共圆、对角线严格相交且 ccw({A},{B},{C})
+  ∴ ccw({C},{D},{B})
+status: reviewed

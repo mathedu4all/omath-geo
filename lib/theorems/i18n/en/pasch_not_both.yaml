@@ -1,0 +1,6 @@
+schema: 1
+name: Pasch's axiom (a line cannot cross all three sides)
+template: |-
+  ∵ line {P}{Q} passes through no vertex of △{A}{B}{C} and crosses both side {A}{B} and side {A}{C}
+  ∴ it does not cross side {B}{C}
+status: draft

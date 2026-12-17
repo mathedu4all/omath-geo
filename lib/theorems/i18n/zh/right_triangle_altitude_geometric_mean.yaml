@@ -1,0 +1,6 @@
+schema: 1
+name: 射影定理（高）
+template: |-
+  ∵ Rt△{A}{B}{C} 中 ∠{A}{C}{B} = 90°，{C}{D} ⊥ {A}{B} 于 {D}
+  ∴ {C}{D}² = {A}{D} · {B}{D}
+status: reviewed

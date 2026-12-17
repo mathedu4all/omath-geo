@@ -1,0 +1,18 @@
+theorem circle_three_distinct_noncollinear(O, W, A, B, C)
+  objects   :
+    point O, A, B, C
+    circle W
+  premise   : isCentre(O, W)
+  premise   : onCircle(A, W), onCircle(B, W), onCircle(C, W)
+  premise   : ¬same_point(A, B), ¬same_point(A, C), ¬same_point(B, C)
+  conclude  : ncoll(A, B, C)
+  topic     : circle
+  kind      : theorem
+  proof     :
+    prove : ncoll(A, B, C)
+    case c1 : coll(A, B, C)
+      step s1 : same_point(A, C) ∨ same_point(B, C) by line_circle_two_points [h5, c1, h2, h3, h4]
+      contradiction by contradicts [s1, h6, h7]
+    case c2 : ¬coll(A, B, C)
+      derive ncoll(A, B, C)
+    prove : ncoll(A, B, C) by cases [c1, c2] covers excluded_middle(coll(A, B, C))

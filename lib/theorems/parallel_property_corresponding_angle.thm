@@ -1,0 +1,35 @@
+theorem parallel_property_corresponding_angle(A, B, C, D, E, F)
+  objects   :
+    point A, B, C, D, E, F
+  premise   : para(line(A, B), line(D, E), mode:strict), ncoll(B, E, A), ncoll(B, E, D), corresponding(∠A:B:C, ∠D:E:F, line(B, E))
+  conclude  : eqangle(∠A:B:C, ∠D:E:F)
+  topic     : parallel
+  kind       : theorem
+  ref       : euclid=I.29
+  proof     :
+    prove : eqangle(∠A:B:C, ∠D:E:F)
+    step u1 : coll(B, E, C)                by corresponding_def [h4, h2, h3]
+    step u2 : coll(B, E, F)                by corresponding_def [h4, h2, h3]
+    step u3 : sameSide(A, D, line(B, E))   by corresponding_def [h4, h2, h3]
+    step u4 : |B-C| > 0                    by corresponding_def [h4, h2, h3]
+    step u5 : |E-F| > 0                    by corresponding_def [h4, h2, h3]
+    step u6 : between(C, B, E) ∨ between(B, E, F)      by corresponding_def [h4, h2, h3]
+    step u7 : ¬between(C, B, E) ∨ ¬between(B, E, F)    by corresponding_def [h4, h2, h3]
+    case c1 : ¬between(C, B, E)
+      step o1 : between(B, E, F)            by or_elim [u6, c1]
+      step s0 : same_side_interior(∠A:B:C, ∠D:E:B, line(B, E))
+                                            by same_side_interior_from_position [u1, u3, c1, u4, h2]
+      step s1 : ∠A:B:C + ∠D:E:B = 180       by parallel_property_same_side_interior [h1, h2, s0, h3]
+      step s2 : ∠B:E:D + ∠D:E:F = 180       by straight_angle                       [o1, h3]
+      step k1 : eqangle(∠A:B:C, ∠D:E:F)    by algebra                              [s1, s2]
+      derive eqangle(∠A:B:C, ∠D:E:F)
+    case c2 : between(C, B, E)
+      step o2 : ¬between(B, E, F)           by or_elim [u7, c2]
+      step t0 : same_side_interior(∠D:E:F, ∠A:B:E, line(E, B))
+                                            by same_side_interior_from_position [u2, u3, o2, u5, h3]
+      step t1 : ∠D:E:F + ∠A:B:E = 180       by parallel_property_same_side_interior [h1, h3, t0, h2]
+      step t2 : ∠E:B:A + ∠A:B:C = 180       by straight_angle                       [c2, h2]
+      step k2 : eqangle(∠D:E:F, ∠A:B:C)    by algebra                              [t1, t2]
+      step k3 : eqangle(∠A:B:C, ∠D:E:F)    by algebra                              [k2]
+      derive eqangle(∠A:B:C, ∠D:E:F)
+    prove : eqangle(∠A:B:C, ∠D:E:F) by cases [c1, c2] covers excluded_middle(between(C, B, E))

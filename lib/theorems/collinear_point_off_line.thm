@@ -1,0 +1,16 @@
+theorem collinear_point_off_line(P, Q, A, D)
+  objects   :
+    point P, Q, A, D
+  premise   : ncoll(P, Q, A), coll(A, P, D), |P-D| > 0
+  conclude  : ncoll(D, P, Q)
+  topic     : line
+  kind       : theorem
+  ref       : hartshorne=hilbert.I1
+  proof     :
+    prove : ncoll(D, P, Q)
+    case c1 : coll(D, P, Q)
+      step k1 : coll(P, Q, A)   by collinear_transitive   [c1, h2, h3]
+      contradiction             by contradicts            [k1, h1]
+    case c2 : ¬coll(D, P, Q)
+      derive ncoll(D, P, Q)
+    prove : ncoll(D, P, Q) by cases [c1, c2] covers excluded_middle(coll(D, P, Q))

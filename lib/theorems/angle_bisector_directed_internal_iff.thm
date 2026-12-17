@@ -1,0 +1,9 @@
+theorem angle_bisector_directed_internal_iff(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise : coll(B, C, D)
+  premise : ¬coll(A, B, C)
+  premise : D ≠ C
+  conclude : |A-B| / |A-C| = dlen(B, D, B, C) / dlen(D, C, B, C) ⟺ isAngleBisector(line(A, D), ∠B:A:C)
+  topic     : angle_bisector, triangle
+  kind : theorem

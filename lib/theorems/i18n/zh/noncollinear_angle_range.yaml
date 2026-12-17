@@ -1,0 +1,6 @@
+schema: 1
+name: 非退化角的值域
+template: |-
+  ∵ {A}、{B}、{C} 三点不共线
+  ∴ 0° < ∠{A}{B}{C} < 180°
+status: draft

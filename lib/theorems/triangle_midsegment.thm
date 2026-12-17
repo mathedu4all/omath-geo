@@ -1,0 +1,27 @@
+theorem triangle_midsegment(A, B, C, P, Q)
+  objects   :
+    point A, B, C, P, Q
+  premise   : midp(P, A, B), midp(Q, A, C), ncoll(A, B, C)
+  conclude  : para(line(P, Q), line(B, C), mode:strict), |P-Q| = |B-C| / 2
+  topic     : triangle
+  kind       : theorem
+  proof     :
+    point T          : reflect_point(P, Q)
+    prove : para(P-Q, B-C, mode:strict)
+    prove : |P-Q| = |B-C| / 2
+    step s1 : parallelogram(A, T, C, P)   by parallelogram_judgment_diagonal_bisect   [h2, T, h3, h1]
+    step s2 : para(T-C, A-P, mode:strict)              by parallelogram_def     [s1]
+    step s3 : cong(T-C, A-P)              by parallelogram_property_opposite_cong     [s1]
+    step s4 : cong(A-P, B-P)              by midpoint_def                             [h1]
+    step s5 : cong(T-C, B-P)              by cong_transitive                          [s3, s4]
+    step s6 : para(T-C, B-P, mode:strict)              by para_collinear_transfer                  [s2, h1]
+    step o1 : ¬sameSide(A, B, line(P, T)) by segment_crosses_line_opposite_side     [h1, T, h3, h2]
+    step o2 : ¬sameSide(A, C, line(Q, P)) by segment_crosses_line_opposite_side     [h2, h1, h3, T]
+    step o3 : ¬sameSide(A, C, line(P, T)) by opposite_side_line_extend              [o2, T]
+    step o4 : sameSide(B, C, line(P, T))  by plane_separation_two_classes           [o1, o3, h3, h1, h2, T]
+    step s7 : parallelogram(T, C, B, P)   by parallelogram_judgment_one_pair_cong_para [s5, s6, o4]
+    step s8 : para(P-T, B-C, mode:strict)              by parallelogram_def     [s7]
+    step s9 : cong(P-T, B-C)              by parallelogram_property_opposite_cong     [s7]
+    step s10: para(P-Q, B-C, mode:strict)              by para_collinear_transfer                  [s8, T]
+    step s11: |P-T| = 2 * |P-Q|           by midpoint_def                             [T]
+    step s12: |P-Q| = |B-C| / 2           by algebra                                  [s9, s11]

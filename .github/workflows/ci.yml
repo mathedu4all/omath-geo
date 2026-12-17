@@ -1,0 +1,29 @@
+name: OMathGeo CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: pip install pyyaml sympy
+      - name: Check i18n, DSL parsing, docs & two-column/tree rendering
+        run: |
+          python3 scripts/check_i18n.py
+          python3 scripts/audit_axioms.py --check
+          python3 scripts/gen_dsl_doc.py --check
+          python3 -c "from lib.theorems import load; from lib.viz.flow_tree import build_flow; lib = load(); assert all(build_flow(t.id, lib, locale='en') for t in lib.values() if t.proof)"
+      - name: Install Lean (elan) & verify GeoLib in Lean 4 kernel
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+          cd lean && lake exe cache get && lake build

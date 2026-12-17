@@ -1,0 +1,6 @@
+schema: 1
+name: 相似三角形判定（AA）
+template: |-
+  ∵ ∠{B}{A}{C}=∠{E}{D}{F}，∠{A}{B}{C}=∠{D}{E}{F}
+  ∴ △{A}{B}{C} ∽ △{D}{E}{F}（AA）
+status: reviewed

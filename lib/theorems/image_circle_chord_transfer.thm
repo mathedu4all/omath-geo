@@ -1,0 +1,16 @@
+theorem image_circle_chord_transfer(T, W, W1, A, B, A1, B1)
+  objects   :
+    point A, B, A1, B1
+    circle W, W1
+    transform T
+  premise   : circleImage(W1, T, W)
+  premise   : pointImage(A1, T, A), pointImage(B1, T, B)
+  premise   : onCircle(A, W), onCircle(B, W)
+  conclude  : onCircle(A1, W1), onCircle(B1, W1)
+  topic     : circle, transformation
+  kind      : theorem
+  proof     :
+    prove : onCircle(A1, W1)
+    prove : onCircle(B1, W1)
+    step s0 : onCircle(A1, W1) by image_circle_onCircle_transfer [h1, h2, h4]
+    step s1 : onCircle(B1, W1) by image_circle_onCircle_transfer [h1, h3, h5]

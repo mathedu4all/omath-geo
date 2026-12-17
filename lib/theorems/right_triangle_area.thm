@@ -1,0 +1,30 @@
+theorem right_triangle_area(A, H, B)
+  objects   :
+    point A, H, B
+  premise   : perp(A-H, H-B)
+  conclude  : area(A:H:B) = |A-H| * |H-B| / 2
+  topic     : area, right_triangle
+  kind       : theorem
+  proof     :
+    point M          : midpoint(A, B)
+    point Q          : reflect_point(H, M)
+    prove : area(A:H:B) = |A-H| * |H-B| / 2
+    step s0a : ∠A:H:B = 90                  by perpendicular_property_angle [h1]
+    step s0b : ∠A:H:B > 0                   by algebra [s0a]
+    step s0c : 180 > ∠A:H:B                 by algebra [s0a]
+    step s0d : ncoll(A, H, B)               by angle_range_noncollinear [s0b, s0c]
+    step s1 : parallelogram(A, H, B, Q)   by parallelogram_judgment_diagonal_bisect [M, Q, s0d]
+    step s1b : rectangle(A, H, B, Q)      by rectangle_definition_satisfaction     [s1, h1]
+    step s2 : area(A:H:B:Q) = |A-H| * |H-B|
+                                          by area_rectangle                        [s1b]
+    step p1 : ¬sameSide(H, Q, line(M, A)) by segment_crosses_line_opposite_side    [Q, s1]
+    step p2 : ¬sameSide(H, Q, line(A, B)) by opposite_side_line_extend             [p1, M, s1]
+    step s3 : area(A:H:B:Q) = area(A:H:B) + area(A:B:Q)
+                                          by area_additivity_diagonal              [p2]
+    step s4 : cong(A-H, B-Q)              by parallelogram_property_opposite_cong  [s1]
+    step s5 : cong(H-B, Q-A)              by parallelogram_property_opposite_cong  [s1]
+    step s5b : cong(B-A, A-B)             by algebra                               []
+    step s6 : congtri(A:H:B, B:Q:A)       by congruent_triangle_judgment_sss       [s4, s5, s5b]
+    step s7 : area(A:H:B) = area(B:Q:A)   by area_invariance                       [s6]
+    step s8 : area(A:H:B) = |A-H| * |H-B| / 2
+                                          by algebra                               [s2, s3, s7]

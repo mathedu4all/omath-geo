@@ -1,0 +1,15 @@
+theorem perp_bisector_unique(P, M, A, B, L)
+  objects   :
+    point P, M, A, B
+    line L
+  premise   : isPerpBisector(L, A, B), midp(M, A, B), perp(P-M, A-B)
+  conclude  : onLine(P, L)
+  topic     : perp_bisector
+  kind       : theorem
+  proof     :
+    point Q          : point_on_line(L)  constraint: ¬same_point(Q, M)
+    prove : onLine(P, L)
+    step s1 : onLine(M, L)      by perp_bisector_def              [h1, h2]
+    step s2 : perp(Q-M, A-B)    by perp_bisector_property         [h1, h2, Q]
+    step s3 : coll(M, P, Q)     by perpendicular_unique           [h3, s2]
+    step s4 : onLine(P, L)      by line_membership_from_collinear [s1, Q, s3]

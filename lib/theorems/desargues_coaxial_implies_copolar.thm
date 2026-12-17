@@ -1,0 +1,24 @@
+theorem desargues_coaxial_implies_copolar(A, B, C, A1, B1, C1, O, P, Q, R)
+  objects   :
+    point A, B, C, A1, B1, C1, O, P, Q, R
+  premise   : ncoll(A, B, C)
+  premise   : ncoll(A1, B1, C1)
+  premise   : ¬same_point(A, A1)
+  premise   : ¬same_point(B, B1)
+  premise   : ¬same_point(C, C1)
+  premise   : ¬para(line(A, A1), line(B, B1), mode:general)
+  premise   : ¬para(line(B, C), line(B1, C1), mode:general)
+  premise   : ¬para(line(A, B), line(A1, B1), mode:general)
+  premise   : ¬para(line(A, C), line(A1, C1), mode:general)
+  premise   : coll(A, A1, O)
+  premise   : coll(B, B1, O)
+  premise   : coll(B, C, P)
+  premise   : coll(B1, C1, P)
+  premise   : coll(A, B, Q)
+  premise   : coll(A1, B1, Q)
+  premise   : coll(A, C, R)
+  premise   : coll(A1, C1, R)
+  premise   : coll(P, Q, R)
+  conclude  : coll(C, C1, O)
+  topic     : triangle, line
+  kind      : theorem

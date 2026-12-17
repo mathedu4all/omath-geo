@@ -1,0 +1,16 @@
+theorem congruent_triangle_judgment_hsr(A, B, C, D, E, F)
+  objects   :
+    point A, B, C, D, E, F
+  premise   : ∠A:C:B = 90, ∠D:F:E = 90, cong(A-B, D-E), cong(B-C, E-F)
+  conclude  : congtri(A:B:C, D:E:F)
+  topic     : congruence, right_triangle
+  kind       : theorem
+  proof     :
+    prove : congtri(A:B:C, D:E:F)
+    step s1 : |A-B|^2 = |B-C|^2 + |C-A|^2 by pythagorean_theorem              [h1]
+    step s2 : |D-E|^2 = |E-F|^2 + |F-D|^2 by pythagorean_theorem              [h2]
+    step s3 : cong(C-A, F-D)              by algebra                          [s1, s2, h3, h4]
+    step a1 : ∠A:C:B > 0                  by algebra                          [h1]
+    step a2 : 180 > ∠A:C:B                by algebra                          [h1]
+    step n1 : ncoll(A, C, B)              by angle_range_noncollinear         [a1, a2]
+    step s4 : congtri(A:B:C, D:E:F)       by congruent_triangle_judgment_sss  [h3, h4, s3, n1]

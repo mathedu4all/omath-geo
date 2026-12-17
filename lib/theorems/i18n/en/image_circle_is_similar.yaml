@@ -1,0 +1,6 @@
+schema: 1
+name: The image of a circle under a similarity is similar to the original
+template: |-
+  ∵ circle {W2} is the image of circle {W1} under transformation {T}
+  ∴ circles {W1} and {W2} are similar
+status: draft

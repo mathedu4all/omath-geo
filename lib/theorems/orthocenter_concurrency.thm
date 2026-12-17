@@ -1,0 +1,66 @@
+theorem orthocenter_concurrency(A, B, C, H)
+  objects   :
+    point A, B, C, H
+  premise   : ncoll(A, B, C)
+  premise   : perp(line(A, H), line(B, C)), perp(line(B, H), line(A, C))
+  premise   : ¬same_point(A, H), ¬same_point(B, H)
+  conclude  : perp(line(C, H), line(A, B))
+  topic     : triangle
+  kind       : theorem
+  proof     :
+    point Ma : midpoint(B, C)
+    point Mb : midpoint(C, A)
+    point Mc : midpoint(A, B)
+    point P  : reflect_point(A, Ma)
+    point Q  : reflect_point(B, Mb)
+    point R  : reflect_point(C, Mc)
+    prove : perp(line(C, H), line(A, B))
+    step k1 : parallelogram(B, A, C, P)          by parallelogram_judgment_diagonal_bisect [Ma, P, h3]
+    step k2 : parallelogram(C, B, A, Q)          by parallelogram_judgment_diagonal_bisect [Mb, Q, h3]
+    step k3 : parallelogram(A, C, B, R)          by parallelogram_judgment_diagonal_bisect [Mc, R, h3]
+    step e1 : cong(B-A, C-P)                     by parallelogram_property_opposite_cong [k1]
+    step e2 : cong(A-C, P-B)                     by parallelogram_property_opposite_cong [k1]
+    step e3 : cong(C-B, A-Q)                     by parallelogram_property_opposite_cong [k2]
+    step e4 : cong(B-A, Q-C)                     by parallelogram_property_opposite_cong [k2]
+    step e5 : cong(A-C, B-R)                     by parallelogram_property_opposite_cong [k3]
+    step e6 : cong(C-B, R-A)                     by parallelogram_property_opposite_cong [k3]
+    step f1 : para(C-B, A-Q, mode:strict)        by parallelogram_def [k2]
+    step f2 : para(C-B, R-A, mode:strict)        by parallelogram_def [k3]
+    step f3 : para(A-C, P-B, mode:strict)        by parallelogram_def [k1]
+    step f4 : para(A-C, B-R, mode:strict)        by parallelogram_def [k3]
+    step f5 : para(B-A, C-P, mode:strict)        by parallelogram_def [k1]
+    step f6 : para(B-A, Q-C, mode:strict)        by parallelogram_def [k2]
+    step q1 : coll(A, Q, R)                      by parallel_unique [f1, f2]
+    step q2 : para(line(C, B), line(Q, R), mode:strict) by para_line_extend [f1, q1]
+    step q3 : perp(line(A, H), line(Q, R))       by perp_parallel_transfer [q2, h4]
+    step r1 : coll(B, P, R)                      by parallel_unique [f3, f4]
+    step r2 : para(line(A, C), line(P, R), mode:strict) by para_line_extend [f3, r1]
+    step r3 : perp(line(B, H), line(P, R))       by perp_parallel_transfer [r2, h5]
+    step h1 : coll(C, P, Q)                      by parallel_unique [f5, f6]
+    step h2 : para(line(B, A), line(P, Q), mode:strict) by para_line_extend [f5, h1]
+    step y1 : cong(C-P, C-Q)                     by algebra [e1, e4]
+    step m1 : |C-H| > 0                          by distinct_points_positive_length [w1]
+    case c1 : same_point(P, Q)
+      step u1 : coll(A, Q, Ma)                   by coll_same_point_extend [P, c1]
+      step u2 : para(line(C, B), line(A, Ma), mode:strict) by para_line_extend [f1, u1]
+      step u3 : ncoll(C, B, Ma)                  by para_strict_noncollinear [u2]
+      step u4 : coll(B, Ma, C)                   by midpoint_def [Ma]
+      contradiction                              by contradicts [u4, u3]
+    case c2 : ¬same_point(P, Q)
+      step c2a1 : ∠H:A:Q = 90                   by perpendicular_property_angle [q3, q1]
+      step c2a2 : ∠H:A:R = 90                   by perpendicular_property_angle [q3, q1]
+      step c2a3 : |H-Q|^2 = |Q-A|^2 + |A-H|^2   by pythagorean_theorem [c2a1]
+      step c2a4 : |H-R|^2 = |R-A|^2 + |A-H|^2   by pythagorean_theorem [c2a2]
+      step c2a5 : cong(H-Q, H-R)                by algebra [c2a3, c2a4, e3, e6]
+      step c2b1 : ∠H:B:R = 90                   by perpendicular_property_angle [r3, r1]
+      step c2b2 : ∠H:B:P = 90                   by perpendicular_property_angle [r3, r1]
+      step c2b3 : |H-R|^2 = |R-B|^2 + |B-H|^2   by pythagorean_theorem [c2b1]
+      step c2b4 : |H-P|^2 = |P-B|^2 + |B-H|^2   by pythagorean_theorem [c2b2]
+      step c2b5 : cong(H-R, H-P)                by algebra [c2b3, c2b4, e5, e2]
+      step c2x : cong(H-P, H-Q)                by algebra [c2a5, c2b5]
+      step c2y : |P-Q| > 0                     by distinct_points_positive_length [c2]
+      step c2z : perp(line(H, C), line(P, Q))  by equidistant_pair_perp [c2x, y1, c2y, m1]
+      step c2w : perp(line(C, H), line(A, B))  by perp_parallel_transfer [h2, c2z]
+      derive perp(line(C, H), line(A, B))
+    prove : perp(line(C, H), line(A, B))
+            by cases [c1, c2] covers excluded_middle(same_point(P, Q))

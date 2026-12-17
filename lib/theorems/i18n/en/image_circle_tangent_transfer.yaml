@@ -1,0 +1,6 @@
+schema: 1
+name: A similarity preserves tangents and points of tangency
+template: |-
+  ∵ line {L} is tangent to circle {W} at {P}, and line {L1}, circle {W1}, point {P1} are the images of {L}, {W}, {P} under transformation {T}
+  ∴ line {L1} is tangent to circle {W1} at {P1}
+status: draft

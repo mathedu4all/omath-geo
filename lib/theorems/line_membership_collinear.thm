@@ -1,0 +1,9 @@
+theorem line_membership_collinear(L, A, B, P)
+  objects   :
+    point A, B, P
+    line L
+  premise   : onLine(A, L), onLine(B, L), onLine(P, L), ¬same_point(A, B)
+  conclude  : coll(A, B, P)
+  topic     : line
+  kind      : axiom
+  ref       : hartshorne=hilbert.I1

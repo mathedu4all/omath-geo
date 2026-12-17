@@ -1,0 +1,6 @@
+schema: 1
+name: A convex quadrilateral with supplementary opposite angles is cyclic
+template: |-
+  ∵ {A}{B}{C}{D} is a convex quadrilateral and ∠{D}{A}{B} + ∠{B}{C}{D} = 180°
+  ∴ {D} also lies on the circumcircle of △{A}{B}{C}, i.e. the four points are concyclic
+status: draft

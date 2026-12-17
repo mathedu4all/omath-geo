@@ -1,0 +1,8 @@
+theorem perp_parallel_transfer(A1, A2, B1, B2, C1, C2)
+  objects   :
+    point A1, A2, B1, B2, C1, C2
+  premise   : para(line(A1, A2), line(B1, B2), mode:general)
+  premise   : perp(line(C1, C2), line(A1, A2))
+  conclude  : perp(line(C1, C2), line(B1, B2))
+  topic     : parallel, perpendicular
+  kind       : axiom

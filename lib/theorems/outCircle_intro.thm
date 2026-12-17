@@ -1,0 +1,8 @@
+theorem outCircle_intro(X, W)
+  objects   :
+    point X
+    circle W
+  premise : ¬inCircle(X,W), ¬onCircle(X,W)
+  conclude : outCircle(X,W)
+  topic     : circle
+  kind : definition

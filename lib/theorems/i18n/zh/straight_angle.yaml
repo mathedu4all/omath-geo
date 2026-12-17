@@ -1,0 +1,6 @@
+schema: 1
+name: 邻补角互补
+template: |-
+  ∵ {A}、{M}、{B} 共线且 {M} 在中间
+  ∴ ∠{A}{M}{P}+∠{P}{M}{B}=180°
+status: reviewed

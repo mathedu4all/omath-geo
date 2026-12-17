@@ -1,0 +1,6 @@
+schema: 1
+name: 直线像保持严格平行
+template: |-
+  ∵ 直线 {L1}、{M1} 分别是直线 {L}、{M} 在变换 {T} 下的像，{L} ∥ {M}（不重合）
+  ∴ {L1} ∥ {M1}（不重合）
+status: draft

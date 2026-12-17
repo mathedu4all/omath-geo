@@ -1,0 +1,6 @@
+schema: 1
+name: 到不共线三点等距的点唯一
+template: |-
+  ∵ {A}、{B}、{C} 三点不共线，{O}{A} = {O}{B} = {O}{C}，{P}{A} = {P}{B} = {P}{C}
+  ∴ {O} 与 {P} 重合
+status: draft

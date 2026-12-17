@@ -1,0 +1,6 @@
+schema: 1
+name: 同圆的半径相等
+template: |-
+  ∵ {A}、{B} 都在 ⊙{O} 上
+  ∴ {O}{A} = {O}{B}
+status: reviewed

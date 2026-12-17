@@ -1,0 +1,6 @@
+schema: 1
+name: Parallel lines cut transversals proportionally
+template: |-
+  ∵ {D}{E} ∥ {B}{C}, {D} lies on {A}{B}, and {E} lies on {A}{C}
+  ∴ {A}{D} : {D}{B} = {A}{E} : {E}{C}
+status: draft

@@ -1,0 +1,14 @@
+OMathGeo
+Copyright 2026 MathCrowd
+
+This product includes software, formal geometric proofs, and benchmark datasets
+developed by MathCrowd (https://omath.fun / https://geo.omath.fun).
+
+Dual-Licensing Summary:
+- Code (`lib/`, `scripts/`, `lean/`, `blueprint/web/`): GNU AGPL-3.0-only (see `LICENSE`).
+- Data & Benchmarks (`lib/theorems/`, `benchmark/`, `blueprint/tasks.yaml`):
+  CC BY-NC-SA 4.0 (see `LICENSE-DATA`).
+- Commercial Licensing: Available from MathCrowd for proprietary / commercial use.
+- Contributor License Grant: Contributions submitted to OMathGeo are dual-licensed
+  under the outbound open-source licenses above and the Contributor License Grant
+  in `CONTRIBUTING.md`.

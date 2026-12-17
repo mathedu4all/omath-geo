@@ -1,0 +1,6 @@
+schema: 1
+name: 分别垂直于三角形两边的直线不平行
+template: |-
+  ∵ {A}、{B}、{C} 三点不共线，直线 {P}{Q} ⊥ 直线 {A}{B}，直线 {R}{S} ⊥ 直线 {B}{C}
+  ∴ 直线 {P}{Q} 与直线 {R}{S} 不平行
+status: draft

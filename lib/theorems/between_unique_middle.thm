@@ -1,0 +1,9 @@
+theorem between_unique_middle(A, B, C)
+  objects   :
+    point A, B, C
+  premise   : between(A, B, C)
+  conclude  : ¬between(B, A, C)
+  conclude  : ¬between(A, C, B)
+  topic     : line
+  kind       : axiom
+  ref       : hartshorne=hilbert.B3

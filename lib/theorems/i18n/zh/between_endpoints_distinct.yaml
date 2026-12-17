@@ -1,0 +1,6 @@
+schema: 1
+name: 严格居间的两个端点不同
+template: |-
+  ∵ {M} 严格位于 {A}{B} 之间
+  ∴ {A}、{B} 不重合
+status: reviewed

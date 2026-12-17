@@ -1,0 +1,24 @@
+theorem square_rhombus_rectangle_property(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : square(A, B, C, D)
+  conclude  : cong(A-B, B-C), cong(B-C, C-D), cong(C-D, D-A), cong(D-A, A-B), perp(B-C, C-D), perp(C-D, D-A), perp(D-A, A-B)
+  topic     : quadrilateral, square, perpendicular, congruence
+  kind      : theorem
+  proof     :
+    prove : cong(A-B, B-C)
+    prove : cong(B-C, C-D)
+    prove : cong(C-D, D-A)
+    prove : cong(D-A, A-B)
+    prove : perp(B-C, C-D)
+    prove : perp(C-D, D-A)
+    prove : perp(D-A, A-B)
+    step s1 : cong(A-B, B-C) by square_property_side_cong [h1]
+    step s2 : cong(B-C, C-D) by square_property_side_cong [h1]
+    step s3 : cong(C-D, D-A) by square_property_side_cong [h1]
+    step s4 : cong(D-A, A-B) by square_property_side_cong [h1]
+    step p1 : parallelogram(A, B, C, D) by square_def [h1]
+    step p2 : perp(A-B, B-C) by square_def [h1]
+    step s5 : perp(B-C, C-D) by rectangle_four_right_angles_property [p1, p2]
+    step s6 : perp(C-D, D-A) by rectangle_four_right_angles_property [p1, p2]
+    step s7 : perp(D-A, A-B) by rectangle_four_right_angles_property [p1, p2]

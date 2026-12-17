@@ -1,0 +1,25 @@
+theorem equidistant_chords_congruent_reverse(O1, O2, W1, W2, A, B, C, D, M, N)
+  objects   :
+    point O1, O2, A, B, C, D, M, N
+    circle W1, W2
+  premise : congCircle(W1, W2), isCentre(O1, W1), isCentre(O2, W2)
+  premise : onCircle(A, W1), onCircle(B, W1), onCircle(C, W2), onCircle(D, W2)
+  premise : midp(M, A, B), midp(N, C, D), coll(A, B, M), coll(C, D, N), perp(O1-M, line(A, B)), perp(O2-N, line(C, D))
+  premise : dist(O1, line(A, B)) = dist(O2, line(C, D))
+  conclude : cong(A-B, C-D)
+  topic     : circle
+  kind : theorem
+  proof     :
+    prove : cong(A-B, C-D)
+    step p0 : cong(O1-A, O2-C) by equal_radius_from_congCircle [h3, h4, h5, h6, h8]
+    step h1 : |A-B| = 2 * |A-M| by midpoint_def [h10]
+    step h2 : |C-D| = 2 * |C-N| by midpoint_def [h11]
+    step p9 : dist(O1, line(A, B)) = |O1-M| by point_line_distance_def [h12, h14]
+    step p10 : dist(O2, line(C, D)) = |O2-N| by point_line_distance_def [h13, h15]
+    step p5 : cong(O1-M, O2-N) by algebra [h16, p9, p10]
+    step k5 : ∠O1:M:A = 90 by perpendicular_property_angle [h14, h12]
+    step k6 : ∠O2:N:C = 90 by perpendicular_property_angle [h15, h13]
+    step p6 : |O1-A|^2 = |O1-M|^2 + |M-A|^2 by pythagorean_theorem [k5]
+    step p7 : |O2-C|^2 = |O2-N|^2 + |N-C|^2 by pythagorean_theorem [k6]
+    step p8 : |A-M| = |C-N| by algebra [p0, p5, p6, p7]
+    derive cong(A-B, C-D) by algebra [p8, h1, h2]

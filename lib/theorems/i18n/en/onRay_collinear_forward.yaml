@@ -1,0 +1,6 @@
+schema: 1
+name: A point on a ray is collinear and not in the opposite direction
+template: |-
+  ∵ {X} lies on ray {M}{C}
+  ∴ {X}, {M}, {C} are collinear, and {M} does not lie between {X} and {C}
+status: draft

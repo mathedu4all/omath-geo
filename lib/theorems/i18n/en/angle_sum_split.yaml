@@ -1,0 +1,6 @@
+schema: 1
+name: Angle addition
+template: |-
+  ∵ {D} lies in the interior of ∠{A}{B}{C}
+  ∴ ∠{A}{B}{C}=∠{A}{B}{D}+∠{D}{B}{C}
+status: draft

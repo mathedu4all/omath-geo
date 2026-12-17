@@ -1,0 +1,6 @@
+schema: 1
+name: 与半径等长的点在圆上
+template: |-
+  ∵ {O} 是圆 {W} 的圆心，{A} 在圆 {W} 上，{O}{A} = {O}{X}
+  ∴ {X} 在圆 {W} 上
+status: draft

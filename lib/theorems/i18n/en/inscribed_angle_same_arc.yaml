@@ -1,0 +1,6 @@
+schema: 1
+name: Inscribed angles on the same arc are equal
+template: |-
+  ∵ {P} and {Q} lie on a circle on the same side of chord {A}{B}
+  ∴ ∠{A}{P}{B} = ∠{A}{Q}{B}
+status: draft

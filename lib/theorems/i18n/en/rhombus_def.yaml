@@ -1,0 +1,6 @@
+schema: 1
+name: Unfolding the definition of a rhombus
+template: |-
+  ∵ {A}{B}{C}{D} is a rhombus
+  ∴ it is a parallelogram with a pair of adjacent sides congruent
+status: draft

@@ -1,0 +1,23 @@
+theorem parallelogram_judgment_one_pair_cong_para(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : cong(A-B, C-D), para(A-B, C-D, mode:strict), sameSide(A, D, line(B, C))
+  conclude  : parallelogram(A, B, C, D)
+  topic     : parallelogram
+  kind       : theorem
+  proof     :
+    prove : parallelogram(A, B, C, D)
+    step s1 : sameSide(C, D, line(A, B))        by para_strict_same_side          [h2]
+    step s2 : interior(D, ∠A:B:C)               by interior_from_two_sides        [s1, h3]
+    step s3 : ¬sameSide(A, C, line(B, D), boundary: include)
+                                                by interior_opposite_sides        [s2]
+    step s4 : alternate_interior(∠A:B:D, ∠C:D:B, line(B, D))
+                                                by alternate_interior_on_segment  [s3]
+    step s5 : eqangle(∠A:B:D, ∠C:D:B)           by parallel_property_alternate_interior_angle [h2, s3, s4]
+    step s6 : cong(B-D, B-D)                    by segment_reflexive              []
+    step s7 : congtri(B:A:D, D:C:B)             by congruent_triangle_judgment_sas [s3, h1, s5, s6]
+    step s8 : eqangle(∠B:D:A, ∠D:B:C)           by congruent_triangle_property_angle_equal [s7]
+    step s9 : alternate_interior(∠A:D:B, ∠C:B:D, line(D, B))
+                                                by alternate_interior_on_segment  [s3]
+    step sa : para(line(A, D), line(C, B), mode:strict)      by parallel_judgment_alternate_interior_angle [s9, s8]
+    step sb : parallelogram(A, B, C, D)         by parallelogram_def_intro [h2, sa, s1]

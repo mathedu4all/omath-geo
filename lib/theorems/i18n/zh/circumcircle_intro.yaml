@@ -1,0 +1,6 @@
+schema: 1
+name: 外接圆关系定义引入
+template: |-
+  ∵ {A}、{B}、{C} 三点不共线，且都在圆 {W} 上
+  ∴ 圆 {W} 是 {A}、{B}、{C} 的外接圆
+status: draft

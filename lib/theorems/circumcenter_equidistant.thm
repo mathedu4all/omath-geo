@@ -1,0 +1,16 @@
+theorem circumcenter_equidistant(A, B, C, O, L1, L2)
+  objects   :
+    point A, B, C, O
+    line L1, L2
+  premise   : isPerpBisector(L1, A, B), onLine(O, L1)
+  premise   : isPerpBisector(L2, B, C), onLine(O, L2)
+  conclude  : cong(O-A, O-C)
+  topic     : triangle, perp_bisector, circle
+  kind      : theorem
+  proof     :
+    point M1 : midpoint(A, B)
+    point M2 : midpoint(B, C)
+    prove : cong(O-A, O-C)
+    step s1 : cong(O-A, O-B) by perp_bisector_equidistant [h1, h2, M1]
+    step s2 : cong(O-B, O-C) by perp_bisector_equidistant [h3, h4, M2]
+    step s3 : cong(O-A, O-C) by algebra [s1, s2]

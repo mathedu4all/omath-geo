@@ -1,0 +1,9 @@
+theorem angle_bisector_ray_unique(A, B, C, P, Q)
+  objects   :
+    point A, B, C, P, Q
+  premise   : eqangle(∠P:B:A, ∠P:B:C), eqangle(∠Q:B:A, ∠Q:B:C)
+  premise   : ncoll(A, B, C)
+  conclude  : coll(B, P, Q)
+  topic     : angle_bisector
+  kind       : definition
+  ref       : hartshorne=hilbert.C4

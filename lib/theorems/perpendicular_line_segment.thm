@@ -1,0 +1,8 @@
+theorem perpendicular_line_segment(L, M, P, Q)
+  objects   :
+    point P, Q
+    line L, M
+  premise   : onLine(P, L), onLine(Q, L), perp(L, M)
+  conclude  : perp(line(P, Q), M)
+  topic     : line
+  kind      : definition

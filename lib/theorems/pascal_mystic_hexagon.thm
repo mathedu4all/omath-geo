@@ -1,0 +1,8 @@
+theorem pascal_mystic_hexagon(A, B, C, D, E, F, P, Q, R, W)
+  objects   :
+    point A, B, C, D, E, F, P, Q, R
+    circle W
+  premise   : onCircle(A, W), onCircle(B, W), onCircle(C, W), onCircle(D, W), onCircle(E, W), onCircle(F, W), ¬same_point(A, B), ¬same_point(B, C), ¬same_point(C, D), ¬same_point(D, E), ¬same_point(E, F), ¬same_point(F, A), ¬same_point(A, D) ∨ ¬same_point(B, E) ∨ ¬same_point(C, F), coll(P, A, B), coll(P, D, E), coll(Q, B, C), coll(Q, E, F), coll(R, C, D), coll(R, F, A)
+  conclude  : coll(P, Q, R)
+  topic     : circle
+  kind      : theorem

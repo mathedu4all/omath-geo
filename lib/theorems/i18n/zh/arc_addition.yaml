@@ -1,0 +1,6 @@
+schema: 1
+name: 弧的加法
+template: |-
+  ∵ {P}、{Q}、{R} 在 ⊙{W} 上逆时针排列
+  ∴ 弧{P}{R} = 弧{P}{Q} + 弧{Q}{R}
+status: reviewed

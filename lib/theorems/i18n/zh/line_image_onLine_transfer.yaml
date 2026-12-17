@@ -1,0 +1,6 @@
+schema: 1
+name: 直线像迁移线上点
+template: |-
+  ∵ {P} 在直线 {L} 上，{P1} 是 {P} 在变换 {T} 下的像，直线 {L1} 是直线 {L} 在 {T} 下的像
+  ∴ {P1} 在直线 {L1} 上
+status: draft

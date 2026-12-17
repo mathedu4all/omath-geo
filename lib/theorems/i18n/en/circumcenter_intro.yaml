@@ -1,0 +1,6 @@
+schema: 1
+name: A point equidistant from three non-collinear points is their circumcentre
+template: |-
+  ∵ {A}, {B}, {C} are not collinear, and {O}{A} = {O}{B} = {O}{C}
+  ∴ {O} is the circumcenter of △{A}{B}{C}
+status: draft

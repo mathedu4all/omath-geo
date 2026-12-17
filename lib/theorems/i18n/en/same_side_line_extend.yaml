@@ -1,0 +1,6 @@
+schema: 1
+name: Same-sidedness extends along the line through collinear points
+template: |-
+  ∵ {X} and {Y} lie on the same side of line {P}{Q}, and {P}, {Q}, {R} are collinear
+  ∴ {X} and {Y} lie on the same side of line {P}{R}
+status: draft

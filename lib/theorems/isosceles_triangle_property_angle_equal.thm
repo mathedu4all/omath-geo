@@ -1,0 +1,25 @@
+theorem isosceles_triangle_property_angle_equal(A, B, C)
+  objects   :
+    point A, B, C
+  premise   : cong(A-B, A-C)
+  conclude  : eqangle(∠A:B:C, ∠A:C:B)
+  topic     : isosceles_triangle
+  kind       : theorem
+  ref       : euclid=I.5
+  proof     :
+    step n0 : |B-C| > 0                 by distinct_points_positive_length         [w2]
+    case c1 : ncoll(A, B, C)
+      step s1 : cong(A-C, A-B)          by cong_symmetric                          [h1]
+      step s2 : eqangle(∠B:A:C, ∠C:A:B) by angle_reflexive                         []
+      step s3 : congtri(A:B:C, A:C:B)   by congruent_triangle_judgment_sas         [h1, s2, s1, c1]
+      step s4 : eqangle(∠A:B:C, ∠A:C:B) by congruent_triangle_property_angle_equal [s3]
+      derive eqangle(∠A:B:C, ∠A:C:B)
+    case c2 : ¬ncoll(A, B, C)
+      step t1 : midp(A, B, C)           by midpoint_judgment_coll          [c2, h1, n0]
+      step t2 : ¬between(A, B, C)       by between_unique_middle                   [t1]
+      step t3 : ¬between(B, C, A)       by between_unique_middle                   [t1]
+      step t4 : ∠A:B:C = 0              by zero_angle_collinear                    [c2, t2, h1, n0]
+      step t5 : ∠A:C:B = 0              by zero_angle_collinear                    [c2, t3, h1, n0]
+      step t6 : eqangle(∠A:B:C, ∠A:C:B) by algebra                                 [t4, t5]
+      derive eqangle(∠A:B:C, ∠A:C:B)
+    prove : eqangle(∠A:B:C, ∠A:C:B) by cases [c1, c2] covers excluded_middle(ncoll(A, B, C))

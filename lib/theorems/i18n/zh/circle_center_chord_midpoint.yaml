@@ -1,0 +1,6 @@
+schema: 1
+name: 圆心在弦上时是弦的中点
+template: |-
+  ∵ {D}、{F} 在 ⊙{O} 上，且 {D}{O}{F} 共线
+  ∴ {O} 是弦 {D}{F} 的中点
+status: reviewed

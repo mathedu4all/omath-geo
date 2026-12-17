@@ -1,0 +1,6 @@
+schema: 1
+name: Composition of circle similarity maps and substitution of image circles
+template: |-
+  ∵ circles {W1} and {T} are similar, circles {T} and {D} are similar, and circles {D} and {W2} are the same circle
+  ∴ circles {W1} and {W2} are similar
+status: draft

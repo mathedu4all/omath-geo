@@ -1,0 +1,8 @@
+theorem opposite_side_strict_noncollinear(A, B, P, Q)
+  objects   :
+    point A, B, P, Q
+  premise   : ¬sameSide(A, B, line(P, Q), boundary: include)
+  conclude  : ncoll(A, P, Q), ncoll(B, P, Q)
+  topic     : line
+  kind       : definition
+  ref       : hartshorne=none

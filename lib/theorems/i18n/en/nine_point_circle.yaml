@@ -1,0 +1,4 @@
+schema: 1
+name: Nine-point circle theorem
+template: ∵ {MA}, {MB}, {MC} are the side midpoints of △{A}{B}{C}, {HA}, {HB}, {HC} are the altitude feet, {H} is the orthocenter, {EA}, {EB}, {EC} are the midpoints of {A}{H}, {B}{H}, {C}{H}, and {W} is the circumcircle of △{MA}{MB}{MC} ∴ {HA}, {HB}, {HC}, {EA}, {EB}, {EC} all lie on {W}
+status: draft

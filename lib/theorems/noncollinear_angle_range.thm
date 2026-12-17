@@ -1,0 +1,8 @@
+theorem noncollinear_angle_range(A, B, C)
+  objects   :
+    point A, B, C
+  premise : ncoll(A, B, C)
+  conclude : ∠A:B:C > 0, 180 > ∠A:B:C
+  topic     : angle
+  kind : definition
+  ref : hartshorne=none

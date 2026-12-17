@@ -1,0 +1,6 @@
+schema: 1
+name: 严格同侧的两点均不在界线上
+template: |-
+  ∵ {C}、{D} 在直线 {A}{B} 的同侧
+  ∴ {A}、{B}、{C} 不共线，{A}、{B}、{D} 不共线
+status: draft

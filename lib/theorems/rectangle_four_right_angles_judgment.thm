@@ -1,0 +1,18 @@
+theorem rectangle_four_right_angles_judgment(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : perp(A-B, B-C), perp(B-C, C-D), perp(C-D, D-A), perp(D-A, A-B)
+  premise   : ncoll(A, B, C), ncoll(B, C, D), ncoll(C, D, A), ncoll(D, A, B)
+  conclude  : rectangle(A, B, C, D)
+  topic     : quadrilateral, parallelogram, perpendicular, parallel
+  kind      : theorem
+  proof     :
+    prove : rectangle(A, B, C, D)
+    step p1 : para(line(A, B), line(C, D), mode:strict)
+      by perpendicular_to_same_line_parallel [h1, h2, h5, h6]
+    step p2 : para(line(B, C), line(D, A), mode:strict)
+      by perpendicular_to_same_line_parallel [h2, h3, h6, h7]
+    step p3 : parallelogram(A, B, C, D)
+      by parallelogram_def_intro [p1, p2, h5]
+    step s1 : rectangle(A, B, C, D)
+      by rectangle_definition_satisfaction [p3, h1]

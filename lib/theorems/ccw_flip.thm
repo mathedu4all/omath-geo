@@ -1,0 +1,8 @@
+theorem ccw_flip(A, B, C)
+  objects   :
+    point A, B, C
+  premise   : ¬ccw(A, B, C), ncoll(A, B, C)
+  conclude  : ccw(A, C, B)
+  topic     : line
+  kind       : definition
+  ref       : hartshorne=none

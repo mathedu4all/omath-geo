@@ -1,0 +1,7 @@
+schema: 1
+name: The three medians of a triangle are concurrent (centroid)
+template: |-
+  ∵ {D}, {E}, {F} are the midpoints of {B}{C}, {A}{C}, {A}{B} respectively,
+  and {G} is the intersection of medians {A}{D} and {B}{E}
+  ∴ {G} also lies on median {C}{F}
+status: draft

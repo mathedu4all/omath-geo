@@ -1,0 +1,181 @@
+# OMathGeo
+
+**教材级合成欧氏几何形式化定理库、在线 Blueprint 与自动形式化基准（DSL → Lean 4）**
+
+[English](README.md) | 简体中文
+
+[![License: AGPL v3](https://img.shields.io/badge/Code-AGPL_3.0-blue.svg)](LICENSE)
+[![Data: CC BY-NC-SA 4.0](https://img.shields.io/badge/Data-CC_BY--NC--SA_4.0-orange.svg)](LICENSE-DATA)
+[![Blueprint](https://img.shields.io/badge/Blueprint-geo.omath.fun-16a34a.svg)](https://geo.omath.fun)
+[![Paper](https://img.shields.io/badge/Paper-PDF-b91c1c.svg)](docs/paper/omathgeo_arxiv.pdf)
+
+OMathGeo 提供一套人类可读的教科书级合成几何证明 DSL（配套中英双语 `i18n`、两栏证明、证明树与代数推导展开渲染），以及一个**零 `sorry`、零黑盒搜索策略**（不使用 `simp`/`linarith`/`nlinarith`/`omega`，不导入 `Mathlib.Geometry.*`）的 Lean 4 确定性编译器。
+
+首期开源覆盖美国主流中学教材 Larson *Geometry* 第 1–11 章平面几何核心定理集 `basic`（**137/137 = 100% 已证 `basic` 定理通过 Lean 4 内核验真**；全库 **183 条**已证定理已导出至 `GeoLib.Proofs` 与原生 `GeoLib.Mathlib.Theorems`），并配套在线交互 Blueprint（<https://geo.omath.fun>，**430 节点**、**198 条** `Statements` 零盲区对齐）。
+
+---
+
+## 核心特性
+
+- **教材级全覆盖**：`basic` 已证定理 **137/137（100%）**（全库 **183 条**已证定理）通过 Lean 4 内核编译验真，零 `sorry`、零黑盒搜索策略。
+- **拓扑序直连证明**：所有上游已证定理按 DAG 拓扑序直接调用 `proof_<dep>`，`#print axioms` 中 **0 处**已证定理泄漏。
+- **零全局 `axiom` 的教学级公理底座**：整个 `GeoLib` Lean 4 库包含 **0 条全局 `axiom` 声明**；所有几何公设、谓词定义、尺规作图存在性与待消减序引理均显式封装在 `[EuclidGeomAxioms Pt]` Typeclass 中，并由脚本在 [`docs/AXIOMS.md`](docs/AXIOMS.md) 中全自动审计。
+- **双语可读证明渲染**：通过 `lib/viz/` 将 `.thm` 确定性渲染为中/英两栏证明、树状证明流与逐步代数推导。
+- **交互式 Blueprint**：访问 <https://geo.omath.fun> 浏览依赖图、证明树、Lean 4 源码、交互几何画布与社区开放赛道。
+
+---
+
+## 为什么坚持零 SMT 确定性编译（对比 `cvc5` 与搜索策略）？
+
+表面上看，「将高层 `.thm` DSL 编译为 Lean 4」似乎与调用 SMT 策略（如 `euclid_finish` / `cvc5`）或搜索策略（`aesop` / `nlinarith`）类似，但二者的本质区别在于**“谁在真正做推理”**以及**“允不允许黑盒暗中替你补跳步”**：
+
+1. **严禁黑盒「暗中补洞」——教育批改与纯粹 LLM 推理评测的前提**
+   - 在依赖 `cvc5` 或搜索策略的系统中，哪怕学生或大模型跳过了 3 个关键几何步骤、漏证了三角形全等、忽略了居间保序或不共线前提，只要结论本身为真，后台求解器也会暴力把缺失的中间过程“悄悄搜出来”直接放行 ✅。
+   - 这导致评测测出的其实是 **`LLM + cvc5` 的联合能力**而非模型真实的演绎推理能力，更无法在教学批改中定位学生的跳步错误。
+   - OMathGeo 编译器**绝不做跨步骤演绎搜索**：`.thm` 里每一步都严格 1-to-1 编译为对应的上游 `proof_<dep>` 调用（仅在单步内做有限谓词对称对齐与有理线性组合证书）。只要跳一步或漏一条非退化前提，编译器立即报错并精准定位到「哪一步、缺什么前提」，绝不替模型或学生兜底。
+2. **极小信任基（TCB）、秒级确定性验真、100% 可复现**
+   - 依赖外部 SMT 会把数十万行 C++ 求解器二进制引入验证链，且极易因换机器、换版本或超时阈值波动出现「昨天能过、今天 timeout」的非确定性抖动。
+   - OMathGeo 产出**零外部求解器依赖、显式证书驱动的 Lean 4 证明**：外部贡献者无需安装 `cvc5`，拉下仓库直接运行 `cd lean && lake build`，仅靠 Lean 4 内核即可确定性验完，永不随机超时。
+3. **遵循 De Bruijn 原则——无需信任编译器，人类双栏证明与内核严格一一对应**
+   - 编译器本身只是**不可信前端（untrusted elaborator）**，最终数学背书完全由 Lean 4 内核完成：即便编译器写错，也绝无可能把假定理塞进 Lean 4 内核；反过来，正因为没有任何 SMT 黑盒，一旦 Lean 4 通过，就能 100% 确信人类可读的双栏证明每一步都与 Lean 4 内核中的每一步严格一一对应。
+
+---
+
+## 教学级合成公理底座设计（零全局 `axiom`）
+
+不同于从极小一阶公理出发、需要先证数千条点序引理才能触及三角形全等的自底向上 Tarski 路线，OMathGeo 采用与中学/大学合成几何课程粒度对齐的**自顶向下教学级公理架构**（融合 Birkhoff 度量公设、Hilbert 关联/顺序公理与课标核心全等/平行公设）：
+
+- **全库 0 条全局 `axiom` 声明**：运行 `#print axioms GeoLib.Proofs.proof_*` 仅依赖 Lean 标准内核公理（`propext`、`Classical.choice`、`Quot.sound`）。全部几何前提均作为显式 `Prop` 字段收拢于 `[EuclidGeomAxioms Pt]` Typeclass（`lean/GeoLib/`）。
+- **机器自动审计的公理足迹与零公理 Mathlib4 桥接（[`docs/AXIOMS.md`](docs/AXIOMS.md)）**：在 315 条 `basic` 依赖闭环上，`scripts/audit_axioms.py` 精确审计出 `CoreAxioms` 与 **41 条**待综合补证的 `implicit` 图示原语（已通过 `GeoLib.Mathlib` 全部卸载至 Mathlib4）。
+- **零公理原生 Mathlib4 定理包（`GeoLib.Mathlib.Theorems`）**：在 `EuclideanSpace ℝ (Fin 2)` 上完整构造了 `instance : EuclidGeomAxioms E2`（41 条 `implicit` 图示次序原语全部由 Mathlib4 凸分析与球面库零 `sorry`、零自定义公理证通，`#print axioms GeoLib.Mathlib.euclidGeomAxioms_E2_consistent` 严格仅含 Lean 三大标准公理），全部 **183 条**已证定理已自动特化导出为**零 `GeoLib.*` 包装、100% 原生 Mathlib4 签名**的 `GeoLib.Mathlib.Theorems`。
+
+---
+
+## 目录结构
+
+```text
+OMathGeo/
+├── lib/
+│   ├── dsl/              # 受控欧氏几何证明 DSL 与解析器
+│   ├── theorems/         # 315 条 basic 依赖闭环 (.thm) 与中英双语 i18n/{en,zh}
+│   └── viz/              # 两栏证明与证明树渲染器
+├── lean/
+│   └── GeoLib/           # 综合证明（GeoLib.Proofs）与原生 Mathlib4 定理包（GeoLib.Mathlib.Theorems）
+├── benchmark/            # 公开 Track A/B 自动形式化评测集与 315 条定理签名目录
+├── blueprint/            # 开源 Blueprint 前端（geo.omath.fun）与三赛道任务清单
+├── scripts/              # i18n 校验、DSL 手册、公理审计、Blueprint 数据与 LLM 基线脚本
+├── docs/
+│   ├── DSL.md            # 完整 .thm 语法规范、60 个谓词、43 种作图原语与 23 条内建规则手册
+│   └── AXIOMS.md         # 自动生成的 Lean 4 EuclidGeomAxioms 公理足迹审计表
+└── CONTRIBUTING.md       # Blueprint 三赛道贡献指南
+```
+
+---
+
+## 5 分钟本地验证
+
+### 环境要求
+- Python 3.12+（`pip install pyyaml sympy`）
+- Lean 4（通过 [`elan`](https://github.com/leanprover/elan) 安装，版本锁定在 `lean/lean-toolchain`）
+
+### 运行全套校验
+
+```bash
+# 1. 校验中英双语 i18n 覆盖
+python3 scripts/check_i18n.py
+
+# 2. 验证全部已证定理的中英双语两栏证明与证明树渲染
+python3 -c "from lib.theorems import load; from lib.viz.flow_tree import build_flow; lib = load(); proved = [t.id for t in lib.values() if t.proof]; assert all(build_flow(tid, lib, locale='en') and build_flow(tid, lib, locale='zh') for tid in proved); print(f'OK: {len(proved)} bilingual proofs')"
+
+# 3. 校验 docs/DSL.md 与 docs/AXIOMS.md 同步
+python3 scripts/gen_dsl_doc.py --check
+python3 scripts/audit_axioms.py --check
+
+# 4. 在 Lean 4 内核中独立复核全部已发布证明
+cd lean && lake exe cache get && lake build
+```
+
+---
+
+## OMathGeo 自动形式化评测基准（Benchmark）
+
+公开评测集 [`benchmark/public.jsonl`](benchmark/public.jsonl) 包含 **132 道已通过 Lean 4 核验的几何定理**（43 Easy / 29 Medium / 60 Hard）及完整 315 条上游签名目录（[`benchmark/catalog.jsonl`](benchmark/catalog.jsonl)），评测 **Track A**（折叠 `implicit` 步的双语分步证明形式化，EN/ZH）与 **Track B**（无大纲端到端证明）：
+
+| 实验配置（`DeepSeek-V4.1-Flash`，132 题） | Turn-1 | Turn-2 | Turn-3 | Easy | Medium | Hard |
+|---|---:|---:|---:|---:|---:|---:|
+| Track A (EN) — 英文分步大纲形式化 | 19.7% | 24.2% | **28.0%** | 53.5% | 27.6% | 10.0% |
+| Track A (ZH) — 中文分步大纲形式化 | 16.7% | 24.2% | **29.5%** | 53.5% | 31.0% | 11.7% |
+| Track B (EN) — 端到端独立证明 | 9.8% | 12.9% | **16.7%** | 39.5% | 10.3% | 3.3% |
+
+```bash
+# 不调用外部 API，本地预览 Prompt 结构与 Token 预算
+python3 scripts/run_benchmark_llm.py --dataset benchmark/public.jsonl --track A --locale en --dry-run
+
+# 使用任意 OpenAI 兼容接口生成单轮预测结果（公开仓库可直接运行）
+export OPENAI_API_KEY=...
+python3 scripts/run_benchmark_llm.py \
+  --dataset benchmark/public.jsonl --split test_public \
+  --track A --locale en --model deepseek-chat \
+  --base-url https://api.deepseek.com/v1 --temperature 0.0 --max-turns 1 \
+  --out results/preds.jsonl
+```
+
+> **关于打分与多轮反馈的边界说明：** 在公开仓库中，`--max-turns 1` 可直接完成本地推理并输出候选 `.thm` 预测文件；加上 `--remote`（或 `--max-turns > 1`）会自动调用托管 Verify API（`https://geo.omath.fun/api/verify`）并做本地 `allowed_rules` 防泄题检查。注意免费额度为**每 IP 50 次/天、10 次/分钟**：免费测试请配合 `--limit 10 --concurrency 1`，跑全量 132 题或多轮评测需配置 `OMATH_GEO_API_KEY`（联系 `omathfun@gmail.com`）。
+
+---
+
+## 参与贡献（Blueprint 赛道 & AI Agent 零门槛上手）
+
+> **小白 + AI Agent（WorkBuddy / Claude Code / Cursor / Codex）零门槛流程：**
+> 克隆仓库后直接打开你的 AI 编程助手，它会自动读取根目录的 [`AGENTS.md`](AGENTS.md)（同步镜像为 `CLAUDE.md`）：自动从 Track 1 选一个开放定理 → 查 [`docs/DSL.md`](docs/DSL.md) 写 `.thm` 和双语 `i18n` → 本地运行 `scripts/check_thm.py` 校验语法 → 调用托管 Verify API（**前期对个人贡献者与赞助方免费**）拿到编译后的 Lean 4 代码 → 在你本地 `lake env lean` 内核独立验真 → 直接提 PR！
+
+欢迎在 <https://geo.omath.fun/tracks>（国内镜像 <https://geo.mathcrowd.cn/tracks>）认领以下三类任务（详见 [`CONTRIBUTING.md`](CONTRIBUTING.md)）：
+
+1. **Track 1 — 经典与竞赛定理形式化（`.thm` + `i18n`，零 Lean 门槛）**：无需懂 Lean 语法，按 DSL 写出清晰合成证明并配中英双语说明，通过 `scripts/check_thm.py` + 托管 Verify API / 本地 Lean 4 复核后提交 PR。
+2. **Track 2 — 图示与次序基础引理补证（`implicit .thm`，零 Lean 门槛）**：用更底层的核心公理与无循环依赖的已证定理，在 `.thm` 中补证教材常省略的居间、平面分离与关联序引理（按解锁下游定理数排序）。
+3. ~~**Track 3 — Lean 4 底层公理归约 & `ℝ × ℝ` 模型相容性证明（已完成 · 100% 本地 `lake build` 可复核）**：`BuiltinHelpers` 已清零（179 条辅助引理在 `lean/GeoLib/Builtins.lean` 中由 `[CoreAxioms Pt]` 证完），完整 `ℝ × ℝ` 相容性模型已在 `lean/GeoLib/Model/R2.lean` 中通过 Lean 4 内核验真（零 `sorry`、零自定义 `axiom`）。欢迎审阅并提出进一步精简 `PrimitiveSymmetryAxioms` 的 PR。~~（已完成）
+
+---
+
+## 参考文献
+
+- **Euclid**, *Elements*（《几何原本》第 I–VI 卷）—— 经典合成几何定理脉络（`ref:` 中的 `euclid=*`）。
+- **Robin Hartshorne**, *Geometry: Euclid and Beyond*（Springer, 2000）—— 希尔伯特公理体系下的关联、序与平面分离基础（`ref:` 中的 `hartshorne=*`）。
+- **Ron Larson & Laurie Boswell**, *Geometry*（第 1–11 章）—— 中学平面几何核心大纲范围（`basic.set`）。
+- **I. E. Leonard, J. E. Lewis, A. C. F. Liu & G. W. Tokarsky**, *Classical Geometry: Euclidean, Transformational, Inversive, and Projective*（Wiley, 2014）—— 严谨合成证明参考与经典几何扩展（`classical.set`）。
+
+---
+
+## 技术报告与学术引用
+
+- **论文全文（PDF）**：[`docs/paper/omathgeo_arxiv.pdf`](docs/paper/omathgeo_arxiv.pdf) *（arXiv `cs.AI` / `cs.LO` 预印本正在征集 Endorsement，若您有 `cs.AI` 或 `cs.LO` 背书资格并认可本项目，欢迎联系 `omathfun@gmail.com`！）*
+
+```bibtex
+@misc{bao2026omathgeo,
+  title  = {OMathGeo: A Bilingual, Zero-SMT Pedagogical Euclidean Geometry Formalization, Interactive Blueprint, and Step-Level Autoformalization Benchmark in Lean 4},
+  author = {Charles Bao and {MathCrowd Team}},
+  year   = {2026},
+  url    = {https://github.com/mathedu4all/omath-geo}
+}
+```
+
+---
+
+## 项目资助与算力合作
+
+OMathGeo 坚持开源开放，对学术研究、数学教学与个人开源贡献永久免费。我们欢迎云厂商、AI 实验室、高校及企业提供**科研算力 / 大模型 API 额度资助**或**资金赞助**，用于持续支持：
+- 面向个人贡献者免费开放的托管 Lean 4 Verify API 与无网沙箱算力；
+- OMathGeo Benchmark 公开集与闭源留出集的多模型持续评测；
+- 扩展经典与竞赛几何定理库及推进 `ℝ × ℝ` 坐标模型相容性证明。
+
+欢迎通过邮件联系合作与资助：**omathfun@gmail.com**。
+
+---
+
+## 开源协议与商业双授权
+
+- **代码部分**（`lib/`、`scripts/`、`lean/`、`blueprint/web/`）：采用 [GNU AGPL-3.0](LICENSE) 开源；
+- **定理库、双语 i18n 与 Benchmark 数据集**（`lib/theorems/`、`benchmark/`、`blueprint/tasks.yaml`）：采用 [CC BY-NC-SA 4.0](LICENSE-DATA)（署名-非商业性使用-相同方式共享）；
+- **商业授权与贡献者协议（CLA）**：高校科研、论文评测、个人学习与开源社区贡献完全免费；外部贡献适用 [`CONTRIBUTING.md`](CONTRIBUTING.md) 中的双授权贡献者许可条款（CLA）。如需用于闭源商业产品或商业教育智能体 SaaS 服务，请联系 MathCrowd 获取商业授权。
+
+教材出处（Euclid *Elements*、Hartshorne *Geometry: Euclid and Beyond*、Larson *Geometry*、Leonard 等 *Classical Geometry*）仅保留规范定理编号索引；本仓库所有形式化陈述、证明与中英双语文本均为原创。

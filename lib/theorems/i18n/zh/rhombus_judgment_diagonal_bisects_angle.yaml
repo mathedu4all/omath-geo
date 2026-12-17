@@ -1,0 +1,6 @@
+schema: 1
+name: 平行四边形一条对角线平分一个顶角则为菱形
+template: |-
+  ∵ 平行四边形 {A}{B}{C}{D} 的对角线 {A}{C} 平分 ∠{D}{A}{B}
+  ∴ {A}{B}={B}{C}
+status: reviewed

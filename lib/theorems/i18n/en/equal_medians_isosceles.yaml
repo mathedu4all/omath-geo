@@ -1,0 +1,4 @@
+schema: 1
+name: Triangle with two equal medians is isosceles
+template: ∵ in △{A}{B}{C}, {D} and {E} are midpoints of {B}{C} and {A}{C}, and |{A}{D}| = |{B}{E}| ∴ |{A}{C}| = |{B}{C}|
+status: draft

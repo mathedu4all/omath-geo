@@ -1,0 +1,12 @@
+theorem exterior_angle_theorem(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : between(A, C, D), ncoll(A, B, C)
+  conclude  : ∠B:C:D = ∠C:A:B + ∠A:B:C
+  topic     : triangle
+  kind       : theorem
+  proof     :
+    prove : ∠B:C:D = ∠C:A:B + ∠A:B:C
+    step s1 : ∠A:C:B + ∠B:C:D = 180              by straight_angle       [h1, h2]
+    step s2 : ∠C:A:B + ∠A:B:C + ∠B:C:A = 180     by triangle_angle_sum   [h2]
+    step s3 : ∠B:C:D = ∠C:A:B + ∠A:B:C           by algebra              [s1, s2]

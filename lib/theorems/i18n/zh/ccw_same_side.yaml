@@ -1,0 +1,6 @@
+schema: 1
+name: 同在有向直线左侧即同侧
+template: |-
+  ∵ {Z}、{W} 都在有向直线 {X}{Y} 的左侧
+  ∴ {Z}、{W} 在直线 {X}{Y} 同侧
+status: reviewed

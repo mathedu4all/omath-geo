@@ -1,0 +1,4 @@
+schema: 1
+name: 平行截线整段成比例
+template: ∵ {D} 在直线 {A}{B} 上，{E} 在直线 {A}{C} 上，{D}{E} ∥ {B}{C}，∴ {A}{B}/{A}{D} = {A}{C}/{A}{E}
+status: reviewed

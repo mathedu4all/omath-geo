@@ -1,0 +1,7 @@
+theorem parallelogram_vertex_interior_opposite_angle(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : parallelogram(A, B, C, D)
+  conclude  : interior(C, ∠B:A:D)
+  topic     : parallelogram
+  kind       : theorem

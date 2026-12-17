@@ -1,0 +1,6 @@
+schema: 1
+name: 到线段两端等距的点在垂直平分线上
+template: |-
+  ∵ {O}{A}={O}{B}，{M} 是 {A}{B} 的中点
+  ∴ {O} 在 {A}{B} 的垂直平分线 {L} 上
+status: reviewed

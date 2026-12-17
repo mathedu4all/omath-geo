@@ -1,0 +1,6 @@
+schema: 1
+name: Range of a non-degenerate angle
+template: |-
+  ∵ {A}, {B}, {C} are not collinear
+  ∴ 0° < ∠{A}{B}{C} < 180°
+status: draft

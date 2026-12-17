@@ -1,0 +1,42 @@
+theorem triangle_area_base_height(A, B, C, H)
+  objects   :
+    point A, B, C, H
+  premise   : coll(B, C, H), perp(line(A, H), line(B, C))
+  conclude  : area(A:B:C) = |B-C| * |A-H| / 2
+  topic     : area
+  kind       : theorem
+  proof     :
+    prove : area(A:B:C) = |B-C| * |A-H| / 2
+    case c1 : between(H, B, C)
+      step k1 : area(A:H:C) = area(A:H:B) + area(A:B:C)  by area_additivity_cevian [c1]
+      step k2 : area(A:H:B) = |A-H| * |H-B| / 2   by right_triangle_area [h2, h1]
+      step k3 : area(A:H:C) = |A-H| * |H-C| / 2   by right_triangle_area [h2, h1]
+      step k4 : |H-B| + |B-C| = |H-C|             by segment_sum_split   [c1]
+      step k5 : area(A:B:C) = |B-C| * |A-H| / 2   by algebra             [k1, k2, k3, k4]
+      derive area(A:B:C) = |B-C| * |A-H| / 2
+    case c2 : same_point(H, B)
+      step m1 : area(A:H:C) = |A-H| * |H-C| / 2   by right_triangle_area [h2, h1]
+      step m3 : |H-A| = |B-A|                     by length_same_point_extend [c2]
+      step m2 : area(A:B:C) = |B-C| * |A-H| / 2   by algebra             [m1, m3, c2]
+      derive area(A:B:C) = |B-C| * |A-H| / 2
+    case c3 : between(B, H, C)
+      step s1 : area(A:B:C) = area(A:B:H) + area(A:H:C)
+                                            by area_additivity_cevian  [c3]
+      step s2 : area(A:H:B) = |A-H| * |H-B| / 2   by right_triangle_area [h2, h1]
+      step s3 : area(A:H:C) = |A-H| * |H-C| / 2   by right_triangle_area [h2, h1]
+      step s4 : |B-H| + |H-C| = |B-C|             by segment_sum_split   [c3]
+      step s5 : area(A:B:C) = |B-C| * |A-H| / 2   by algebra             [s1, s2, s3, s4]
+      derive area(A:B:C) = |B-C| * |A-H| / 2
+    case c4 : same_point(H, C)
+      step n1 : area(A:H:B) = |A-H| * |H-B| / 2   by right_triangle_area [h2, h1]
+      step n3 : |H-A| = |C-A|                     by length_same_point_extend [c4]
+      step n2 : area(A:B:C) = |B-C| * |A-H| / 2   by algebra             [n1, n3, c4]
+      derive area(A:B:C) = |B-C| * |A-H| / 2
+    case c5 : between(B, C, H)
+      step e1 : area(A:B:H) = area(A:B:C) + area(A:C:H)  by area_additivity_cevian [c5]
+      step e2 : area(A:H:B) = |A-H| * |H-B| / 2   by right_triangle_area [h2, h1]
+      step e3 : area(A:H:C) = |A-H| * |H-C| / 2   by right_triangle_area [h2, h1]
+      step e4 : |B-C| + |C-H| = |B-H|             by segment_sum_split   [c5]
+      step e5 : area(A:B:C) = |B-C| * |A-H| / 2   by algebra             [e1, e2, e3, e4]
+      derive area(A:B:C) = |B-C| * |A-H| / 2
+    prove : area(A:B:C) = |B-C| * |A-H| / 2 by cases [c1, c2, c3, c4, c5] covers point_position_on_line(H, B, C)

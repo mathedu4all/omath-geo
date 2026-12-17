@@ -1,0 +1,15 @@
+theorem apollonius_circle(A, B, C, D, O, W, P)
+  objects   :
+    point A, B, C, D, O, P
+    circle W
+  premise   : A ≠ B
+  premise   : between(A, C, B)
+  premise   : ¬between(A, D, B) ∧ coll(A, B, D) ∧ D ≠ A ∧ D ≠ B
+  premise   : |C-A| / |C-B| = |D-A| / |D-B|
+  premise   : |C-A| ≠ |C-B|
+  premise   : midp(O, C, D)
+  premise   : isCentre(O, W) ∧ onCircle(C, W)
+  premise   : P ≠ B
+  conclude  : |P-A| / |P-B| = |C-A| / |C-B| ⟺ onCircle(P, W)
+  topic     : circle, similarity, segment
+  kind      : theorem

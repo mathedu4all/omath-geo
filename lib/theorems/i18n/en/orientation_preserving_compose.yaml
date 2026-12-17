@@ -1,0 +1,6 @@
+schema: 1
+name: A composition of orientation-preserving maps preserves orientation
+template: |-
+  ∵ transformation {U} is {T2} followed by {T1}, and {T1}, {T2} both preserve orientation
+  ∴ {U} preserves orientation
+status: draft

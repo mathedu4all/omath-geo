@@ -1,0 +1,6 @@
+schema: 1
+name: Triangle area formula (base × height ÷ 2)
+template: |-
+  ∵ {A}{H} ⊥ {B}{C} and {H} lies on {B}{C}
+  ∴ [{A}{B}{C}] = {B}{C} · {A}{H} ÷ 2
+status: draft

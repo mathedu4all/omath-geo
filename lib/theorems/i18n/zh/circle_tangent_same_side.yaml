@@ -1,0 +1,6 @@
+schema: 1
+name: 圆在切线的圆心一侧
+template: |-
+  ∵ {A}{T} 切 ⊙{W} 于 {A}，{X} 是圆上异于 {A} 的点
+  ∴ {X} 与圆心 {O} 在切线 {A}{T} 同侧
+status: reviewed

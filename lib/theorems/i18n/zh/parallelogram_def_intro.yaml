@@ -1,0 +1,6 @@
+schema: 1
+name: 两组对边分别平行的四边形是平行四边形
+template: |-
+  ∵ {A}{B} ∥ {C}{D}，{B}{C} ∥ {D}{A}
+  ∴ {A}{B}{C}{D} 是平行四边形
+status: reviewed

@@ -1,0 +1,6 @@
+schema: 1
+name: A perpendicular from the center bisects a non-diameter chord
+template: |-
+  ∵ {D} and {F} lie on ⊙{O}, {O}{X} ⟂ {D}{F} and {X} lies on the chord
+  ∴ {X} is the midpoint of {D}{F}
+status: draft

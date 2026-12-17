@@ -1,0 +1,11 @@
+theorem line_image_perp_transfer(T, L, M, L1, M1, W1, W2)
+  objects   :
+    line L, M, L1, M1
+    circle W1, W2
+    transform T
+  premise   : circleImage(W2, T, W1)
+  premise   : lineImage(L1, T, L), lineImage(M1, T, M)
+  premise   : perp(L, M)
+  conclude  : perp(L1, M1)
+  topic     : transformation
+  kind      : definition

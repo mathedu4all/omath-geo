@@ -1,0 +1,6 @@
+schema: 1
+name: A point on the perpendicular bisector makes equal angles at the midpoint with the endpoints
+template: |-
+  ∵ {L} is the perpendicular bisector of {A}{B}, {P} lies on {L}, and {M} is the midpoint
+  ∴ ∠{P}{M}{A} = ∠{P}{M}{B}
+status: draft

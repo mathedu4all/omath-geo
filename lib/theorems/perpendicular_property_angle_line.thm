@@ -1,0 +1,9 @@
+theorem perpendicular_property_angle_line(P, F, X, L)
+  objects   :
+    point P, F, X
+    line L
+  premise   : perp(P-F, L), onLine(F, L), onLine(X, L), ¬same_point(X, F)
+  conclude  : ∠P:F:X = 90
+  topic     : perpendicular
+  kind       : definition
+  ref       : hartshorne=euclid.definition.10

@@ -1,0 +1,6 @@
+schema: 1
+name: A point inside an angle separates the two arms
+template: |-
+  ∵ {P} lies in the interior of ∠{A}{B}{C}
+  ∴ {A} and {C} lie on opposite sides of line {B}{P}
+status: draft

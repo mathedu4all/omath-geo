@@ -1,0 +1,6 @@
+schema: 1
+name: 正位似固定其中心
+template: |-
+  ∵ 变换 {H} 是以 {O} 为中心、比值为 {O}{B} : {O}{A} 的正位似，{O2} 是 {O} 在 {H} 下的像
+  ∴ {O2} 与 {O} 重合
+status: draft

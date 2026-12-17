@@ -1,0 +1,6 @@
+schema: 1
+name: Power of a point (inside the circle, intersecting chords)
+template: |-
+  ∵ two chords through {P} meet ⊙{O} at {A}, {B} and {C}, {D} respectively, and {P} lies inside the circle
+  ∴ {P}{A}·{P}{B} = {P}{C}·{P}{D}
+status: draft

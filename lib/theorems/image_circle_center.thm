@@ -1,0 +1,9 @@
+theorem image_circle_center(T, W1, W2, O1, O2)
+  objects   :
+    point O1, O2
+    circle W1, W2
+    transform T
+  premise   : circleImage(W2, T, W1), pointImage(O2, T, O1), isCentre(O1, W1)
+  conclude  : isCentre(O2, W2)
+  topic     : circle, transformation
+  kind      : definition

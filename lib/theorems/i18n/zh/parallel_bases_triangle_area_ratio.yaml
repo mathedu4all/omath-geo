@@ -1,0 +1,6 @@
+schema: 1
+name: 平行线间同底线三角形面积比
+template: |-
+  ∵ {P}{Q}、{S}{T} 都在直线 {l} 上，{R}、{U} 在与 {l} 平行的直线上
+  ∴ [{P}{Q}{R}] : [{S}{T}{U}] = {P}{Q} : {S}{T}
+status: reviewed

@@ -1,0 +1,8 @@
+theorem major_arc_distinct(A, B, W)
+  objects   :
+    point A, B
+    circle W
+  premise   : arc(W, A, B) > 180
+  conclude  : ¬same_point(A, B)
+  topic     : circle
+  kind      : definition

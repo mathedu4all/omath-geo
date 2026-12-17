@@ -1,0 +1,6 @@
+schema: 1
+name: Right-triangle congruence criterion (HL)
+template: |-
+  ∵ ∠{A}{C}{B}=∠{D}{F}{E}=90°, {A}{B}={D}{E}, {B}{C}={E}{F}
+  ∴ Rt△{A}{B}{C} ≌ Rt△{D}{E}{F} (HL)
+status: draft

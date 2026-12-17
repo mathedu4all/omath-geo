@@ -1,0 +1,16 @@
+theorem right_triangle_leg_geometric_mean(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : ∠A:C:B = 90, coll(A, D, B), perp(line(C, D), line(A, B))
+  conclude  : |B-C|^2 = |B-D| * |A-B|, |A-C|^2 = |A-D| * |A-B|
+  topic     : right_triangle, similarity
+  kind      : theorem
+  proof     :
+    prove : |B-C|^2 = |B-D| * |A-B|
+    prove : |A-C|^2 = |A-D| * |A-B|
+    step s1 : simtri(C:B:D, A:B:C)         by right_triangle_altitude_similar   [h1, h2, h3]
+    step s2 : simtri(A:C:D, A:B:C)         by right_triangle_altitude_similar   [h1, h2, h3]
+    step s3 : eqratio(B-C, A-B, B-D, B-C)  by similar_triangle_property_ratio   [s1]
+    step s4 : eqratio(A-C, A-B, A-D, A-C)  by similar_triangle_property_ratio   [s2]
+    step s5 : |B-C|^2 = |B-D| * |A-B|      by algebra                           [s3]
+    step s6 : |A-C|^2 = |A-D| * |A-B|      by algebra                           [s4]

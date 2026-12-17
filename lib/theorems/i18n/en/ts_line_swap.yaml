@@ -1,0 +1,6 @@
+schema: 1
+name: Swapping the two points defining a line in a strict opposite-side relation
+template: |-
+  ∵ {P} and {Q} lie strictly on opposite sides of {AB}
+  ∴ {P} and {Q} lie strictly on opposite sides of {BA}
+status: draft

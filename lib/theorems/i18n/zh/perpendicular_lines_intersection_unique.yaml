@@ -1,0 +1,6 @@
+schema: 1
+name: 两条垂直直线的公共点唯一
+template: |-
+  ∵ 直线 {L} ⊥ {M}，{P}、{Q} 都同时在 {L} 和 {M} 上
+  ∴ {P} 与 {Q} 重合
+status: draft

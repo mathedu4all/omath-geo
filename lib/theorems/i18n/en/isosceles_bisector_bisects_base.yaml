@@ -1,0 +1,6 @@
+schema: 1
+name: Three-in-one (apex bisector ⟹ median)
+template: |-
+  ∵ {A}{B} = {A}{C} and {A}{D} bisects ∠{B}{A}{C}, meeting {B}{C} at {D}
+  ∴ {D} is the midpoint of {B}{C}
+status: draft

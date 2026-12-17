@@ -1,0 +1,6 @@
+schema: 1
+name: Pasch 公理（穿过一边必从另一边穿出）
+template: |-
+  ∵ 直线 {P}{Q} 穿过 △{A}{B}{C} 的边 {A}{B} 而不穿过边 {A}{C}
+  ∴ 它穿过边 {B}{C}
+status: reviewed

@@ -1,0 +1,6 @@
+schema: 1
+name: 等腰梯形底角判定
+template: |-
+  ∵ 梯形的一对底角相等
+  ∴ 两腰全等
+status: reviewed

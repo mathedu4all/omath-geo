@@ -1,0 +1,6 @@
+schema: 1
+name: A point on an angle bisector makes equal angles with the two arms
+template: |-
+  ∵ {L} bisects ∠{A}{B}{C} and {P} lies on {L}
+  ∴ ∠{P}{B}{A} = ∠{P}{B}{C}
+status: draft

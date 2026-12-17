@@ -1,0 +1,44 @@
+theorem congruent_triangle_judgment_asa(A, B, C, D, E, F)
+  objects   :
+    point A, B, C, D, E, F
+  premise   : eqangle(∠B:A:C, ∠E:D:F), cong(A-B, D-E), eqangle(∠A:B:C, ∠D:E:F)
+  premise   : ncoll(A, B, C)
+  conclude  : congtri(A:B:C, D:E:F)
+  topic     : congruence
+  kind       : theorem
+  ref       : euclid=I.26
+  proof     :
+    prove : congtri(A:B:C, D:E:F)
+    step n1 : ∠B:A:C > 0                by noncollinear_angle_range [h4]
+    step n2 : 180 > ∠B:A:C              by noncollinear_angle_range [h4]
+    step n3 : ∠E:D:F > 0                by algebra                  [n1, h1]
+    step n4 : 180 > ∠E:D:F              by algebra                  [n2, h1]
+    step n5 : ncoll(E, D, F)            by angle_range_noncollinear [n3, n4]
+    case c1 : cong(A-C, D-F)
+      step u1 : congtri(A:B:C, D:E:F)
+                            by congruent_triangle_judgment_sas    [h2, h1, c1, h4]
+      derive congtri(A:B:C, D:E:F)
+    case c2 : |A-C| > |D-F|
+      point G : point_on_segment(A, C) constraint: |A-G| = |D-F|
+      step t1 : congtri(A:B:G, D:E:F)
+                            by congruent_triangle_judgment_sas    [h2, h1, G]
+      step t2 : eqangle(∠A:B:G, ∠D:E:F)
+                            by congruent_triangle_property_angle_equal [t1]
+      step t2b: interior(G, ∠A:B:C)        by interior_from_segment_point [G]
+      step t3 : ∠A:B:C = ∠A:B:G + ∠G:B:C   by angle_sum_split      [t2b]
+      step t3b: ∠G:B:C > 0                 by noncollinear_angle_range [h4, G]
+      step t4 : ∠A:B:C > ∠A:B:G            by algebra              [t3, t3b]
+      contradiction                         by contradicts          [t2, t4, h3]
+    case c3 : |D-F| > |A-C|
+      point H : point_on_segment(D, F) constraint: |D-H| = |A-C|
+      step v1 : congtri(D:E:H, A:B:C)
+                            by congruent_triangle_judgment_sas    [h2, h1, H]
+      step v2 : eqangle(∠D:E:H, ∠A:B:C)
+                            by congruent_triangle_property_angle_equal [v1]
+      step v2b: interior(H, ∠D:E:F)        by interior_from_segment_point [n5, H]
+      step v3 : ∠D:E:F = ∠D:E:H + ∠H:E:F   by angle_sum_split      [v2b]
+      step v3b: ∠H:E:F > 0                 by noncollinear_angle_range [n5, H]
+      step v4 : ∠D:E:F > ∠D:E:H            by algebra              [v3, v3b]
+      contradiction                         by contradicts          [v2, v4, h3]
+    prove : congtri(A:B:C, D:E:F)
+            by cases [c1, c2, c3]  covers trichotomy(|A-C|, |D-F|)

@@ -1,0 +1,6 @@
+schema: 1
+name: Three-in-one (the altitude to the base bisects the apex angle)
+template: |-
+  ∵ {A}{B} = {A}{C} and {A}{D} ⊥ {B}{C}
+  ∴ {A}{D} bisects ∠{B}{A}{C}
+status: draft

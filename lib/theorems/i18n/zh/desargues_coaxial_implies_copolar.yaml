@@ -1,0 +1,4 @@
+schema: 1
+name: 德萨格定理：共轴推出共点
+template: 若对应边交点共线，则对应顶点连线共点。
+status: reviewed

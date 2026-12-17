@@ -1,0 +1,15 @@
+theorem isosceles_altitude_bisects_apex(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : cong(A-B, A-C), ncoll(A, B, C), perp(A-D, B-C)
+  conclude  : eqangle(∠B:A:D, ∠D:A:C)
+  topic     : isosceles_triangle
+  kind       : theorem
+  ref       : hartshorne=none
+  proof     :
+    point H          : foot(A, line(B, C))
+    prove : eqangle(∠B:A:D, ∠D:A:C)
+    step s1 : midp(H, B, C)             by isosceles_altitude_bisects_base  [h1, h2, H]
+    step s2 : eqangle(∠B:A:H, ∠H:A:C)   by isosceles_median_bisects_apex    [h1, h2, s1]
+    step s3 : coll(A, D, H)             by perpendicular_unique             [h3, H]
+    step s4 : eqangle(∠B:A:D, ∠D:A:C)   by algebra                          [s2, s3]

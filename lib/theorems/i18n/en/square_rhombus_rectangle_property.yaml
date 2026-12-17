@@ -1,0 +1,6 @@
+schema: 1
+name: A square has the properties of both a rhombus and a rectangle
+template: |-
+  ∵ {A}{B}{C}{D} is a square
+  ∴ its four sides are congruent and its four angles are right angles
+status: draft

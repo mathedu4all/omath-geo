@@ -1,0 +1,6 @@
+schema: 1
+name: Sine and cosine of a right angle
+template: |-
+  ∵ {A}{B} ⊥ {B}{C}
+  ∴ cos∠{A}{B}{C} = 0 and sin∠{A}{B}{C} = 1
+status: draft

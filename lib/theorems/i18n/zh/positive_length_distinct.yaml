@@ -1,0 +1,6 @@
+schema: 1
+name: 距离为正的两点相异
+template: |-
+  ∵ {X}{Y} > 0
+  ∴ {X} ≠ {Y}
+status: draft

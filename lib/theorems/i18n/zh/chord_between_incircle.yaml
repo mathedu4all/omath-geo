@@ -1,0 +1,4 @@
+schema: 1
+name: 弦的严格内点在圆内
+template: 弦两端在圆上，严格位于两端之间的点在圆内。
+status: reviewed

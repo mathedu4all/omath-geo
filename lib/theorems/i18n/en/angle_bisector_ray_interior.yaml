@@ -1,0 +1,6 @@
+schema: 1
+name: A point on the forward internal bisector ray lies inside the angle
+template: |-
+  ∵ {P} lies on the forward ray of the internal bisector of ∠{A}{B}{C}
+  ∴ {P} lies in the interior of ∠{A}{B}{C}
+status: draft

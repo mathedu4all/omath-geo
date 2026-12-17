@@ -1,0 +1,6 @@
+schema: 1
+name: Arc addition
+template: |-
+  ∵ {P}, {Q}, {R} lie on ⊙{W} in counterclockwise order
+  ∴ arc {P}{R} = arc {P}{Q} + arc {Q}{R}
+status: draft

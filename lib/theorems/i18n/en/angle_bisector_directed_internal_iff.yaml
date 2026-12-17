@@ -1,0 +1,4 @@
+schema: 1
+name: Angle bisector theorem (directed internal division iff)
+template: Let D lie on line BC and A not on line BC. Then AB/AC equals directed BD/DC if and only if AD bisects ∠BAC.
+status: draft

@@ -1,0 +1,4 @@
+schema: 1
+name: 有向圆幂割线无关性
+template: ∵ 过 {P} 的两条有向割线分别交 ⊙{O} 于 {A},{B} 与 {C},{D} ∴ 两个有向乘积相等
+status: reviewed

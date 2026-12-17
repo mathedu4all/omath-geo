@@ -1,0 +1,6 @@
+schema: 1
+name: 等边对等角
+template: |-
+  ∵ {A}{B}={A}{C}
+  ∴ ∠{A}{B}{C}=∠{A}{C}{B}
+status: reviewed

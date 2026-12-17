@@ -1,0 +1,28 @@
+theorem median_ray_equal_angle_unique(A, B, C, D, M)
+  objects   :
+    point A, B, C, D, M
+  premise   : midp(M, A, B), coll(C, M, D), sameSide(C, D, line(A, B))
+  premise   : eqangle(∠A:C:B, ∠A:D:B)
+  conclude  : same_point(C, D)
+  topic     : circle, triangle, angle
+  kind      : theorem
+  proof     :
+    prove : same_point(C, D)
+    step s0 : coll(A, M, B) by midpoint_def [h1]
+    case c1 : between(D, M, C)
+      step t1 : ¬sameSide(C, D, line(M, A)) by segment_crosses_line_opposite_side [c1, h3, s0]
+      step t2 : sameSide(C, D, line(M, A)) by same_side_line_extend [h3, s0]
+      contradiction by contradicts [t1, t2]
+    case c2 : same_point(D, M)
+      step t3 : coll(A, D, B) by same_point_substitute [c2, s0]
+      step t6 : ncoll(A, D, B) by same_side_noncollinear [h3]
+      contradiction by contradicts [t3, t6]
+    case c3 : between(M, D, C)
+      step t4 : ∠A:D:B > ∠A:C:B by median_ray_angle_strict_monotonic [h1, h3, c3]
+      contradiction by contradicts [t4, h4]
+    case c4 : same_point(D, C)
+      derive same_point(C, D)
+    case c5 : between(M, C, D)
+      step t5 : ∠A:C:B > ∠A:D:B by median_ray_angle_strict_monotonic [h1, h3, c5]
+      contradiction by contradicts [t5, h4]
+    prove : same_point(C, D) by cases [c1, c2, c3, c4, c5] covers point_position_on_line(D, M, C)

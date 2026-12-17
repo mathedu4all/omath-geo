@@ -1,0 +1,27 @@
+theorem perpendicular_to_same_line_parallel(P, R, S, T)
+  objects   :
+    point P, R, S, T
+  premise   : perp(line(P, R), line(P, S)), perp(line(S, T), line(P, S)), ncoll(P, S, R), ncoll(P, S, T)
+  conclude  : para(line(P, R), line(S, T), mode:strict)
+  topic     : parallel, perpendicular
+  kind       : theorem
+  proof     :
+    point S2         : extend(P, S)
+    point P2         : extend(S, P)
+    prove : para(line(P,R), line(S,T), mode:strict)
+    step s1 : ∠R:P:S = 90                by perpendicular_property_angle          [h1, P2]
+    case c1 : sameSide(R, T, line(P, S))
+      step k1 : corresponding(∠R:P:S, ∠T:S:S2, line(P, S))
+                                          by corresponding_from_position           [c1, h3, h4, S2]
+      step k2 : ∠T:S:S2 = 90              by perpendicular_property_angle          [h2, S2]
+      step k3 : eqangle(∠R:P:S, ∠T:S:S2)  by algebra                               [s1, k2]
+      step k4 : para(line(P,R), line(S,T), mode:strict) by parallel_judgment_corresponding_angle [k1, k3, h3, h4]
+      derive para(line(P,R), line(S,T), mode:strict)
+    case c2 : ¬sameSide(R, T, line(P, S))
+      step a1 : alternate_interior(∠R:P:S, ∠T:S:P, line(P, S))
+                                          by alternate_interior_on_segment         [c2, h3, h4]
+      step a2 : ∠T:S:P = 90               by perpendicular_property_angle          [h2, S2]
+      step a3 : eqangle(∠R:P:S, ∠T:S:P)   by algebra                               [s1, a2]
+      step a4 : para(line(P,R), line(S,T), mode:strict) by parallel_judgment_alternate_interior_angle [a1, a3]
+      derive para(line(P,R), line(S,T), mode:strict)
+    prove : para(line(P,R), line(S,T), mode:strict) by cases [c1, c2] covers excluded_middle(sameSide(R, T, line(P, S)))

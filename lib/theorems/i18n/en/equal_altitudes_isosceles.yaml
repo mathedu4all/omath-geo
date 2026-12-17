@@ -1,0 +1,4 @@
+schema: 1
+name: Triangle with two equal altitudes is isosceles
+template: ∵ in △{A}{B}{C}, {A}{D} ⊥ {B}{C}, {B}{E} ⊥ {A}{C}, and |{A}{D}| = |{B}{E}| ∴ |{A}{C}| = |{B}{C}|
+status: draft

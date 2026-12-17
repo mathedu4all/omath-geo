@@ -1,0 +1,6 @@
+schema: 1
+name: The diagonals of a rhombus bisect its angles
+template: |-
+  ∵ {A}{B}{C}{D} is a rhombus
+  ∴ the two diagonals each bisect a pair of opposite angles
+status: draft

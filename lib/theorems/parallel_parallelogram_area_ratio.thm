@@ -1,0 +1,11 @@
+theorem parallel_parallelogram_area_ratio(A, B, C, D, E, F, G, H)
+  objects   :
+    point A, B, C, D, E, F, G, H
+  premise : parallelogram(A, B, C, D)
+  premise : parallelogram(E, F, G, H)
+  premise : coll(A, B, E)
+  premise : coll(A, B, F)
+  premise : coll(C, D, G)
+  conclude : area(A:B:C:D) / area(E:F:G:H) = |A-B| / |E-F|
+  topic     : area, parallel
+  kind : theorem

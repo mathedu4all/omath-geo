@@ -1,0 +1,6 @@
+schema: 1
+name: Distinct points are at positive distance
+template: |-
+  ∵ {X} and {Y} are distinct points
+  ∴ {X}{Y} > 0
+status: draft

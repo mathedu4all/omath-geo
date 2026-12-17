@@ -1,0 +1,9 @@
+theorem image_circle_onCircle_transfer(T, W1, W2, X1, X2)
+  objects   :
+    point X1, X2
+    circle W1, W2
+    transform T
+  premise   : circleImage(W2, T, W1), pointImage(X2, T, X1), onCircle(X1, W1)
+  conclude  : onCircle(X2, W2)
+  topic     : circle, transformation
+  kind      : definition

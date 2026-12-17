@@ -1,0 +1,6 @@
+schema: 1
+name: 一对定向弧合成整圆
+template: |-
+  ∵ {P}、{Q} 都在 ⊙{W} 上
+  ∴ 弧{P}{Q} + 弧{Q}{P} = 360°
+status: reviewed

@@ -1,0 +1,6 @@
+schema: 1
+name: A circle lies on the center's side of a tangent (half)
+template: |-
+  ∵ {A}{T} is tangent to ⊙{W} at {A}, and {X} lies on the circle on the same side of diameter {A}{O} as {T}
+  ∴ {X} and the center {O} lie on the same side of tangent {A}{T}
+status: draft

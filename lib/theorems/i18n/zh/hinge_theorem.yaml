@@ -1,0 +1,6 @@
+schema: 1
+name: 铰链定理（夹角大者对边长）
+template: |-
+  ∵ {A}{B} = {D}{E}，{B}{C} = {E}{F}，∠{D}{E}{F} > ∠{A}{B}{C}
+  ∴ {D}{F} > {A}{C}
+status: reviewed

@@ -1,0 +1,6 @@
+schema: 1
+name: 同旁内角互补，两直线平行
+template: |-
+  ∵ ∠{A}{B}{C} 与 ∠{D}{E}{F} 是同旁内角且互补
+  ∴ {A}{B} ∥ {D}{E}
+status: reviewed

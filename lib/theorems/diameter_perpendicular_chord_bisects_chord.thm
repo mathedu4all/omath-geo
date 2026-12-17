@@ -1,0 +1,27 @@
+theorem diameter_perpendicular_chord_bisects_chord(O, W, A, B, L, H)
+  objects   :
+    point O, A, B, H
+    line L
+    circle W
+  premise   : isCentre(O, W), onCircle(A, W), onCircle(B, W), ¬same_point(A, B)
+  premise   : onLine(O, L), perp(L, line(A, B)), coll(A, H, B), onLine(H, L)
+  conclude  : midp(H, A, B)
+  topic     : circle
+  kind      : theorem
+  proof     :
+    line M : line(A, B)
+    prove : midp(H, A, B)
+    step s1 : cong(O-A, O-B) by circle_radius_cong [h1, h2, h3]
+    step s1a : |A-B| > 0 by distinct_points_positive_length [h4]
+    case c1 : coll(O, A, B)
+      step s2 : midp(O, A, B) by circle_center_chord_midpoint [h1, h2, h3, c1, s1a]
+      step s3 : onLine(O, M) by line_membership_from_collinear [M, c1, h4]
+      step s3a : onLine(H, M) by line_membership_from_collinear [M, h7, h4]
+      step s4 : same_point(O, H) by perpendicular_lines_intersection_unique [h6, h5, s3, h8, s3a]
+      step s5 : midp(H, A, B) by same_point_substitute [s2, s4]
+      derive midp(H, A, B)
+    case c2 : ¬coll(O, A, B)
+      step s6 : perp(line(O, H), M) by perpendicular_line_segment [h5, h8, h6]
+      step s7 : midp(H, A, B) by isosceles_altitude_bisects_base [s1, c2, h7, s6]
+      derive midp(H, A, B)
+    prove : midp(H, A, B) by cases [c1, c2] covers excluded_middle(coll(O, A, B))

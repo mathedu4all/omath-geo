@@ -1,0 +1,6 @@
+schema: 1
+name: A line through two points not on the same side of a line is not parallel to it
+template: |-
+  ∵ {B} and {D} do not lie on the same side of line {P}{Q}
+  ∴ line {B}{D} is not parallel to line {P}{Q}
+status: draft

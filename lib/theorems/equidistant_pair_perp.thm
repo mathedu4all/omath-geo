@@ -1,0 +1,32 @@
+theorem equidistant_pair_perp(A, C, B, D)
+  objects   :
+    point A, C, B, D
+  premise   : cong(A-B, A-D), cong(C-B, C-D)
+  premise   : |B-D| > 0, |A-C| > 0
+  conclude  : perp(line(A, C), line(B, D))
+  topic     : perp_bisector
+  kind       : theorem
+  ref       : hartshorne=none
+  proof     :
+    point N          : midpoint(B, D)
+    prove : perp(line(A, C), line(B, D))
+    case c1 : same_point(A, N)
+      step k1 : |N-C| > 0                by algebra                            [h4, c1]
+      step k2 : perp(C-N, B-D)           by equidistant_perp_bisector_judgment [h2, N, k1]
+      step k3 : perp(line(A, C), line(B, D)) by perp_same_point_extend         [k2, c1]
+      derive perp(line(A, C), line(B, D))
+    case c2 : ¬same_point(A, N) ∧ same_point(C, N)
+      step m1 : |N-A| > 0                by distinct_points_positive_length    [c2]
+      step m2 : perp(A-N, B-D)           by equidistant_perp_bisector_judgment [h1, N, m1]
+      step m3 : perp(line(A, C), line(B, D)) by perp_same_point_extend         [m2, c2]
+      derive perp(line(A, C), line(B, D))
+    case c3 : ¬same_point(A, N) ∧ ¬same_point(C, N)
+      step n1 : |N-A| > 0                by distinct_points_positive_length    [c3]
+      step n2 : perp(A-N, B-D)           by equidistant_perp_bisector_judgment [h1, N, n1]
+      step n3 : |N-C| > 0                by distinct_points_positive_length    [c3]
+      step n4 : perp(C-N, B-D)           by equidistant_perp_bisector_judgment [h2, N, n3]
+      step n5 : coll(N, A, C)            by perpendicular_unique               [n2, n4]
+      step n6 : perp(line(A, C), line(B, D))
+                                         by perp_line_extend                   [n2, n5]
+      derive perp(line(A, C), line(B, D))
+    prove : perp(line(A, C), line(B, D)) by cases [c1, c2, c3] covers propositional

@@ -1,0 +1,6 @@
+schema: 1
+name: 优弧端点不同
+template: |-
+  ∵ 圆 {W} 上的弧 {A}{B} 大于 180°
+  ∴ {A} ≠ {B}
+status: draft

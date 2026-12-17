@@ -1,0 +1,6 @@
+schema: 1
+name: 圆外两割线角定理
+template: |-
+  ∵ {P} 在圆外引两条割线，近交点为 {U}{Z}、远交点为 {X}{Y}
+  ∴ 2∠{X}{P}{Y}=弧{X}{Y}-弧{Z}{U}
+status: reviewed

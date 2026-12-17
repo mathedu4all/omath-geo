@@ -1,0 +1,6 @@
+schema: 1
+name: 同位角位形判据（C 朝内、F 朝外）
+template: |-
+  ∵ {C} 在 {B} 处朝内、{F} 在 {E} 处朝外，{A}、{D} 在截线 {B}{E} 同侧
+  ∴ ∠{A}{B}{C} 与 ∠{D}{E}{F} 是同位角
+status: reviewed

@@ -1,0 +1,6 @@
+schema: 1
+name: A similarity preserves ratios of segments
+template: |-
+  ∵ circle {W2} is the image of circle {W1} under transformation {T} (so {T} is a similarity), {A1}, {B1}, {C1} are the images of {A}, {B}, {C} under {T}, and {A}, {B}, {C} are not collinear
+  ∴ {A1}{B1} : {A}{B} = {A1}{C1} : {A}{C}
+status: draft

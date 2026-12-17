@@ -1,0 +1,6 @@
+schema: 1
+name: Segment addition
+template: |-
+  ∵ {D} lies on {A}{B}
+  ∴ {A}{D}+{D}{B}={A}{B}
+status: draft

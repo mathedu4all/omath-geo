@@ -1,0 +1,12 @@
+theorem image_circle_tangent_transfer(T, L, L1, W, W1, P, P1)
+  objects   :
+    point P, P1
+    line L, L1
+    circle W, W1
+    transform T
+  premise   : tangent(L, W, P)
+  premise   : lineImage(L1, T, L), circleImage(W1, T, W)
+  premise   : pointImage(P1, T, P)
+  conclude  : tangent(L1, W1, P1)
+  topic     : circle, transformation
+  kind      : definition

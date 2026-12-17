@@ -1,0 +1,7 @@
+theorem ts2_interior(A, B, C, P)
+  objects   :
+    point A, B, C, P
+  premise   : ts(A, C, B, P), ts(B, P, A, C)
+  conclude  : interior(P, ∠A:B:C)
+  topic     : angle, line
+  kind      : theorem

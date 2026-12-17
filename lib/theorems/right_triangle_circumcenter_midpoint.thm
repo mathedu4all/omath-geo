@@ -1,0 +1,17 @@
+theorem right_triangle_circumcenter_midpoint(A, B, C, O)
+  objects   :
+    point A, B, C, O
+  premise   : ∠A:C:B = 90, isCircumcenter(O, A, B, C)
+  conclude  : midp(O, A, B)
+  topic     : triangle, circle
+  kind      : theorem
+  proof     :
+    point M : midpoint(A, B)
+    prove : midp(O, A, B)
+    step s1 : cong(M-A, M-B) by midpoint_def [M]
+    step s2 : cong(M-A, M-C) by right_triangle_hypotenuse_midpoint [h1, M]
+    step s3 : cong(O-A, O-B) by circumcenter_def [h2]
+    step s4 : cong(O-A, O-C) by circumcenter_def [h2]
+    step s5 : same_point(O, M) by equidistant_three_points_unique [h1, s1, s2, s3, s4]
+    step s6 : midp(O, A, B) by same_point_substitute [s5, M]
+    derive midp(O, A, B)

@@ -1,0 +1,4 @@
+schema: 1
+name: Nine-point circle bisects segments from orthocenter to circumcircle
+template: ∵ {H} is the orthocenter of △{A}{B}{C}, {P} lies on the circumcircle {W}, {Q} is the midpoint of {H}{P}, and {WN} is the nine-point circle ∴ {Q} lies on {WN}
+status: draft

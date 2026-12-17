@@ -1,0 +1,6 @@
+schema: 1
+name: 平行四边形对角线全等则为矩形
+template: |-
+  ∵ 平行四边形 {A}{B}{C}{D} 的两条对角线全等
+  ∴ {A}{B}{C}{D} 是矩形
+status: reviewed

@@ -1,0 +1,4 @@
+schema: 1
+name: 塞瓦线上点的面积比
+template: 设D在直线BC上，A不在其上。若E在直线AD上，则[ABE]/[ACE]=BD/CD。
+status: reviewed

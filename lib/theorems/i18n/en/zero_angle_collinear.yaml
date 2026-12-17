@@ -1,0 +1,6 @@
+schema: 1
+name: Zero angle (collinear with both arms in the same direction)
+template: |-
+  ∵ {A}, {B}, {C} are collinear and {A}, {C} lie on the same side of {B}
+  ∴ ∠{A}{B}{C} = 0°
+status: draft

@@ -1,0 +1,6 @@
+schema: 1
+name: 圆上三个相异点不共线
+template: |-
+  ∵ {A}、{B}、{C} 是圆 {W} 上互不重合的三点（{O} 为圆心）
+  ∴ {A}、{B}、{C} 三点不共线
+status: draft

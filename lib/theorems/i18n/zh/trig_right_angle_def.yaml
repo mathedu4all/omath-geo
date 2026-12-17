@@ -1,0 +1,6 @@
+schema: 1
+name: 直角的正弦与余弦
+template: |-
+  ∵ {A}{B} ⊥ {B}{C}
+  ∴ cos∠{A}{B}{C} = 0，sin∠{A}{B}{C} = 1
+status: draft

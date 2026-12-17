@@ -1,0 +1,27 @@
+theorem midpoint_judgment_coll(M, A, B)
+  objects   :
+    point M, A, B
+  premise : coll(A,M,B), cong(A-M,B-M), |A-B| > 0
+  conclude : midp(M,A,B)
+  topic     : segment
+  kind : theorem
+  proof     :
+    prove : midp(M,A,B)
+    case c1 : between(M,A,B)
+      step a1 : |M-A| + |A-B| = |M-B| by segment_sum_split [c1]
+      step a2 : |A-B| = 0 by algebra [h2, a1]
+      contradiction by contradicts [a2, h3]
+    case c2 : same_point(M,A)
+      step b1 : |A-B| = 0 by algebra [h2, c2]
+      contradiction by contradicts [b1, h3]
+    case c3 : between(A,M,B)
+      step c31 : midp(M,A,B) by midpoint_judgment_cong [h2, c3]
+      derive midp(M,A,B)
+    case c4 : same_point(M,B)
+      step d1 : |A-B| = 0 by algebra [h2, c4]
+      contradiction by contradicts [d1, h3]
+    case c5 : between(A,B,M)
+      step e1 : |A-B| + |B-M| = |A-M| by segment_sum_split [c5]
+      step e2 : |A-B| = 0 by algebra [h2, e1]
+      contradiction by contradicts [e2, h3]
+    prove : midp(M,A,B) by cases [c1, c2, c3, c4, c5] covers point_position_on_line(M,A,B)

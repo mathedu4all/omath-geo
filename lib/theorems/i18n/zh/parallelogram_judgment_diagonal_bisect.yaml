@@ -1,0 +1,6 @@
+schema: 1
+name: 对角线互相平分的四边形是平行四边形
+template: |-
+  ∵ {A}{C} 与 {B}{D} 交于 {M} 且互相平分
+  ∴ {A}{B}{C}{D} 是平行四边形
+status: reviewed

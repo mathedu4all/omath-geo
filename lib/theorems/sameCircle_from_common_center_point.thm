@@ -1,0 +1,9 @@
+theorem sameCircle_from_common_center_point(O, A, W1, W2)
+  objects   :
+    point O, A
+    circle W1, W2
+  premise   : isCentre(O, W1), isCentre(O, W2)
+  premise   : onCircle(A, W1), onCircle(A, W2)
+  conclude  : sameCircle(W1, W2)
+  topic     : circle
+  kind      : definition

@@ -1,0 +1,6 @@
+schema: 1
+name: 直线与圆至多两个交点
+template: |-
+  ∵ {U}、{V} 是圆上不同点，{X} 也在圆上且与它们共线
+  ∴ {X} 与 {U} 或 {V} 重合
+status: reviewed

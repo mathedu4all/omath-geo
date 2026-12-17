@@ -1,0 +1,4 @@
+schema: 1
+name: Equal central angles in congruent circles give equal minor arcs
+template: In the same circle or congruent circles, if corresponding central angles are equal, then the corresponding minor arcs are equal.
+status: draft

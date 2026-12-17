@@ -1,0 +1,6 @@
+schema: 1
+name: 菱形定义展开
+template: |-
+  ∵ {A}{B}{C}{D} 是菱形
+  ∴ 它是平行四边形且一组邻边全等
+status: reviewed

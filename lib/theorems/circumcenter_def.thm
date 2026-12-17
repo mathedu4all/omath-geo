@@ -1,0 +1,7 @@
+theorem circumcenter_def(O, A, B, C)
+  objects   :
+    point O, A, B, C
+  premise   : isCircumcenter(O, A, B, C)
+  conclude  : ncoll(A, B, C), cong(O-A, O-B), cong(O-A, O-C)
+  topic     : triangle, circle
+  kind      : definition

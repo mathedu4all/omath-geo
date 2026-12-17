@@ -1,0 +1,30 @@
+name: Feature Request (Missing Predicate / Algebra Tool)
+description: Request a new DSL predicate, auxiliary construction, or algebraic tool needed to prove a theorem
+title: "[Feature Request] "
+labels: ["feature-request"]
+body:
+  - type: input
+    id: theorem_id
+    attributes:
+      label: Blocked Theorem / Lemma ID
+      placeholder: e.g. apollonius_theorem
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: What is missing?
+      options:
+        - Missing geometric predicate (not in docs/DSL.md)
+        - Missing auxiliary construction operator
+        - Missing algebraic tool (e.g. nonlinear polynomial, radical, trig)
+        - Other DSL / compiler limitation
+    validations:
+      required: true
+  - type: textarea
+    id: reproducer
+    attributes:
+      label: Minimal .thm Reproducer & Expected Capability
+      description: Paste the minimal .thm snippet up to the blocked step and describe the predicate/algebra rule needed.
+    validations:
+      required: true

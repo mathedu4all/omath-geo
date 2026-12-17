@@ -1,0 +1,6 @@
+schema: 1
+name: 全等三角形判定（SSS）
+template: |-
+  ∵ {A}{B}={D}{E}，{B}{C}={E}{F}，{C}{A}={F}{D}
+  ∴ △{A}{B}{C} ≌ △{D}{E}{F}（SSS）
+status: reviewed

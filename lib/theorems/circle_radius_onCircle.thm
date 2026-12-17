@@ -1,0 +1,8 @@
+theorem circle_radius_onCircle(O, A, X, W)
+  objects   :
+    point O, A, X
+    circle W
+  premise   : isCentre(O, W), onCircle(A, W), cong(O-A, O-X)
+  conclude  : onCircle(X, W)
+  topic     : circle
+  kind      : definition

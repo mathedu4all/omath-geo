@@ -1,0 +1,6 @@
+schema: 1
+name: Crossbar（角内射线穿过对边）
+template: |-
+  ∵ {D} 在 ∠{B}{A}{C} 内部，{X} 是直线 {A}{D} 与直线 {B}{C} 的交点
+  ∴ {X} 在 {B}、{C} 之间
+status: reviewed

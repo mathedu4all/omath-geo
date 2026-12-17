@@ -1,0 +1,6 @@
+schema: 1
+name: Substituting an identical point preserves lengths
+template: |-
+  ∵ {X} and {Y} are the same point
+  ∴ {X}{Z} = {Y}{Z}
+status: draft

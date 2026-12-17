@@ -1,0 +1,6 @@
+schema: 1
+name: Lying on the left of a directed line means the same side
+template: |-
+  ∵ {Z} and {W} both lie to the left of the directed line {X}{Y}
+  ∴ {Z} and {W} lie on the same side of line {X}{Y}
+status: draft

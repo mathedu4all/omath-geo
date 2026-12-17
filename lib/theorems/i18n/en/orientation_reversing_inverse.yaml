@@ -1,0 +1,6 @@
+schema: 1
+name: The inverse of an orientation-reversing map reverses orientation
+template: |-
+  ∵ transformation {U} is the inverse of {T}, and {T} reverses orientation
+  ∴ {U} reverses orientation
+status: draft

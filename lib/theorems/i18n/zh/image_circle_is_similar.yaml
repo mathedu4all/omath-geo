@@ -1,0 +1,6 @@
+schema: 1
+name: 相似变换的圆像与原圆相似
+template: |-
+  ∵ 圆 {W2} 是圆 {W1} 在变换 {T} 下的像
+  ∴ 圆 {W1} 与圆 {W2} 相似
+status: draft

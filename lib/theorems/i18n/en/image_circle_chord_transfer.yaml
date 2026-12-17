@@ -1,0 +1,6 @@
+schema: 1
+name: A similarity maps a chord to a chord of the image circle
+template: |-
+  ∵ circle {W1} is the image of circle {W} under transformation {T}, {A1} and {B1} are the images of {A} and {B} under {T}, and {A}, {B} lie on circle {W}
+  ∴ {A1} and {B1} lie on circle {W1}
+status: draft

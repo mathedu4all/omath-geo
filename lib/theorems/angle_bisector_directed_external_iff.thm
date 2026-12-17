@@ -1,0 +1,9 @@
+theorem angle_bisector_directed_external_iff(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : coll(B, C, D)
+  premise   : ¬coll(A, B, C)
+  premise   : D ≠ C
+  conclude  : |A-B| / |A-C| = -ratio(B, D, D, C) ⟺ ∠B:A:D + ∠D:A:C = 180
+  topic     : angle_bisector, triangle
+  kind      : theorem

@@ -1,0 +1,51 @@
+theorem tangent_chord_angle(P, T, A, B, W)
+  objects   :
+    point P, T, A, B
+    circle W
+  premise   : tangent(line(P,T), W, T), onCircle(A, W), onCircle(B, W)
+  premise   : between(P, A, B)
+  conclude  : eqangle(∠P:T:A, ∠P:B:T)
+  topic     : circle
+  kind       : theorem
+  proof     :
+    point O          : circle_center(W)
+    point S          : extend(P, T)
+    prove : eqangle(∠P:T:A, ∠P:B:T)
+    step q0 : onCircle(T, W)                   by tangent_def                             [h1]
+    step q1 : ncoll(P, T, A)                   by tangent_secant_noncollinear             [O, h1, h2, h3, h4]
+    step q2 : ncoll(B, P, T)                   by collinear_point_off_line                [q1, h4]
+    step q3 : ¬same_point(T, A)                by ncoll_distinct                          [q1]
+    step q4 : |T-A| > 0                        by distinct_points_positive_length         [q3]
+    step q6 : ¬same_point(T, B)                by ncoll_distinct                          [q2]
+    step q7 : |T-B| > 0                        by distinct_points_positive_length         [q6]
+    step e1 : perp(line(P,T), O-T)             by tangent_property_perp_radius            [h1, O]
+    step e2 : ∠O:T:P = 90                      by perpendicular_property_angle            [e1]
+    step e3 : sameSide(B, O, line(T,P))        by circle_tangent_same_side                [O, q0, h3, e1, q7]
+    step e4 : sameSide(A, O, line(T,P))        by circle_tangent_same_side                [O, q0, h2, e1, q4]
+    step e6 : interior(A, ∠P:T:B)              by interior_from_segment_point             [e3, h4]
+    step e7 : sameSide(A, P, line(T,B))        by interior_sides                          [e6]
+    case c1 : ccw(O, T, P)
+      step k1 : arc(W, T, A) = 2 * ∠P:T:A      by tangent_half_arc                        [O, q0, h2, e1, c1, q4]
+      step k2 : ccw(T, P, B)                   by same_side_ccw                           [e3, c1]
+      step k3 : ccw(B, T, A)                   by same_side_ccw                           [e7, k2]
+      step k4 : arc(W, T, A) = 2 * ∠T:B:A      by inscribed_angle_half_arc                [O, h3, q0, h2, k3]
+      step k5 : eqangle(∠P:T:A, ∠P:B:T)        by algebra                                 [k1, k4, h4]
+      derive eqangle(∠P:T:A, ∠P:B:T)
+    case c2 : ¬ccw(O, T, P)
+        step m2 : ccw(O, P, T)                   by ccw_flip                                [c2, e2]
+      step m3 : ¬sameSide(P, S, line(T,O))     by segment_crosses_line_opposite_side      [S, e2]
+      step m4 : ncoll(S, T, O)                 by collinear_point_off_line                [e2, S]
+      step m5 : ¬sameSide(P, S, line(T,O), boundary: include)
+                                               by opposite_side_strict                    [m3, e2, m4]
+      step m6 : ccw(O, T, S)                   by opposite_side_ccw                       [m5, m2]
+      step m7 : perp(line(T,S), O-T)           by perp_line_extend                        [e1, S]
+      step m8 : arc(W, T, A) = 2 * ∠S:T:A      by tangent_half_arc                        [O, q0, h2, m7, m6, q4]
+      step m9 : ∠S:T:A + ∠A:T:P = 180          by straight_angle                          [S, e4]
+      step ma : ccw(T, B, P)                   by same_side_ccw                           [e3, m2]
+      step mb : ccw(T, B, A)                   by same_side_ccw                           [e7, ma]
+      step mc : arc(W, A, T) = 2 * ∠A:B:T      by inscribed_angle_half_arc                [O, h3, h2, q0, mb]
+      step md : arc(W, T, A) + arc(W, A, T) = 360
+                                               by arc_complement                          [q0, h2, q3]
+      step me : eqangle(∠P:T:A, ∠P:B:T)        by algebra                                 [m8, m9, mc, md, h4]
+      derive eqangle(∠P:T:A, ∠P:B:T)
+    prove : eqangle(∠P:T:A, ∠P:B:T) by cases [c1, c2] covers excluded_middle(ccw(O, T, P))

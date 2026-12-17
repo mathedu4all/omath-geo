@@ -1,0 +1,6 @@
+schema: 1
+name: A point equidistant from two distinct points differs from both
+template: |-
+  ∵ {P}{A} = {P}{B} and {A} ≠ {B}
+  ∴ {P} ≠ {A}
+status: draft

@@ -1,0 +1,23 @@
+theorem rectangle_diagonals_congruent(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : parallelogram(A, B, C, D), perp(A-B, B-C), ncoll(A, B, C), ncoll(B, C, D)
+  conclude  : cong(A-C, B-D)
+  topic     : quadrilateral, parallelogram, congruence
+  kind       : theorem
+  proof     :
+    prove : cong(A-C, B-D)
+    step a1 : ∠A:B:C = 90
+                                  by perpendicular_property_angle [h2]
+    step s1 : |A-C|^2 = |A-B|^2 + |B-C|^2
+                                  by pythagorean_theorem [a1]
+    step p1 : para(line(A, B), line(C, D), mode:strict)
+                                  by parallelogram_def [h1]
+    step p2 : perp(line(B, C), line(C, D))
+                                  by perp_parallel_transfer [p1, h2]
+    step a2 : ∠B:C:D = 90
+                                  by perpendicular_property_angle [p2]
+    step s4 : |B-D|^2 = |B-C|^2 + |C-D|^2
+                                  by pythagorean_theorem [a2]
+    step s5 : cong(A-B, C-D)       by parallelogram_property_opposite_cong [h1]
+    step s6 : cong(A-C, B-D)       by algebra [s1, s4, s5]

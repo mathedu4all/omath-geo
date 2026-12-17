@@ -1,0 +1,6 @@
+schema: 1
+name: The incenter is equidistant from the three sides
+template: |-
+  ∵ {P} lies on all three internal angle bisectors
+  ∴ {P} is equidistant from the lines containing the three sides
+status: draft

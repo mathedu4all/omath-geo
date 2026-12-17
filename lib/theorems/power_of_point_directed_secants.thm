@@ -1,0 +1,8 @@
+theorem power_of_point_directed_secants(P, A, B, C, D, O, W)
+  objects   :
+    point P, A, B, C, D, O
+    circle W
+  premise   : isCentre(O, W), onCircle(A, W), onCircle(B, W), onCircle(C, W), onCircle(D, W), coll(P, A, B), coll(P, C, D)
+  conclude  : dlen(P, A, A, B) * dlen(P, B, A, B) = dlen(P, C, C, D) * dlen(P, D, C, D)
+  topic     : circle
+  kind      : theorem

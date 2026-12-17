@@ -1,0 +1,8 @@
+theorem segment_sum_split(A, D, B)
+  objects   :
+    point A, D, B
+  premise   : between(A, D, B, endpoints: allow)
+  conclude  : |A-D| + |D-B| = |A-B|
+  topic     : segment
+  kind       : definition
+  ref       : hartshorne=hartshorne.def.segment_sum

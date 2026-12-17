@@ -1,0 +1,21 @@
+theorem triangle_45_45_90(A, B, C)
+  objects   :
+    point A, B, C
+  premise   : ∠A:B:C = 90
+  premise   : ∠B:A:C = 45
+  conclude  : |A-C|^2 = 2 * |A-B|^2
+  topic     : right_triangle, triangle
+  kind      : theorem
+  ref       : source=Larson, Geometry, Theorem 9.4
+  proof     :
+    prove : |A-C| ^ 2 = (|A-B| ^ 2) * 2
+    step a0 : ∠A:B:C > 0 by algebra [h1]
+    step a1 : 180 > ∠A:B:C by algebra [h1]
+    step s0 : ncoll(A, B, C) by angle_range_noncollinear [a0, a1]
+    step s1 : (∠A:B:C + ∠B:C:A) + ∠C:A:B = 180 by triangle_angle_sum [s0]
+    step s2 : ∠B:C:A = 45 by algebra [h1, h2, s1]
+    step s3 : eqangle(∠B:A:C, ∠B:C:A) by algebra [h2, s2]
+    step s4 : cong(B-A, B-C) by isosceles_triangle_judgment_angle_equal [s3, s0]
+    step s5 : |A-B| = |B-C| by algebra [s4]
+    step s6 : |A-C| ^ 2 = (|B-C| ^ 2) + (|A-B| ^ 2) by pythagorean_theorem [h1]
+    step s7 : |A-C| ^ 2 = (|A-B| ^ 2) * 2 by algebra [s5, s6]

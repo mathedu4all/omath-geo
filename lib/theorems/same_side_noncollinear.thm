@@ -1,0 +1,7 @@
+theorem same_side_noncollinear(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : sameSide(C, D, line(A, B))
+  conclude  : ncoll(A, B, C), ncoll(A, B, D)
+  topic     : line
+  kind      : definition

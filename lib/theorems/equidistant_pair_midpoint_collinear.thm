@@ -1,0 +1,20 @@
+theorem equidistant_pair_midpoint_collinear(A, B, O, P, M)
+  objects   :
+    point A, B, O, P, M
+  premise   : cong(O-A, O-B), cong(P-A, P-B), midp(M, A, B), |A-B| > 0
+  conclude  : coll(O, P, M)
+  topic     : circle, perp_bisector
+  kind      : theorem
+  proof     :
+    line L : perp_bisector(A, B)
+    prove : coll(O, P, M)
+    step s1 : onLine(O, L) by equidistant_perp_bisector [h1, h3, L, h4]
+    step s2 : onLine(P, L) by equidistant_perp_bisector [h2, h3, L, h4]
+    step s3 : onLine(M, L) by perp_bisector_def [h3, L]
+    case c1 : same_point(O, P)
+      step t1 : coll(O, P, M) by same_point_collinear [c1]
+      derive coll(O, P, M)
+    case c2 : ¬same_point(O, P)
+      step t2 : coll(O, P, M) by line_membership_collinear [s1, s2, s3, c2]
+      derive coll(O, P, M)
+    prove : coll(O, P, M) by cases [c1, c2] covers excluded_middle(same_point(O, P))

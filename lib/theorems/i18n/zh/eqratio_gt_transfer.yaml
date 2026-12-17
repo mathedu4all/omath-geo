@@ -1,0 +1,6 @@
+schema: 1
+name: 比例式里的大小关系传递
+template: |-
+  ∵ {A}{B} : {C}{D} = {E}{F} : {G}{H}，{A}{B} > {C}{D}，{G}{H} > 0
+  ∴ {E}{F} > {G}{H}
+status: draft

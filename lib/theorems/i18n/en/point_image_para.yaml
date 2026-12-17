@@ -1,0 +1,6 @@
+schema: 1
+name: A similarity preserves parallelism
+template: |-
+  ∵ circle {W2} is the image of circle {W1} under transformation {T} (so {T} is a similarity), {A1}, {B1}, {C1}, {D1} are the images of {A}, {B}, {C}, {D} under {T}, and line {A}{B} ∥ line {C}{D} (distinct)
+  ∴ line {A1}{B1} ∥ line {C1}{D1} (distinct)
+status: draft

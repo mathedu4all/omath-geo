@@ -1,0 +1,6 @@
+schema: 1
+name: A triangle with collinear vertices has zero area
+template: |-
+  ∵ {A}, {B}, {C} are collinear
+  ∴ the area of △{A}{B}{C} is 0
+status: draft

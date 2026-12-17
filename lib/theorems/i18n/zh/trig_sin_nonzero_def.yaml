@@ -1,0 +1,6 @@
+schema: 1
+name: 不共线三点的角的正弦非零
+template: |-
+  ∵ {A}、{B}、{C} 不共线
+  ∴ sin∠{A}{B}{C} ≠ 0
+status: draft

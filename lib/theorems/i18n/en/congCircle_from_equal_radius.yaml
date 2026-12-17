@@ -1,0 +1,6 @@
+schema: 1
+name: Definition of congruent circles (forward direction)
+template: |-
+  ∵ {O1} and {O2} are the centers of circles {W1} and {W2}, {A} lies on circle {W1}, {B} lies on circle {W2}, and {O1}{A} = {O2}{B}
+  ∴ circles {W1} and {W2} are congruent
+status: draft

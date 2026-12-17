@@ -1,0 +1,6 @@
+schema: 1
+name: Identical circles have the same center
+template: |-
+  ∵ circles {W1} and {W2} are the same circle, with centers {O1} and {O2}
+  ∴ {O1} and {O2} coincide
+status: draft

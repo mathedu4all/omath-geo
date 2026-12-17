@@ -1,0 +1,46 @@
+theorem power_of_point_formula(P, A, B, O, W)
+  objects   :
+    point P, A, B, O
+    circle W
+  premise   : isCentre(O, W), onCircle(A, W), onCircle(B, W), coll(P, A, B), between(P, A, B)
+  conclude  : |P-A| * |P-B| = |O-P|^2 - |O-A|^2
+  topic     : circle
+  kind      : theorem
+  proof     :
+    prove : |P-A| * |P-B| = |O-P|^2 - |O-A|^2
+    step r1 : cong(O-A, O-B)               by circle_radius_cong              [h2, h3, h1]
+    step d0 : ¬same_point(A, B)            by between_right_distinct          [h5]
+    step d1 : |A-B| > 0                    by distinct_points_positive_length [d0]
+    case c1 : ncoll(O, A, B)
+      line   L         : line(A, B)
+      point  M         : foot(O, L)
+      step m1 : midp(M, A, B)                by isosceles_altitude_bisects_base [r1, c1, M]
+      step b1 : between(A, M, B)             by midpoint_between                [m1, d1]
+      step b2 : between(P, A, M)             by between_exchange                [h5, b1]
+      step o1 : onLine(P, L)                 by line_membership_from_collinear  [L, h5, d0]
+      step z1 : ¬same_point(P, M)            by between_endpoints_distinct      [b2]
+      step z2 : ¬same_point(A, M)            by between_left_distinct           [b1]
+      step z3 : ∠O:M:P = 90                  by perpendicular_property_angle_line [M, o1, L, z1]
+      step z4 : ∠O:M:A = 90                  by perpendicular_property_angle_line [M, h2, L, z2]
+      step y1 : |O-P|^2 = |O-M|^2 + |M-P|^2  by pythagorean_theorem             [z3]
+      step y2 : |O-A|^2 = |O-M|^2 + |M-A|^2  by pythagorean_theorem             [z4]
+      step t1 : |P-A| + |A-M| = |P-M|        by segment_sum_split               [b2]
+      step t2 : |A-M| + |M-B| = |A-B|        by segment_sum_split               [b1]
+      step t3 : |P-A| + |A-B| = |P-B|        by segment_sum_split               [h5]
+      step t4 : |A-M| = |M-B|                by algebra                         [m1]
+      step e1 : |P-A| * |P-B| = |O-P|^2 - |O-A|^2
+                                             by algebra                         [y1, y2, t1, t2, t3, t4]
+      derive |P-A| * |P-B| = |O-P|^2 - |O-A|^2
+    case c2 : ¬ncoll(O, A, B)
+      step n1 : midp(O, A, B)                by midpoint_judgment_coll  [c2, r1, d1]
+      step n2 : between(A, O, B)             by midpoint_between                [n1, d1]
+      step n3 : between(P, A, O)             by between_exchange                [h5, n2]
+      step u1 : |P-A| + |A-O| = |P-O|        by segment_sum_split               [n3]
+      step u2 : |P-A| + |A-B| = |P-B|        by segment_sum_split               [h5]
+      step u3 : |A-O| + |O-B| = |A-B|        by segment_sum_split               [n2]
+      step u4 : |A-O| = |O-B|                by algebra                         [n1]
+      step e2 : |P-A| * |P-B| = |O-P|^2 - |O-A|^2
+                                             by algebra                         [u1, u2, u3, u4]
+      derive |P-A| * |P-B| = |O-P|^2 - |O-A|^2
+    prove : |P-A| * |P-B| = |O-P|^2 - |O-A|^2
+            by cases [c1, c2] covers excluded_middle(ncoll(O, A, B))

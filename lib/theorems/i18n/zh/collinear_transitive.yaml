@@ -1,0 +1,6 @@
+schema: 1
+name: 两点确定一条直线（共线传递）
+template: |-
+  ∵ {A}、{M}、{O} 共线，{A}、{M}、{C} 共线，{A} ≠ {M}
+  ∴ {A}、{O}、{C} 共线
+status: reviewed

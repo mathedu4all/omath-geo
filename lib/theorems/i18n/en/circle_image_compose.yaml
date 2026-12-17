@@ -1,0 +1,6 @@
+schema: 1
+name: Circle images carry over under composition of transformations
+template: |-
+  ∵ transformation {U} is {T2} followed by {T1}, circle {W1} is the image of circle {W0} under {T2}, and circle {W2} is the image of circle {W1} under {T1}
+  ∴ circle {W2} is the image of circle {W0} under {U}
+status: draft

@@ -1,0 +1,6 @@
+schema: 1
+name: 垂足处成直角（直线形）
+template: |-
+  ∵ {P}{F} ⊥ {L}，{F}、{X} 都在 {L} 上且不重合
+  ∴ ∠{P}{F}{X}=90°
+status: reviewed

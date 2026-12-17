@@ -1,0 +1,6 @@
+schema: 1
+name: Three distinct points on a circle are not collinear
+template: |-
+  ∵ {A}, {B}, {C} are three distinct points on circle {W} (with center {O})
+  ∴ {A}, {B}, {C} are not collinear
+status: draft

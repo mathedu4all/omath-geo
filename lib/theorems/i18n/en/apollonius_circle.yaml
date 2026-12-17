@@ -1,0 +1,4 @@
+schema: 1
+name: Circle of Apollonius
+template: ∵ {C} and {D} divide {A}{B} harmonically (|{C}{A}| ≠ |{C}{B}|) and {W} is the circle on diameter {C}{D} with center {O} ∴ |{P}{A}| / |{P}{B}| = |{C}{A}| / |{C}{B}| iff {P} lies on {W}
+status: draft

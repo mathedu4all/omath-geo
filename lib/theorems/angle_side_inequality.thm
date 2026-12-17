@@ -1,0 +1,27 @@
+theorem angle_side_inequality(A, B, C)
+  objects   :
+    point A, B, C
+  premise   : ncoll(A, B, C), ∠A:C:B > ∠A:B:C
+  conclude  : |A-B| > |A-C|
+  topic     : triangle
+  kind       : theorem
+  proof     :
+    ray    xb        : ray_at_angle(C, B, ∠C:B:A, select: same_side_as(A))
+    point  X         : point_on_ray(xb)
+    prove : |A-B| > |A-C|
+    step i0 : ∠B:C:A > ∠B:C:X           by algebra                                 [h2, X]
+    step i1 : interior(X, ∠B:C:A)       by interior_from_smaller_angle             [X, i0]
+    step j1 : ¬sameSide(B, A, line(C, X), boundary: include) by interior_opposite_sides [i1]
+    step j2 : ¬same_point(A, B)         by ncoll_distinct                          [h1]
+    step j3 : ¬para(line(C, X), line(B, A), mode:strict) by opposite_sides_not_parallel [j1, j2]
+    point  D         : intersection(line(C, X), line(A, B), select: index=0)
+    step i2 : between(A, D, B)          by crossbar                                [i1, X, D]
+    step s1 : eqangle(∠C:B:A, ∠C:B:A)   by angle_reflexive                         []
+    step s2 : eqangle(∠C:B:A, ∠C:B:D)   by angle_ray_transfer                      [s1, i2]
+    step s3a: eqangle(∠D:C:B, ∠X:C:B)   by angle_ray_transfer                      [X, D, i2]
+    step s3 : eqangle(∠D:C:B, ∠C:B:D)   by eqangle_transitive                      [s3a, X, s2]
+    step s4 : cong(D-C, D-B)            by isosceles_triangle_judgment_angle_equal [s3, i2]
+    step s5 : |A-D| + |D-C| > |A-C|     by triangle_inequality                     [i2]
+    step s6 : |A-D| + |D-B| > |A-C|     by algebra                                 [s4, s5]
+    step s7 : |A-D| + |D-B| = |A-B|     by segment_sum_split                       [i2]
+    step s8 : |A-B| > |A-C|             by algebra                                 [s6, s7]

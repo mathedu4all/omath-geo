@@ -1,0 +1,9 @@
+theorem line_membership_from_collinear(L, X, Y, P)
+  objects   :
+    point X, Y, P
+    line L
+  premise   : onLine(X, L), onLine(Y, L), coll(X, Y, P), ¬same_point(X, Y)
+  conclude  : onLine(P, L)
+  topic     : line
+  kind       : definition
+  ref       : hartshorne=none

@@ -1,0 +1,8 @@
+theorem area_rectangle(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : rectangle(A, B, C, D)
+  conclude  : area(A:B:C:D) = |A-B| * |B-C|
+  topic     : area, quadrilateral
+  kind       : axiom
+  ref       : hartshorne=hartshorne.thm.23.2

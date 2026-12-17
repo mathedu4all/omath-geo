@@ -1,0 +1,8 @@
+theorem perpendicular_crossing_strict_opposite(A, B, C, D, M)
+  objects   :
+    point A, B, C, D, M
+  premise   : between(A, M, B), between(C, M, D)
+  premise   : perp(line(A, B), line(C, D))
+  conclude  : ¬sameSide(A, B, line(C, D), boundary: include), ¬sameSide(C, D, line(A, B), boundary: include)
+  topic     : line
+  kind      : theorem

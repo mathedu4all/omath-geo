@@ -1,0 +1,6 @@
+schema: 1
+name: The line from a point on the perpendicular bisector to the midpoint is perpendicular to the segment
+template: |-
+  ∵ {L} is the perpendicular bisector of {A}{B}, {M} is the midpoint, and {P} lies on {L}
+  ∴ {P}{M} ⊥ {A}{B}
+status: draft

@@ -1,0 +1,6 @@
+schema: 1
+name: Stewart's identity (point inside the segment)
+template: |-
+  ∵ {D} and {A} both lie between {B} and {C}
+  ∴ {A}{B}²·{D}{C} + {A}{C}²·{B}{D} = {B}{C}·({A}{D}² + {B}{D}·{D}{C})
+status: draft

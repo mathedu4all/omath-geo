@@ -1,0 +1,9 @@
+theorem tangent_property_perp_radius(L, W, T, O)
+  objects   :
+    point T, O
+    line L
+    circle W
+  premise   : tangent(L, W, T), isCentre(O, W)
+  conclude  : perp(L, O-T)
+  topic     : circle
+  kind       : definition

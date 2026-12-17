@@ -1,0 +1,6 @@
+schema: 1
+name: Converse of the triangle inequality
+template: |-
+  ∵ {A}{B}+{B}{C}>{A}{C}, {B}{C}+{C}{A}>{A}{B}, and {C}{A}+{A}{B}>{B}{C}
+  ∴ {A}, {B}, {C} are not collinear
+status: draft

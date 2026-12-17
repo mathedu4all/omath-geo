@@ -1,0 +1,10 @@
+theorem equal_medians_isosceles(A, B, C, D, E)
+  objects   :
+    point A, B, C, D, E
+  premise   : ncoll(A, B, C)
+  premise   : midp(D, B, C)
+  premise   : midp(E, A, C)
+  premise   : |A-D| = |B-E|
+  conclude  : |A-C| = |B-C|
+  topic     : triangle, isosceles_triangle, segment
+  kind      : theorem

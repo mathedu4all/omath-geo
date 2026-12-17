@@ -1,0 +1,6 @@
+schema: 1
+name: Unfolding same-side interior angles
+template: |-
+  ∵ ∠{A}{B}{C} and ∠{D}{E}{F} are same-side interior angles on the transversal {B}{E}, and {A}, {D} are off the transversal
+  ∴ {C} and {F} lie on the transversal toward the inside at {B} and {E}, and {A}, {D} lie on the same side of it
+status: draft

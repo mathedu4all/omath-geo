@@ -1,0 +1,17 @@
+name: "Track 2: Extend DSL -> Lean 4 Compiler"
+description: Claim a compiler gap (nonlinear algebra, case splits, contradiction pairs)
+title: "[Compiler] <target_feature_or_theorem>"
+labels: ["track:compiler"]
+body:
+  - type: input
+    id: target
+    attributes:
+      label: Target Failure Category / Theorem IDs
+      placeholder: e.g., unsupported_algebra_nonlinear (apollonius_theorem)
+    validations:
+      required: true
+  - type: textarea
+    id: approach
+    attributes:
+      label: Deterministic Proof Term Strategy (zero sorry, zero search tactics)
+      placeholder: Describe how to generate an explicit Lean proof term without simp/linarith/nlinarith/omega.

@@ -1,0 +1,4 @@
+schema: 1
+name: 九点圆平分垂心到外接圆的连线
+template: ∵ {H} 是 △{A}{B}{C} 的垂心，{P} 在外接圆 {W} 上，{Q} 是 {H}{P} 的中点，{WN} 是九点圆 ∴ {Q} 在 {WN} 上
+status: draft

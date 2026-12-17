@@ -1,0 +1,8 @@
+theorem pasch_crosses_other_side(A, B, C, P, Q)
+  objects   :
+    point A, B, C, P, Q
+  premise   : ncoll(A, B, C), sameSide(A, C, line(P, Q)), ¬sameSide(A, B, line(P, Q))
+  conclude  : ¬sameSide(B, C, line(P, Q))
+  topic     : line
+  kind       : axiom
+  ref       : hartshorne=hilbert.B4

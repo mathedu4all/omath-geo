@@ -1,0 +1,6 @@
+schema: 1
+name: 过中点且垂直于线段的点在垂直平分线上
+template: |-
+  ∵ {P}{M} ⊥ {A}{B}，{M} 是 {A}{B} 的中点
+  ∴ {P} 在 {A}{B} 的垂直平分线 {L} 上
+status: reviewed

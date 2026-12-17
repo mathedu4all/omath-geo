@@ -1,0 +1,6 @@
+schema: 1
+name: 相似三角形的对应边成比例
+template: |-
+  ∵ △{A}{B}{C} ∽ △{D}{E}{F}
+  ∴ {A}{B}/{D}{E}={B}{C}/{E}{F}={C}{A}/{F}{D}
+status: reviewed

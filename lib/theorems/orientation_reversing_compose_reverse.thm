@@ -1,0 +1,8 @@
+theorem orientation_reversing_compose_reverse(U, T1, T2)
+  objects   :
+    transform U, T1, T2
+  premise   : compositionOf(U, T1, T2)
+  premise   : orientationPreserving(T1), orientationReversing(T2)
+  conclude  : orientationReversing(U)
+  topic     : transformation
+  kind      : definition

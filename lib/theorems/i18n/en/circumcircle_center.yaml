@@ -1,0 +1,4 @@
+schema: 1
+name: Center witness of the circle through three points
+template: ∵ {O} is the circumcenter of {A}{B}{C} and {W} is the circle through the three points, ∴ {O} is the center of circle {W}.
+status: draft

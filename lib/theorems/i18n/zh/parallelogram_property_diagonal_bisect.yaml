@@ -1,0 +1,6 @@
+schema: 1
+name: 平行四边形对角线互相平分
+template: |-
+  ∵ {A}{B}{C}{D} 是平行四边形，{M} 是对角线交点
+  ∴ {M} 是 {A}{C} 与 {B}{D} 的中点
+status: reviewed

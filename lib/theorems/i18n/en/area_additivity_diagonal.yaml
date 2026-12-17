@@ -1,0 +1,6 @@
+schema: 1
+name: A diagonal splits a quadrilateral into two triangles whose areas add
+template: |-
+  ∵ {A}{C} is a diagonal of the simple quadrilateral {A}{B}{C}{D}
+  ∴ [{A}{B}{C}{D}] = [{A}{B}{C}] + [{A}{C}{D}]
+status: draft

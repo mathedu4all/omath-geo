@@ -1,0 +1,16 @@
+theorem miquel_theorem(A, B, C, X, Y, Z, W1, W2, W3, M)
+  objects   :
+    point A, B, C, X, Y, Z, M
+    circle W1, W2, W3
+  premise   : ncoll(A, B, C)
+  premise   : coll(B, C, X)
+  premise   : coll(C, A, Y)
+  premise   : coll(A, B, Z)
+  premise   : ncoll(A, Y, Z) ∧ ncoll(B, Z, X) ∧ ncoll(C, X, Y)
+  premise   : circumcircleOf(W1, A, Y, Z)
+  premise   : circumcircleOf(W2, B, Z, X)
+  premise   : circumcircleOf(W3, C, X, Y)
+  premise   : onCircle(M, W1) ∧ onCircle(M, W2) ∧ ¬same_point(M, Z)
+  conclude  : onCircle(M, W3)
+  topic     : circle, triangle
+  kind      : theorem

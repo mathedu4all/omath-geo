@@ -1,0 +1,6 @@
+schema: 1
+name: Trigonometric values of 30° and 60°
+template: |-
+  ∵ ∠{A}{B}{C} = 90° and ∠{B}{A}{C} = 30°
+  ∴ sin∠{B}{A}{C} = 1/2 and cos∠{B}{C}{A} = 1/2
+status: draft

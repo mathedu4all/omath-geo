@@ -1,0 +1,6 @@
+schema: 1
+name: 余弦定理
+template: |-
+  ∵ {A}、{B}、{C} 不共线
+  ∴ {A}{B}² = {B}{C}² + {C}{A}² − 2·{B}{C}·{C}{A}·cos∠{B}{C}{A}
+status: draft

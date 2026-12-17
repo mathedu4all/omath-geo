@@ -1,0 +1,8 @@
+theorem opposite_side_line_extend(X, Y, P, Q, R)
+  objects   :
+    point X, Y, P, Q, R
+  premise   : ¬sameSide(X, Y, line(P, Q)), coll(P, Q, R), |P-R| > 0
+  conclude  : ¬sameSide(X, Y, line(P, R))
+  topic     : line
+  kind       : definition
+  ref       : hartshorne=none

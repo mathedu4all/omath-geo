@@ -1,0 +1,6 @@
+schema: 1
+name: The point through the center is the farthest
+template: |-
+  ∵ {H} lies between {D} and {F}, {H}{G} = {H}{D}, and {G} ≠ {D}
+  ∴ {D}{F} > {G}{F}
+status: draft

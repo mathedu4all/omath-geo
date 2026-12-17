@@ -1,0 +1,30 @@
+theorem circumcenter_concurrency(A, B, C, O, L1, L2, L3)
+  objects   :
+    point A, B, C, O
+    line L1, L2, L3
+  premise   : isPerpBisector(L1, A, B), onLine(O, L1)
+  premise   : isPerpBisector(L2, B, C), onLine(O, L2)
+  premise   : isPerpBisector(L3, C, A), ncoll(A, B, C)
+  conclude  : onLine(O, L3)
+  topic     : triangle, perp_bisector, circle
+  kind      : theorem
+  proof     :
+    point M1      : midpoint(A, B)
+    point M2      : midpoint(B, C)
+    point M3      : midpoint(C, A)
+    prove : onLine(O, L3)
+    step s1 : cong(O-A, O-B) by perp_bisector_equidistant [h1, h2, h4, M1]
+    step s2 : cong(O-B, O-C) by perp_bisector_equidistant [h3, h2, h4, M2]
+    step s3 : cong(O-A, O-C) by algebra [s1, s2]
+    step s4 : onLine(M3, L3) by perp_bisector_def [h5, M3]
+    case c1 : same_point(O, M3)
+      step c1_s5 : onLine(O, L3) by same_point_substitute [s4, c1]
+      derive onLine(O, L3)
+    case c2 : ¬same_point(O, M3)
+      step c2_s5 : |M3-O| > 0 by distinct_points_positive_length [c2]
+      step c2_s6 : perp(O-M3, C-A)
+                                  by equidistant_perp_bisector_judgment [s3, M3, c2_s5]
+      step c2_s7 : onLine(O, L3)
+                                  by perp_bisector_unique [h5, M3, c2_s6]
+      derive onLine(O, L3)
+    prove : onLine(O, L3) by cases [c1, c2] covers excluded_middle(same_point(O, M3))

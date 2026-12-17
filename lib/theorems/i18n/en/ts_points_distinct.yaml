@@ -1,0 +1,4 @@
+schema: 1
+name: Two points strictly on opposite sides are distinct
+template: ∵ {P} and {Q} lie strictly on opposite sides of {AB} ∴ {P} and {Q} are distinct
+status: draft

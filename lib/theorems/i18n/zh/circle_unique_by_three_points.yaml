@@ -1,0 +1,4 @@
+schema: 1
+name: 三个公共点确定圆
+template: ∵ 两圆 {W1}、{W2} 共有不共线的三点 {A}、{B}、{C}，∴ 两圆外延相等。
+status: reviewed

@@ -1,0 +1,6 @@
+schema: 1
+name: 相同圆替换变换的圆像
+template: |-
+  ∵ 圆 {D} 是圆 {W1} 在变换 {U} 下的像，圆 {D} 与圆 {W2} 是同一个圆
+  ∴ 圆 {W2} 是圆 {W1} 在 {U} 下的像
+status: draft

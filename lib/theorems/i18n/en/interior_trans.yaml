@@ -1,0 +1,6 @@
+schema: 1
+name: Transitivity of the interior of an angle
+template: |-
+  ∵ {P} lies in the interior of ∠{A}{B}{Q}, and {Q} lies in the interior of ∠{A}{B}{C}
+  ∴ {P} lies in the interior of ∠{A}{B}{C}
+status: draft

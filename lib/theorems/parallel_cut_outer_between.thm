@@ -1,0 +1,31 @@
+theorem parallel_cut_outer_between(A, B, C, D, E)
+  objects   :
+    point A, B, C, D, E
+  premise   : between(D, A, B), coll(A, E, C), para(line(D, E), line(B, C), mode:strict), ncoll(A, B, C)
+  conclude  : between(E, A, C)
+  topic     : parallel, line
+  kind       : theorem
+  ref       : hartshorne=none
+  proof     :
+    prove : between(E, A, C)
+    step q1 : sameSide(D, E, line(B, C))       by para_strict_same_side          [h3]
+    step q2 : interior(A, ∠B:C:D)              by interior_from_segment_point    [h1, h3]
+    step q3 : sameSide(A, D, line(C, B))       by interior_sides                 [q2]
+    step q4 : sameSide(A, E, line(B, C))       by same_side_transitive           [q3, q1]
+    step q5 : sameSide(B, C, line(D, E))       by para_strict_same_side          [h3]
+    step q6 : interior(A, ∠D:E:B)              by interior_from_segment_point    [h1, h3]
+    step q7 : sameSide(A, B, line(E, D))       by interior_sides                 [q6]
+    step q8 : sameSide(A, C, line(D, E))       by same_side_transitive           [q7, q5]
+    case c1 : between(E, A, C)
+      derive between(E, A, C)
+    case c2 : same_point(E, A)
+      contradiction                            by contradicts                    [c2, q8]
+    case c3 : between(A, E, C)
+      step r1 : ¬sameSide(A, C, line(E, D))    by segment_crosses_line_opposite_side [c3, h3]
+      contradiction                            by contradicts                    [r1, q8]
+    case c4 : same_point(E, C)
+      contradiction                            by contradicts                    [c4, q4]
+    case c5 : between(A, C, E)
+      step t1 : ¬sameSide(A, E, line(C, B))    by segment_crosses_line_opposite_side [c5, h4]
+      contradiction                            by contradicts                    [t1, q4]
+    prove : between(E, A, C) by cases [c1, c2, c3, c4, c5] covers point_position_on_line(E, A, C)

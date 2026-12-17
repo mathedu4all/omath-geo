@@ -1,0 +1,6 @@
+schema: 1
+name: GeoCoq TS 到严格异侧的语义桥
+template: |-
+  ∵ {P}、{Q} 在直线 {A}{B} 的异侧（均不在直线上）
+  ∴ {P}、{Q} 严格在直线 {A}{B} 两侧
+status: draft

@@ -1,0 +1,4 @@
+schema: 1
+name: Angle bisector theorem (directed external division iff)
+template: Let D lie on line BC and A not on line BC. Then AB/AC = − directed(BD)/directed(DC) if and only if AD bisects the exterior angle at A of triangle ABC.
+status: draft

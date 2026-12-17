@@ -1,0 +1,22 @@
+theorem parallelogram_judgment_two_pairs_cong(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : ncoll(A, B, C), cong(A-B, C-D), cong(B-C, D-A), ¬sameSide(B, D, line(A, C))
+  conclude  : parallelogram(A, B, C, D)
+  topic     : parallelogram
+  kind       : theorem
+  proof     :
+      prove : parallelogram(A, B, C, D)
+      step s0  : cong(C-A, A-C)                by segment_reflexive                         []
+      step s1  : congtri(A:B:C, C:D:A)         by congruent_triangle_judgment_sss           [h2, h3, s0, h1]
+      step s2  : eqangle(∠B:A:C, ∠D:C:A)       by congruent_triangle_property_angle_equal   [s1]
+      step p1  : alternate_interior(∠B:A:C, ∠D:C:A, line(A, C))
+                                               by alternate_interior_on_segment             [h4, h1]
+      step s3  : para(line(A, B), line(C, D), mode:strict)
+                                               by parallel_judgment_alternate_interior_angle [s2, p1]
+      step s2b : eqangle(∠B:C:A, ∠D:A:C)       by congruent_triangle_property_angle_equal   [s1]
+      step p2  : alternate_interior(∠B:C:A, ∠D:A:C, line(C, A))
+                                               by alternate_interior_on_segment             [h4, h1]
+      step s3b : para(line(B, C), line(D, A), mode:strict)
+                                               by parallel_judgment_alternate_interior_angle [s2b, p2]
+    step s4  : parallelogram(A, B, C, D)     by parallelogram_def_intro     [s3, s3b, h1]

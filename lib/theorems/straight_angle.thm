@@ -1,0 +1,8 @@
+theorem straight_angle(A, M, B, P)
+  objects   :
+    point A, M, B, P
+  premise   : between(A, M, B), ncoll(A, M, P)
+  conclude  : ∠A:M:P + ∠P:M:B = 180
+  topic     : angle
+  kind       : axiom
+  ref       : euclid=I.13

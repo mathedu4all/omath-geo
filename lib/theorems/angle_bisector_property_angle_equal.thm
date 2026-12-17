@@ -1,0 +1,8 @@
+theorem angle_bisector_property_angle_equal(P, A, B, C, L)
+  objects   :
+    point P, A, B, C
+    line L
+  premise   : isAngleBisector(L, ∠A:B:C), onLine(P, L)
+  conclude  : eqangle(∠P:B:A, ∠P:B:C)
+  topic     : angle_bisector
+  kind       : definition

@@ -1,0 +1,6 @@
+schema: 1
+name: 垂直平分线过中点
+template: |-
+  ∵ {L} 是 {A}{B} 的垂直平分线，{M} 是 {A}{B} 的中点
+  ∴ {M} 在 {L} 上
+status: reviewed

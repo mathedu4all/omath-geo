@@ -1,0 +1,6 @@
+schema: 1
+name: 平行线分线段成比例定理（两条截线）
+template: |-
+  ∵ {A}{B}{C}、{D}{E}{F} 分别在两条截线上，{A}{D} ∥ {B}{E} ∥ {C}{F}
+  ∴ {A}{B} : {B}{C} = {D}{E} : {E}{F}
+status: reviewed

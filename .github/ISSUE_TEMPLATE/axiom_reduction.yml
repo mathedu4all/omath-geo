@@ -1,0 +1,17 @@
+name: "Track 3: Axiom Reduction / ℝ×ℝ Model Soundness"
+description: Discharge an axiom from Builtins.lean / implicit or prove ℝ×ℝ model soundness
+title: "[Axiom] <axiom_or_model_goal>"
+labels: ["track:axioms"]
+body:
+  - type: input
+    id: target
+    attributes:
+      label: Target Axiom(s) from docs/AXIOMS.md
+      placeholder: e.g., GeoLib.Builtins.between_symm / EuclidGeom (ℝ × ℝ)
+    validations:
+      required: true
+  - type: textarea
+    id: plan
+    attributes:
+      label: Proof Plan
+      placeholder: Outline how the axiom(s) will be proved without introducing new axioms.

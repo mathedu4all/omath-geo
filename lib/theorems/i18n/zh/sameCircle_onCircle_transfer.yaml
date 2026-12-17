@@ -1,0 +1,4 @@
+schema: 1
+name: 相同圆上的点迁移
+template: ∵ 圆 {W1}、{W2} 外延相同且 {X} 在圆 {W1} 上，∴ {X} 在圆 {W2} 上。
+status: reviewed

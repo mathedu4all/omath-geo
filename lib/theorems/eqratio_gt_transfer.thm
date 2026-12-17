@@ -1,0 +1,8 @@
+theorem eqratio_gt_transfer(A, B, C, D, E, F, G, H)
+  objects   :
+    point A, B, C, D, E, F, G, H
+  premise   : eqratio(A-B, C-D, E-F, G-H), |A-B| > |C-D|, |G-H| > 0
+  conclude  : |E-F| > |G-H|
+  topic     : segment
+  kind      : definition
+  ref       : hartshorne=none

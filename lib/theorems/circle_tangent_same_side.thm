@@ -1,0 +1,45 @@
+theorem circle_tangent_same_side(O, W, A, T, X)
+  objects   :
+    point O, A, T, X
+    circle W
+  premise   : isCentre(O, W), onCircle(A, W), onCircle(X, W)
+  premise   : perp(line(A, T), line(A, O)), |X-A| > 0
+  conclude  : sameSide(X, O, line(A, T))
+  topic     : circle, perpendicular
+  kind       : theorem
+  ref       : hartshorne=none
+  proof     :
+    point  T2        : reflect_point(T, A)
+    prove : sameSide(X, O, line(A, T))
+    step p0a : ¬same_point(A, T)             by perp_endpoints_distinct         [h4]
+    step p0b : |A-T| > 0                     by distinct_points_positive_length [p0a]
+    step p0c : cong(T-A, A-T2)               by midpoint_def                     [T2]
+    step p0d : |A-T2| > 0                    by algebra                         [p0b, p0c]
+    step p0e : ¬same_point(A, T2)            by positive_length_distinct        [p0d]
+    step p0 : perp(line(A, T2), line(A, O))    by perp_line_extend                 [h4, T2, p0e]
+    step p0f : ∠T:A:O = 90                     by perpendicular_property_angle     [h4]
+    step p0g : ∠T:A:O > 0                      by algebra                          [p0f]
+    step p0h : 180 > ∠T:A:O                    by algebra                          [p0f]
+    step p0i : ncoll(T, A, O)                  by angle_range_noncollinear         [p0g, p0h]
+    case c1 : coll(A, O, X)
+      step k1 : cong(O-A, O-X)                 by circle_radius_cong               [h2, h3, h1]
+      step k2 : midp(O, A, X)                  by midpoint_judgment_coll   [c1, k1, h5]
+      step k2a : ¬same_point(A, X)             by positive_length_distinct         [h5]
+      step k2b : perp(line(A, T), line(A, X))  by perp_line_extend                 [h4, c1, k2a]
+      step k2c : ∠T:A:X = 90                   by perpendicular_property_angle     [k2b]
+      step k2d : ∠T:A:X > 0                    by algebra                          [k2c]
+      step k2e : 180 > ∠T:A:X                  by algebra                          [k2c]
+      step k2f : ncoll(T, A, X)                by angle_range_noncollinear         [k2d, k2e]
+      step k3 : interior(O, ∠A:T:X)            by interior_from_segment_point      [k2, h4, h5, k2f]
+      step k4 : sameSide(O, X, line(T, A))     by interior_sides                   [k3]
+      derive sameSide(X, O, line(A, T))
+    case c2 : ¬coll(A, O, X) ∧ sameSide(X, T, line(A, O))
+      step m1 : sameSide(X, O, line(A, T))     by circle_tangent_half              [h1, h2, h3, h4, c2]
+      derive sameSide(X, O, line(A, T))
+    case c3 : ¬coll(A, O, X) ∧ ¬sameSide(X, T, line(A, O))
+      step n1 : ¬sameSide(T, T2, line(A, O))   by segment_crosses_line_opposite_side [T2, h4]
+      step n2 : sameSide(X, T2, line(A, O))    by plane_separation_two_classes     [h4, c3, T2, n1]
+      step n3 : sameSide(X, O, line(A, T2))    by circle_tangent_half              [h1, h2, h3, p0, n2]
+      step n4 : sameSide(X, O, line(A, T))     by same_side_line_extend            [n3, T2, h4]
+      derive sameSide(X, O, line(A, T))
+    prove : sameSide(X, O, line(A, T)) by cases [c1, c2, c3] covers propositional

@@ -1,0 +1,6 @@
+schema: 1
+name: 直角三角形两锐角互余
+template: |-
+  ∵ △{A}{B}{C} 在 {C} 处为直角
+  ∴ ∠{A}{B}{C} 与 ∠{C}{A}{B} 互余
+status: reviewed

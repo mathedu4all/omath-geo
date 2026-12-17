@@ -1,0 +1,6 @@
+schema: 1
+name: 相异两点距离为正
+template: |-
+  ∵ {X}、{Y} 是不同的点
+  ∴ {X}{Y} > 0
+status: reviewed

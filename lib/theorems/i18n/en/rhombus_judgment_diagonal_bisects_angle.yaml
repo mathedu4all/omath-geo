@@ -1,0 +1,6 @@
+schema: 1
+name: A parallelogram whose diagonal bisects a vertex angle is a rhombus
+template: |-
+  ∵ diagonal {A}{C} of parallelogram {A}{B}{C}{D} bisects ∠{D}{A}{B}
+  ∴ {A}{B}={B}{C}
+status: draft

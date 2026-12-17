@@ -1,0 +1,27 @@
+theorem trig_special_30_60(A, B, C)
+  objects   :
+    point A, B, C
+  premise   : ∠A:B:C = 90
+  premise   : ∠B:A:C = 30
+  conclude  : sin(∠B:A:C) = 1/2
+  conclude  : cos(∠B:C:A) = 1/2
+  topic     : trigonometry
+  kind      : theorem
+  ref       : source=Larson, Geometry, Section 9.7
+  proof     :
+    prove : sin(∠B:A:C) = 1 / 2
+    prove : cos(∠B:C:A) = 1 / 2
+    step n0a : ∠A:B:C > 0                        by algebra [h1]
+    step n0b : 180 > ∠A:B:C                      by algebra [h1]
+    step n0 : ncoll(A, B, C)                     by angle_range_noncollinear [n0a, n0b]
+    step n1 : ¬same_point(B, C)                  by ncoll_distinct [n0]
+    step n2 : |B-C| > 0                          by distinct_points_positive_length [n1]
+    step n3 : |B-C| ≠ 0                          by algebra [n2]
+    step c1_s0 : |A-C| = |B-C| * 2 by triangle_30_60_90 [h1, h2]
+    step c1_s1 : perp(line(B, A), line(C, B)) by perpendicular_judgment_angle [h1]
+    step c1_s2 : |A-C| * sin(∠B:A:C) = |B-C| by trig_right_triangle_def [c1_s1]
+    step c1_s3 : sin(∠B:A:C) = 1 / 2 by algebra [c1_s0, c1_s2, n3]
+    step c2_s0 : perp(line(C, B), line(B, A)) by perpendicular_judgment_angle [h1]
+    step c2_s1 : cos(∠B:C:A) * |A-C| = |B-C| by trig_right_triangle_def [c2_s0]
+    step c2_s2 : |A-C| = 2 * |B-C| by triangle_30_60_90 [h1, h2]
+    step c2_s3 : cos(∠B:C:A) = 1 / 2 by algebra [c2_s1, c2_s2, n3]

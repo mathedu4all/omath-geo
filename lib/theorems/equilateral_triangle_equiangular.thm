@@ -1,0 +1,12 @@
+theorem equilateral_triangle_equiangular(A, B, C)
+  objects   :
+    point A, B, C
+  premise   : cong(A-B, B-C), cong(B-C, C-A)
+  conclude  : eqangle(∠A:B:C, ∠A:C:B)
+  topic     : triangle
+  kind      : theorem
+  proof     :
+    prove : eqangle(∠A:B:C, ∠A:C:B)
+    step s1 : cong(A-B, C-A) by cong_transitive [h1, h2]
+    step s2 : eqangle(∠A:B:C, ∠A:C:B) by isosceles_triangle_property_angle_equal [s1]
+    derive eqangle(∠A:B:C, ∠A:C:B)

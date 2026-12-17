@@ -1,0 +1,6 @@
+schema: 1
+name: 正位似按指定比例保持半径关系
+template: |-
+  ∵ 变换 {H} 是以 {O} 为中心、比值为 {O}{B} : {O}{A} 的正位似，{A2} 是 {A} 在 {H} 下的像
+  ∴ {O}{A2} = {O}{B}
+status: draft

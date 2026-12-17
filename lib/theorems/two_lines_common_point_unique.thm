@@ -1,0 +1,11 @@
+theorem two_lines_common_point_unique(A, B, C, D, P, Q)
+  objects   :
+    point A, B, C, D, P, Q
+  premise   : ncoll(A, B, C)
+  premise   : ¬same_point(C, D)
+  premise   : coll(A, B, P), coll(A, B, Q)
+  premise   : coll(C, D, P), coll(C, D, Q)
+  conclude  : same_point(P, Q)
+  topic     : line
+  kind      : axiom
+  ref       : hartshorne=hilbert.I1

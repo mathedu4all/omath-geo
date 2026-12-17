@@ -1,0 +1,6 @@
+schema: 1
+name: Base angle criterion for an isosceles trapezoid
+template: |-
+  ∵ a pair of base angles of the trapezoid are equal
+  ∴ the two legs are congruent
+status: draft

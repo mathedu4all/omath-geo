@@ -1,0 +1,8 @@
+theorem straight_angle_between(A, M, B)
+  objects   :
+    point A, M, B
+  premise   : between(A, M, B)
+  conclude  : ∠A:M:B = 180
+  topic     : angle
+  kind      : definition
+  ref       : hartshorne=none

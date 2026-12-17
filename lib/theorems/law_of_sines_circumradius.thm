@@ -1,0 +1,12 @@
+theorem law_of_sines_circumradius(A, B, C, O, W)
+  objects   :
+    point A, B, C, O
+    circle W
+  premise   : ncoll(A, B, C)
+  premise   : isCentre(O, W)
+  premise   : onCircle(A, W)
+  premise   : onCircle(B, W)
+  premise   : onCircle(C, W)
+  conclude  : |B-C| = 2 * |O-A| * sin(∠B:A:C)
+  topic     : circle, triangle, trigonometry
+  kind      : theorem

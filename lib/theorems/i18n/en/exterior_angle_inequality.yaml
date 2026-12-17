@@ -1,0 +1,6 @@
+schema: 1
+name: An exterior angle is greater than either remote interior angle
+template: |-
+  ∵ ∠{B}{C}{D} is an exterior angle of △{A}{B}{C}
+  ∴ ∠{B}{C}{D} > ∠{C}{A}{B} and ∠{B}{C}{D} > ∠{A}{B}{C}
+status: draft

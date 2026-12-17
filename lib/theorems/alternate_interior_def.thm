@@ -1,0 +1,9 @@
+theorem alternate_interior_def(A, B, C, D, E, F)
+  objects   :
+    point A, B, C, D, E, F
+  premise   : alternate_interior(∠A:B:C, ∠D:E:F, line(B, E)), ncoll(A, B, E), ncoll(D, B, E)
+  conclude  : coll(B, E, C), coll(B, E, F), ¬sameSide(A, D, line(B, E))
+  conclude  : ¬between(C, B, E), |B-C| > 0, ¬between(F, E, B), |E-F| > 0
+  topic     : angle
+  kind       : definition
+  ref       : hartshorne=none

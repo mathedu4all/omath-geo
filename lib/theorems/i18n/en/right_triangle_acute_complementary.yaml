@@ -1,0 +1,6 @@
+schema: 1
+name: The acute angles of a right triangle are complementary
+template: |-
+  ∵ △{A}{B}{C} has a right angle at {C}
+  ∴ ∠{A}{B}{C} and ∠{C}{A}{B} are complementary
+status: draft

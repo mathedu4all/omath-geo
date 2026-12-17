@@ -1,0 +1,6 @@
+schema: 1
+name: 严格居间形成平角
+template: |-
+  ∵ {M} 在 {A}、{B} 之间
+  ∴ ∠{A}{M}{B} = 180°
+status: draft

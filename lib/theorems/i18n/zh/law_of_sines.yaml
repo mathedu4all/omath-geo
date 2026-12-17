@@ -1,0 +1,6 @@
+schema: 1
+name: 正弦定理
+template: |-
+  ∵ {A}、{B}、{C} 不共线
+  ∴ △{A}{B}{C} 中各边与其对角的正弦成比例：{B}{C}·sin∠{A}{B}{C} = {C}{A}·sin∠{B}{A}{C}，{C}{A}·sin∠{A}{C}{B} = {A}{B}·sin∠{A}{B}{C}
+status: draft

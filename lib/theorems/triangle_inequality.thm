@@ -1,0 +1,8 @@
+theorem triangle_inequality(A, B, C)
+  objects   :
+    point A, B, C
+  premise   : ncoll(A, B, C)
+  conclude  : |A-B| + |B-C| > |A-C|
+  topic     : triangle
+  kind       : axiom
+  ref       : euclid=I.20

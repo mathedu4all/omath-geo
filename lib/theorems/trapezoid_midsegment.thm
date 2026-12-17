@@ -1,0 +1,7 @@
+theorem trapezoid_midsegment(A, B, C, D, M, N)
+  objects   :
+    point A, B, C, D, M, N
+  premise   : trapezoid(A, B, C, D), midp(M, A, B), midp(N, C, D)
+  conclude  : para(line(M, N), line(B, C), mode:strict), para(line(M, N), line(A, D), mode:strict), |M-N| = (|B-C| + |A-D|) / 2
+  topic     : quadrilateral, trapezoid, parallel, congruence
+  kind      : theorem

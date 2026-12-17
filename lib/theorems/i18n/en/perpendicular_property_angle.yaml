@@ -1,0 +1,6 @@
+schema: 1
+name: A right angle at the foot of a perpendicular
+template: |-
+  ∵ {P}{F} ⊥ {X}{Y} and {F} lies on {X}{Y}
+  ∴ ∠{P}{F}{X}=90°
+status: draft

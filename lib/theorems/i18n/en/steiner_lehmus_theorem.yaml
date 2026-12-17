@@ -1,0 +1,4 @@
+schema: 1
+name: Steiner-Lehmus theorem
+template: ∵ in △{A}{B}{C}, {A}{D} and {B}{E} are the internal angle bisectors of ∠{B}{A}{C} and ∠{A}{B}{C} with |{A}{D}| = |{B}{E}| ∴ |{A}{C}| = |{B}{C}|
+status: draft

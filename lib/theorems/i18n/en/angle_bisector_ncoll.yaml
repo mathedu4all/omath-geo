@@ -1,0 +1,6 @@
+schema: 1
+name: An angle with a bisector has non-collinear sides
+template: |-
+  ∵ {L} bisects ∠{A}{B}{C}
+  ∴ {A}, {B}, {C} are not collinear
+status: draft

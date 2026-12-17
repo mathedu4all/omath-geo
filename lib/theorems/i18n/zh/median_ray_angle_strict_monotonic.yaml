@@ -1,0 +1,6 @@
+schema: 1
+name: 沿中线移向底边时张角严格增大
+template: |-
+  ∵ {A}、{B}、{D} 三点不共线，{M} 是 {A}{B} 的中点，{C} 在 {D}、{M} 之间
+  ∴ ∠{A}{C}{B} > ∠{A}{D}{B}
+status: draft

@@ -1,0 +1,15 @@
+theorem nine_point_circle(A, B, C, MA, MB, MC, HA, HB, HC, H, EA, EB, EC, W)
+  objects   :
+    point A, B, C, MA, MB, MC, HA, HB, HC, H, EA, EB, EC
+    circle W
+  premise   : ncoll(A, B, C)
+  premise   : midp(MA, B, C) ∧ midp(MB, C, A) ∧ midp(MC, A, B)
+  premise   : coll(B, C, HA) ∧ perp(line(A, HA), line(B, C))
+  premise   : coll(C, A, HB) ∧ perp(line(B, HB), line(C, A))
+  premise   : coll(A, B, HC) ∧ perp(line(C, HC), line(A, B))
+  premise   : coll(A, HA, H) ∧ coll(B, HB, H)
+  premise   : midp(EA, A, H) ∧ midp(EB, B, H) ∧ midp(EC, C, H)
+  premise   : circumcircleOf(W, MA, MB, MC)
+  conclude  : onCircle(HA, W) ∧ onCircle(HB, W) ∧ onCircle(HC, W) ∧ onCircle(EA, W) ∧ onCircle(EB, W) ∧ onCircle(EC, W)
+  topic     : circle, triangle, perpendicular, segment
+  kind      : theorem

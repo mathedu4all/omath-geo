@@ -1,0 +1,6 @@
+schema: 1
+name: Two distinct lines share at most one point
+template: |-
+  ∵ {A}{B} and {C}{D} are distinct lines, and {P}, {Q} both lie on both lines
+  ∴ {P} and {Q} are the same point
+status: draft

@@ -1,0 +1,6 @@
+schema: 1
+name: The inverse of an orientation-preserving map preserves orientation
+template: |-
+  ∵ transformation {U} is the inverse of {T}, and {T} preserves orientation
+  ∴ {U} preserves orientation
+status: draft

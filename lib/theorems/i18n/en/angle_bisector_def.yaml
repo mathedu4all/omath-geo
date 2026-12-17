@@ -1,0 +1,6 @@
+schema: 1
+name: An angle bisector passes through the vertex
+template: |-
+  ∵ {L} bisects ∠{A}{B}{C}
+  ∴ {B} lies on {L}
+status: draft

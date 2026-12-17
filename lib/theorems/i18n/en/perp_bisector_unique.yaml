@@ -1,0 +1,6 @@
+schema: 1
+name: A point on the perpendicular through the midpoint lies on the perpendicular bisector
+template: |-
+  ∵ {P}{M} ⊥ {A}{B} and {M} is the midpoint of {A}{B}
+  ∴ {P} lies on the perpendicular bisector {L} of {A}{B}
+status: draft

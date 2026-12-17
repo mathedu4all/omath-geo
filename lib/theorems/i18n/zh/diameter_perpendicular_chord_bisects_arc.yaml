@@ -1,0 +1,6 @@
+schema: 1
+name: 垂直于弦的直径平分弧
+template: |-
+  ∵ {D}、{F}、{G} 在圆 {W} 上（{O} 为圆心），{D} ≠ {F}，{O}{G} ⊥ {D}{F}
+  ∴ 弧 {F}{G} = 弧 {G}{D}
+status: draft

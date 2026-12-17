@@ -1,0 +1,14 @@
+theorem isosceles_triangle_judgment_angle_equal(A, B, C)
+  objects   :
+    point A, B, C
+  premise   : eqangle(∠A:B:C, ∠A:C:B), ncoll(A, B, C)
+  conclude  : cong(A-B, A-C)
+  topic     : isosceles_triangle
+  kind       : theorem
+  ref       : euclid=I.6
+  proof     :
+    prove : cong(A-B, A-C)
+    step s1 : cong(B-C, C-B)          by segment_reflexive                        []
+    step s2 : eqangle(∠A:C:B, ∠A:B:C) by eqangle_symmetric                        [h1]
+    step s3 : congtri(B:C:A, C:B:A)   by congruent_triangle_judgment_asa          [h1, s1, s2, h2]
+    step s4 : cong(A-B, A-C)          by congruent_triangle_property_line_equal   [s3]

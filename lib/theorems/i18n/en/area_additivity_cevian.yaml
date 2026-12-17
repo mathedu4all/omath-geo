@@ -1,0 +1,6 @@
+schema: 1
+name: A point on the base splits a triangle into two parts whose areas add
+template: |-
+  ∵ {H} lies on {B}{C} (between {B} and {C})
+  ∴ [{A}{B}{C}] = [{A}{B}{H}] + [{A}{H}{C}]
+status: draft

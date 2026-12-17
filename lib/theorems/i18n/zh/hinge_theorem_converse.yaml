@@ -1,0 +1,6 @@
+schema: 1
+name: 铰链定理的逆（对边长者夹角大）
+template: |-
+  ∵ {A}{B} = {D}{E}，{B}{C} = {E}{F}，{D}{F} > {A}{C}
+  ∴ ∠{D}{E}{F} > ∠{A}{B}{C}
+status: reviewed

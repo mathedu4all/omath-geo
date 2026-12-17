@@ -1,0 +1,23 @@
+theorem parallelogram_property_opposite_cong(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : parallelogram(A, B, C, D)
+  conclude  : cong(A-B, C-D), cong(B-C, D-A)
+  topic     : parallelogram
+  kind       : theorem
+  proof     :
+    prove : cong(A-B, C-D)
+    prove : cong(B-C, D-A)
+    step s1 : para(A-B, C-D, mode:strict)          by parallelogram_def     [h1]
+    step s2 : para(B-C, D-A, mode:strict)          by parallelogram_def     [h1]
+    step x1 : ¬sameSide(B, D, line(A, C)) by parallelogram_diagonal_opposite_side [h1]
+    step x2 : alternate_interior(∠B:A:C, ∠D:C:A, line(A, C))
+                                        by alternate_interior_on_segment          [x1, h1]
+    step x3 : alternate_interior(∠B:C:A, ∠D:A:C, line(A, C))
+                                        by alternate_interior_on_segment          [x1, h1]
+    step s3 : eqangle(∠B:A:C, ∠D:C:A) by parallel_property_alternate_interior_angle [s1, x2]
+    step s4 : eqangle(∠B:C:A, ∠D:A:C) by parallel_property_alternate_interior_angle [s2, x3]
+    step s5 : cong(A-C, C-A)          by segment_reflexive                        []
+    step s6 : congtri(B:A:C, D:C:A)   by congruent_triangle_judgment_asa          [s3, s5, s4]
+    step s7 : cong(A-B, C-D)          by congruent_triangle_property_line_equal   [s6]
+    step s8 : cong(B-C, D-A)          by congruent_triangle_property_line_equal   [s6]

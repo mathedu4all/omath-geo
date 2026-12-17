@@ -1,0 +1,6 @@
+schema: 1
+name: A point inside the opposite side lies inside the angle
+template: |-
+  ∵ {D} lies strictly inside side {B}{C} and △{A}{B}{C} is non-degenerate
+  ∴ {D} lies in the interior of ∠{B}{A}{C}
+status: draft

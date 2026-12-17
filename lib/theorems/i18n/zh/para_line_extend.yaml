@@ -1,0 +1,6 @@
+schema: 1
+name: 平行关系沿共线延伸
+template: |-
+  ∵ {X}{Y} ∥ {Z}{W}，{Z}、{W}、{W2} 共线
+  ∴ {X}{Y} ∥ {Z}{W2}
+status: reviewed

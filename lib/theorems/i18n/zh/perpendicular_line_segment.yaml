@@ -1,0 +1,6 @@
+schema: 1
+name: 垂线上线段垂直于指定直线
+template: |-
+  ∵ {P}、{Q} 在直线 {L} 上，{L} ⊥ {M}
+  ∴ 直线 {P}{Q} ⊥ {M}
+status: draft

@@ -1,0 +1,8 @@
+theorem interior_opposite_sides(A, B, C, P)
+  objects   :
+    point A, B, C, P
+  premise   : interior(P, ∠A:B:C)
+  conclude  : ¬sameSide(A, C, line(B, P), boundary: include)
+  topic     : angle, line
+  kind       : theorem
+  ref       : hartshorne=none

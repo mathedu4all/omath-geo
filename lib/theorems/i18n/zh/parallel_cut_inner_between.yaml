@@ -1,0 +1,6 @@
+schema: 1
+name: 平行截线一端在边内，另一端也在边内
+template: |-
+  ∵ {D} 在 {A}、{B} 之间，{E} 在直线 {A}{C} 上，{D}{E} ∥ {B}{C}
+  ∴ {E} 在 {A}、{C} 之间
+status: reviewed

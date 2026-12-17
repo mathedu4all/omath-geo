@@ -1,0 +1,6 @@
+schema: 1
+name: 三角不等式的逆
+template: |-
+  ∵ {A}{B}+{B}{C}>{A}{C}，{B}{C}+{C}{A}>{A}{B}，{C}{A}+{A}{B}>{B}{C}
+  ∴ {A}、{B}、{C} 三点不共线
+status: reviewed

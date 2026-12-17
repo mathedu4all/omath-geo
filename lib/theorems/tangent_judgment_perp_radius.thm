@@ -1,0 +1,9 @@
+theorem tangent_judgment_perp_radius(L, W, T, O)
+  objects   :
+    point T, O
+    line L
+    circle W
+  premise   : onCircle(T, W), isCentre(O, W), onLine(T, L), perp(L, O-T)
+  conclude  : tangent(L, W, T)
+  topic     : circle
+  kind       : definition

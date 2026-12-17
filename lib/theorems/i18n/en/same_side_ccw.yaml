@@ -1,0 +1,6 @@
+schema: 1
+name: The same side as a left-side point is the left side
+template: |-
+  ∵ {Z} lies to the left of the directed line {X}{Y}, and {W} lies on the same side as {Z}
+  ∴ {W} also lies on the left
+status: draft

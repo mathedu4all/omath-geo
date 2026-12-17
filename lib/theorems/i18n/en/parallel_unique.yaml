@@ -1,0 +1,6 @@
+schema: 1
+name: Parallel postulate (through a point off a line there is only one parallel line)
+template: |-
+  ∵ {A}{B} ∥ {m} and {A}{C} ∥ {m}, and through {A} there is only one line parallel to {m}
+  ∴ {A}, {B}, {C} are collinear
+status: draft

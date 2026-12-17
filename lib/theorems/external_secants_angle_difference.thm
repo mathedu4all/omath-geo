@@ -1,0 +1,19 @@
+theorem external_secants_angle_difference(P, U, X, Z, Y, W)
+  objects   :
+    point P, U, X, Z, Y
+    circle W
+  premise   : onCircle(U, W), onCircle(X, W), onCircle(Z, W), onCircle(Y, W)
+  premise   : between(P, U, X), between(P, Z, Y)
+  premise   : ccw(U, X, Y)
+  conclude  : 2 * ∠X:P:Y = arc(W, X, Y) - arc(W, Z, U)
+  topic     : circle, inscribed_angle
+  kind      : theorem
+  proof     :
+    point O  : circle_center(W)
+    prove : 2 * ∠X:P:Y = arc(W, X, Y) - arc(W, Z, U)
+    step s1 : ∠Y:U:X = ∠U:P:Y + ∠P:Y:U by exterior_angle_theorem [h5]
+    step s2 : arc(W, X, Y) = 2 * ∠X:U:Y by inscribed_angle_half_arc [O, h1, h2, h4, h7]
+    step o1 : ccw(Y, Z, U) by two_rays_order_ccw [h5, h6, h7]
+    step s3 : arc(W, Z, U) = 2 * ∠Z:Y:U by inscribed_angle_half_arc [O, h4, h3, h1, o1]
+    step s4 : 2 * ∠X:P:Y = arc(W, X, Y) - arc(W, Z, U) by algebra [s1, s2, s3, h5, h6]
+    derive 2 * ∠X:P:Y = arc(W, X, Y) - arc(W, Z, U)

@@ -1,0 +1,42 @@
+theorem circumscribed_angle_supplementary_central_angle(P, A, B, O, W)
+  objects   :
+    point P, A, B, O
+    circle W
+  premise   : isCentre(O, W), onCircle(A, W), onCircle(B, W), ¬same_point(A, B)
+  premise   : outCircle(P, W), tangent(line(P, A), W, A), tangent(line(P, B), W, B)
+  conclude  : ∠A:P:B + ∠A:O:B = 180
+  topic     : circle, inscribed_angle
+  kind      : theorem
+  proof     :
+    point M : midpoint(A, B)
+    prove : ∠A:P:B + ∠A:O:B = 180
+    step s0 : |A-B| > 0 by distinct_points_positive_length [h4]
+    step s1 : cong(O-A, O-B) by circle_radius_cong [h2, h3, h1]
+    step s2 : cong(P-A, P-B) by external_tangent_congruence [h6, h7]
+    step s3 : coll(O, P, M) by equidistant_pair_midpoint_collinear [s1, s2, M, s0]
+    step s4 : perp(line(P, A), O-A) by tangent_property_perp_radius [h6, h1]
+    step s5 : ∠P:A:O = 90 by perpendicular_property_angle [s4]
+    step s6 : ∠P:A:O > 0 by algebra [s5]
+    step s7 : 180 > ∠P:A:O by algebra [s5]
+    step s8 : ncoll(P, A, O) by angle_range_noncollinear [s6, s7]
+    step s9 : ¬same_point(O, P) by ncoll_distinct [s8]
+    step sa : |O-P| > 0 by distinct_points_positive_length [s9]
+    step sb : perp(line(O, P), line(A, B)) by equidistant_pair_perp [s1, s2, s0, sa]
+    step sc : ∠P:O:A + ∠A:P:O = 90 by right_triangle_acute_complementary [s8, s5]
+    step sd : ∠A:P:O > 0 by noncollinear_angle_range [s8]
+    step se : ∠P:O:A > 0 by noncollinear_angle_range [s8]
+    step sf : 90 > ∠A:P:O by algebra [sc, se]
+    step sg : 90 > ∠A:O:P by algebra [sc, sd]
+    step sh : perp(A-M, O-P) by perp_line_extend [sb, M]
+    step si : between(O, M, P) by foot_between_when_angles_acute [s8, s3, sh, sf, sg]
+    step sj : between(A, M, B) by midpoint_between [M, s0]
+    step sk : ¬sameSide(O, P, line(A, B), boundary: include)
+              by perpendicular_crossing_strict_opposite [si, sj, sb]
+    step sl : ¬sameSide(A, B, line(O, P), boundary: include)
+              by perpendicular_crossing_strict_opposite [si, sj, sb]
+    step t1 : perp(line(P, B), O-B) by tangent_property_perp_radius [h7, h1]
+    step t2 : ∠P:B:O = 90 by perpendicular_property_angle [t1]
+    step q1 : ∠B:O:A + ∠O:A:P + ∠A:P:B + ∠P:B:O = 360
+              by quadrilateral_angle_sum [sk, sl]
+    step sm : ∠A:P:B + ∠A:O:B = 180 by algebra [s5, t2, q1]
+    derive ∠A:P:B + ∠A:O:B = 180

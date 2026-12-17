@@ -1,0 +1,7 @@
+theorem trig_right_triangle_def(A, B, C)
+  objects   :
+    point A, B, C
+  premise   : perp(line(A, B), line(B, C))
+  conclude  : cos(∠B:A:C) * |A-C| = |A-B|, sin(∠B:A:C) * |A-C| = |B-C|
+  topic     : trigonometry, right_triangle
+  kind       : definition

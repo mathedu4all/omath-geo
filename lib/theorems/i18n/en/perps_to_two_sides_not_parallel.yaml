@@ -1,0 +1,6 @@
+schema: 1
+name: Lines perpendicular to two sides of a triangle are not parallel
+template: |-
+  ∵ {A}, {B}, {C} are not collinear, line {P}{Q} ⊥ line {A}{B}, and line {R}{S} ⊥ line {B}{C}
+  ∴ lines {P}{Q} and {R}{S} are not parallel
+status: draft

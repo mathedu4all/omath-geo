@@ -1,0 +1,6 @@
+schema: 1
+name: Line image under a similarity preserves perpendicularity
+template: |-
+  ∵ circle {W2} is the image of circle {W1} under transformation {T} (so {T} is a similarity), lines {L1} and {M1} are the images of lines {L} and {M} under {T}, and {L} ⊥ {M}
+  ∴ {L1} ⊥ {M1}
+status: draft

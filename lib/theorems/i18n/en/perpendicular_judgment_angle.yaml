@@ -1,0 +1,6 @@
+schema: 1
+name: A right angle implies perpendicularity
+template: |-
+  ∵ ∠{P}{F}{X}=90°
+  ∴ {P}{F} ⊥ {X}{Y}
+status: draft

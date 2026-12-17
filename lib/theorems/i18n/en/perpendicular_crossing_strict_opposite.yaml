@@ -1,0 +1,6 @@
+schema: 1
+name: Perpendicular segments crossing in their interiors have both pairs of endpoints strictly on opposite sides
+template: |-
+  ∵ {M} lies between {A} and {B} and between {C} and {D}, and line {A}{B} ⊥ line {C}{D}
+  ∴ {A} and {B} lie strictly on opposite sides of line {C}{D}, and {C} and {D} lie strictly on opposite sides of line {A}{B}
+status: draft

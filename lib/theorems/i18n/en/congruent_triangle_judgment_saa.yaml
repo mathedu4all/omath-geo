@@ -1,0 +1,6 @@
+schema: 1
+name: Triangle congruence criterion (SAA)
+template: |-
+  ∵ ∠{B}{A}{C}=∠{E}{D}{F}, ∠{A}{B}{C}=∠{D}{E}{F}, {B}{C}={E}{F}
+  ∴ △{A}{B}{C} ≌ △{D}{E}{F} (SAA)
+status: draft

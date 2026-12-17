@@ -1,0 +1,47 @@
+theorem similar_triangle_judgment_sss(A, B, C, D, E, F)
+  objects   :
+    point A, B, C, D, E, F
+  premise   : eqratio(A-B, D-E, B-C, E-F), eqratio(B-C, E-F, C-A, F-D)
+  premise   : ncoll(A, B, C), |D-E| > 0
+  conclude  : simtri(A:B:C, D:E:F)
+  topic     : similarity
+  kind       : theorem
+  proof     :
+    prove : simtri(A:B:C, D:E:F)
+    case c1 : cong(A-B, D-E)
+      step u1 : cong(B-C, E-F)             by algebra                              [h1, c1, h3, h4]
+      step u2 : cong(C-A, F-D)             by algebra                              [h2, u1, h3, h4]
+      step u3 : congtri(A:B:C, D:E:F)      by congruent_triangle_judgment_sss      [h3, c1, u1, u2]
+      step u4 : simtri(A:B:C, D:E:F)       by algebra                              [u3]
+      derive simtri(A:B:C, D:E:F)
+    case c2 : |A-B| > |D-E|
+      point G : point_on_ray(ray(A, B))  constraint: cong(A-G, D-E)
+      line  pl : parallel_through(G, line(B, C))
+      step k1 : ¬para(line(C, B), line(C, A), mode:general) by triangle_sides_not_parallel [h3]
+      point H : intersection(line(A, C), pl, select: index(0))
+      step s0a : |A-B| > |A-G|             by algebra                              [c2, G]
+      step s0b : between(A, G, B)          by ray_shorter_between                  [G, s0a]
+      step x0 : ¬same_point(G, B)          by between_right_distinct               [s0b]
+      step x1 : |G-B| > 0                  by distinct_points_positive_length      [x0]
+      step t1 : simtri(A:B:C, A:G:H)       by parallel_cut_triangle_similar        [G, H, pl, h3]
+      step t2 : cong(A-H, D-F)             by algebra                              [t1, h1, h2, G, h3, h4]
+      step t3 : cong(G-H, E-F)             by algebra                              [t1, h1, h2, G, h3, h4]
+      step t4 : congtri(A:G:H, D:E:F)      by congruent_triangle_judgment_sss      [t1, G, t3, t2]
+      step t5 : simtri(A:B:C, D:E:F)       by algebra                              [t1, t4, h3, h4]
+      derive simtri(A:B:C, D:E:F)
+    case c3 : |D-E| > |A-B|
+      point G2 : point_on_ray(ray(A, B))  constraint: cong(A-G2, D-E)
+      line  pl2 : parallel_through(G2, line(B, C))
+      step k2 : ¬para(line(C, B), line(C, A), mode:general) by triangle_sides_not_parallel [h3]
+      point H2 : intersection(line(A, C), pl2, select: index(0))
+      step v0a : |A-G2| > |A-B|            by algebra                              [c3, G2]
+      step v0b : between(A, B, G2)         by ray_shorter_between                  [G2, v0a, h4]
+      step y0 : ¬same_point(B, G2)         by between_right_distinct               [v0b]
+      step y1 : |G2-B| > 0                 by distinct_points_positive_length      [y0]
+      step w1 : simtri(A:B:C, A:G2:H2)     by parallel_cut_triangle_similar        [G2, H2, pl2, h3]
+      step w2 : cong(A-H2, D-F)            by algebra                              [w1, h1, h2, G2, h3, h4]
+      step w3 : cong(G2-H2, E-F)           by algebra                              [w1, h1, h2, G2, h3, h4]
+      step w4 : congtri(A:G2:H2, D:E:F)    by congruent_triangle_judgment_sss      [w1, G2, w3, w2]
+      step w5 : simtri(A:B:C, D:E:F)       by algebra                              [w1, w4, h3, h4]
+      derive simtri(A:B:C, D:E:F)
+    prove : simtri(A:B:C, D:E:F) by cases [c1, c2, c3]  covers trichotomy(|A-B|, |D-E|)

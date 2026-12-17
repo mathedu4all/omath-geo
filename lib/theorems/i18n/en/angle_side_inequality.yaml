@@ -1,0 +1,6 @@
+schema: 1
+name: The larger angle is opposite the longer side
+template: |-
+  ∵ ∠{A}{C}{B} > ∠{A}{B}{C}
+  ∴ {A}{B} > {A}{C}
+status: draft

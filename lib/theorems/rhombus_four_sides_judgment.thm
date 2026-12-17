@@ -1,0 +1,15 @@
+theorem rhombus_four_sides_judgment(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : convex_quad(A, B, C, D), cong(A-B, B-C), cong(B-C, C-D), cong(C-D, D-A)
+  conclude  : rhombus(A, B, C, D)
+  topic     : quadrilateral, parallelogram, congruence
+  kind      : theorem
+  proof     :
+    prove : rhombus(A, B, C, D)
+    step s1 : cong(A-B, C-D) by cong_transitive [h2, h3]
+    step s2 : cong(B-C, D-A) by cong_transitive [h3, h4]
+    step s3 : parallelogram(A, B, C, D)
+                                              by parallelogram_judgment_two_pairs_cong [s1, s2, h1]
+    step s4 : rhombus(A, B, C, D)
+                                              by rhombus_def_intro [s3, h2]

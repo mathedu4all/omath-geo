@@ -1,0 +1,6 @@
+schema: 1
+name: 正方形四边相等
+template: |-
+  ∵ {A}{B}{C}{D} 是正方形
+  ∴ {A}{B} = {B}{C} = {C}{D} = {D}{A}
+status: reviewed

@@ -1,0 +1,6 @@
+schema: 1
+name: 平行公设（过直线外一点只有一条平行线）
+template: |-
+  ∵ {A}{B} ∥ {m} 且 {A}{C} ∥ {m}，过 {A} 只有一条平行于 {m} 的直线
+  ∴ {A}、{B}、{C} 共线
+status: reviewed

@@ -1,0 +1,6 @@
+schema: 1
+name: Triangle congruence criterion (ASA)
+template: |-
+  ∵ ∠{B}{A}{C}=∠{E}{D}{F}, {A}{B}={D}{E}, ∠{A}{B}{C}=∠{D}{E}{F}
+  ∴ △{A}{B}{C} ≌ △{D}{E}{F} (ASA)
+status: draft

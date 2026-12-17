@@ -1,0 +1,6 @@
+schema: 1
+name: 45° 的特殊三角比
+template: |-
+  ∵ ∠{A}{B}{C} = 90°，∠{B}{A}{C} = 45°
+  ∴ sin∠{B}{A}{C} = cos∠{B}{A}{C}
+status: draft

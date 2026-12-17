@@ -1,0 +1,28 @@
+theorem parallelogram_judgment_diagonal_bisect(A, B, C, D, M)
+  objects   :
+    point A, B, C, D, M
+  premise   : midp(M, A, C), midp(M, B, D), ncoll(A, B, C)
+  conclude  : parallelogram(A, B, C, D)
+  topic     : parallelogram
+  kind       : theorem
+  proof     :
+    prove : parallelogram(A, B, C, D)
+    step s1 : cong(M-A, M-C)              by midpoint_def                            [h1]
+    step s2 : cong(M-B, M-D)              by midpoint_def                            [h2]
+    step s3 : eqangle(∠A:M:B, ∠C:M:D)     by vertical_angle_equal                    [h3, h1, h2]
+    step s4 : congtri(M:A:B, M:C:D)       by congruent_triangle_judgment_sas         [s1, s3, s2]
+    step s5 : cong(A-B, C-D)              by congruent_triangle_property_line_equal  [s4]
+    step s6 : eqangle(∠M:A:B, ∠M:C:D)     by congruent_triangle_property_angle_equal [s4]
+    step p0 : ¬sameSide(B, D, line(M, A))  by segment_crosses_line_opposite_side      [h3, h1, h2]
+    step p1 : ¬sameSide(B, D, line(A, C))  by opposite_side_line_extend               [p0, h3, h1]
+    step p2 : alternate_interior(∠B:A:C, ∠D:C:A, line(A, C))
+                                          by alternate_interior_on_segment            [p1, h3, h1]
+    step p3 : eqangle(∠B:A:C, ∠D:C:A)     by algebra                                  [s6, h3, h1]
+    step s7 : para(line(B, A), line(D, C), mode:strict)
+                                          by parallel_judgment_alternate_interior_angle [p2, p3]
+    step p4 : interior(M, ∠C:B:A)         by interior_from_segment_point              [h3, h1]
+    step p5 : sameSide(M, A, line(B, C))  by interior_sides                           [p4]
+    step p6 : interior(M, ∠B:C:D)         by interior_from_segment_point              [h3, h1, h2]
+    step p7 : sameSide(M, D, line(C, B))  by interior_sides                           [p6]
+    step p8 : sameSide(A, D, line(B, C))  by same_side_transitive                     [p5, p7]
+    step s8 : parallelogram(A, B, C, D)   by parallelogram_judgment_one_pair_cong_para  [s5, s7, p8]

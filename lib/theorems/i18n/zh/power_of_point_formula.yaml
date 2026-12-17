@@ -1,0 +1,6 @@
+schema: 1
+name: 圆幂公式（幂 = OP² − r²）
+template: |-
+  ∵ 过 {P} 的割线交 ⊙{O} 于 {A}、{B}，{P} 在圆外
+  ∴ {P}{A}·{P}{B} = {O}{P}² − {O}{A}²
+status: reviewed

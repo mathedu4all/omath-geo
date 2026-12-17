@@ -1,0 +1,6 @@
+schema: 1
+name: 鸢形的一对对角相等
+template: |-
+  ∵ {A}{B}={A}{D} 且 {C}{B}={C}{D}
+  ∴ ∠{A}{B}{C}=∠{A}{D}{C}
+status: reviewed

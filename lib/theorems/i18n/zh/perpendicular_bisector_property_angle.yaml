@@ -1,0 +1,6 @@
+schema: 1
+name: 垂直平分线上的点与两端点连线在中点处成等角
+template: |-
+  ∵ {L} 是 {A}{B} 的垂直平分线，{P} 在 {L} 上，{M} 是中点
+  ∴ ∠{P}{M}{A} = ∠{P}{M}{B}
+status: reviewed

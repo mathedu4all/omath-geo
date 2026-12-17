@@ -1,0 +1,6 @@
+schema: 1
+name: 圆周角定理
+template: |-
+  ∵ ∠{B}{A}{C} 是弧 {B}{C} 所对的圆周角
+  ∴ 弧{B}{C} = 2∠{B}{A}{C}
+status: reviewed

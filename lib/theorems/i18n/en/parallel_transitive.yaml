@@ -1,0 +1,6 @@
+schema: 1
+name: Transitivity of parallelism
+template: |-
+  ∵ {A}{B} ∥ {E}{F} and {C}{D} ∥ {E}{F}
+  ∴ {A}{B} ∥ {C}{D}
+status: draft

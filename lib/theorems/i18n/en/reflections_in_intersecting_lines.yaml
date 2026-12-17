@@ -1,0 +1,6 @@
+schema: 1
+name: Successive reflections in two intersecting lines form a rotation about the intersection point
+template: |-
+  ∵ {A}, {P}, {B} are not collinear, line {K} passes through {P} and {A}, line {M} passes through {P} and {B}, {FK} and {FM} are the reflections across {K} and {M}, {U} is {FK} followed by {FM}, {A2} is the image of {A} under {U}, and ∠{A}{P}{B} ≤ 90°
+  ∴ {U} is a rotation about {P}, and ∠{A}{P}{A2} = 2∠{A}{P}{B}
+status: draft

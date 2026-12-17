@@ -1,0 +1,6 @@
+schema: 1
+name: 三角形中位线定理
+template: |-
+  ∵ {P}、{Q} 分别是 △{A}{B}{C} 边 {A}{B}、{A}{C} 的中点
+  ∴ {P}{Q} ∥ {B}{C}，且 {P}{Q} = {B}{C}/2
+status: reviewed

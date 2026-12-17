@@ -1,0 +1,6 @@
+schema: 1
+name: A chord subtending a right angle on the circle is a diameter
+template: |-
+  ∵ {A}, {B}, {C} lie on circle {W} (with center {O}), and ∠{A}{C}{B} = 90°
+  ∴ {O} is the midpoint of {A}{B}
+status: draft

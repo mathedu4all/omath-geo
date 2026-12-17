@@ -1,0 +1,6 @@
+schema: 1
+name: 菱形四边全等
+template: |-
+  ∵ 平行四边形有一组邻边相等
+  ∴ 四边全等
+status: reviewed

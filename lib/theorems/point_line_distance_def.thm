@@ -1,0 +1,7 @@
+theorem point_line_distance_def(P, A, B, Q)
+  objects   :
+    point P, A, B, Q
+  premise   : coll(A, B, Q), perp(P-Q, line(A, B))
+  conclude  : dist(P, line(A, B)) = |P-Q|
+  topic     : distance
+  kind       : definition

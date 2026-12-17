@@ -1,0 +1,21 @@
+theorem parallel_transitive(A, B, C, D, E, F)
+  objects   :
+    point A, B, C, D, E, F
+  premise   : para(line(A, B), line(E, F), mode:strict), para(line(C, D), line(E, F), mode:strict)
+  premise   : ncoll(A, B, C), ncoll(C, D, A)
+  conclude  : para(line(A, B), line(C, D), mode:strict)
+  topic     : parallel
+  kind       : theorem
+  ref       : euclid=I.30
+  proof     :
+    prove : para(line(A, B), line(C, D), mode:strict)
+    case c1 : para(line(A, B), line(C, D), mode:strict)
+      derive para(line(A, B), line(C, D), mode:strict)
+    case c2 : ¬para(line(A, B), line(C, D), mode:strict)
+      point X : intersection(line(A, B), line(C, D), select: index=0)
+      step k1 : para(line(X, A), line(E, F), mode:strict)   by para_line_extend        [h1, X]
+      step k2 : para(line(X, C), line(E, F), mode:strict)   by para_line_extend        [h2, X]
+      step k3 : coll(X, A, C)                  by parallel_unique         [k1, k2]
+      step k4 : coll(A, C, B)                  by collinear_transitive    [k3, X, h4]
+      contradiction                            by contradicts            [k4, h3]
+    prove : para(line(A, B), line(C, D), mode:strict) by cases [c1, c2] covers excluded_middle(para(line(A, B), line(C, D), mode:strict))

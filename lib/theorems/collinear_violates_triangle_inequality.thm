@@ -1,0 +1,22 @@
+theorem collinear_violates_triangle_inequality(A, B, C)
+  objects   :
+    point A, B, C
+  premise   : coll(A, B, C)
+  premise   : |A-B| + |B-C| > |A-C|, |B-C| + |C-A| > |A-B|
+  conclude  : |B-C| ≥ |C-A| + |A-B|
+  topic     : triangle, segment
+  kind       : theorem
+  ref       : hartshorne=none
+  proof     :
+    prove : |B-C| ≥ |C-A| + |A-B|
+    case c1 : between(A, B, C, endpoints: allow)
+      step a1 : |A-B| + |B-C| = |A-C|   by segment_sum_split   [c1]
+      contradiction                      by contradicts         [h2, a1]
+    case c2 : between(B, A, C, endpoints: allow)
+      step b1 : |B-A| + |A-C| = |B-C|   by segment_sum_split   [c2]
+      step b2 : |B-C| ≥ |C-A| + |A-B|   by algebra             [b1]
+      derive |B-C| ≥ |C-A| + |A-B|
+    case c3 : between(B, C, A, endpoints: allow)
+      step e1 : |B-C| + |C-A| = |B-A|   by segment_sum_split   [c3]
+      contradiction                      by contradicts         [h3, e1]
+    prove : |B-C| ≥ |C-A| + |A-B| by cases [c1, c2, c3] covers third_point(A, B, C)

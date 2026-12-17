@@ -1,0 +1,6 @@
+schema: 1
+name: 割线与切线不重合
+template: |-
+  ∵ P、A、B 共线且 A、B 在圆上，PT 在 T 处切圆
+  ∴ △PAT 不退化
+status: reviewed

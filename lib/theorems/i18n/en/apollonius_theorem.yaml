@@ -1,0 +1,6 @@
+schema: 1
+name: Median length formula (Apollonius's theorem)
+template: |-
+  ∵ {M} is the midpoint of {B}{C}
+  ∴ {A}{B}² + {A}{C}² = 2{A}{M}² + 2{B}{M}²
+status: draft

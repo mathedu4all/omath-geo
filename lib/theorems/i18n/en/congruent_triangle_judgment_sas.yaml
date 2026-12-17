@@ -1,0 +1,6 @@
+schema: 1
+name: Triangle congruence criterion (SAS)
+template: |-
+  ∵ {A}{B}={D}{E}, ∠{B}{A}{C}=∠{E}{D}{F}, {A}{C}={D}{F}
+  ∴ △{A}{B}{C} ≌ △{D}{E}{F} (SAS)
+status: draft

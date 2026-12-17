@@ -1,0 +1,6 @@
+schema: 1
+name: A composition of isometries is an isometry
+template: |-
+  ∵ transformation {U} is {T2} followed by {T1}, and {T1}, {T2} are isometries
+  ∴ {U} is an isometry
+status: draft

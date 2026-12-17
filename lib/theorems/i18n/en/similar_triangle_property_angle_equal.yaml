@@ -1,0 +1,6 @@
+schema: 1
+name: Corresponding angles of similar triangles are equal
+template: |-
+  ∵ △{A}{B}{C} ∽ △{D}{E}{F}
+  ∴ ∠{B}{A}{C}=∠{E}{D}{F}, ∠{A}{B}{C}=∠{D}{E}{F}, ∠{A}{C}{B}=∠{D}{F}{E}
+status: draft

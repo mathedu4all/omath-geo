@@ -1,0 +1,6 @@
+schema: 1
+name: Equal corresponding angles imply parallel lines
+template: |-
+  ∵ ∠{A}{B}{C} and ∠{D}{E}{F} are corresponding angles and are equal
+  ∴ {A}{B} ∥ {D}{E}
+status: draft

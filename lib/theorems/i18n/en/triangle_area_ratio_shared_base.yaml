@@ -1,0 +1,6 @@
+schema: 1
+name: Shared-base theorem
+template: |-
+  ∵ {A} and {B} lie on a common line through {D}, and △{A}{D}{E} and △{B}{D}{E} share the base {D}{E}
+  ∴ [{A}{D}{E}] : [{B}{D}{E}] = {A}{D} : {D}{B}
+status: draft

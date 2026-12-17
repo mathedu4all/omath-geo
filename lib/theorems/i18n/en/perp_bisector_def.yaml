@@ -1,0 +1,6 @@
+schema: 1
+name: A perpendicular bisector passes through the midpoint
+template: |-
+  ∵ {L} is the perpendicular bisector of {A}{B} and {M} is the midpoint of {A}{B}
+  ∴ {M} lies on {L}
+status: draft

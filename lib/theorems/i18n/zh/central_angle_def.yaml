@@ -1,0 +1,6 @@
+schema: 1
+name: 圆心角等于所对弧的度数
+template: |-
+  ∵ ∠{B}{O}{C} 是 ⊙{O} 的圆心角
+  ∴ 弧 {B}{C} 的度数 = ∠{B}{O}{C}
+status: reviewed

@@ -1,0 +1,6 @@
+schema: 1
+name: Geometric mean (altitude) theorem
+template: |-
+  ∵ in right △{A}{B}{C}, ∠{A}{C}{B} = 90° and altitude {C}{D} ⊥ {A}{B} at {D}
+  ∴ {C}{D}² = {A}{D} · {B}{D}
+status: draft

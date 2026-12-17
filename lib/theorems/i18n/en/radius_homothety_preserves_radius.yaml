@@ -1,0 +1,6 @@
+schema: 1
+name: A positive homothety preserves the radius relation by the given ratio
+template: |-
+  ∵ transformation {H} is the positive homothety centered at {O} with ratio {O}{B} : {O}{A}, and {A2} is the image of {A} under {H}
+  ∴ {O}{A2} = {O}{B}
+status: draft

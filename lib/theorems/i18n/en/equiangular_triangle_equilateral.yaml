@@ -1,0 +1,6 @@
+schema: 1
+name: An equiangular triangle is equilateral
+template: |-
+  ∵ {A}, {B}, {C} are not collinear and ∠{A}{B}{C} = ∠{A}{C}{B}
+  ∴ {A}{B} = {A}{C}
+status: draft

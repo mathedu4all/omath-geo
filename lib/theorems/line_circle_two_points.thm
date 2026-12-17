@@ -1,0 +1,9 @@
+theorem line_circle_two_points(W, U, V, X)
+  objects   :
+    point U, V, X
+    circle W
+  premise   : ¬same_point(U,V), coll(U,V,X), onCircle(U,W), onCircle(V,W), onCircle(X,W)
+  conclude  : same_point(U,X) ∨ same_point(V,X)
+  topic     : circle
+  kind      : theorem
+  ref       : hartshorne=none

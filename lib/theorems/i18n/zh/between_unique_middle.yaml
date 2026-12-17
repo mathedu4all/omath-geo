@@ -1,0 +1,6 @@
+schema: 1
+name: 居中的点唯一（Hilbert B3）
+template: |-
+  ∵ {B} 在 {A}、{C} 之间
+  ∴ {A} 不在 {B}、{C} 之间，{C} 也不在 {A}、{B} 之间
+status: reviewed

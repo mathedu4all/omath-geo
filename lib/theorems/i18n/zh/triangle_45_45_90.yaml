@@ -1,0 +1,6 @@
+schema: 1
+name: 45°-45°-90° 三角形
+template: |-
+  ∵ ∠{A}{B}{C} = 90°，∠{B}{A}{C} = 45°
+  ∴ {A}{C}² = 2·{A}{B}²
+status: draft

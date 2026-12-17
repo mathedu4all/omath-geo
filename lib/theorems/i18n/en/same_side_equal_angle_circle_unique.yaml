@@ -1,0 +1,4 @@
+schema: 1
+name: Equal angles on the same side determine the circle
+template: ∵ {A}{B}{C} lie on circle {W1}, {A}{B}{D} lie on circle {W2}, {C} and {D} lie on the same side of {A}{B}, and ∠{A}{C}{B}=∠{A}{D}{B}, ∴ the two circles coincide.
+status: draft

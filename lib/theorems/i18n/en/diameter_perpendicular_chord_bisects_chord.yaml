@@ -1,0 +1,6 @@
+schema: 1
+name: A diameter perpendicular to a chord bisects the chord
+template: |-
+  ∵ {A} and {B} are distinct points on circle {W} (with center {O}), line {L} passes through {O} and {L} ⊥ {A}{B}, and {H} (on {A}{B} and {L}) is the foot of the perpendicular
+  ∴ {H} is the midpoint of {A}{B}
+status: draft

@@ -1,0 +1,6 @@
+schema: 1
+name: Perpendicularity extends along the line through collinear points
+template: |-
+  ∵ {X}{Y} ⊥ {Z}{W} and {X}, {Y}, {Y2} are collinear
+  ∴ {X}{Y2} ⊥ {Z}{W}
+status: draft

@@ -1,0 +1,9 @@
+theorem point_image_between(T, A, B, C, A1, B1, C1)
+  objects   :
+    point A, B, C, A1, B1, C1
+    transform T
+  premise   : pointImage(A1, T, A), pointImage(B1, T, B), pointImage(C1, T, C)
+  premise   : between(A, B, C)
+  conclude  : between(A1, B1, C1)
+  topic     : transformation, segment
+  kind      : definition

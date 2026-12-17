@@ -1,0 +1,22 @@
+name: "Track 1: Claim a Geometry Theorem"
+description: Claim an open theorem from the OMathGeo Blueprint to formalize in .thm + i18n
+title: "[Theorem] <theorem_id>"
+labels: ["track:theorem"]
+body:
+  - type: input
+    id: theorem_id
+    attributes:
+      label: Theorem ID
+      placeholder: e.g., simson_line_theorem
+    validations:
+      required: true
+  - type: input
+    id: reference
+    attributes:
+      label: Textbook / Classical Reference (citation number only)
+      placeholder: e.g., Leonard Theorem 4.5.1 / Euclid III.35 / Olympiad
+  - type: textarea
+    id: notes
+    attributes:
+      label: Proof Outline & Dependencies
+      placeholder: Briefly describe your planned proof strategy and upstream theorems used.

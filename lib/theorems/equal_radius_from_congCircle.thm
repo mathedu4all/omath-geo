@@ -1,0 +1,10 @@
+theorem equal_radius_from_congCircle(W1, W2, O1, O2, A, B)
+  objects   :
+    point O1, O2, A, B
+    circle W1, W2
+  premise   : congCircle(W1, W2)
+  premise   : isCentre(O1, W1), isCentre(O2, W2)
+  premise   : onCircle(A, W1), onCircle(B, W2)
+  conclude  : cong(O1-A, O2-B)
+  topic     : circle
+  kind      : definition

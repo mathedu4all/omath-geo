@@ -1,0 +1,8 @@
+theorem radius_homothety_preserves_radius(H, O, A, B, A2)
+  objects   :
+    point O, A, B, A2
+    transform H
+  premise   : radiusHomothety(H, O, A, B), pointImage(A2, H, A)
+  conclude  : cong(O-A2, O-B)
+  topic     : circle, transformation
+  kind      : definition

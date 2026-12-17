@@ -1,0 +1,6 @@
+schema: 1
+name: An angle inscribed in a semicircle is a right angle
+template: |-
+  ∵ {B}{C} is a diameter of ⊙{O} and {A} lies on ⊙{O}
+  ∴ ∠{B}{A}{C} = 90°
+status: draft

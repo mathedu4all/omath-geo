@@ -1,0 +1,6 @@
+schema: 1
+name: 保定向变换的合成仍保定向
+template: |-
+  ∵ 变换 {U} 是先作 {T2}、再作 {T1} 的复合，{T1}、{T2} 都保持定向
+  ∴ {U} 保持定向
+status: draft

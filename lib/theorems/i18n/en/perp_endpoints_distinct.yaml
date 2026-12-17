@@ -1,0 +1,6 @@
+schema: 1
+name: Perpendicular segments have distinct endpoints
+template: |-
+  ∵ {A}{B} ⊥ {C}{D}
+  ∴ {A} ≠ {B} and {C} ≠ {D}
+status: draft

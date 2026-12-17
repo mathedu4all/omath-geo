@@ -1,0 +1,6 @@
+schema: 1
+name: 到线段两端等距的点在中垂线上
+template: |-
+  ∵ {O}{A} = {O}{C}，{M} 是 {A}{C} 的中点
+  ∴ {O}{M} ⟂ {A}{C}
+status: reviewed

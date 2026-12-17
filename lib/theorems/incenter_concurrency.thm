@@ -1,0 +1,22 @@
+theorem incenter_concurrency(A, B, C, I, L3)
+  objects   :
+    point A, B, C, I
+    line L3
+  premise   : ncoll(A, B, C)
+  premise   : dist(I, line(A, B)) = dist(I, line(B, C))
+  premise   : dist(I, line(B, C)) = dist(I, line(C, A))
+  premise   : interior(I, ∠C:A:B)
+  premise   : isAngleBisector(L3, ∠C:A:B)
+  conclude  : onLine(I, L3)
+  topic     : triangle, angle_bisector
+  kind       : theorem
+  proof     :
+    point Q : point_on_line(L3)  constraint: ¬same_point(Q, A)
+    prove : onLine(I, L3)
+    step s0 : onLine(A, L3)             by angle_bisector_def                      [h5]
+    step s1 : dist(I, line(C, A)) = dist(I, line(A, B))
+                                         by algebra                                 [h2, h3]
+    step s2 : eqangle(∠C:A:I, ∠I:A:B)   by equidistant_angle_bisector_judgment      [s1, h4]
+    step s3 : eqangle(∠Q:A:C, ∠Q:A:B)   by angle_bisector_property_angle_equal      [h5, Q]
+    step s4 : coll(A, I, Q)             by angle_bisector_ray_unique                [s2, s3, h4]
+    step s5 : onLine(I, L3) by line_membership_from_collinear [s0, Q, s4]

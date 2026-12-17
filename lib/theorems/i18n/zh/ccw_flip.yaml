@@ -1,0 +1,6 @@
+schema: 1
+name: 定向二分
+template: |-
+  ∵ {A}、{B}、{C} 不共线且不按逆时针排列
+  ∴ {A}、{C}、{B} 按逆时针排列
+status: reviewed

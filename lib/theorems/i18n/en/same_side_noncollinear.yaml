@@ -1,0 +1,6 @@
+schema: 1
+name: Two points strictly on the same side are not on the boundary line
+template: |-
+  ∵ {C} and {D} lie on the same side of line {A}{B}
+  ∴ {A}, {B}, {C} are not collinear, and {A}, {B}, {D} are not collinear
+status: draft

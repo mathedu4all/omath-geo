@@ -1,0 +1,6 @@
+schema: 1
+name: The diagonals of a rhombus are perpendicular
+template: |-
+  ∵ {A}{B}{C}{D} is a rhombus (a parallelogram with {A}{B} = {B}{C}), and the diagonals meet at {M}
+  ∴ ∠{A}{M}{B} = 90°, i.e. {A}{C} ⊥ {B}{D}
+status: draft

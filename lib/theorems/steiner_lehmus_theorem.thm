@@ -1,0 +1,12 @@
+theorem steiner_lehmus_theorem(A, B, C, D, E)
+  objects   :
+    point A, B, C, D, E
+  premise   : ncoll(A, B, C)
+  premise   : between(B, D, C)
+  premise   : isAngleBisector(line(A, D), ∠B:A:C)
+  premise   : between(A, E, C)
+  premise   : isAngleBisector(line(B, E), ∠A:B:C)
+  premise   : |A-D| = |B-E|
+  conclude  : |A-C| = |B-C|
+  topic     : triangle, isosceles_triangle, angle_bisector
+  kind      : theorem

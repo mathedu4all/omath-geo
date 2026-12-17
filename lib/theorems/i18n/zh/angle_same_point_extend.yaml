@@ -1,0 +1,6 @@
+schema: 1
+name: 同点替换（角的边上的点）
+template: |-
+  ∵ {X} 与 {Y} 重合
+  ∴ ∠{X}{B}{A} = ∠{Y}{B}{A}
+status: draft

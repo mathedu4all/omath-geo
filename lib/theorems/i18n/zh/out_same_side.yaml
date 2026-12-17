@@ -1,0 +1,6 @@
+schema: 1
+name: 同一射线上的两点在直线同侧
+template: |-
+  ∵ {X}、{Y} 在从 {V} 出发的同一条射线上，且 {X} 不在直线 {V}{W} 上
+  ∴ {X}、{Y} 在直线 {V}{W} 同侧
+status: reviewed

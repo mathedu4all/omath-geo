@@ -1,0 +1,6 @@
+schema: 1
+name: Two sides of a triangle lie on non-parallel lines
+template: |-
+  ∵ {A}, {B}, {C} are not collinear
+  ∴ lines {A}{B} and {A}{C} are neither parallel nor identical
+status: draft

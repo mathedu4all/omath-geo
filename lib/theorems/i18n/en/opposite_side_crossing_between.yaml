@@ -1,0 +1,6 @@
+schema: 1
+name: The intersection of a segment joining points on opposite sides lies between its endpoints
+template: |-
+  ∵ {E} and {G} lie on opposite sides of line {P}{Q}, and {X} lies on both line {P}{Q} and line {E}{G}
+  ∴ {X} lies between {E} and {G}
+status: draft

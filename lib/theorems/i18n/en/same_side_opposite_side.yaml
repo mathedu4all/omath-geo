@@ -1,0 +1,6 @@
+schema: 1
+name: A point opposite a same-side point is also opposite its partner
+template: |-
+  ∵ {B} lies on the same side of line {l} as {A}, and {C} lies on the opposite side from {A}
+  ∴ {B} and {C} lie on opposite sides of {l}
+status: draft

@@ -1,0 +1,6 @@
+schema: 1
+name: Exchange property of betweenness
+template: |-
+  ∵ {P} lies between {A} and {G}, and {G} lies between {A} and {D}
+  ∴ {G} lies between {P} and {D}, and {P} lies between {A} and {D}
+status: draft

@@ -1,0 +1,6 @@
+schema: 1
+name: The two tangent segments from an outside point are equal
+template: |-
+  ∵ {S}{R} and {S}{T} are tangent to ⊙{O} at {R} and {T} respectively
+  ∴ {S}{R} = {S}{T}
+status: draft

@@ -1,0 +1,8 @@
+theorem directed_straight_angle(A, O, D)
+  objects   :
+    point A, O, D
+  premise   : between(A, O, D)
+  conclude  : ∡A:O:D = 180
+  topic     : angle
+  kind       : definition
+  ref       : hartshorne=none

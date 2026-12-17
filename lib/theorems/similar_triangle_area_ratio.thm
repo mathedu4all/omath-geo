@@ -1,0 +1,67 @@
+theorem similar_triangle_area_ratio(K, L, M, P, Q, R)
+  objects   :
+    point K, L, M, P, Q, R
+  premise   : simtri(K:L:M, P:Q:R)
+  conclude  : area(P:Q:R) / area(K:L:M) = (|P-Q| / |K-L|)^2
+  conclude  : area(P:Q:R) / area(K:L:M) = (|Q-R| / |L-M|)^2
+  conclude  : area(P:Q:R) / area(K:L:M) = (|R-P| / |M-K|)^2
+  topic     : similarity, area
+  kind      : theorem
+  ref       : source=Larson, Geometry, Theorem 8.2
+  proof     :
+    prove : area(P:Q:R) / area(K:L:M) = (|P-Q| / |K-L|) ^ 2
+    prove : area(P:Q:R) / area(K:L:M) = (|Q-R| / |L-M|) ^ 2
+    prove : area(P:Q:R) / area(K:L:M) = (|R-P| / |M-K|) ^ 2
+    step c1_n3 : ncoll(K, L, M) by simtri_noncollinear [h1]
+    step c1_n4 : ncoll(P, Q, R) by simtri_noncollinear [h1]
+    step c1_n0 : ¬same_point(K, L) by ncoll_distinct [c1_n3]
+    step c1_n1 : ¬same_point(L, M) by ncoll_distinct [c1_n3]
+    step c1_n2 : ¬same_point(M, K) by ncoll_distinct [c1_n3]
+    step c1_p0 : |K-L| > 0 by distinct_points_positive_length [c1_n0]
+    step c1_p1 : |L-M| > 0 by distinct_points_positive_length [c1_n1]
+    step c1_p2 : |K-M| > 0 by distinct_points_positive_length [c1_n2]
+    step c1_s6 : eqratio(K-M, P-R, K-L, P-Q) by similar_triangle_property_ratio [h1]
+    step c1_s5 : eqangle(∠L:K:M, ∠Q:P:R) by similar_triangle_property_angle_equal [h1]
+    step c1_a1 : area(K:L:M) = ((|K-L| * |K-M|) * sin(∠L:K:M)) / 2 by triangle_area_sas [c1_n3]
+    step c1_a2 : area(P:Q:R) = ((|P-Q| * |P-R|) * sin(∠Q:P:R)) / 2 by triangle_area_sas [c1_n4]
+    step c1_tr : sin(∠L:K:M) = sin(∠Q:P:R) by trig_eqangle_def [c1_s5]
+    step c1_c3 : |K-M| * |P-Q| = |P-R| * |K-L| by algebra [c1_s6, c1_p2, c1_p0]
+    step c1_t0 : |K-L| ≠ 0 by algebra [c1_p0]
+    step c1_t2 : |K-M| ≠ 0 by algebra [c1_p2]
+    step c1_snz : sin(∠L:K:M) ≠ 0 by trig_sin_nonzero_def [c1_n3]
+    step c1_anz : area(K:L:M) ≠ 0 by algebra [c1_a1, c1_t0, c1_t2, c1_snz]
+    step c1_goal : area(P:Q:R) / area(K:L:M) = (|P-Q| / |K-L|) ^ 2 by algebra [c1_a1, c1_a2, c1_tr, c1_c3, c1_t0, c1_t2, c1_snz, c1_anz]
+    step c2_s0 : ncoll(K, L, M) by simtri_noncollinear [h1]
+    step c2_s1 : ncoll(P, Q, R) by simtri_noncollinear [h1]
+    step c2_s2 : area(K:L:M) = ((|L-M| * |M-K|) * sin(∠L:M:K)) / 2 by triangle_area_sas [c2_s0]
+    step c2_s3 : area(P:Q:R) = ((|Q-R| * |R-P|) * sin(∠Q:R:P)) / 2 by triangle_area_sas [c2_s1]
+    step c2_s4 : eqangle(∠L:M:K, ∠Q:R:P) by similar_triangle_property_angle_equal [h1]
+    step c2_s5 : sin(∠L:M:K) = sin(∠Q:R:P) by trig_eqangle_def [c2_s4]
+    step c2_s6 : eqratio(L-M, Q-R, M-K, R-P) by similar_triangle_property_ratio [h1]
+    step c2_s7 : |L-M| * |R-P| = |Q-R| * |M-K| by algebra [c2_s6]
+    step c2_s8 : ¬same_point(L, M) by ncoll_distinct [c2_s0]
+    step c2_s9 : ¬same_point(M, K) by ncoll_distinct [c2_s0]
+    step c2_s10 : ¬same_point(K, L) by ncoll_distinct [c2_s0]
+    step c2_s11 : |L-M| > 0 by distinct_points_positive_length [c2_s8]
+    step c2_s12 : |L-M| ≠ 0 by algebra [c2_s11]
+    step c2_s13 : |M-K| > 0 by distinct_points_positive_length [c2_s9]
+    step c2_s14 : |M-K| ≠ 0 by algebra [c2_s13]
+    step c2_s15 : sin(∠L:M:K) ≠ 0 by trig_sin_nonzero_def [c2_s0]
+    step c2_s16 : area(K:L:M) ≠ 0 by algebra [c2_s2, c2_s12, c2_s14, c2_s15]
+    step c2_s17 : area(P:Q:R) / area(K:L:M) = (|Q-R| / |L-M|) ^ 2 by algebra [c2_s2, c2_s3, c2_s5, c2_s7, c2_s12, c2_s16]
+    step c3_n3 : ncoll(K, L, M) by simtri_noncollinear [h1]
+    step c3_n4 : ncoll(P, Q, R) by simtri_noncollinear [h1]
+    step c3_n0 : ¬same_point(K, L) by ncoll_distinct [c3_n3]
+    step c3_n1 : ¬same_point(L, M) by ncoll_distinct [c3_n3]
+    step c3_n2 : ¬same_point(M, K) by ncoll_distinct [c3_n3]
+    step c3_p0 : |K-L| > 0 by distinct_points_positive_length [c3_n0]
+    step c3_p1 : |L-M| > 0 by distinct_points_positive_length [c3_n1]
+    step c3_p2 : |M-K| > 0 by distinct_points_positive_length [c3_n2]
+    step c3_s1 : eqratio(L-M, Q-R, M-K, R-P) by similar_triangle_property_ratio [h1]
+    step c3_c2 : |L-M| * |R-P| = |Q-R| * |M-K| by algebra [c3_s1, c3_p1, c3_p2]
+    step c3_a1 : eqangle(∠L:M:K, ∠Q:R:P) by similar_triangle_property_angle_equal [h1]
+    step c3_t1 : sin(∠L:M:K) = sin(∠Q:R:P) by trig_eqangle_def [c3_a1]
+    step c3_ar1 : area(K:L:M) = ((|L-M| * |M-K|) * sin(∠L:M:K)) / 2 by triangle_area_sas [c3_n3]
+    step c3_ar2 : area(P:Q:R) = ((|Q-R| * |R-P|) * sin(∠Q:R:P)) / 2 by triangle_area_sas [c3_n4]
+    step c3_ar_nz : area(K:L:M) ≠ 0 by algebra [c3_ar1, c3_p1, c3_p2, c3_n3]
+    step c3_target : area(P:Q:R) / area(K:L:M) = (|R-P| / |M-K|) ^ 2 by algebra [c3_ar1, c3_ar2, c3_t1, c3_c2, c3_p1, c3_p2, c3_ar_nz]

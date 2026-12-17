@@ -1,0 +1,6 @@
+schema: 1
+name: 内角平分线正向射线上的点在角内部
+template: |-
+  ∵ {P} 在 ∠{A}{B}{C} 的内角平分线正向射线上
+  ∴ {P} 在 ∠{A}{B}{C} 内部
+status: reviewed

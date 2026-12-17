@@ -1,0 +1,6 @@
+schema: 1
+name: Base angles on the same base of an isosceles trapezoid are equal
+template: |-
+  ∵ {A}{B}{C}{D} is an isosceles trapezoid
+  ∴ ∠{D}{A}{B}=∠{A}{D}{C}
+status: draft

@@ -1,0 +1,23 @@
+theorem quadrilateral_angle_sum(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : ¬sameSide(A, C, line(B, D), boundary: include), ¬sameSide(B, D, line(A, C), boundary: include)
+  conclude  : ∠D:A:B + ∠A:B:C + ∠B:C:D + ∠C:D:A = 360
+  topic     : quadrilateral
+  kind       : theorem
+  proof     :
+    prove : ∠D:A:B + ∠A:B:C + ∠B:C:D + ∠C:D:A = 360
+    step s1 : ∠D:A:B + ∠A:B:D + ∠B:D:A = 180   by triangle_angle_sum [h1]
+    step s2 : ∠B:C:D + ∠C:D:B + ∠D:B:C = 180   by triangle_angle_sum [h2]
+    step u1 : ts(B, D, A, C) by strict_opposite_to_ts [h1]
+    step u2 : ts(A, C, B, D) by strict_opposite_to_ts [h2]
+    step t1 : interior(D, ∠A:B:C) by ts2_interior [u2, u1]
+    step q1 : ts(A, C, D, B) by ts_points_swap [u2]
+    step q2 : ts(C, A, D, B) by ts_line_swap [q1]
+    step r1 : ts(B, D, C, A) by ts_points_swap [u1]
+    step r2 : ts(D, B, C, A) by ts_line_swap [r1]
+    step t2 : interior(B, ∠C:D:A) by ts2_interior [q2, r2]
+    step s3 : ∠A:B:C = ∠A:B:D + ∠D:B:C         by angle_sum_split    [t1]
+    step s4 : ∠C:D:A = ∠C:D:B + ∠B:D:A         by angle_sum_split    [t2]
+    step s5 : ∠D:A:B + ∠A:B:C + ∠B:C:D + ∠C:D:A = 360
+                                                 by algebra           [s1, s2, s3, s4]

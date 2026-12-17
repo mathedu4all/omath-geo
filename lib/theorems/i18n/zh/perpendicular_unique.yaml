@@ -1,0 +1,6 @@
+schema: 1
+name: 垂线的唯一性（过一点只有一条垂线）
+template: |-
+  ∵ {A}{B} ⊥ {m} 且 {A}{C} ⊥ {m}，过 {A} 只有一条垂线
+  ∴ {A}、{B}、{C} 共线
+status: reviewed

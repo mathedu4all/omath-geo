@@ -1,0 +1,6 @@
+schema: 1
+name: 鸢形的对角线互相垂直
+template: |-
+  ∵ {A}{B} = {A}{D}，{C}{B} = {C}{D}，对角线交于 {M}
+  ∴ ∠{A}{M}{B} = 90°，即 {A}{C} ⊥ {B}{D}
+status: reviewed

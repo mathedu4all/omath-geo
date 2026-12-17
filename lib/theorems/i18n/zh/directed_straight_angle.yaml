@@ -1,0 +1,6 @@
+schema: 1
+name: 平角的有向角是 180°
+template: |-
+  ∵ {O} 在 {A}、{D} 之间
+  ∴ ∡{A}{O}{D} = 180°
+status: reviewed

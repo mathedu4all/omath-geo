@@ -1,0 +1,6 @@
+schema: 1
+name: 外心定理（外心到三个顶点等距）
+template: |-
+  ∵ {O} 在 {A}{B}、{B}{C} 的垂直平分线上
+  ∴ {O}{A} = {O}{C}，即 {O} 到三个顶点等距
+status: reviewed

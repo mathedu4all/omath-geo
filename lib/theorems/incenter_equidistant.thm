@@ -1,0 +1,34 @@
+theorem incenter_equidistant(P, A, B, C, L1, L2, L3)
+  objects   :
+    point P, A, B, C
+    line L1, L2, L3
+  premise   : ncoll(A, B, C)
+  premise   : isAngleBisector(L1, ∠A:B:C), onLine(P, L1), interior(P, ∠A:B:C)
+  premise   : isAngleBisector(L2, ∠B:C:A), onLine(P, L2), interior(P, ∠B:C:A)
+  premise   : isAngleBisector(L3, ∠C:A:B), onLine(P, L3), interior(P, ∠C:A:B)
+  conclude  : dist(P, line(A, B)) = dist(P, line(B, C))
+  topic     : triangle, angle_bisector, distance
+  kind      : theorem
+  proof     :
+    prove : dist(P, line(A, B)) = dist(P, line(B, C))
+    step i1 : sameSide(P, C, line(B, A)) by interior_sides [h4]
+    step i2 : sameSide(P, A, line(B, C)) by interior_sides [h4]
+    step i3 : sameSide(P, B, line(C, A)) by interior_sides [h7]
+    step i5 : ncoll(B, A, P) by same_side_noncollinear [i1]
+    step i6 : ncoll(B, C, P) by same_side_noncollinear [i2]
+    step i7 : ncoll(C, A, P) by same_side_noncollinear [i3]
+    point Q1      : foot(P, line(B, A))
+    point R1      : foot(P, line(B, C))
+    point Q2      : foot(P, line(C, B))
+    point R2      : foot(P, line(C, A))
+    step a1 : eqangle(∠P:B:A, ∠P:B:C) by angle_bisector_property_angle_equal [h2, h3]
+    step a2 : ∠P:Q1:B = 90 by perpendicular_property_angle [Q1]
+    step a3 : ∠P:R1:B = 90 by perpendicular_property_angle [R1]
+    step a4 : cong(B-P, B-P) by segment_reflexive []
+    step a5 : eqangle(∠Q1:B:P, ∠R1:B:P) by angle_ray_transfer [a1, Q1, R1]
+    step a6 : congtri(Q1:B:P, R1:B:P) by congruent_triangle_judgment_saa [a2, a3, a5, a4]
+    step a7 : cong(P-Q1, P-R1) by congruent_triangle_property_line_equal [a6]
+    step a8 : dist(P, line(B, A)) = |P-Q1| by point_line_distance_def [Q1]
+    step a9 : dist(P, line(B, C)) = |P-R1| by point_line_distance_def [R1]
+    step a10 : dist(P, line(A, B)) = dist(P, line(B, C)) by algebra [a7, a8, a9]
+    derive dist(P, line(A, B)) = dist(P, line(B, C))

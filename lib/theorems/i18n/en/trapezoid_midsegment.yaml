@@ -1,0 +1,6 @@
+schema: 1
+name: Trapezoid midsegment theorem
+template: |-
+  ∵ {M} and {N} are the midpoints of the two legs
+  ∴ {M}{N} is parallel to the bases and equals half their sum
+status: draft

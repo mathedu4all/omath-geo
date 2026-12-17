@@ -1,0 +1,6 @@
+schema: 1
+name: The area of a rectangle is length times width
+template: |-
+  ∵ {A}{B}{C}{D} is a rectangle
+  ∴ [{A}{B}{C}{D}] = {A}{B} · {B}{C}
+status: draft

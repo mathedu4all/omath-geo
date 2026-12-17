@@ -1,0 +1,6 @@
+schema: 1
+name: If one endpoint of a segment parallel to a side lies beyond a vertex, so does the other
+template: |-
+  ∵ {A} lies between {D} and {B}, {E} lies on line {A}{C}, and {D}{E} ∥ {B}{C}
+  ∴ {A} lies between {E} and {C}
+status: draft

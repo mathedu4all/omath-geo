@@ -1,0 +1,8 @@
+theorem similar_triangle_property_angle_equal(A, B, C, D, E, F)
+  objects   :
+    point A, B, C, D, E, F
+  premise   : simtri(A:B:C, D:E:F)
+  conclude  : eqangle(∠B:A:C, ∠E:D:F), eqangle(∠A:B:C, ∠D:E:F)
+  conclude  : eqangle(∠A:C:B, ∠D:F:E)
+  topic     : similarity
+  kind       : definition

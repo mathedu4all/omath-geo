@@ -1,0 +1,7 @@
+theorem same_point_collinear(O, P, M)
+  objects   :
+    point O, P, M
+  premise   : same_point(O, P)
+  conclude  : coll(O, P, M)
+  topic     : line
+  kind      : definition

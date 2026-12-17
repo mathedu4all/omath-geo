@@ -1,0 +1,6 @@
+schema: 1
+name: 垂直沿共线延伸
+template: |-
+  ∵ {X}{Y} ⊥ {Z}{W}，{X}、{Y}、{Y2} 共线
+  ∴ {X}{Y2} ⊥ {Z}{W}
+status: reviewed

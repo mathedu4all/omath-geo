@@ -1,0 +1,9 @@
+theorem perp_bisector_def(L, A, B, M)
+  objects   :
+    point A, B, M
+    line L
+  premise   : isPerpBisector(L, A, B), midp(M, A, B)
+  conclude  : onLine(M, L)
+  topic     : perp_bisector
+  kind       : definition
+  ref       : hartshorne=none

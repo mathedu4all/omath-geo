@@ -1,0 +1,6 @@
+schema: 1
+name: Points strictly on opposite sides are off the line
+template: |-
+  ∵ {A} and {B} lie strictly on opposite sides of line {P}{Q}
+  ∴ {A}, {P}, {Q} are not collinear, and {B}, {P}, {Q} are not collinear
+status: draft

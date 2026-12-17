@@ -1,0 +1,6 @@
+schema: 1
+name: 严格异侧两点交换
+template: |-
+  ∵ {P}、{Q} 关于 {AB} 严格异侧
+  ∴ {Q}、{P} 关于 {AB} 严格异侧
+status: reviewed

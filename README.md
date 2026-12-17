@@ -1,0 +1,181 @@
+# OMathGeo
+
+**A Textbook-Scale Synthetically Verified Euclidean Geometry Library, Blueprint, and Autoformalization Benchmark (DSL → Lean 4)**
+
+English | [简体中文](README.zh-CN.md)
+
+[![License: AGPL v3](https://img.shields.io/badge/Code-AGPL_3.0-blue.svg)](LICENSE)
+[![Data: CC BY-NC-SA 4.0](https://img.shields.io/badge/Data-CC_BY--NC--SA_4.0-orange.svg)](LICENSE-DATA)
+[![Blueprint](https://img.shields.io/badge/Blueprint-geo.omath.fun-16a34a.svg)](https://geo.omath.fun)
+[![Paper](https://img.shields.io/badge/Paper-PDF-b91c1c.svg)](docs/paper/omathgeo_arxiv.pdf)
+
+OMathGeo provides a controlled, textbook-readable synthetic geometry proof DSL (with bilingual `en`/`zh` metadata, two-column proof & proof-tree renderers) and a **deterministic, zero-`sorry`, zero-search-tactic** compiler to Lean 4 (no `simp`/`linarith`/`nlinarith`/`omega`, no `Mathlib.Geometry.*`). The initial open-source release covers the plane-geometry core of Larson *Geometry* Chapters 1–11 (**137/137 = 100% Lean-verified** proved `basic` theorems; **183** proved theorems exported in `GeoLib.Proofs` & native `GeoLib.Mathlib.Theorems`) together with an interactive online Blueprint at <https://geo.omath.fun> (**430 nodes**, **198** `Statements` 100% aligned).
+
+---
+
+## Highlights
+
+- **Textbook-Scale Verified Core**: **137/137 (100%)** proved `basic` theorems (**183** proved theorems repo-wide) compiled to Lean 4 and verified by the Lean kernel with **zero `sorry`** and **zero black-box search tactics**.
+- **Topological Direct Proofs**: Every proved upstream theorem is invoked directly via `proof_<dep>` in topological order (`0` leaked theorem axioms in `#print axioms`).
+- **Zero Global `axiom`s — Explicit Pedagogical Typeclass Base**: The entire `GeoLib` Lean 4 library declares **0 global `axiom`s**; all geometric postulates, predicate characterizations, ruler-and-compass existence witnesses, and transitional order lemmas are packaged inside `[EuclidGeomAxioms Pt]` and audited automatically in [`docs/AXIOMS.md`](docs/AXIOMS.md).
+- **Bilingual Human-Readable Proofs**: Deterministic rendering of formal `.thm` proofs into English & Chinese two-column proofs, proof trees, and step-by-step algebraic derivations (`lib/viz/`).
+- **Interactive Blueprint**: Explore the dependency DAG, proof trees, Lean 4 code, interactive geometry figures, and open community tasks at <https://geo.omath.fun>.
+
+---
+
+## Why Zero-SMT Deterministic Compilation (vs. `cvc5` & Search Tactics)?
+
+At first glance, compiling a high-level `.thm` DSL to Lean 4 might sound similar to calling an SMT tactic (`euclid_finish` / `cvc5`) or proof search (`aesop` / `nlinarith`). The fundamental difference is **who performs the geometric reasoning** and **whether black-box deductive gap-filling is allowed**:
+
+1. **No Silent Gap-Filling — Essential for Homework Grading & Pure LLM Evaluation**
+   - In SMT- or search-backed systems (such as LeanEuclid or LeanGeo), a student or LLM can skip three intermediate geometric steps, omit triangle congruence justifications, or forget non-collinearity/betweenness preconditions, and `cvc5` / `aesop` will silently brute-force the missing reasoning in the background and return ✅.
+   - Consequently, such benchmarks measure **joint `LLM + cvc5` capability** rather than the model's genuine deductive reasoning, and cannot pinpoint *which step* in a student's proof jumped.
+   - OMathGeo's compiler performs **zero inter-step deductive search**: every `.thm` step translates 1-to-1 into its cited `proof_<dep>` call (allowing only intra-step finite predicate symmetries and rational linear combinations). Missing a single premise or domain guard immediately triggers a localized diagnostic naming the exact step and missing obligation.
+2. **Minimal Trusted Computing Base (TCB), Fast & 100% Reproducible (`lake build`)**
+   - Relying on external SMT solvers pulls hundreds of thousands of lines of C++ solver code into the verification dependency chain and introduces machine-, version-, and timeout-dependent flakiness (*"passed yesterday, timed out today"*).
+   - OMathGeo outputs **solver-free, certificate-driven Lean 4 proofs**: contributors simply run `cd lean && lake build` without installing `cvc5`, achieving deterministic verification in the Lean 4 kernel with zero flaky timeouts.
+3. **De Bruijn Principle — Untrusted Compiler, Step-for-Step Kernel Fidelity**
+   - The DSL-to-Lean compiler acts strictly as an **untrusted elaborator**, while deductive soundness rests solely on the Lean 4 kernel: even a compiler bug can never sneak a false theorem past Lean. Conversely, because no SMT black box sits between steps, Lean 4 acceptance guarantees strict 1-to-1 correspondence between every human-readable two-column proof step and the verified kernel proof.
+
+---
+
+## Pedagogical Axiom Architecture (Zero Global `axiom`s)
+
+Unlike bottom-up Tarskian developments that require thousands of point-order lemmas before reaching triangle congruence, OMathGeo adopts a **top-down pedagogical curriculum architecture** aligned with secondary and undergraduate synthetic geometry (Birkhoff metric postulates + Hilbert incidence/order postulates + curriculum congruence/parallel postulates):
+
+- **0 Global `axiom` Declarations**: `#print axioms GeoLib.Proofs.proof_*` depends strictly on Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`). All geometric assumptions live explicitly as `Prop` fields inside the `[EuclidGeomAxioms Pt]` typeclass (`lean/GeoLib/`).
+- **Machine-Audited Axiom Footprint & Zero-Axiom Mathlib4 Bridge ([`docs/AXIOMS.md`](docs/AXIOMS.md))**: Across the 315-entry `basic` closure, `scripts/audit_axioms.py` tracks `CoreAxioms` and **41** `implicit` diagram-order primitives (all discharged in `GeoLib.Mathlib`).
+- **Zero-Axiom Native Mathlib4 Theorem Package (`GeoLib.Mathlib.Theorems`)**: `instance : EuclidGeomAxioms (EuclideanSpace ℝ (Fin 2))` is fully proved without `sorry` or custom axioms using Mathlib4's convex-analysis and sphere libraries (`#print axioms GeoLib.Mathlib.euclidGeomAxioms_E2_consistent` uses only Lean's three standard axioms), and all **183** proved synthetic theorems are exported with **zero `GeoLib.*` wrappers** into `GeoLib.Mathlib.Theorems`.
+
+---
+
+## Repository Structure
+
+```text
+OMathGeo/
+├── lib/
+│   ├── dsl/              # Controlled Euclidean geometry proof DSL & parser
+│   ├── theorems/         # 315-entry basic closure (.thm) + bilingual i18n/{en,zh}
+│   └── viz/              # Two-column proof & proof-tree renderers
+├── lean/
+│   └── GeoLib/           # Synthetic proofs (GeoLib.Proofs) & native Mathlib4 theorem package (GeoLib.Mathlib.Theorems)
+├── benchmark/            # Public Track A/B Autoformalization Benchmark & 315-entry catalog
+├── blueprint/            # Open-source Blueprint web app (geo.omath.fun) & 3-track tasks.yaml
+├── scripts/              # i18n check, DSL doc gen, axiom audit, Blueprint data & LLM runner
+├── docs/
+│   ├── DSL.md            # Complete .thm syntax, 60 predicates, 43 constructions & 23 built-in rules
+│   └── AXIOMS.md         # Auto-generated Lean 4 EuclidGeomAxioms footprint audit
+└── CONTRIBUTING.md       # Guide for Blueprint Tracks 1, 2, and 3
+```
+
+---
+
+## Quick Verification (< 5 minutes)
+
+### Prerequisites
+- Python 3.12+ (`pip install pyyaml sympy`)
+- Lean 4 via [`elan`](https://github.com/leanprover/elan) (toolchain pinned in `lean/lean-toolchain`)
+
+### Run Full Local Check
+
+```bash
+# 1. Verify bilingual i18n coverage
+python3 scripts/check_i18n.py
+
+# 2. Render two-column & proof-tree structures for all proved theorems (EN & ZH)
+python3 -c "from lib.theorems import load; from lib.viz.flow_tree import build_flow; lib = load(); proved = [t.id for t in lib.values() if t.proof]; assert all(build_flow(tid, lib, locale='en') and build_flow(tid, lib, locale='zh') for tid in proved); print(f'OK: {len(proved)} bilingual proofs')"
+
+# 3. Verify docs/DSL.md and docs/AXIOMS.md freshness
+python3 scripts/gen_dsl_doc.py --check
+python3 scripts/audit_axioms.py --check
+
+# 4. Independently verify all Lean 4 proofs in the Lean 4 kernel
+cd lean && lake exe cache get && lake build
+```
+
+---
+
+## OMathGeo Autoformalization Benchmark
+
+The public benchmark in [`benchmark/public.jsonl`](benchmark/public.jsonl) evaluates step-level autoformalization (**132 Lean-verified theorems**: 43 Easy, 29 Medium, 60 Hard) across **Track A** (bilingual EN/ZH proof-outline formalization with folded `implicit` steps) and **Track B** (outline-free end-to-end proving), paired with the full 315-entry upstream catalog ([`benchmark/catalog.jsonl`](benchmark/catalog.jsonl)).
+
+| Setting (`DeepSeek-V4.1-Flash`, 132 items) | Turn-1 | Turn-2 | Turn-3 | Easy | Medium | Hard |
+|---|---:|---:|---:|---:|---:|---:|
+| Track A (EN) — Proof-Outline Formalization | 19.7% | 24.2% | **28.0%** | 53.5% | 27.6% | 10.0% |
+| Track A (ZH) — Proof-Outline Formalization | 16.7% | 24.2% | **29.5%** | 53.5% | 31.0% | 11.7% |
+| Track B (EN) — End-to-End Proving | 9.8% | 12.9% | **16.7%** | 39.5% | 10.3% | 3.3% |
+
+```bash
+# Preview prompt format and token budget without calling any API
+python3 scripts/run_benchmark_llm.py --dataset benchmark/public.jsonl --track A --locale en --dry-run
+
+# Generate single-shot predictions with any OpenAI-compatible API endpoint (works 100% in this public repo)
+export OPENAI_API_KEY=...
+python3 scripts/run_benchmark_llm.py \
+  --dataset benchmark/public.jsonl --split test_public \
+  --track A --locale en --model deepseek-chat \
+  --base-url https://api.deepseek.com/v1 --temperature 0.0 --max-turns 1 \
+  --out results/preds.jsonl
+```
+
+> **Note on Scoring & Multi-Turn Feedback:** `run_benchmark_llm.py --max-turns 1` generates candidate `.thm` predictions locally without `lib/lean_export/`. Passing `--remote` (or `--max-turns > 1`) calls the Hosted Verify API (`https://geo.omath.fun/api/verify`) with local `allowed_rules` DAG checks. Note that the free tier is limited to **50 compilations/day per IP (10/min burst)** — use `--limit 10 --concurrency 1` for free-tier smoke tests, or set `OMATH_GEO_API_KEY` / contact `omathfun@gmail.com` for full 132-theorem multi-turn evaluations.
+
+---
+
+## Contributing (Blueprint Tracks & AI-Agent Quickstart)
+
+> **Beginner / AI-Agent Friendly (WorkBuddy, Claude Code, Cursor, Codex):**
+> Clone this repo, open your AI coding agent, and point it to [`AGENTS.md`](AGENTS.md) (`CLAUDE.md`). Your agent can pick a Track 1 theorem, write `.thm` + `i18n/{en,zh}`, validate syntax locally via `scripts/check_thm.py`, compile via the Hosted Verify API (**free for individual contributors & sponsors**), and independently type-check the returned Lean 4 proof in your local `lake env lean` kernel!
+
+We welcome contributions across three tracks on <https://geo.omath.fun/tracks>:
+
+1. **Track 1 — Formalize Classical & Olympiad Theorems (`.thm` + `i18n`, Zero Lean Barrier)**: Pick an open theorem, write a readable synthetic proof in `.thm`, run `python3 scripts/check_thm.py <id> [--remote --lean]`, and open a PR.
+2. **Track 2 — Diagrammatic & Order Foundations (`implicit .thm`, Zero Lean Barrier)**: Prove open GeoCoq-style betweenness, plane-separation, and incidence `implicit` lemmas in `.thm` (sorted by downstream *Unlock Count*) using strictly lower-level core axioms and non-dependent verified theorems.
+3. ~~**Track 3 — Lean 4 Axiom Discharge & `ℝ × ℝ` Model Soundness (*Completed* · 100% Local `lake build`)**: `BuiltinHelpers` has been eliminated (179 helpers proved from `[CoreAxioms Pt]` in `lean/GeoLib/Builtins.lean`), and `instance : CoreAxioms (ℝ × ℝ)` is kernel-verified in `lean/GeoLib/Model/R2.lean` (zero `sorry`, zero custom axioms). Reviews and further minimality reductions of `PrimitiveSymmetryAxioms` are welcome.~~ *(Completed)*
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md) for step-by-step instructions.
+
+---
+
+## References
+
+- **Euclid**, *Elements* (Books I–VI) — canonical synthetic theorem lineage (`euclid=*` in `ref:`).
+- **Robin Hartshorne**, *Geometry: Euclid and Beyond* (Springer, 2000) — Hilbert-style incidence, order, and plane-separation foundations (`hartshorne=*` in `ref:`).
+- **Ron Larson & Laurie Boswell**, *Geometry* (Chapters 1–11) — high-school plane geometry curriculum scope (`basic.set`).
+- **I. E. Leonard, J. E. Lewis, A. C. F. Liu & G. W. Tokarsky**, *Classical Geometry: Euclidean, Transformational, Inversive, and Projective* (Wiley, 2014) — rigorous synthetic proofs and classical extensions (`classical.set`).
+
+---
+
+## Technical Report & Citation
+
+- **Paper (PDF)**: [`docs/paper/omathgeo_arxiv.pdf`](docs/paper/omathgeo_arxiv.pdf) *(arXiv `cs.AI` / `cs.LO` preprint pending endorsement — if you are an eligible arXiv author and find this work useful, reaching out at `omathfun@gmail.com` is warmly appreciated!)*
+
+```bibtex
+@misc{bao2026omathgeo,
+  title  = {OMathGeo: A Bilingual, Zero-SMT Pedagogical Euclidean Geometry Formalization, Interactive Blueprint, and Step-Level Autoformalization Benchmark in Lean 4},
+  author = {Charles Bao and {MathCrowd Team}},
+  year   = {2026},
+  url    = {https://github.com/mathedu4all/omath-geo}
+}
+```
+
+---
+
+## Sponsorship & Compute Grants
+
+OMathGeo is open-source and permanently free for academic research, teaching, and individual contributors. We welcome **research compute / LLM API grants**, **institutional funding**, and **corporate sponsorships** to help sustain:
+- Free Hosted Verify API & Lean 4 sandbox access for individual contributors;
+- Multi-model evaluations on the public and held-out OMathGeo Autoformalization Benchmark;
+- Expanding the formal Euclidean geometry corpus and completing the `ℝ × ℝ` coordinate soundness model.
+
+To sponsor OMathGeo or discuss compute/research partnerships, please reach out to **omathfun@gmail.com**.
+
+---
+
+## License
+
+- **Code** (`lib/`, `scripts/`, `lean/`, `blueprint/web/`): [GNU AGPL-3.0](LICENSE)
+- **Theorem Library, Bilingual i18n & Benchmark Datasets** (`lib/theorems/`, `benchmark/`, `blueprint/tasks.yaml`): [CC BY-NC-SA 4.0](LICENSE-DATA)
+- **Commercial Licensing & CLA**: 100% free for academic research, publications, personal study, and open-source contributions. Contributions are governed by the dual-licensing CLA in [`CONTRIBUTING.md`](CONTRIBUTING.md). For proprietary or commercial SaaS / AI tutoring integration, please contact MathCrowd for a commercial license.
+
+Textbook references (Euclid's *Elements*, Hartshorne *Geometry: Euclid and Beyond*, Larson *Geometry*, Leonard et al. *Classical Geometry*) are cited by canonical theorem number only; all formal statements, proofs, and translations in this repository are original works.

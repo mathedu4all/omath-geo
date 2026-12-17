@@ -1,0 +1,16 @@
+theorem equidistant_point_distinct(P, A, B)
+  objects   :
+    point P, A, B
+  premise   : cong(P-A, P-B), ¬same_point(A, B)
+  conclude  : ¬same_point(P, A)
+  topic     : segment
+  kind      : theorem
+  proof     :
+    prove : ¬same_point(P, A)
+    step s0 : |A-B| > 0 by distinct_points_positive_length [h2]
+    case c1 : same_point(P, A)
+      step s1 : |A-B| = 0 by algebra [h1, c1]
+      contradiction by contradicts [s1, s0]
+    case c2 : ¬same_point(P, A)
+      derive ¬same_point(P, A)
+    prove : ¬same_point(P, A) by cases [c1, c2] covers excluded_middle(same_point(P, A))

@@ -1,0 +1,26 @@
+theorem rhombus_diagonal_bisects_angles(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : parallelogram(A, B, C, D), cong(A-B, B-C)
+  conclude  : eqangle(∠B:A:C, ∠C:A:D), eqangle(∠B:C:A, ∠A:C:D), eqangle(∠A:B:D, ∠D:B:C), eqangle(∠A:D:B, ∠B:D:C)
+  topic     : quadrilateral, parallelogram, congruence
+  kind       : theorem
+  proof     :
+    prove : eqangle(∠B:A:C, ∠C:A:D)
+    prove : eqangle(∠B:C:A, ∠A:C:D)
+    prove : eqangle(∠A:B:D, ∠D:B:C)
+    prove : eqangle(∠A:D:B, ∠B:D:C)
+    step q1 : cong(A-B, C-D) by parallelogram_property_opposite_cong [h1]
+    step q2 : cong(B-C, D-A) by parallelogram_property_opposite_cong [h1]
+    step p1 : cong(A-B, A-D) by algebra [h2, q2]
+    step p2 : cong(B-C, C-D) by algebra [h2, q1]
+    step p3 : cong(A-C, A-C) by segment_reflexive []
+    step t1 : congtri(A:B:C, A:D:C) by congruent_triangle_judgment_sss [p1, p2, p3]
+    step a1 : eqangle(∠B:A:C, ∠C:A:D) by congruent_triangle_property_angle_equal [t1]
+    step a2 : eqangle(∠B:C:A, ∠A:C:D) by congruent_triangle_property_angle_equal [t1]
+    step p4 : cong(A-B, C-B) by algebra [h2]
+    step p5 : cong(A-D, C-D) by algebra [p2, q2]
+    step p6 : cong(B-D, B-D) by segment_reflexive []
+    step t2 : congtri(A:B:D, C:B:D) by congruent_triangle_judgment_sss [p4, p5, p6]
+    step a3 : eqangle(∠A:B:D, ∠D:B:C) by congruent_triangle_property_angle_equal [t2]
+    step a4 : eqangle(∠A:D:B, ∠B:D:C) by congruent_triangle_property_angle_equal [t2]

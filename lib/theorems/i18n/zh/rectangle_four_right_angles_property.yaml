@@ -1,0 +1,6 @@
+schema: 1
+name: 矩形四角为直角
+template: |-
+  ∵ 平行四边形有一组邻边垂直
+  ∴ 四角都是直角
+status: reviewed

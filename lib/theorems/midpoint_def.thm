@@ -1,0 +1,8 @@
+theorem midpoint_def(M, A, B)
+  objects   :
+    point M, A, B
+  premise   : midp(M, A, B)
+  conclude  : cong(A-M, M-B), coll(A, M, B), |A-B| = 2 * |A-M|
+  topic     : segment
+  kind       : definition
+  ref       : hartshorne=none

@@ -1,0 +1,6 @@
+schema: 1
+name: A square is a parallelogram with equal, perpendicular adjacent sides
+template: |-
+  ∵ {A}{B}{C}{D} is a square
+  ∴ it is a parallelogram with {A}{B} ⊥ {B}{C} and {A}{B} = {B}{C}
+status: draft

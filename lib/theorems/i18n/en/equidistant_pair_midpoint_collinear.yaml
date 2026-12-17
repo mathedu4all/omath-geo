@@ -1,0 +1,6 @@
+schema: 1
+name: Two equidistant points are collinear with the midpoint of the base
+template: |-
+  ∵ {O}{A} = {O}{B}, {P}{A} = {P}{B}, {M} is the midpoint of {A}{B}, and {A} ≠ {B}
+  ∴ {O}, {P}, {M} are collinear
+status: draft

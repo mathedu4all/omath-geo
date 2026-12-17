@@ -1,0 +1,6 @@
+schema: 1
+name: Same-point substitution in an angle
+template: |-
+  ∵ {X} and {Y} coincide
+  ∴ ∠{X}{B}{A} = ∠{Y}{B}{A}
+status: draft

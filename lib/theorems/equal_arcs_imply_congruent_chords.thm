@@ -1,0 +1,23 @@
+theorem equal_arcs_imply_congruent_chords(W1, W2, O1, O2, A, B, C, D)
+  objects   :
+    point O1, O2, A, B, C, D
+    circle W1, W2
+  premise   : congCircle(W1, W2)
+  premise   : isCentre(O1, W1), isCentre(O2, W2)
+  premise   : onCircle(A, W1), onCircle(B, W1), onCircle(C, W2), onCircle(D, W2)
+  premise   : arc(W1, A, B) = arc(W2, C, D), ccw(O1, A, B), ccw(O2, C, D)
+  conclude  : cong(A-B, C-D)
+  topic     : circle
+  kind      : theorem
+  proof     :
+    prove : cong(A-B, C-D)
+    step d1 : ∡A:O1:B = ∠A:O1:B by directed_angle_projection [h9]
+    step d2 : ∡C:O2:D = ∠C:O2:D by directed_angle_projection [h10]
+    step c1 : arc(W1, A, B) = ∡A:O1:B by central_angle_def [h2, h4, h5]
+    step c2 : arc(W2, C, D) = ∡C:O2:D by central_angle_def [h3, h6, h7]
+    step a1 : ∠A:O1:B = ∠C:O2:D by algebra [h8, c1, c2, d1, d2]
+    step r1 : cong(O1-A, O2-C) by equal_radius_from_congCircle [h1, h2, h3, h4, h6]
+    step r2 : cong(O1-B, O2-D) by equal_radius_from_congCircle [h1, h2, h3, h5, h7]
+    step t1 : congtri(O1:A:B, O2:C:D) by congruent_triangle_judgment_sas [r1, a1, r2]
+    step q1 : cong(A-B, C-D) by congruent_triangle_property_line_equal [t1]
+    derive cong(A-B, C-D)

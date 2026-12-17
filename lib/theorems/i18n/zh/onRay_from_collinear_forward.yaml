@@ -1,0 +1,6 @@
+schema: 1
+name: 共线且起点不在中间的点在射线上
+template: |-
+  ∵ {X}、{M}、{C} 共线，且 {M} 不在 {X}、{C} 之间
+  ∴ {X} 在射线 {M}{C} 上
+status: draft

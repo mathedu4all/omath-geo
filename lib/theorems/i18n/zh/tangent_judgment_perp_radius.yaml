@@ -1,0 +1,6 @@
+schema: 1
+name: 过半径外端且垂直于半径的直线是圆的切线
+template: |-
+  ∵ {T} 在 ⊙{O} 上，{L} ⊥ {O}{T}
+  ∴ {L} 是 ⊙{O} 的切线，{T} 为切点
+status: reviewed

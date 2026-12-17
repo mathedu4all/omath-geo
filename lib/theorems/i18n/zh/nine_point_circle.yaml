@@ -1,0 +1,4 @@
+schema: 1
+name: 九点圆定理
+template: ∵ {MA}、{MB}、{MC} 是 △{A}{B}{C} 三边中点，{HA}、{HB}、{HC} 是三条高线的垂足，{H} 是垂心，{EA}、{EB}、{EC} 是 {A}{H}、{B}{H}、{C}{H} 的中点，{W} 是过 {MA}、{MB}、{MC} 的圆 ∴ {HA}、{HB}、{HC}、{EA}、{EB}、{EC} 均在圆 {W} 上
+status: draft

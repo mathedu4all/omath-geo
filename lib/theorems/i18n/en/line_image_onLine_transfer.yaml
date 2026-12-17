@@ -1,0 +1,6 @@
+schema: 1
+name: Line image transfers points on the line
+template: |-
+  ∵ {P} lies on line {L}, {P1} is the image of {P} under transformation {T}, and line {L1} is the image of line {L} under {T}
+  ∴ {P1} lies on line {L1}
+status: draft

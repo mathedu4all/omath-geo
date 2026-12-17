@@ -1,0 +1,8 @@
+theorem square_def(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : square(A, B, C, D)
+  conclude  : parallelogram(A, B, C, D), perp(A-B, B-C), cong(A-B, B-C)
+  topic     : square
+  kind       : definition
+  ref       : hartshorne=none

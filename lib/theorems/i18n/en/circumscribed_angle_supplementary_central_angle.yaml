@@ -1,0 +1,6 @@
+schema: 1
+name: The angle between tangents from an outside point is supplementary to the central angle on the same arc
+template: |-
+  ∵ {P}{A} and {P}{B} are tangents cutting off the minor arc {A}{B}
+  ∴ ∠{A}{P}{B}+∠{A}{O}{B}=180°
+status: draft

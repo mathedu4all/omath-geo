@@ -1,0 +1,6 @@
+schema: 1
+name: 严格平行线无公共点
+template: |-
+  ∵ {A}{B} ∥ {C}{D}
+  ∴ {C}、{D} 都不在直线 {A}{B} 上
+status: reviewed

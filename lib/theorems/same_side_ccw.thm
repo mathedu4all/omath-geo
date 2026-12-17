@@ -1,0 +1,8 @@
+theorem same_side_ccw(X, Y, Z, W)
+  objects   :
+    point X, Y, Z, W
+  premise   : sameSide(Z, W, line(X, Y)), ccw(X, Y, Z)
+  conclude  : ccw(X, Y, W)
+  topic     : line
+  kind       : definition
+  ref       : hartshorne=none

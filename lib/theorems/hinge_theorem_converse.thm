@@ -1,0 +1,21 @@
+theorem hinge_theorem_converse(A, B, C, D, E, F)
+  objects   :
+    point A, B, C, D, E, F
+  premise   : cong(A-B, D-E), cong(B-C, E-F), ncoll(A, B, C), ncoll(D, E, F)
+  premise   : |D-F| > |A-C|
+  conclude  : ∠D:E:F > ∠A:B:C
+  topic     : triangle, angle, segment
+  kind       : theorem
+  proof     :
+    prove : ∠D:E:F > ∠A:B:C
+    case c1 : eqangle(∠A:B:C, ∠D:E:F)
+      step u1 : congtri(B:A:C, E:D:F)  by congruent_triangle_judgment_sas [h1, c1, h2, h3]
+      step u2 : cong(A-C, D-F)         by congruent_triangle_property_line_equal [u1]
+      contradiction                     by contradicts                     [h5, u2]
+    case c2 : ∠A:B:C > ∠D:E:F
+      step v1 : |A-C| > |D-F|          by hinge_theorem                   [h1, h2, c2, h3, h4]
+      contradiction                     by contradicts                     [h5, v1]
+    case c3 : ∠D:E:F > ∠A:B:C
+      derive ∠D:E:F > ∠A:B:C
+    prove : ∠D:E:F > ∠A:B:C
+            by cases [c1, c2, c3]  covers trichotomy(∠D:E:F, ∠A:B:C)

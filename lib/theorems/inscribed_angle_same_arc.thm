@@ -1,0 +1,25 @@
+theorem inscribed_angle_same_arc(A, B, P, Q, W)
+  objects   :
+    point A, B, P, Q
+    circle W
+  premise   : onCircle(A, W), onCircle(B, W), onCircle(P, W), onCircle(Q, W), sameSide(P, Q, line(A, B))
+  conclude  : eqangle(∠A:P:B, ∠A:Q:B)
+  topic     : circle, inscribed_angle
+  kind       : theorem
+  proof     :
+    point  O         : circle_center(W)
+    prove : eqangle(∠A:P:B, ∠A:Q:B)
+    case c1 : ccw(P, A, B)
+      step k1 : ccw(A, B, Q)                 by same_side_ccw             [h5, c1]
+      step k2 : arc(W, A, B) = 2 * ∠A:P:B    by inscribed_angle_half_arc  [O, h3, h1, h2, c1]
+      step k3 : arc(W, A, B) = 2 * ∠A:Q:B    by inscribed_angle_half_arc  [O, h4, h1, h2, k1]
+      step k4 : eqangle(∠A:P:B, ∠A:Q:B)      by algebra                   [k2, k3]
+      derive eqangle(∠A:P:B, ∠A:Q:B)
+    case c2 : ¬ccw(P, A, B)
+      step m1 : ccw(P, B, A)                 by ccw_flip                  [c2, h5]
+      step m2 : ccw(B, A, Q)                 by same_side_ccw             [h5, m1]
+      step m3 : arc(W, B, A) = 2 * ∠B:P:A    by inscribed_angle_half_arc  [O, h3, h2, h1, m1]
+      step m4 : arc(W, B, A) = 2 * ∠B:Q:A    by inscribed_angle_half_arc  [O, h4, h2, h1, m2]
+      step m5 : eqangle(∠A:P:B, ∠A:Q:B)      by algebra                   [m3, m4]
+      derive eqangle(∠A:P:B, ∠A:Q:B)
+    prove : eqangle(∠A:P:B, ∠A:Q:B) by cases [c1, c2] covers excluded_middle(ccw(P, A, B))

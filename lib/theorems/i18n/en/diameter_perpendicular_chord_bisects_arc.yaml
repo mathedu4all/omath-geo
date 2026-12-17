@@ -1,0 +1,6 @@
+schema: 1
+name: A diameter perpendicular to a chord bisects its arc
+template: |-
+  ∵ {D}, {F}, {G} lie on circle {W} (with center {O}), {D} ≠ {F}, and {O}{G} ⊥ {D}{F}
+  ∴ arc {F}{G} = arc {G}{D}
+status: draft

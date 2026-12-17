@@ -1,0 +1,8 @@
+theorem directed_angle_projection_reflex(A, V, C)
+  objects   :
+    point A, V, C
+  premise   : ccw(V, C, A)
+  conclude  : ∡A:V:C = 360 - ∠A:V:C
+  topic     : angle
+  kind       : definition
+  ref       : hartshorne=none

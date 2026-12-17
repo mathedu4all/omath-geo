@@ -1,0 +1,4 @@
+schema: 1
+name: Miquel's theorem
+template: ∵ {X}, {Y}, {Z} lie on lines {B}{C}, {C}{A}, {A}{B} of △{A}{B}{C}, {W1}, {W2}, {W3} are the circumcircles of △{A}{Y}{Z}, △{B}{Z}{X}, △{C}{X}{Y}, and {M} is the intersection of {W1} and {W2} distinct from {Z} ∴ {M} lies on {W3}
+status: draft

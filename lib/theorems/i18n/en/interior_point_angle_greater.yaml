@@ -1,0 +1,6 @@
+schema: 1
+name: The angle subtended at an interior point exceeds the vertex angle
+template: |-
+  ∵ {P} lies in the interior of △{A}{B}{C}
+  ∴ ∠{B}{P}{C} > ∠{B}{A}{C}
+status: draft

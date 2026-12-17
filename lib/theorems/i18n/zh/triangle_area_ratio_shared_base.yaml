@@ -1,0 +1,6 @@
+schema: 1
+name: 共边定理
+template: |-
+  ∵ {A}、{B} 在过 {D} 的同一直线上，△{A}{D}{E} 与 △{B}{D}{E} 共底 {D}{E}
+  ∴ [{A}{D}{E}] : [{B}{D}{E}] = {A}{D} : {D}{B}
+status: reviewed

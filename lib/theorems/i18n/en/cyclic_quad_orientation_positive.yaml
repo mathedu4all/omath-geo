@@ -1,0 +1,6 @@
+schema: 1
+name: Forward propagation of orientation in a cyclic quadrilateral
+template: |-
+  ∵ {A}{B}{C}{D} are concyclic, the diagonals intersect strictly, and ccw({A},{B},{C})
+  ∴ ccw({A},{B},{D})
+status: draft

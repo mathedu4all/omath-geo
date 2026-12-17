@@ -1,0 +1,20 @@
+theorem equal_arcs_imply_congruent_central_angles(W1, W2, O1, O2, A, B, C, D)
+  objects   :
+    point O1, O2, A, B, C, D
+    circle W1, W2
+  premise   : congCircle(W1, W2)
+  premise   : isCentre(O1, W1), isCentre(O2, W2)
+  premise   : onCircle(A, W1), onCircle(B, W1), onCircle(C, W2), onCircle(D, W2)
+  premise   : ccw(O1, A, B), ccw(O2, C, D)
+  premise   : arc(W1, A, B) = arc(W2, C, D)
+  conclude  : eqangle(∠A:O1:B, ∠C:O2:D)
+  topic     : circle
+  kind      : theorem
+  proof     :
+    prove : eqangle(∠A:O1:B, ∠C:O2:D)
+    step d1 : ∡A:O1:B = ∠A:O1:B by directed_angle_projection [h8]
+    step d2 : ∡C:O2:D = ∠C:O2:D by directed_angle_projection [h9]
+    step c1 : arc(W1, A, B) = ∡A:O1:B by central_angle_def [h2, h4, h5]
+    step c2 : arc(W2, C, D) = ∡C:O2:D by central_angle_def [h3, h6, h7]
+    step q1 : eqangle(∠A:O1:B, ∠C:O2:D) by algebra [h10, d1, d2, c1, c2]
+    derive eqangle(∠A:O1:B, ∠C:O2:D)

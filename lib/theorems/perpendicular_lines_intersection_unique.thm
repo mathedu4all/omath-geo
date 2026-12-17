@@ -1,0 +1,8 @@
+theorem perpendicular_lines_intersection_unique(L, M, P, Q)
+  objects   :
+    point P, Q
+    line L, M
+  premise   : perp(L, M), onLine(P, L), onLine(P, M), onLine(Q, L), onLine(Q, M)
+  conclude  : same_point(P, Q)
+  topic     : line
+  kind      : definition

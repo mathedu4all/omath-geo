@@ -1,0 +1,6 @@
+schema: 1
+name: An angle strictly between 0° and 180° means the points are not collinear
+template: |-
+  ∵ 0° < ∠{A}{B}{C} < 180°
+  ∴ {A}, {B}, {C} are not collinear
+status: draft

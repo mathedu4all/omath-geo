@@ -1,0 +1,6 @@
+schema: 1
+name: 外心关系定义展开
+template: |-
+  ∵ {O} 是 △{A}{B}{C} 的外心
+  ∴ {A}、{B}、{C} 三点不共线，且 {O}{A} = {O}{B} = {O}{C}
+status: draft

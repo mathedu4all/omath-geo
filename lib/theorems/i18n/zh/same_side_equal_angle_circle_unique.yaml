@@ -1,0 +1,4 @@
+schema: 1
+name: 同侧等角确定圆
+template: ∵ {A}{B}{C} 在圆 {W1} 上，{A}{B}{D} 在圆 {W2} 上，{C}、{D} 在 {A}{B} 同侧且 ∠{A}{C}{B}=∠{A}{D}{B}，∴ 两圆外延相等。
+status: reviewed

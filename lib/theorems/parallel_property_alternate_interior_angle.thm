@@ -1,0 +1,27 @@
+theorem parallel_property_alternate_interior_angle(A, B, C, D, E, F)
+  objects   :
+    point A, B, C, D, E, F
+  premise   : para(line(A, B), line(D, E), mode:strict), ncoll(B, E, A), ncoll(B, E, D), alternate_interior(∠A:B:C, ∠D:E:F, line(B, E))
+  conclude  : eqangle(∠A:B:C, ∠D:E:F)
+  topic     : parallel
+  draw      : none      # 只是 A、D 不在截线上的非退化条件，不画三角形（三线八角：三条直线 + 方向点）
+  kind       : theorem
+  ref       : euclid=I.29
+  proof     :
+    point A2         : extend(A, B)
+    prove : eqangle(∠A:B:C, ∠D:E:F)
+    step u1 : ¬sameSide(A, D, line(B, E))  by alternate_interior_def [h4, h2, h3]
+    step u2 : coll(B, E, C)                by alternate_interior_def [h4, h2, h3]
+    step u3 : coll(B, E, F)                by alternate_interior_def [h4, h2, h3]
+    step u4 : ¬between(C, B, E)            by alternate_interior_def [h4, h2, h3]
+    step u5 : |B-C| > 0                    by alternate_interior_def [h4, h2, h3]
+    step u6 : ¬between(F, E, B)            by alternate_interior_def [h4, h2, h3]
+    step u7 : |E-F| > 0                    by alternate_interior_def [h4, h2, h3]
+    step x1 : ¬sameSide(A, A2, line(B, E)) by segment_crosses_line_opposite_side [A2, h2]
+    step x2 : sameSide(A2, D, line(B, E))  by plane_separation_two_classes       [x1, u1, h2, A2, h3]
+    step x3 : same_side_interior(∠A2:B:C, ∠D:E:F, line(B, E))
+                                          by same_side_interior_from_position    [x2, u2, u3, u4, u5, u6, u7]
+    step s1 : ∠A2:B:C + ∠D:E:F = 180  by parallel_property_same_side_interior [h1, A2, x3, h3]
+    step n1 : ncoll(C, B, A)           by collinear_point_off_line             [h2, u2, u5]
+    step s2 : ∠A:B:C + ∠C:B:A2 = 180  by straight_angle                       [A2, n1]
+    step s3 : eqangle(∠A:B:C, ∠D:E:F) by algebra                              [s1, s2]

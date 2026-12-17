@@ -1,0 +1,6 @@
+schema: 1
+name: Two circles with a common diameter are equal
+template: |-
+  ∵ {O1} and {O2} are the centers of circles {W1} and {W2}, both are the midpoint of {A}{B}, and {A} lies on both circles
+  ∴ circles {W1} and {W2} are the same circle
+status: draft

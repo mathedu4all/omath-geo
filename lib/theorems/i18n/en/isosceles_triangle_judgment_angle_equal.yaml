@@ -1,0 +1,6 @@
+schema: 1
+name: Equal angles imply equal opposite sides
+template: |-
+  ∵ ∠{A}{B}{C}=∠{A}{C}{B}
+  ∴ {A}{B}={A}{C}
+status: draft

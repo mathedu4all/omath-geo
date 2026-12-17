@@ -1,0 +1,6 @@
+schema: 1
+name: Strictly parallel lines have no common point
+template: |-
+  ∵ {A}{B} ∥ {C}{D}
+  ∴ neither {C} nor {D} lies on line {A}{B}
+status: draft

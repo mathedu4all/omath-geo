@@ -1,0 +1,8 @@
+theorem area_additivity_diagonal(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : ¬sameSide(B, D, line(A, C))
+  conclude  : area(A:B:C:D) = area(A:B:C) + area(A:C:D)
+  topic     : area, quadrilateral
+  kind       : axiom
+  ref       : hartshorne=hilbert.area.3

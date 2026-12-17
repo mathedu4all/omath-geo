@@ -1,0 +1,6 @@
+schema: 1
+name: A quadrilateral with both pairs of opposite angles equal is a parallelogram
+template: |-
+  ∵ ∠{D}{A}{B} = ∠{B}{C}{D} and ∠{A}{B}{C} = ∠{C}{D}{A}
+  ∴ {A}{B}{C}{D} is a parallelogram
+status: draft

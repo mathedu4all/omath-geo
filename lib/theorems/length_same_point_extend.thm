@@ -1,0 +1,8 @@
+theorem length_same_point_extend(X, Y, Z)
+  objects   :
+    point X, Y, Z
+  premise   : same_point(X, Y)
+  conclude  : |X-Z| = |Y-Z|
+  topic     : segment
+  kind       : definition
+  ref       : hartshorne=none

@@ -1,0 +1,6 @@
+schema: 1
+name: Area ratio of triangles on collinear bases between parallel lines
+template: |-
+  ∵ {P}{Q} and {S}{T} both lie on line {l}, and {R}, {U} lie on a line parallel to {l}
+  ∴ [{P}{Q}{R}] : [{S}{T}{U}] = {P}{Q} : {S}{T}
+status: draft

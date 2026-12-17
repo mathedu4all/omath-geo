@@ -1,0 +1,8 @@
+theorem perpendicular_judgment_angle(P, F, X, Y)
+  objects   :
+    point P, F, X, Y
+  premise   : ∠P:F:X = 90, coll(X, F, Y)
+  conclude  : perp(P-F, X-Y)
+  topic     : perpendicular
+  kind       : definition
+  ref       : hartshorne=euclid.definition.10

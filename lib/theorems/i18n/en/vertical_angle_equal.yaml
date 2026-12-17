@@ -1,0 +1,6 @@
+schema: 1
+name: Vertical angles are equal
+template: |-
+  ∵ {A}, {P}, {C} are collinear with {P} in the middle, and {B}, {P}, {D} are collinear with {P} in the middle
+  ∴ ∠{A}{P}{B}=∠{C}{P}{D} (vertical angles)
+status: draft

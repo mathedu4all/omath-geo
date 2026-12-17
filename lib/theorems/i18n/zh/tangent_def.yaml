@@ -1,0 +1,6 @@
+schema: 1
+name: 切点在圆上
+template: |-
+  ∵ {L} 与圆 {W} 相切于 {T}
+  ∴ {T} 在圆 {W} 上
+status: draft

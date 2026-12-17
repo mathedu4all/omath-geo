@@ -1,0 +1,6 @@
+schema: 1
+name: 相似三角形都不退化
+template: |-
+  ∵ △{A}{B}{C} ∽ △{D}{E}{F}
+  ∴ {A}、{B}、{C} 不共线，{D}、{E}、{F} 也不共线
+status: draft

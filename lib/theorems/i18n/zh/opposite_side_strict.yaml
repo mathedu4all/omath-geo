@@ -1,0 +1,6 @@
+schema: 1
+name: 不在线上的两点不同侧即严格异侧
+template: |-
+  ∵ {A}、{B} 不在直线 {P}{Q} 同侧，且都不在直线 {P}{Q} 上
+  ∴ {A}、{B} 严格位于直线 {P}{Q} 两侧
+status: reviewed

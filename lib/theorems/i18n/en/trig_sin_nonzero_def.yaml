@@ -1,0 +1,6 @@
+schema: 1
+name: Sine of a non-degenerate angle is nonzero
+template: |-
+  ∵ {A}, {B}, {C} are not collinear
+  ∴ sin∠{A}{B}{C} ≠ 0
+status: draft

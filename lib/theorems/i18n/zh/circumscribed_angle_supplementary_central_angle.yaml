@@ -1,0 +1,6 @@
+schema: 1
+name: 圆外切线角与同弧圆心角互补
+template: |-
+  ∵ {P}{A}、{P}{B} 是切线，截得劣弧 {A}{B}
+  ∴ ∠{A}{P}{B}+∠{A}{O}{B}=180°
+status: reviewed

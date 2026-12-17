@@ -1,0 +1,6 @@
+schema: 1
+name: 弦切角等于同弧圆周角
+template: |-
+  ∵ {P}{T} 切圆于 {T}
+  ∴ ∠{P}{T}{A}=∠{P}{B}{T}
+status: reviewed

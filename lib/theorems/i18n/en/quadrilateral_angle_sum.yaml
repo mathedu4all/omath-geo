@@ -1,0 +1,6 @@
+schema: 1
+name: The interior angles of a convex quadrilateral sum to 360°
+template: |-
+  ∵ {A}{B}{C}{D} is a convex quadrilateral
+  ∴ ∠{D}{A}{B}+∠{A}{B}{C}+∠{B}{C}{D}+∠{C}{D}{A}=360°
+status: draft

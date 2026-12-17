@@ -1,0 +1,20 @@
+theorem external_tangents_angle_difference(P, A, B, W)
+  objects   :
+    point P, A, B
+    circle W
+  premise   : outCircle(P, W), onCircle(A, W), onCircle(B, W)
+  premise   : tangent(line(P, A), W, A), tangent(line(P, B), W, B)
+  premise   : arc(W, A, B) < 180, arc(W, B, A) > 180
+  conclude  : 2 * ∠A:P:B = arc(W, B, A) - arc(W, A, B)
+  topic     : circle, inscribed_angle
+  kind      : theorem
+  proof     :
+    point O  : circle_center(W)
+    prove : 2 * ∠A:P:B = arc(W, B, A) - arc(W, A, B)
+    step s1 : ¬same_point(A, B) by major_arc_distinct [h7]
+    step s2 : ∠A:P:B + ∠A:O:B = 180
+              by circumscribed_angle_supplementary_central_angle [O, h2, h3, s1, h1, h4, h5]
+    step s3 : arc(W, A, B) + arc(W, B, A) = 360 by arc_complement [h2, h3, s1]
+    step s4 : arc(W, A, B) = ∠A:O:B by minor_arc_central_angle [O, h2, h3, h6]
+    step s5 : 2 * ∠A:P:B = arc(W, B, A) - arc(W, A, B) by algebra [s2, s3, s4]
+    derive 2 * ∠A:P:B = arc(W, B, A) - arc(W, A, B)

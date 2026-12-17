@@ -1,0 +1,6 @@
+schema: 1
+name: The perpendicular bisectors of a triangle's sides are concurrent (circumcenter theorem)
+template: |-
+  ∵ {O} lies on the perpendicular bisectors of {A}{B} and {B}{C}, and {L3} is the perpendicular bisector of {C}{A}
+  ∴ {O} also lies on {L3}
+status: draft

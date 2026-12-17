@@ -1,0 +1,23 @@
+theorem angle_bisector_point_off_side(P, A, B, C, L)
+  objects   :
+    point P, A, B, C
+    line L
+  premise   : isAngleBisector(L, ∠A:B:C), onLine(P, L), ¬same_point(P, B)
+  conclude  : ncoll(P, B, A)
+  topic     : angle, angle_bisector
+  kind      : theorem
+  proof     :
+    prove : ncoll(P, B, A)
+    step n0 : ncoll(A, B, C)                 by angle_bisector_ncoll    [h1]
+    step e1 : onLine(B, L)                   by angle_bisector_def      [h1]
+    case c1 : coll(P, B, A)
+      step a1 : onLine(A, L)                 by line_membership_from_collinear [h2, e1, c1, h3]
+      step a2 : eqangle(∠A:B:A, ∠A:B:C)      by angle_bisector_property_angle_equal [h1, a1]
+      step a6 : ¬same_point(A, B)            by ncoll_distinct          [n0]
+      step a3 : |A-B| > 0                    by distinct_points_positive_length [a6]
+      step a4 : ∠A:B:A = 0                   by zero_angle_collinear    [a3]
+      step a5 : ∠A:B:C > 0                   by noncollinear_angle_range [n0]
+      contradiction                          by contradicts             [a2, a4, a5]
+    case c2 : ¬coll(P, B, A)
+      derive ncoll(P, B, A)
+    prove : ncoll(P, B, A) by cases [c1, c2] covers excluded_middle(coll(P, B, A))

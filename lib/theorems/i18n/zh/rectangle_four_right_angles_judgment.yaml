@@ -1,0 +1,6 @@
+schema: 1
+name: 四角为直角的四边形是矩形
+template: |-
+  ∵ 四边形 {A}{B}{C}{D} 的四角都是直角
+  ∴ {A}{B}{C}{D} 是矩形
+status: reviewed

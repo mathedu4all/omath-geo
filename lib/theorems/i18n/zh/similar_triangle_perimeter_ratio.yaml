@@ -1,0 +1,6 @@
+schema: 1
+name: 相似三角形的周长比
+template: |-
+  ∵ △{K}{L}{M} ∽ △{P}{Q}{R}
+  ∴ 周长之比等于对应边之比，如 C(△{P}{Q}{R}) / C(△{K}{L}{M}) = {P}{Q} / {K}{L}
+status: draft

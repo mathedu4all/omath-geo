@@ -1,0 +1,4 @@
+schema: 1
+name: 三点外接圆的圆心见证
+template: ∵ {O} 是 {A}{B}{C} 的外心，{W} 是过三点的外接圆，∴ {O} 是圆 {W} 的圆心。
+status: reviewed

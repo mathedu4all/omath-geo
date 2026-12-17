@@ -1,0 +1,6 @@
+schema: 1
+name: A line parallel to one side cuts off a similar triangle
+template: |-
+  ∵ {D} lies on {A}{B}, {E} lies on {A}{C}, and {D}{E} ∥ {B}{C}
+  ∴ △{A}{B}{C} ∽ △{A}{D}{E}
+status: draft

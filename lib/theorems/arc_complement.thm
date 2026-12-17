@@ -1,0 +1,9 @@
+theorem arc_complement(P, Q, W)
+  objects   :
+    point P, Q
+    circle W
+  premise   : onCircle(P, W), onCircle(Q, W), ¬same_point(P, Q)
+  conclude  : arc(W, P, Q) + arc(W, Q, P) = 360
+  topic     : circle
+  kind       : definition
+  ref       : hartshorne=none

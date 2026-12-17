@@ -1,0 +1,6 @@
+schema: 1
+name: The three internal angle bisectors of a triangle are concurrent (incenter)
+template: |-
+  ∵ {I} is equidistant from the sides {A}{B}, {B}{C}, {C}{A} and lies in the interior of ∠{C}{A}{B}
+  ∴ {I} also lies on the bisector {L3} of ∠{C}{A}{B}
+status: draft

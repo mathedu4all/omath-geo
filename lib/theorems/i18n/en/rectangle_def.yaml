@@ -1,0 +1,6 @@
+schema: 1
+name: Unfolding the definition of a rectangle
+template: |-
+  ∵ {A}{B}{C}{D} is a rectangle
+  ∴ it is a parallelogram with a pair of adjacent sides perpendicular
+status: draft

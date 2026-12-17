@@ -1,0 +1,4 @@
+schema: 1
+name: 阿波罗尼斯圆
+template: ∵ {C}、{D} 调和分割线段 {A}{B}（|{C}{A}| ≠ |{C}{B}|），圆 {W} 以 {C}{D} 为直径（圆心为 {O}） ∴ |{P}{A}| / |{P}{B}| = |{C}{A}| / |{C}{B}| 当且仅当 {P} 在圆 {W} 上
+status: draft

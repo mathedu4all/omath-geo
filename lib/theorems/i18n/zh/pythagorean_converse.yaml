@@ -1,0 +1,6 @@
+schema: 1
+name: 勾股定理的逆定理
+template: |-
+  ∵ {A}{B}² = {B}{C}² + {C}{A}²
+  ∴ ∠{A}{C}{B} = 90°
+status: reviewed

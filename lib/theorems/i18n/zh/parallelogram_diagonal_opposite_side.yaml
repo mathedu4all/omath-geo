@@ -1,0 +1,6 @@
+schema: 1
+name: 平行四边形的对角线分开另两个顶点
+template: |-
+  ∵ {A}{B}{C}{D} 是平行四边形
+  ∴ {B}、{D} 在对角线 {A}{C} 的两侧
+status: reviewed

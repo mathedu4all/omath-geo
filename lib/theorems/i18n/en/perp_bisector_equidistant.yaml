@@ -1,0 +1,6 @@
+schema: 1
+name: A point on a perpendicular bisector is equidistant from the segment's endpoints
+template: |-
+  ∵ {L} is the perpendicular bisector of {A}{B}, {O} lies on {L}, and {M} is the midpoint of {A}{B}
+  ∴ {O}{A} = {O}{B}
+status: draft

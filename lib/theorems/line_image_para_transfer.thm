@@ -1,0 +1,9 @@
+theorem line_image_para_transfer(T, L, M, L1, M1)
+  objects   :
+    line L, M, L1, M1
+    transform T
+  premise   : lineImage(L1, T, L), lineImage(M1, T, M)
+  premise   : para(L, M, mode: strict)
+  conclude  : para(L1, M1, mode: strict)
+  topic     : transformation
+  kind      : definition

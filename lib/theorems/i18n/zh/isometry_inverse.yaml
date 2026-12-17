@@ -1,0 +1,6 @@
+schema: 1
+name: 等距变换的逆仍为等距变换
+template: |-
+  ∵ 变换 {U} 是 {T} 的逆变换，{T} 是等距变换
+  ∴ {U} 是等距变换
+status: draft

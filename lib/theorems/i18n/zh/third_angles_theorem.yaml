@@ -1,0 +1,6 @@
+schema: 1
+name: 第三角定理
+template: |-
+  ∵ 两个三角形的两组对应角分别相等
+  ∴ 第三组对应角也相等
+status: reviewed

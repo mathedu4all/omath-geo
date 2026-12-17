@@ -1,0 +1,56 @@
+theorem triangle_area_sas(A, B, C)
+  objects   :
+    point A, B, C
+  premise   : ncoll(A, B, C)
+  conclude  : area(A:B:C) = |B-C| * |C-A| * sin(∠B:C:A) / 2
+  topic     : trigonometry, area
+  kind       : theorem
+  proof     :
+    line  L          : line(B, C)
+    point D          : foot(A, L)
+    prove : area(A:B:C) = |B-C| * |C-A| * sin(∠B:C:A) / 2
+    case c1 : between(D, B, C)
+      step a1 : area(A:B:C) = |B-C| * |A-D| / 2   by triangle_area_base_height [D, L]
+      step a2 : perp(line(C, D), line(A, D))     by perpendicular_line_segment [D, L]
+      step a3 : sin(∠D:C:A) * |C-A| = |D-A|      by trig_right_triangle_def [a2]
+      step a4 : eqangle(∠D:C:A, ∠B:C:A)          by algebra [c1]
+      step a5 : sin(∠D:C:A) = sin(∠B:C:A)        by trig_eqangle_def [a4]
+      step a6 : area(A:B:C) = |B-C| * |C-A| * sin(∠B:C:A) / 2
+                                                   by algebra [a1, a3, a5]
+      derive area(A:B:C) = |B-C| * |C-A| * sin(∠B:C:A) / 2
+    case c2 : same_point(D, B)
+      step b1 : area(A:B:C) = |B-C| * |A-D| / 2   by triangle_area_base_height [D, L]
+      step b2 : perp(line(C, D), line(A, D))     by perpendicular_line_segment [D, L]
+      step b3 : sin(∠D:C:A) * |C-A| = |D-A|      by trig_right_triangle_def [b2]
+      step b4 : eqangle(∠D:C:A, ∠B:C:A)          by angle_same_point_extend [c2]
+      step b5 : sin(∠D:C:A) = sin(∠B:C:A)        by trig_eqangle_def [b4]
+      step b6 : area(A:B:C) = |B-C| * |C-A| * sin(∠B:C:A) / 2
+                                                   by algebra [b1, b3, b5]
+      derive area(A:B:C) = |B-C| * |C-A| * sin(∠B:C:A) / 2
+    case c3 : between(B, D, C)
+      step d1 : area(A:B:C) = |B-C| * |A-D| / 2   by triangle_area_base_height [D, L]
+      step d2 : perp(line(C, D), line(A, D))     by perpendicular_line_segment [D, L]
+      step d3 : sin(∠D:C:A) * |C-A| = |D-A|      by trig_right_triangle_def [d2]
+      step d4 : eqangle(∠D:C:A, ∠B:C:A)          by algebra [c3]
+      step d5 : sin(∠D:C:A) = sin(∠B:C:A)        by trig_eqangle_def [d4]
+      step d6 : area(A:B:C) = |B-C| * |C-A| * sin(∠B:C:A) / 2
+                                                   by algebra [d1, d3, d5]
+      derive area(A:B:C) = |B-C| * |C-A| * sin(∠B:C:A) / 2
+    case c4 : same_point(D, C)
+      step e1 : area(A:B:C) = |B-C| * |A-D| / 2   by triangle_area_base_height [D, L]
+      step e2 : perp(line(B, C), line(A, C))       by perp_same_point_extend [c4]
+      step e3 : sin(∠B:C:A) = 1                    by trig_right_angle_def [e2]
+      step e4 : |A-D| = |A-C|                      by length_same_point_extend [c4]
+      step e5 : area(A:B:C) = |B-C| * |C-A| * sin(∠B:C:A) / 2
+                                                   by algebra [e1, e3, e4]
+      derive area(A:B:C) = |B-C| * |C-A| * sin(∠B:C:A) / 2
+    case c5 : between(B, C, D)
+      step f1 : area(A:B:C) = |B-C| * |A-D| / 2   by triangle_area_base_height [D, L]
+      step f2 : perp(line(C, D), line(A, D))       by perpendicular_line_segment [D, L]
+      step f3 : sin(∠D:C:A) * |C-A| = |D-A|        by trig_right_triangle_def [f2]
+      step f4 : sin(∠A:C:B) = sin(∠A:C:D)          by trig_supplementary_def [c5]
+      step f5 : area(A:B:C) = |B-C| * |C-A| * sin(∠B:C:A) / 2
+                                                   by algebra [f1, f3, f4]
+      derive area(A:B:C) = |B-C| * |C-A| * sin(∠B:C:A) / 2
+    prove : area(A:B:C) = |B-C| * |C-A| * sin(∠B:C:A) / 2
+            by cases [c1, c2, c3, c4, c5] covers point_position_on_line(D, B, C)

@@ -1,0 +1,4 @@
+schema: 1
+name: 密克尔定理
+template: ∵ {X}、{Y}、{Z} 分别在 △{A}{B}{C} 三边所在直线上，{W1}、{W2}、{W3} 分别为 △{A}{Y}{Z}、△{B}{Z}{X}、△{C}{X}{Y} 的外接圆，{M} 为 {W1}、{W2} 异于 {Z} 的交点 ∴ {M} 在圆 {W3} 上
+status: draft

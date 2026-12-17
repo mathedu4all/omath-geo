@@ -1,0 +1,6 @@
+schema: 1
+name: 与直线上两点共线的点也在该直线上
+template: |-
+  ∵ {X}、{Y} 在 {L} 上，{P} 与 {X}、{Y} 共线
+  ∴ {P} 在 {L} 上
+status: reviewed

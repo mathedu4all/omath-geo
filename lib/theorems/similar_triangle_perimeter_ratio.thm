@@ -1,0 +1,31 @@
+theorem similar_triangle_perimeter_ratio(K, L, M, P, Q, R)
+  objects   :
+    point K, L, M, P, Q, R
+  premise   : simtri(K:L:M, P:Q:R)
+  conclude  : (|P-Q| + |Q-R| + |R-P|) / (|K-L| + |L-M| + |M-K|) = |P-Q| / |K-L|
+  conclude  : (|P-Q| + |Q-R| + |R-P|) / (|K-L| + |L-M| + |M-K|) = |Q-R| / |L-M|
+  conclude  : (|P-Q| + |Q-R| + |R-P|) / (|K-L| + |L-M| + |M-K|) = |R-P| / |M-K|
+  topic     : similarity, triangle
+  kind      : theorem
+  ref       : source=Larson, Geometry, Theorem 8.1
+  proof     :
+    prove : (|P-Q| + |Q-R| + |R-P|) / (|K-L| + |L-M| + |M-K|) = |P-Q| / |K-L|
+    prove : (|P-Q| + |Q-R| + |R-P|) / (|K-L| + |L-M| + |M-K|) = |Q-R| / |L-M|
+    prove : (|P-Q| + |Q-R| + |R-P|) / (|K-L| + |L-M| + |M-K|) = |R-P| / |M-K|
+    step s1 : eqratio(K-L, P-Q, L-M, Q-R)   by similar_triangle_property_ratio [h1]
+    step s2 : eqratio(L-M, Q-R, M-K, R-P)   by similar_triangle_property_ratio [h1]
+    step n3 : ncoll(K, L, M)      by simtri_noncollinear [h1]
+    step n0 : ¬same_point(K, L)   by ncoll_distinct [n3]
+    step n1 : ¬same_point(L, M)   by ncoll_distinct [n3]
+    step n2 : ¬same_point(M, K)   by ncoll_distinct [n3]
+    step p0 : |K-L| > 0   by distinct_points_positive_length [n0]
+    step p1 : |L-M| > 0   by distinct_points_positive_length [n1]
+    step p2 : |M-K| > 0   by distinct_points_positive_length [n2]
+    step s6 : eqratio(M-K, R-P, K-L, P-Q)   by similar_triangle_property_ratio [h1]
+    step c1 : |K-L| * |Q-R| = |P-Q| * |L-M|   by algebra [s1, p0, p1]
+    step c2 : |L-M| * |R-P| = |Q-R| * |M-K|   by algebra [s2, p1, p2]
+    step c3 : |M-K| * |P-Q| = |R-P| * |K-L|   by algebra [s6, p2, p0]
+    step q0 : |K-L| + |L-M| + |M-K| > 0   by algebra [p0, p1, p2]
+    step s3 : (|P-Q| + |Q-R| + |R-P|) / (|K-L| + |L-M| + |M-K|) = |P-Q| / |K-L|   by algebra [c1, c2, c3, p0, p1, p2, q0]
+    step s4 : (|P-Q| + |Q-R| + |R-P|) / (|K-L| + |L-M| + |M-K|) = |Q-R| / |L-M|   by algebra [c1, c2, c3, p0, p1, p2, q0]
+    step s5 : (|P-Q| + |Q-R| + |R-P|) / (|K-L| + |L-M| + |M-K|) = |R-P| / |M-K|   by algebra [c1, c2, c3, p0, p1, p2, q0]

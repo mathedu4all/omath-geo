@@ -1,0 +1,4 @@
+schema: 1
+name: 施泰纳–雷姆士定理
+template: ∵ 在 △{A}{B}{C} 中，{A}{D}、{B}{E} 分别是 ∠{B}{A}{C}、∠{A}{B}{C} 的内角平分线，且 |{A}{D}| = |{B}{E}| ∴ |{A}{C}| = |{B}{C}|
+status: draft

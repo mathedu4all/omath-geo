@@ -1,0 +1,6 @@
+schema: 1
+name: Length of an internal angle bisector
+template: |-
+  ∵ {A}{D} bisects ∠{B}{A}{C} and {D} lies on {B}{C}
+  ∴ {A}{D}² = {A}{B}·{A}{C}·[1 − ({B}{C} ÷ ({A}{B}+{A}{C}))²]
+status: draft

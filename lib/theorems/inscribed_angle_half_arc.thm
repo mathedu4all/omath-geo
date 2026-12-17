@@ -1,0 +1,25 @@
+theorem inscribed_angle_half_arc(A, B, C, O, W)
+  objects   :
+    point A, B, C, O
+    circle W
+  premise   : isCentre(O, W), onCircle(A, W), onCircle(B, W), onCircle(C, W), ccw(A, B, C)
+  conclude  : arc(W, B, C) = 2 * ∠B:A:C
+  topic     : circle, inscribed_angle
+  kind       : theorem
+  proof     :
+    prove : arc(W, B, C) = 2 * ∠B:A:C
+    line   k         : perp_through(A, line(A, O))
+    point  T         : point_on_line(k)  constraint: ccw(O, A, T)
+    step t0 : perp(line(A, T), line(A, O))     by perpendicular_line_segment [k, T]
+    step a1 : arc(W, A, B) = 2 * ∠T:A:B        by tangent_half_arc          [h1, h2, h3, t0, T, h5]
+    step a2 : arc(W, A, C) = 2 * ∠T:A:C        by tangent_half_arc          [h1, h2, h4, t0, T, h5]
+    step a3 : arc(W, A, C) = arc(W, A, B) + arc(W, B, C)
+                                               by arc_addition              [h2, h3, h4, h5]
+    step b1 : sameSide(B, O, line(A, T))       by circle_tangent_same_side  [h1, h2, h3, t0, T, h5]
+    step b2 : sameSide(C, O, line(A, T))       by circle_tangent_same_side  [h1, h2, h4, t0, T, h5]
+    step b3 : sameSide(B, C, line(A, T))       by same_side_transitive      [b1, b2]
+    step b4 : ccw(A, T, C)                     by same_side_ccw             [b2, T]
+    step b5 : sameSide(T, B, line(C, A))       by ccw_same_side             [b4, h5]
+    step b6 : interior(B, ∠T:A:C)              by interior_from_two_sides   [b3, b5]
+    step b7 : ∠T:A:C = ∠T:A:B + ∠B:A:C         by angle_sum_split           [b6]
+    step s1 : arc(W, B, C) = 2 * ∠B:A:C        by algebra                   [a1, a2, a3, b7]

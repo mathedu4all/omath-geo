@@ -1,0 +1,6 @@
+schema: 1
+name: 平行四边形一组邻边相等则为菱形
+template: |-
+  ∵ {A}{B}{C}{D} 是平行四边形，且 {A}{B}={B}{C}
+  ∴ {A}{B}{C}{D} 是菱形
+status: reviewed

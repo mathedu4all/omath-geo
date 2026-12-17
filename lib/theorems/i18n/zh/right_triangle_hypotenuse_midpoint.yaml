@@ -1,0 +1,6 @@
+schema: 1
+name: 直角三角形斜边中点到顶点等距
+template: |-
+  ∵ ∠{A}{C}{B} = 90°，{M} 是 {A}{B} 的中点
+  ∴ {M}{A} = {M}{C}
+status: draft

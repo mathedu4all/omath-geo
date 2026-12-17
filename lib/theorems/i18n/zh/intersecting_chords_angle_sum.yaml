@@ -1,0 +1,6 @@
+schema: 1
+name: 圆内两弦相交角定理
+template: |-
+  ∵ 弦 {A}{C} 与 {B}{D} 在圆内相交于 {E}，且 A、B、C、D 按逆时针次序排列
+  ∴ 2∠{D}{E}{C}=弧{C}{D}+弧{A}{B}；2∠{B}{E}{C}=弧{D}{A}+弧{B}{C}
+status: reviewed

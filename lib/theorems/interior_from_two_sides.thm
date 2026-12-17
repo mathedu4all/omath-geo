@@ -1,0 +1,8 @@
+theorem interior_from_two_sides(A, B, C, P)
+  objects   :
+    point A, B, C, P
+  premise   : sameSide(P, C, line(B, A)), sameSide(P, A, line(B, C))
+  conclude  : interior(P, ∠A:B:C)
+  topic     : angle
+  kind       : definition
+  ref       : hartshorne=none

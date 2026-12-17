@@ -1,0 +1,6 @@
+schema: 1
+name: 圆内点有向圆幂为负
+template: |-
+  ∵ {P} 在圆 {W} 内（{O} 为圆心），{A}、{B} 在圆 {W} 上，{P}、{A}、{B} 共线
+  ∴ 沿 {A}{B} 方向的有向线段之积 {P}{A}·{P}{B} < 0
+status: draft

@@ -1,0 +1,8 @@
+theorem segment_crosses_line_opposite_side(A, B, C, E)
+  objects   :
+    point A, B, C, E
+  premise   : between(A, B, C), ncoll(A, B, E)
+  conclude  : ¬sameSide(A, C, line(B, E))
+  topic     : line
+  kind       : theorem
+  ref       : hartshorne=hartshorne.prop.7.1b

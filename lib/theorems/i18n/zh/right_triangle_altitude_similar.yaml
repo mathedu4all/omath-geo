@@ -1,0 +1,6 @@
+schema: 1
+name: 直角三角形斜边高相似定理
+template: |-
+  ∵ Rt△{A}{B}{C} 中 ∠{A}{C}{B} = 90°，{C}{D} ⊥ {A}{B} 于 {D}
+  ∴ △{C}{B}{D} ∽ △{A}{B}{C}，△{A}{C}{D} ∽ △{A}{B}{C}，△{C}{B}{D} ∽ △{A}{C}{D}
+status: reviewed

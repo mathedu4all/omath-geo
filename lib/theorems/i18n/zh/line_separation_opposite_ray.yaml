@@ -1,0 +1,6 @@
+schema: 1
+name: 直线分割（同侧点与对侧点隔着分点）
+template: |-
+  ∵ {B} 在 {E}、{G} 之间，{C} 在射线 {B}{E} 上
+  ∴ {B} 在 {G}、{C} 之间
+status: reviewed

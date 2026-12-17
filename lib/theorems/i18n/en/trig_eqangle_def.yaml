@@ -1,0 +1,6 @@
+schema: 1
+name: Equal angles have equal sine and cosine
+template: |-
+  ∵ ∠{A}{B}{C} = ∠{D}{E}{F}
+  ∴ sin∠{A}{B}{C} = sin∠{D}{E}{F} and cos∠{A}{B}{C} = cos∠{D}{E}{F}
+status: draft

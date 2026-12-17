@@ -1,0 +1,6 @@
+schema: 1
+name: 角平分线上的点到两边等距
+template: |-
+  ∵ {L} 平分 ∠{A}{B}{C}，{P} 在 {L} 上且 {P}≠{B}
+  ∴ {P} 到两边所在直线的距离相等
+status: reviewed

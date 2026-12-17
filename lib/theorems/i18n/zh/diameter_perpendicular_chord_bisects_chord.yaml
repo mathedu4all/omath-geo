@@ -1,0 +1,6 @@
+schema: 1
+name: 垂直于弦的直径平分弦
+template: |-
+  ∵ {A}、{B} 是圆 {W} 上的两个不同点（{O} 为圆心），直线 {L} 过圆心 {O} 且 {L} ⊥ {A}{B}，垂足 {H} 在 {A}{B} 与 {L} 上
+  ∴ {H} 是 {A}{B} 的中点
+status: draft

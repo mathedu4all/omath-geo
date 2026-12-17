@@ -1,0 +1,6 @@
+schema: 1
+name: Geometric mean (leg) theorem
+template: |-
+  ∵ in right △{A}{B}{C}, ∠{A}{C}{B} = 90° and altitude {C}{D} ⊥ {A}{B} at {D}
+  ∴ {B}{C}² = {B}{D} · {A}{B} and {A}{C}² = {A}{D} · {A}{B}
+status: draft

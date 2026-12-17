@@ -1,0 +1,6 @@
+schema: 1
+name: 严格异侧所在直线两点交换
+template: |-
+  ∵ {P}、{Q} 关于 {AB} 严格异侧
+  ∴ {P}、{Q} 关于 {BA} 严格异侧
+status: reviewed

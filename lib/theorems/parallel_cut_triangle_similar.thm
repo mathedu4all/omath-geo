@@ -1,0 +1,73 @@
+theorem parallel_cut_triangle_similar(A, B, C, D, E)
+  objects   :
+    point A, B, C, D, E
+  premise   : coll(A, D, B), coll(A, E, C), para(line(D, E), line(B, C), mode:strict), ncoll(A, B, C)
+  conclude  : simtri(A:B:C, A:D:E)
+  topic     : similarity, parallel
+  kind       : theorem
+  proof     :
+    prove : simtri(A:B:C, A:D:E)
+    line  ql         : parallel_through(E, line(A, B))
+    step k0 : ¬para(line(B, A), line(B, C), mode:general) by triangle_sides_not_parallel [h4]
+    point F          : intersection(line(B, C), ql, select: index(0))
+    step n1 : ncoll(D, E, B)  by para_strict_noncollinear [h3]
+    step n2 : ncoll(D, E, C)  by para_strict_noncollinear [h3]
+    step n3 : ncoll(B, C, E)  by para_strict_noncollinear [h3]
+    step n4 : ncoll(A, B, E)  by collinear_point_off_line [n1, h4]
+    step n5 : ncoll(C, E, F)  by collinear_point_off_line [n3, F]
+    step s1 : eqratio(A-B,A-D,A-C,A-E)
+      by parallel_cut_whole_ratio [h1, h2, h3, h4]
+    step s2 : eqratio(C-E,E-A,C-F,F-B)
+      by parallel_lines_proportional_segments [h2, F, h3, h1, ql, h4]
+    step s3 : eqratio(C-A,C-E,C-B,C-F)
+      by parallel_cut_whole_ratio [h2, F, h3, h1, ql, h4]
+    step s4 : eqratio(C-A,E-A,C-B,F-B) by algebra [s2, s3, n5]
+    step w1 : para(line(E, F), line(A, D), mode:strict) by para_line_extend [ql, h1, n4]
+    step w2 : para(line(E, F), line(D, B), mode:strict) by para_line_extend [w1, h1]
+    step s5 : parallelogram(D,B,F,E)
+      by parallelogram_def_intro [h3, w2, F, n4]
+    step s6 : cong(B-F,E-D) by parallelogram_property_opposite_cong [s5]
+    step s7 : eqratio(A-B,A-D,B-C,D-E) by algebra [s1, s4, s6, h4]
+    step s8 : eqratio(B-C,D-E,C-A,E-A) by algebra [s4, s6]
+    step m1 : ∠A:B:C + ∠B:C:A + ∠C:A:B = 180 by triangle_angle_sum [h4]
+    step m2 : ∠A:D:E + ∠D:E:A + ∠E:A:D = 180 by triangle_angle_sum [h3]
+    case c1 : between(D, A, B)
+      step c1n : ncoll(A, D, E)           by collinear_point_off_line [n1, h4, c1]
+      step a1 : between(E, A, C)            by parallel_cut_outer_between [c1, h2, h3, h4]
+      step a2 : eqangle(∠B:A:C, ∠D:A:E)     by vertical_angle_equal [c1, a1, h4]
+      step a3 : ¬sameSide(E, C, line(A, D)) by segment_crosses_line_opposite_side [a1, h3]
+      step a3b: ¬sameSide(C, E, line(B, D)) by opposite_side_line_extend [a3, h1, c1]
+      step a4 : alternate_interior(∠C:B:D, ∠E:D:B, line(B, D))
+                                            by alternate_interior_on_segment [a3b, n1, n2, h3]
+      step a5 : eqangle(∠C:B:D, ∠E:D:B)     by parallel_property_alternate_interior_angle [h3, n1, n2, a4]
+      step a6 : simtri(A:B:C, A:D:E)        by algebra [s7, s8, a2, a5, m1, m2, c1, h4, h3, c1n]
+      derive simtri(A:B:C, A:D:E)
+    case c2 : same_point(D, A)
+      contradiction                         by contradicts [c2, n2, h2]
+    case c3 : between(A, D, B)
+      step c3n : ncoll(A, D, E)           by collinear_point_off_line [n1, h4, c3]
+      step b1 : between(A, E, C)            by parallel_cut_inner_between [c3, h2, h3, h4]
+      step b2 : interior(E, ∠A:B:C)         by interior_from_segment_point [h4, b1]
+      step b3 : sameSide(E, C, line(B, A))  by interior_sides [b2]
+      step b4 : ¬between(A, B, D)           by between_unique_middle [c3]
+      step b5 : corresponding(∠C:B:A, ∠E:D:A, line(B, D))
+                                            by corresponding_from_position [b3, n1, n2, b4, c3, h4]
+      step b6 : eqangle(∠C:B:A, ∠E:D:A)     by parallel_property_corresponding_angle [h3, n1, n2, b5]
+      step b8 : eqangle(∠B:A:C, ∠D:A:E)     by algebra [c3, b1]
+      step b7 : simtri(A:B:C, A:D:E)        by algebra [s7, s8, b6, b8, m1, m2, h4, h3, c3n]
+      derive simtri(A:B:C, A:D:E)
+    case c4 : same_point(D, B)
+      contradiction                         by contradicts [c4, n1]
+    case c5 : between(A, B, D)
+      step c5n : ncoll(A, D, E)           by collinear_point_off_line [n1, h4, c5]
+      step e1 : between(A, C, E)            by parallel_cut_inner_between [c5, h2, h3]
+      step e2 : interior(C, ∠A:D:E)         by interior_from_segment_point [h3, e1]
+      step e3 : sameSide(C, E, line(D, A))  by interior_sides [e2]
+      step e4 : ¬between(A, D, B)           by between_unique_middle [c5]
+      step e5 : corresponding(∠E:D:A, ∠C:B:A, line(D, B))
+                                            by corresponding_from_position [e3, n1, n2, e4, c5, h4]
+      step e6 : eqangle(∠E:D:A, ∠C:B:A)     by parallel_property_corresponding_angle [h3, n1, n2, e5]
+      step e8 : eqangle(∠B:A:C, ∠D:A:E)     by algebra [c5, e1]
+      step e7 : simtri(A:B:C, A:D:E)        by algebra [s7, s8, e6, e8, m1, m2, h4, h3, c5n]
+      derive simtri(A:B:C, A:D:E)
+    prove : simtri(A:B:C, A:D:E) by cases [c1, c2, c3, c4, c5] covers point_position_on_line(D, A, B)

@@ -1,0 +1,20 @@
+theorem circle_tangent_half(O, W, A, T, X)
+  objects   :
+    point O, A, T, X
+    circle W
+  premise   : isCentre(O, W), onCircle(A, W), onCircle(X, W)
+  premise   : perp(line(A, T), line(A, O)), sameSide(X, T, line(A, O))
+  conclude  : sameSide(X, O, line(A, T))
+  topic     : circle, perpendicular
+  kind       : theorem
+  ref       : hartshorne=none
+  proof     :
+    prove : sameSide(X, O, line(A, T))
+    step s2 : ∠T:A:O = 90                      by perpendicular_property_angle [h4]
+    step s3 : cong(O-A, O-X)                   by circle_radius_cong           [h2, h3, h1]
+    step s4 : eqangle(∠O:A:X, ∠O:X:A)          by isosceles_triangle_property_angle_equal [s3, h5]
+    step s5 : ∠O:A:X + ∠A:X:O + ∠X:O:A = 180   by triangle_angle_sum           [h5]
+    step s6 : ∠X:O:A > 0                       by noncollinear_angle_range     [h5]
+    step s7 : ∠O:A:T > ∠O:A:X                  by algebra                      [s2, s4, s5, s6]
+    step s8 : interior(X, ∠O:A:T)              by interior_from_smaller_angle  [h5, s7]
+    step s9 : sameSide(X, O, line(A, T))       by interior_sides               [s8]

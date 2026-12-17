@@ -1,0 +1,7 @@
+theorem trig_eqangle_def(A, B, C, D, E, F)
+  objects   :
+    point A, B, C, D, E, F
+  premise   : eqangle(∠A:B:C, ∠D:E:F)
+  conclude  : sin(∠A:B:C) = sin(∠D:E:F), cos(∠A:B:C) = cos(∠D:E:F)
+  topic     : trigonometry, angle
+  kind       : definition

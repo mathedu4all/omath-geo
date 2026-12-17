@@ -1,0 +1,6 @@
+schema: 1
+name: 同一射线上较近的点在起点与较远点之间
+template: |-
+  ∵ {A}、{X}、{Y} 共线，{A} 不在 {X}、{Y} 之间，{A}{Y} > {A}{X} > 0
+  ∴ {X} 在 {A}、{Y} 之间
+status: draft

@@ -1,0 +1,6 @@
+schema: 1
+name: Angles of a linear pair are supplementary
+template: |-
+  ∵ {A}, {M}, {B} are collinear with {M} in the middle
+  ∴ ∠{A}{M}{P}+∠{P}{M}{B}=180°
+status: draft

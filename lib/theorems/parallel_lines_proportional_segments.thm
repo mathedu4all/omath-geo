@@ -1,0 +1,18 @@
+theorem parallel_lines_proportional_segments(A, B, C, D, E)
+  objects   :
+    point A, B, C, D, E
+  premise   : coll(A, D, B), coll(A, E, C), para(line(D, E), line(B, C), mode:strict), ncoll(A, B, C)
+  conclude  : eqratio(A-D, D-B, A-E, E-C)
+  topic     : parallel, similarity
+  kind       : theorem
+  proof     :
+    prove : eqratio(A-D, D-B, A-E, E-C)
+    step n1 : ncoll(D,E,B) by para_strict_noncollinear [h3]
+    step n2 : ncoll(D,E,C) by para_strict_noncollinear [h3]
+    step s1 : area(A:D:E) / area(B:D:E) = |A-D| / |D-B|
+                                        by triangle_area_ratio_shared_base [h1, h3, h4, h2]
+    step s2 : area(A:D:E) / area(C:D:E) = |A-E| / |E-C|
+                                        by triangle_area_ratio_shared_base [h2, h3, h4, h1]
+    step s3 : area(B:D:E) = area(C:D:E) by parallel_equal_area              [h3]
+    step s4 : eqratio(A-D, D-B, A-E, E-C)
+                                        by algebra                         [s1, s2, s3, n1, n2]

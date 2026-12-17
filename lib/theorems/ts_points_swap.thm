@@ -1,0 +1,7 @@
+theorem ts_points_swap(A, B, P, Q)
+  objects   :
+    point A, B, P, Q
+  premise   : ts(A, B, P, Q)
+  conclude  : ts(A, B, Q, P)
+  topic     : line
+  kind      : theorem

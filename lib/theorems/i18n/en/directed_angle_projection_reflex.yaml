@@ -1,0 +1,6 @@
+schema: 1
+name: On the clockwise side the directed angle is 360° minus the undirected angle
+template: |-
+  ∵ {A} and {C} are in clockwise order about {V}
+  ∴ the directed angle ∡{A}{V}{C} = 360° − ∠{A}{V}{C}
+status: draft

@@ -1,0 +1,8 @@
+theorem sameCircle_centers_equal(W1, W2, O1, O2)
+  objects   :
+    point O1, O2
+    circle W1, W2
+  premise   : sameCircle(W1, W2), isCentre(O1, W1), isCentre(O2, W2)
+  conclude  : same_point(O1, O2)
+  topic     : circle
+  kind      : definition

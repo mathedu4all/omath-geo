@@ -1,0 +1,6 @@
+schema: 1
+name: Strict betweenness forms a straight angle
+template: |-
+  ∵ {M} lies between {A} and {B}
+  ∴ ∠{A}{M}{B} = 180°
+status: draft

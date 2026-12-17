@@ -1,0 +1,6 @@
+schema: 1
+name: 共线关系沿同一点延伸
+template: |-
+  ∵ {A}、{B}、{Y} 共线，{X} 与 {Y} 是同一个点
+  ∴ {A}、{B}、{X} 也共线
+status: reviewed

@@ -1,0 +1,6 @@
+schema: 1
+name: The distance between identical points is zero
+template: |-
+  ∵ {X} and {Y} are the same point
+  ∴ {X}{Y} = 0
+status: draft

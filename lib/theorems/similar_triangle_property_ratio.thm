@@ -1,0 +1,8 @@
+theorem similar_triangle_property_ratio(A, B, C, D, E, F)
+  objects   :
+    point A, B, C, D, E, F
+  premise   : simtri(A:B:C, D:E:F)
+  conclude  : eqratio(A-B, D-E, B-C, E-F), eqratio(B-C, E-F, C-A, F-D)
+  conclude  : eqratio(C-A, F-D, A-B, D-E)
+  topic     : similarity
+  kind       : definition

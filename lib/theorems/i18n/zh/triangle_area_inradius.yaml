@@ -1,0 +1,4 @@
+schema: 1
+name: 三角形内切圆半径面积公式
+template: ∵ {I} 是 △{A}{B}{C} 的内心，{D} 为 {I} 到 {B}{C} 的垂足 ∴ 2·[△{A}{B}{C}] = |{I}{D}|·(|{A}{B}| + |{B}{C}| + |{C}{A}|)
+status: draft

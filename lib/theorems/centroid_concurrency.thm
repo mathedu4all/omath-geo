@@ -1,0 +1,40 @@
+theorem centroid_concurrency(A, B, C, D, E, F, G)
+  objects   :
+    point A, B, C, D, E, F, G
+  premise   : ncoll(A, B, C)
+  premise   : midp(D, B, C), midp(E, A, C), midp(F, A, B)
+  premise   : coll(A, D, G), coll(B, E, G)
+  conclude  : coll(C, F, G)
+  topic     : triangle
+  kind       : theorem
+  proof     :
+    prove : coll(C, F, G)
+    step k0 : ¬same_point(B, C)             by ncoll_distinct               [h1]
+    step k9 : ¬same_point(A, B)             by ncoll_distinct               [h1]
+    step k1 : |B-C| > 0                     by distinct_points_positive_length [k0]
+    step k2 : |A-B| > 0                     by distinct_points_positive_length [k9]
+    step k3 : between(B, D, C)              by midpoint_between             [h2, k1]
+    step k4 : between(A, F, B)              by midpoint_between             [h4, k2]
+    step k5 : ¬para(line(A, D), line(C, F), mode:strict)
+                                            by two_interior_cevians_not_parallel [h1, k3, k4]
+    point Gp : intersection(line(A, D), line(C, F), select: index=0)
+    step s1 : |A-G| = 2 * |G-D|    by median_trisect                [h1, h2, h3, h5, h6]
+    step s2 : |A-Gp| = 2 * |Gp-D|  by median_trisect                [h1, h2, h4, Gp]
+    step s3 : eqratio(A-G, G-D, A-Gp, Gp-D)
+                                    by algebra                       [s1, s2]
+    step p1 : ¬sameSide(A, C, line(E, B))  by segment_crosses_line_opposite_side [h3, h1]
+    step p2 : interior(D, ∠B:E:C)           by interior_from_segment_point       [h2, h1]
+    step p3 : sameSide(D, C, line(E, B))    by interior_sides                    [p2]
+    step p4 : ¬sameSide(A, D, line(E, B))   by same_side_opposite_side           [p3, p1]
+    step p5 : ¬sameSide(A, D, line(E, B), boundary: include)
+                                            by opposite_side_strict              [p4, h1, h2]
+    step d6 : between(A, G, D)              by opposite_side_crossing_between    [p5, h5, h6]
+    step q1 : ¬sameSide(A, B, line(F, C))  by segment_crosses_line_opposite_side [h4, h1]
+    step q2 : interior(D, ∠C:F:B)           by interior_from_segment_point       [h2, h1]
+    step q3 : sameSide(D, B, line(F, C))    by interior_sides                    [q2]
+    step q4 : ¬sameSide(A, D, line(F, C))   by same_side_opposite_side           [q3, q1]
+    step q5 : ¬sameSide(A, D, line(F, C), boundary: include)
+                                            by opposite_side_strict              [q4, h1, h2]
+    step d7 : between(A, Gp, D)             by opposite_side_crossing_between    [q5, Gp]
+    step s6 : same_point(G, Gp)    by segment_ratio_point_unique     [d6, d7, s3]
+    step s7 : coll(C, F, G)        by coll_same_point_extend         [Gp, s6]

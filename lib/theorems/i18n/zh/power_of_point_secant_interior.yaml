@@ -1,0 +1,6 @@
+schema: 1
+name: 圆幂定理（圆内，相交弦）
+template: |-
+  ∵ 过 {P} 的两条弦分别交 ⊙{O} 于 {A}、{B} 和 {C}、{D}，{P} 在圆内
+  ∴ {P}{A}·{P}{B} = {P}{C}·{P}{D}
+status: reviewed

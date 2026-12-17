@@ -1,0 +1,13 @@
+theorem linear_pair_perpendicular(A, P, C, B)
+  objects   :
+    point A, P, C, B
+  premise   : between(A, P, C), ncoll(A, P, B)
+  premise   : eqangle(∠A:P:B, ∠B:P:C)
+  conclude  : perp(B-P, A-C)
+  topic     : perpendicular, angle
+  kind      : theorem
+  proof     :
+    prove : perp(B-P, A-C)
+    step s1 : ∠A:P:B + ∠B:P:C = 180 by straight_angle [h1, h2]
+    step s2 : ∠B:P:A = 90 by algebra [s1, h3]
+    step s3 : perp(B-P, A-C) by perpendicular_judgment_angle [s2, h1]

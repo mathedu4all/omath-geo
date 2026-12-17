@@ -1,0 +1,46 @@
+theorem similar_triangle_judgment_aa(A, B, C, D, E, F)
+  objects   :
+    point A, B, C, D, E, F
+  premise   : eqangle(∠B:A:C, ∠E:D:F), eqangle(∠A:B:C, ∠D:E:F)
+  premise   : ncoll(A, B, C)
+  conclude  : simtri(A:B:C, D:E:F)
+  topic     : similarity
+  kind       : theorem
+  proof     :
+    prove : simtri(A:B:C, D:E:F)
+    case c1 : cong(A-B, D-E)
+      step u1 : congtri(A:B:C, D:E:F)  by congruent_triangle_judgment_asa [h1, c1, h2, h3]
+      step u2 : simtri(A:B:C, D:E:F)   by algebra                         [u1]
+      derive simtri(A:B:C, D:E:F)
+    case c2 : |A-B| > |D-E|
+      point G : point_on_ray(ray(A, B))  constraint: cong(A-G, D-E)
+      point H : point_on_ray(ray(A, C))  constraint: cong(A-H, D-F)
+      step s0a : |A-B| > |A-G|             by algebra                                 [c2, G]
+      step s0b : between(A, G, B)          by ray_shorter_between                     [G, s0a]
+      step s1  : eqangle(∠G:A:H, ∠B:A:C)   by angle_ray_transfer                      [G, H]
+      step s2  : eqangle(∠G:A:H, ∠E:D:F)   by algebra                                 [s1, h1]
+      step s3  : congtri(A:G:H, D:E:F)     by congruent_triangle_judgment_sas         [G, s2, H]
+      step s4  : eqangle(∠A:G:H, ∠D:E:F)   by congruent_triangle_property_angle_equal [s3]
+      step s5  : eqangle(∠H:G:A, ∠C:B:A)   by algebra                                 [s4, h2]
+      step s6  : para(line(G, H), line(B, C), mode:strict)
+                                          by parallel_judgment_corresponding_angle    [G, H, s0b, s3, h3, s5]
+      step s7  : simtri(A:B:C, A:G:H)      by parallel_cut_triangle_similar           [G, H, s6, h3]
+      step s8  : simtri(A:B:C, D:E:F)      by algebra                                 [s7, s3]
+      derive simtri(A:B:C, D:E:F)
+    case c3 : |D-E| > |A-B|
+      point P : point_on_ray(ray(A, B))  constraint: cong(A-P, D-E)
+      point Q : point_on_ray(ray(A, C))  constraint: cong(A-Q, D-F)
+      step v0a : |A-P| > |A-B|             by algebra                                 [c3, P]
+      step v0b : between(A, B, P)          by ray_shorter_between                     [P, v0a, h3]
+      step v1  : eqangle(∠P:A:Q, ∠B:A:C)   by angle_ray_transfer                      [P, Q]
+      step v2  : eqangle(∠P:A:Q, ∠E:D:F)   by algebra                                 [v1, h1]
+      step v3  : congtri(A:P:Q, D:E:F)     by congruent_triangle_judgment_sas         [P, v2, Q]
+      step v4  : eqangle(∠A:P:Q, ∠D:E:F)   by congruent_triangle_property_angle_equal [v3]
+      step v5  : eqangle(∠Q:P:A, ∠C:B:A)   by algebra                                 [v4, h2]
+      step v6  : para(line(P, Q), line(B, C), mode:strict)
+                                          by parallel_judgment_corresponding_angle    [P, Q, v0b, v3, h3, v5]
+      step v7  : simtri(A:B:C, A:P:Q)      by parallel_cut_triangle_similar           [P, Q, v6, h3]
+      step v8  : simtri(A:B:C, D:E:F)      by algebra                                 [v7, v3]
+      derive simtri(A:B:C, D:E:F)
+    prove : simtri(A:B:C, D:E:F)
+            by cases [c1, c2, c3]  covers trichotomy(|A-B|, |D-E|)

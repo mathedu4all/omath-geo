@@ -1,0 +1,6 @@
+schema: 1
+name: 劣弧度数等于无向圆心角
+template: |-
+  ∵ {A}、{B} 在圆 {W} 上（{O} 为圆心），弧 {A}{B} 小于 180°
+  ∴ 弧 {A}{B} = ∠{A}{O}{B}
+status: draft

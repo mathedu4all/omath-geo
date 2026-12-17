@@ -1,0 +1,9 @@
+theorem point_image_ncoll(T, A, B, C, A1, B1, C1)
+  objects   :
+    point A, B, C, A1, B1, C1
+    transform T
+  premise   : pointImage(A1, T, A), pointImage(B1, T, B), pointImage(C1, T, C)
+  premise   : ncoll(A, B, C)
+  conclude  : ncoll(A1, B1, C1)
+  topic     : transformation
+  kind      : definition

@@ -1,0 +1,6 @@
+schema: 1
+name: A tangent-chord angle is half the intercepted arc
+template: |-
+  ∵ {A}{T} is tangent to ⊙{W} at {A}, and {X} is a point on the circle other than {A}
+  ∴ arc {A}{X} = 2∠{T}{A}{X}
+status: draft

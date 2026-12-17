@@ -1,0 +1,6 @@
+schema: 1
+name: A point on an angle bisector other than the vertex is not on a side line
+template: |-
+  ∵ line {L} bisects ∠{A}{B}{C}, and {P} lies on {L} with {P} ≠ {B}
+  ∴ {P}, {B}, {A} are not collinear
+status: draft

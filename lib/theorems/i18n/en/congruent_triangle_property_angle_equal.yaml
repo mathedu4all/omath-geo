@@ -1,0 +1,6 @@
+schema: 1
+name: Corresponding angles of congruent triangles are equal
+template: |-
+  ∵ △{A}{B}{C} ≌ △{D}{E}{F}
+  ∴ ∠{B}{A}{C}=∠{E}{D}{F}
+status: draft

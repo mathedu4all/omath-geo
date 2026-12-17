@@ -1,0 +1,6 @@
+schema: 1
+name: 内错角位形判据（截线为边）
+template: |-
+  ∵ {P}、{Q} 在直线 {A}{B} 两侧
+  ∴ ∠{P}{A}{B} 与 ∠{Q}{B}{A} 是内错角
+status: reviewed

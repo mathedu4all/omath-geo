@@ -1,0 +1,6 @@
+schema: 1
+name: A central angle equals the measure of its arc
+template: |-
+  ∵ ∠{B}{O}{C} is a central angle of ⊙{O}
+  ∴ the measure of arc {B}{C} = ∠{B}{O}{C}
+status: draft

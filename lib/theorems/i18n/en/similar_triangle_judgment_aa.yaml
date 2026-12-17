@@ -1,0 +1,6 @@
+schema: 1
+name: Triangle similarity criterion (AA)
+template: |-
+  ∵ ∠{B}{A}{C}=∠{E}{D}{F} and ∠{A}{B}{C}=∠{D}{E}{F}
+  ∴ △{A}{B}{C} ∽ △{D}{E}{F} (AA)
+status: draft

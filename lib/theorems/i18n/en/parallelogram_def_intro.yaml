@@ -1,0 +1,6 @@
+schema: 1
+name: A quadrilateral with both pairs of opposite sides parallel is a parallelogram
+template: |-
+  ∵ {A}{B} ∥ {C}{D} and {B}{C} ∥ {D}{A}
+  ∴ {A}{B}{C}{D} is a parallelogram
+status: draft

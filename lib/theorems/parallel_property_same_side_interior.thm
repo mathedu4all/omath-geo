@@ -1,0 +1,29 @@
+theorem parallel_property_same_side_interior(A, B, C, D, E, F)
+  objects   :
+    point A, B, C, D, E, F
+  premise   : para(line(A, B), line(D, E), mode:strict), ncoll(B, E, A), ncoll(B, E, D), same_side_interior(∠A:B:C, ∠D:E:F, line(B, E))
+  conclude  : ∠A:B:C + ∠D:E:F = 180
+  topic     : parallel
+  kind       : theorem
+  ref       : euclid=I.29
+  proof     :
+    point G          : extend(E, B)
+    ray   n          : ray_at_angle(B, G, ∠D:E:F, select: same_side_as(A))
+    point X          : point_on_ray(n)
+    prove : ∠A:B:C + ∠D:E:F = 180
+    step u1 : sameSide(A, D, line(B, E))   by same_side_interior_def [h4, h2, h3]
+    step u2 : coll(B, E, C)                by same_side_interior_def [h4, h2, h3]
+    step u3 : coll(B, E, F)                by same_side_interior_def [h4, h2, h3]
+    step u4 : ¬between(C, B, E)            by same_side_interior_def [h4, h2, h3]
+    step u5 : |B-C| > 0                    by same_side_interior_def [h4, h2, h3]
+    step u6 : ¬between(F, E, B)            by same_side_interior_def [h4, h2, h3]
+    step u7 : |E-F| > 0                    by same_side_interior_def [h4, h2, h3]
+    step s1x: sameSide(D, X, line(B, E)) by same_side_transitive                  [u1, X]
+    step s1y: corresponding(∠D:E:F, ∠X:B:G, line(B, E)) by corresponding_from_position [h3, s1x, u3, u6, u7, G, X]
+    step s2 : para(line(X,B), line(D,E), mode:strict)  by parallel_judgment_corresponding_angle [s1y, X, h3, s1x]
+    step s3 : coll(B, X, A)               by parallel_unique                       [s2, h1]
+    step s4 : eqangle(∠A:B:G, ∠X:B:G)     by angle_ray_transfer                    [s3, X]
+    step s5 : eqangle(∠A:B:G, ∠D:E:F)     by eqangle_transitive                    [s4, X]
+    step s5b: between(G, B, C)            by line_separation_opposite_ray          [G, u2, u4, u5]
+    step s6 : ∠A:B:G + ∠A:B:C = 180       by straight_angle                        [s5b, X]
+    step s7 : ∠A:B:C + ∠D:E:F = 180       by algebra                               [s5, s6]

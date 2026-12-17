@@ -1,0 +1,6 @@
+schema: 1
+name: Opposite sides extend along the line through collinear points
+template: |-
+  ∵ {X} and {Y} lie on opposite sides of line {P}{Q}, and {P}, {Q}, {R} are collinear
+  ∴ {X} and {Y} lie on opposite sides of line {P}{R}
+status: draft

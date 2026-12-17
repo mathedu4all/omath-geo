@@ -1,0 +1,9 @@
+theorem crossbar(A, B, C, D, X)
+  objects   :
+    point A, B, C, D, X
+  premise   : interior(D, ∠B:A:C)
+  premise   : coll(A, D, X), coll(B, C, X)
+  conclude  : between(B, X, C)
+  topic     : angle, line
+  kind       : theorem
+  ref       : hartshorne=hartshorne.prop.7.3

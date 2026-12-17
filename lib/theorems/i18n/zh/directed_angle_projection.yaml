@@ -1,0 +1,6 @@
+schema: 1
+name: 逆时针一侧时有向角等于无向角
+template: |-
+  ∵ {A}、{C} 相对 {V} 按逆时针排列
+  ∴ 有向角 ∡{A}{V}{C} 就等于 ∠{A}{V}{C}
+status: reviewed

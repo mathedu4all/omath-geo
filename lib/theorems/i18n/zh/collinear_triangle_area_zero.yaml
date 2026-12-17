@@ -1,0 +1,6 @@
+schema: 1
+name: 三点共线时三角形面积为零
+template: |-
+  ∵ {A}、{B}、{C} 三点共线
+  ∴ △{A}{B}{C} 的面积为 0
+status: draft

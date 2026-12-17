@@ -1,0 +1,15 @@
+theorem chord_perpendicular_bisects_offcenter(O, W, D, F, X)
+  objects   :
+    point O, D, F, X
+    circle W
+  premise   : isCentre(O, W), onCircle(D, W), onCircle(F, W)
+  premise   : ncoll(O, D, F), coll(D, X, F), perp(O-X, D-F)
+  premise   : |D-F| > 0
+  conclude  : midp(X, D, F)
+  topic     : circle
+  kind      : theorem
+  proof     :
+    prove : midp(X, D, F)
+    step s1 : cong(O-D, O-F) by circle_radius_cong [h1, h2, h3]
+    step s2 : midp(X, D, F)  by isosceles_altitude_bisects_base [s1, h4, h5, h6]
+    derive midp(X, D, F)

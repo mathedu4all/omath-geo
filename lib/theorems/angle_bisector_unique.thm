@@ -1,0 +1,15 @@
+theorem angle_bisector_unique(P, A, B, C, L)
+  objects   :
+    point P, A, B, C
+    line L
+  premise   : isAngleBisector(L, ∠A:B:C), eqangle(∠P:B:A, ∠P:B:C), interior(P, ∠A:B:C)
+  conclude  : onLine(P, L)
+  topic     : angle_bisector
+  kind       : theorem
+  proof     :
+    point Q          : point_on_line(L)  constraint: ¬same_point(Q, B)
+    prove : onLine(P, L)
+    step s1 : onLine(B, L)                    by angle_bisector_def                  [h1]
+    step s2 : eqangle(∠Q:B:A, ∠Q:B:C)         by angle_bisector_property_angle_equal [h1, Q]
+    step s3 : coll(B, P, Q)                   by angle_bisector_ray_unique           [h2, s2]
+    step s4 : onLine(P, L) by line_membership_from_collinear [s1, Q, s3]

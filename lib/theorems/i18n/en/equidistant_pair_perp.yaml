@@ -1,0 +1,6 @@
+schema: 1
+name: The line through two equidistant points is perpendicular to the segment
+template: |-
+  ∵ {A} and {C} are both equidistant from {B} and {D}, {A} ≠ {C}, and {B} ≠ {D}
+  ∴ {A}{C} ⟂ {B}{D}
+status: draft

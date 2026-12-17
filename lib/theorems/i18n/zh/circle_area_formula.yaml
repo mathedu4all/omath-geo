@@ -1,0 +1,4 @@
+schema: 1
+name: 圆面积等于半径与周长乘积的一半
+template: ∵ ⊙{W} 的半径为 {O}{A} ∴ 面积 = {O}{A}·周长/2
+status: reviewed

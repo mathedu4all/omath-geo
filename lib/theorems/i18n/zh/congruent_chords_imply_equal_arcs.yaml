@@ -1,0 +1,4 @@
+schema: 1
+name: 对应弦全等则有向弧相等
+template: 在同圆或全等圆中，对应弦全等则对应有向小弧相等。
+status: reviewed

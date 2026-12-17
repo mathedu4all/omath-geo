@@ -1,0 +1,6 @@
+schema: 1
+name: 角平分线上异于顶点的点不在角的边上
+template: |-
+  ∵ 直线 {L} 平分 ∠{A}{B}{C}，{P} 在 {L} 上且异于 {B}
+  ∴ {P}、{B}、{A} 三点不共线
+status: draft

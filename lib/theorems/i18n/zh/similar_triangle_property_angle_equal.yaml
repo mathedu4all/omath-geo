@@ -1,0 +1,6 @@
+schema: 1
+name: 相似三角形的对应角相等
+template: |-
+  ∵ △{A}{B}{C} ∽ △{D}{E}{F}
+  ∴ ∠{B}{A}{C}=∠{E}{D}{F}，∠{A}{B}{C}=∠{D}{E}{F}，∠{A}{C}{B}=∠{D}{F}{E}
+status: reviewed

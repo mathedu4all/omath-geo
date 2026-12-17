@@ -1,0 +1,15 @@
+theorem isosceles_median_bisects_apex(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : cong(A-B, A-C), ncoll(A, B, C), midp(D, B, C)
+  conclude  : eqangle(∠B:A:D, ∠D:A:C)
+  topic     : isosceles_triangle
+  kind       : theorem
+  ref       : hartshorne=none
+  proof     :
+    prove : eqangle(∠B:A:D, ∠D:A:C)
+    step s1 : eqangle(∠A:B:C, ∠A:C:B)   by isosceles_triangle_property_angle_equal [h1]
+    step s2 : eqangle(∠A:B:D, ∠A:C:D)   by algebra                                 [s1, h3, h2]
+    step s3 : cong(B-D, C-D)            by algebra                                 [h3]
+    step s4 : congtri(B:A:D, C:A:D)     by congruent_triangle_judgment_sas         [h2, h1, s2, s3, h3]
+    step s5 : eqangle(∠B:A:D, ∠D:A:C)   by congruent_triangle_property_angle_equal [s4]

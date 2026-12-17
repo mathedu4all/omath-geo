@@ -1,0 +1,6 @@
+schema: 1
+name: 矩形的对角线全等
+template: |-
+  ∵ {A}{B}{C}{D} 是矩形
+  ∴ {A}{C}={B}{D}
+status: reviewed

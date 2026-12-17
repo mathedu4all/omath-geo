@@ -1,0 +1,58 @@
+theorem isosceles_altitude_bisects_base(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : cong(A-B, A-C), ncoll(A, B, C), coll(B, C, D), perp(A-D, B-C)
+  conclude  : midp(D, B, C)
+  topic     : isosceles_triangle
+  kind       : theorem
+  ref       : hartshorne=none
+  proof     :
+    prove : midp(D, B, C)
+    step n1 : ¬same_point(B, C)   by ncoll_distinct [h2]
+    step n2 : |B-C| > 0           by distinct_points_positive_length [n1]
+    case c1 : between(D, B, C)
+      step u1 : ∠A:D:B = 90                 by perpendicular_property_angle [h4, h3]
+      step u2 : |A-B|^2 = |A-D|^2 + |D-B|^2 by pythagorean_theorem [u1]
+      step u3 : ∠A:D:C = 90                 by perpendicular_property_angle [h4, h3]
+      step u4 : |A-C|^2 = |A-D|^2 + |D-C|^2 by pythagorean_theorem [u3]
+      step u5 : |D-B| = |D-C|               by algebra [u2, u4, h1]
+      step u6 : |D-B| + |B-C| = |D-C|  by segment_sum_split [c1]
+      step u7 : |B-C| = 0                   by algebra [u5, u6]
+      contradiction by contradicts [n2, u7]
+    case c2 : same_point(D, B)
+      step v1 : |A-B| = |A-D|              by length_same_point_extend [c2]
+      step v2 : ∠A:D:C = 90                 by perpendicular_property_angle [h4, h3]
+      step v3 : |A-C|^2 = |A-D|^2 + |D-C|^2 by pythagorean_theorem [v2]
+      step v4 : |D-C| = |B-C|          by length_same_point_extend [c2]
+      step v0 : |D-B| = 0                  by same_point_zero_length [c2]
+      step v5 : |D-C| = |D-B|           by algebra [v0, v1, v3, h1]
+      step v6 : |B-C| = 0                   by algebra [v0, v4, v5]
+      contradiction by contradicts [n2, v6]
+    case c3 : between(B, D, C)
+      step w1 : ∠A:D:B = 90                 by perpendicular_property_angle [h4, h3]
+      step w2 : |A-B|^2 = |A-D|^2 + |D-B|^2 by pythagorean_theorem [w1]
+      step w3 : ∠A:D:C = 90                 by perpendicular_property_angle [h4, h3]
+      step w4 : |A-C|^2 = |A-D|^2 + |D-C|^2 by pythagorean_theorem [w3]
+      step w5 : cong(B-D, C-D)              by algebra [w2, w4, h1]
+      step w6 : midp(D, B, C)               by midpoint_judgment_coll [h3, w5, h2]
+      derive midp(D, B, C)
+    case c4 : same_point(D, C)
+      step x1 : |A-C| = |A-D|              by length_same_point_extend [c4]
+      step x2 : ∠A:D:B = 90                 by perpendicular_property_angle [h4, h3]
+      step x3 : |A-B|^2 = |A-D|^2 + |D-B|^2 by pythagorean_theorem [x2]
+      step x4 : |D-B| = |C-B|          by length_same_point_extend [c4]
+      step x0 : |D-C| = 0                  by same_point_zero_length [c4]
+      step x5 : |D-B| = |D-C|           by algebra [x0, x1, x3, h1]
+      step x6 : |B-C| = 0                   by algebra [x0, x4, x5]
+      contradiction by contradicts [n2, x6]
+    case c5 : between(B, C, D)
+      step y1 : ∠A:D:B = 90                 by perpendicular_property_angle [h4, h3]
+      step y2 : |A-B|^2 = |A-D|^2 + |D-B|^2 by pythagorean_theorem [y1]
+      step y3 : ∠A:D:C = 90                 by perpendicular_property_angle [h4, h3]
+      step y4 : |A-C|^2 = |A-D|^2 + |D-C|^2 by pythagorean_theorem [y3]
+      step y5 : |D-B| = |D-C|               by algebra [y2, y4, h1]
+      step y6 : |B-C| + |C-D| = |B-D|  by segment_sum_split [c5]
+      step y7 : |B-C| = 0                   by algebra [y5, y6]
+      contradiction by contradicts [n2, y7]
+    prove : midp(D, B, C)
+            by cases [c1, c2, c3, c4, c5]  covers point_position_on_line(D, B, C)

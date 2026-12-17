@@ -1,0 +1,6 @@
+schema: 1
+name: 过圆心的那一点最远
+template: |-
+  ∵ {H} 在 {D}、{F} 之间，{H}{G} = {H}{D}，{G} ≠ {D}
+  ∴ {D}{F} > {G}{F}
+status: reviewed

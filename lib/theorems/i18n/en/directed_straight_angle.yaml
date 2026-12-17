@@ -1,0 +1,6 @@
+schema: 1
+name: The directed straight angle is 180°
+template: |-
+  ∵ {O} lies between {A} and {D}
+  ∴ ∡{A}{O}{D} = 180°
+status: draft

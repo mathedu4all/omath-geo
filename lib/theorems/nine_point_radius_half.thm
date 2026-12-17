@@ -1,0 +1,12 @@
+theorem nine_point_radius_half(A, B, C, MA, MB, MC, O, N, W)
+  objects   :
+    point A, B, C, MA, MB, MC, O, N
+    circle W
+  premise   : ncoll(A, B, C)
+  premise   : midp(MA, B, C) ∧ midp(MB, C, A) ∧ midp(MC, A, B)
+  premise   : isCircumcenter(O, A, B, C)
+  premise   : circumcircleOf(W, MA, MB, MC)
+  premise   : isCentre(N, W)
+  conclude  : 2 * |N-MA| = |O-A|
+  topic     : circle, triangle, segment
+  kind      : theorem

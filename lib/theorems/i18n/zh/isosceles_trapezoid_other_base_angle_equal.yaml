@@ -1,0 +1,6 @@
+schema: 1
+name: 等腰梯形另一对底角相等
+template: |-
+  ∵ {A}{B}{C}{D} 是等腰梯形
+  ∴ ∠{A}{B}{C}=∠{B}{C}{D}
+status: reviewed

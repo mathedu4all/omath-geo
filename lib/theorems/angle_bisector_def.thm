@@ -1,0 +1,9 @@
+theorem angle_bisector_def(L, A, B, C)
+  objects   :
+    point A, B, C
+    line L
+  premise   : isAngleBisector(L, ∠A:B:C)
+  conclude  : onLine(B, L)
+  topic     : angle_bisector
+  kind       : definition
+  ref       : hartshorne=none

@@ -1,0 +1,8 @@
+theorem circle_interior_boundary_distinct(W, M, X)
+  objects   :
+    point M, X
+    circle W
+  premise   : inCircle(M, W), onCircle(X, W)
+  conclude  : ¬same_point(M, X)
+  topic     : circle
+  kind      : definition

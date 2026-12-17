@@ -1,0 +1,6 @@
+schema: 1
+name: Uniqueness of the perpendicular (one perpendicular through a point)
+template: |-
+  ∵ {A}{B} ⊥ {m} and {A}{C} ⊥ {m}, and through {A} there is only one perpendicular
+  ∴ {A}, {B}, {C} are collinear
+status: draft

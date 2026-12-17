@@ -1,0 +1,8 @@
+theorem tangent_secant_noncollinear(P, A, B, T, O, W)
+  objects   :
+    point P, A, B, T, O
+    circle W
+  premise   : isCentre(O, W), tangent(line(P, T), W, T), onCircle(A, W), onCircle(B, W), between(P, A, B)
+  conclude  : ncoll(P, T, A)
+  topic     : circle
+  kind       : theorem

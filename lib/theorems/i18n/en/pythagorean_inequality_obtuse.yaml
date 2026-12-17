@@ -1,0 +1,6 @@
+schema: 1
+name: Pythagorean inequality theorem (obtuse)
+template: |-
+  ∵ in △{A}{B}{C}, {A}{B}² > {B}{C}² + {C}{A}²
+  ∴ ∠{A}{C}{B} > 90°
+status: draft

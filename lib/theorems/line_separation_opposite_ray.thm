@@ -1,0 +1,9 @@
+theorem line_separation_opposite_ray(B, C, E, G)
+  objects   :
+    point B, C, E, G
+  premise   : between(E, B, G)
+  premise   : coll(B, E, C), ¬between(C, B, E), |B-C| > 0
+  conclude  : between(G, B, C)
+  topic     : line
+  kind       : theorem
+  ref       : hartshorne=hartshorne.prop.7.2

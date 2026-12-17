@@ -1,0 +1,32 @@
+theorem intersecting_chords_angle_sum(A, B, C, D, E, W)
+  objects   :
+    point A, B, C, D, E
+    circle W
+  premise   : onCircle(A, W), onCircle(B, W), onCircle(C, W), onCircle(D, W)
+  premise   : ts(A, C, B, D), ts(B, D, A, C), ccw(A, B, C)
+  premise   : coll(A, C, E), coll(B, D, E)
+  conclude  : 2 * ∠D:E:C = arc(W, C, D) + arc(W, A, B)
+  conclude  : 2 * ∠B:E:C = arc(W, D, A) + arc(W, B, C)
+  topic     : circle, inscribed_angle
+  kind      : theorem
+  proof     :
+    point O  : circle_center(W)
+    prove : 2 * ∠D:E:C = arc(W, C, D) + arc(W, A, B)
+    prove : 2 * ∠B:E:C = arc(W, D, A) + arc(W, B, C)
+    step p0 : ¬sameSide(B, D, line(A, C), boundary: include) by ts_to_strict_opposite [h5]
+    step p1 : ¬sameSide(A, C, line(B, D), boundary: include) by ts_to_strict_opposite [h6]
+    step p2 : between(B, E, D) by opposite_side_crossing_between [p0, h8, h9]
+    step p3 : between(A, E, C) by opposite_side_crossing_between [p1, h9, h8]
+    step o1 : ccw(A, B, D) by cyclic_quad_orientation_positive [h1, h2, h3, h4, p0, h7]
+    step o2 : ccw(C, D, B) by cyclic_quad_orientation_positive_other [h1, h2, h3, h4, p0, h7]
+    step o3 : ccw(D, A, C) by cyclic_quad_orientation_positive_other [h2, h3, h4, h1, p1, o2]
+    step a1 : arc(W, C, D) = 2 * ∠C:B:D by inscribed_angle_half_arc [O, h2, h3, h4, o2]
+    step a2 : arc(W, A, B) = 2 * ∠A:C:B by inscribed_angle_half_arc [O, h3, h1, h2, h7]
+    step a3 : arc(W, D, A) = 2 * ∠D:C:A by inscribed_angle_half_arc [O, h3, h4, h1, o3]
+    step a4 : arc(W, B, C) = 2 * ∠B:D:C by inscribed_angle_half_arc [O, h4, h2, h3, o2]
+    step e1 : ∠C:E:D = ∠E:B:C + ∠B:C:E by exterior_angle_theorem [p2]
+    step e2 : ∠C:E:B = ∠E:D:C + ∠D:C:E by exterior_angle_theorem [p2]
+    step z1 : 2 * ∠D:E:C = arc(W, C, D) + arc(W, A, B) by algebra [e1, a1, a2, p2, p3]
+    step z2 : 2 * ∠B:E:C = arc(W, D, A) + arc(W, B, C) by algebra [e2, a3, a4, p2, p3]
+    derive 2 * ∠D:E:C = arc(W, C, D) + arc(W, A, B)
+    derive 2 * ∠B:E:C = arc(W, D, A) + arc(W, B, C)

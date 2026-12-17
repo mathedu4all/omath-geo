@@ -1,0 +1,6 @@
+schema: 1
+name: 线段和
+template: |-
+  ∵ {D} 在 {A}{B} 上
+  ∴ {A}{D}+{D}{B}={A}{B}
+status: reviewed

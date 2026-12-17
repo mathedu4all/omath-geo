@@ -1,0 +1,6 @@
+schema: 1
+name: A kite has a pair of equal opposite angles
+template: |-
+  ∵ {A}{B}={A}{D} and {C}{B}={C}{D}
+  ∴ ∠{A}{B}{C}=∠{A}{D}{C}
+status: draft

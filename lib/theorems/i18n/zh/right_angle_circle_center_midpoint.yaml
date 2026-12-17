@@ -1,0 +1,6 @@
+schema: 1
+name: 圆上直角的弦是直径
+template: |-
+  ∵ {A}、{B}、{C} 在圆 {W} 上（{O} 为圆心），∠{A}{C}{B} = 90°
+  ∴ {O} 是 {A}{B} 的中点
+status: draft

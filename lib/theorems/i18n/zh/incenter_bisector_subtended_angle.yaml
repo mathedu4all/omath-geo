@@ -1,0 +1,4 @@
+schema: 1
+name: 内心的角平分线与张角刻画
+template: ∵ {I} 在 △{A}{B}{C} 内部，{A}{I} 平分 ∠{B}{A}{C}，且 ∠{B}{I}{C} = 90° + ∠{B}{A}{C}/2 ∴ {B}{I} 平分 ∠{A}{B}{C} 且 {C}{I} 平分 ∠{A}{C}{B}
+status: draft

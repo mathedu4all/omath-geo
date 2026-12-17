@@ -1,0 +1,39 @@
+theorem diameter_perpendicular_chord_bisects_arc(O, W, D, F, G)
+  objects   :
+    point O, D, F, G
+    circle W
+  premise   : isCentre(O, W), onCircle(D, W), onCircle(F, W), onCircle(G, W)
+  premise   : perp(O-G, D-F), ¬same_point(D, F)
+  conclude  : arc(W, F, G) = arc(W, G, D)
+  topic     : circle
+  kind      : theorem
+  proof     :
+    point M : midpoint(D, F)
+    line L : perp_bisector(D, F)
+    point Q : point_on_line(L) constraint: ¬same_point(Q, O)
+    prove : arc(W, F, G) = arc(W, G, D)
+    step s1 : cong(O-D, O-F) by circle_radius_cong [h1, h2, h3]
+    step s1a : |D-F| > 0 by distinct_points_positive_length [h6]
+    step s2 : onLine(O, L) by equidistant_perp_bisector [s1, M, L, s1a]
+    step s3 : perp(line(O, Q), line(D, F)) by perpendicular_line_segment [s2, Q, L]
+    step s4 : coll(O, Q, G) by perpendicular_unique [s3, h5]
+    step s5 : onLine(G, L) by line_membership_from_collinear [s2, Q, s4]
+    step s6 : cong(G-D, G-F) by perp_bisector_equidistant [L, M, s5]
+    step s7 : ¬same_point(G, D) by equidistant_point_distinct [s6, h6]
+    step s8 : ¬same_point(G, F) by equidistant_point_distinct [s6, h6]
+    step s9 : ncoll(D, F, G) by circle_three_distinct_noncollinear [h1, h2, h3, h4, h6, s7, s8]
+    step s10 : eqangle(∠G:D:F, ∠G:F:D) by isosceles_triangle_property_angle_equal [s6]
+    case c1 : ccw(D, F, G)
+      step p1 : arc(W, F, G) = 2 * ∠F:D:G by inscribed_angle_half_arc [h1, h2, h3, h4, c1]
+      step p2 : arc(W, G, D) = 2 * ∠G:F:D by inscribed_angle_half_arc [h1, h2, h3, h4, c1]
+      step p3 : arc(W, F, G) = arc(W, G, D) by algebra [s10, p1, p2]
+      derive arc(W, F, G) = arc(W, G, D)
+    case c2 : ¬ccw(D, F, G)
+      step n1 : ccw(D, G, F) by ccw_flip [c2, s9]
+      step n2 : arc(W, G, F) = 2 * ∠G:D:F by inscribed_angle_half_arc [h1, h2, h3, h4, n1]
+      step n3 : arc(W, D, G) = 2 * ∠D:F:G by inscribed_angle_half_arc [h1, h2, h3, h4, n1]
+      step n5 : arc(W, F, G) + arc(W, G, F) = 360 by arc_complement [h3, h4, s8]
+      step n6 : arc(W, G, D) + arc(W, D, G) = 360 by arc_complement [h2, h4, s7]
+      step n7 : arc(W, F, G) = arc(W, G, D) by algebra [s10, n2, n3, n5, n6]
+      derive arc(W, F, G) = arc(W, G, D)
+    prove : arc(W, F, G) = arc(W, G, D) by cases [c1, c2] covers excluded_middle(ccw(D, F, G))

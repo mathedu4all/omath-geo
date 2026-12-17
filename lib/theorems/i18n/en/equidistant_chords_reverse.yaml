@@ -1,0 +1,4 @@
+schema: 1
+name: Chords equidistant from the center are congruent
+template: In the same circle, if two chords are at equal distances from the center, then they are congruent.
+status: draft

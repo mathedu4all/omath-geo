@@ -1,0 +1,8 @@
+theorem directed_angle_projection(A, V, C)
+  objects   :
+    point A, V, C
+  premise   : ccw(V, A, C)
+  conclude  : ∡A:V:C = ∠A:V:C
+  topic     : angle
+  kind       : definition
+  ref       : hartshorne=none

@@ -1,0 +1,4 @@
+schema: 1
+name: 角平分线定理（有向内分比充要）
+template: 设D在线BC上，A不在直线BC上。AB/AC等于有向BD/DC，当且仅当AD平分∠BAC。
+status: reviewed

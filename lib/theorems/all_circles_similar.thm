@@ -1,0 +1,31 @@
+theorem all_circles_similar(W1, W2, O1, O2, A, B)
+  objects   :
+    point O1, O2, A, B
+    circle W1, W2
+  premise   : isCentre(O1, W1), isCentre(O2, W2)
+  premise   : onCircle(A, W1), onCircle(B, W2)
+  conclude  : simCircle(W1, W2)
+  topic     : circle
+  kind      : theorem
+  proof     :
+    prove : simCircle(W1, W2)
+    transform T : translation(O1, O2)
+    point A1 : image_point(T, A)
+    circle WT : image_circle(T, W1)
+    step s0 : onCircle(A1, WT) by image_circle_onCircle_transfer [WT, A1, h3]
+    step s1 : isCentre(O2, WT) by image_circle_center [WT, T, h1]
+    transform H : positive_homothety_from_radius_points(O2, A1, B)
+    point A2 : image_point(H, A1)
+    point O2h : image_point(H, O2)
+    circle WD : image_circle(H, WT)
+    step s2 : onCircle(A2, WD) by image_circle_onCircle_transfer [WD, A2, s0]
+    step s3 : isCentre(O2h, WD) by image_circle_center [WD, O2h, s1]
+    step s4 : same_point(O2h, O2) by radius_homothety_center_fixed [H, O2h]
+    step s5 : isCentre(O2, WD) by same_point_substitute [s4, s3]
+    step s6 : cong(O2-A2, O2-B) by radius_homothety_preserves_radius [H, A2]
+    step s7 : sameCircle(WD, W2) by sameCircle_from_equal_center_radii [s5, h2, s2, h4, s6]
+    transform U : compose_transform(H, T)
+    step s8 : circleImage(WD, U, W1) by circle_image_compose [U, WT, WD]
+    step s9 : circleImage(W2, U, W1) by circle_image_sameCircle_transfer [s8, s7]
+    step s10 : simCircle(W1, W2) by image_circle_is_similar [s9]
+    derive simCircle(W1, W2)

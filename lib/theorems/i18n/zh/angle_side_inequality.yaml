@@ -1,0 +1,6 @@
+schema: 1
+name: 大角对大边
+template: |-
+  ∵ ∠{A}{C}{B} > ∠{A}{B}{C}
+  ∴ {A}{B} > {A}{C}
+status: reviewed

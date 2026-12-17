@@ -1,0 +1,6 @@
+schema: 1
+name: 圆内点与圆上点相异
+template: |-
+  ∵ {M} 在圆 {W} 内，{X} 在圆 {W} 上
+  ∴ {M} 与 {X} 不重合
+status: draft

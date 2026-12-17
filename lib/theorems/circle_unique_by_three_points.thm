@@ -1,0 +1,22 @@
+theorem circle_unique_by_three_points(A, B, C, W1, W2)
+  objects   :
+    point A, B, C
+    circle W1, W2
+  premise   : ncoll(A, B, C)
+  premise   : onCircle(A, W1), onCircle(B, W1), onCircle(C, W1)
+  premise   : onCircle(A, W2), onCircle(B, W2), onCircle(C, W2)
+  conclude  : sameCircle(W1, W2)
+  topic     : circle
+  kind      : theorem
+  proof     :
+    point O1 : circle_center(W1)
+    point O2 : circle_center(W2)
+    prove : sameCircle(W1, W2)
+    step s1 : cong(O1-A, O1-B) by circle_radius_cong [O1, h2, h3]
+    step s2 : cong(O1-A, O1-C) by circle_radius_cong [O1, h2, h4]
+    step s3 : cong(O2-A, O2-B) by circle_radius_cong [O2, h5, h6]
+    step s4 : cong(O2-A, O2-C) by circle_radius_cong [O2, h5, h7]
+    step s5 : same_point(O1, O2) by equidistant_three_points_unique [h1, s1, s2, s3, s4]
+    step s6 : isCentre(O1, W2) by same_point_substitute [s5, O2]
+    step s7 : sameCircle(W1, W2) by sameCircle_from_common_center_point [O1, s6, h2, h5]
+    derive sameCircle(W1, W2)

@@ -1,0 +1,18 @@
+theorem rhombus_four_sides_property(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : parallelogram(A, B, C, D), cong(A-B, B-C)
+  conclude  : cong(A-B, B-C), cong(B-C, C-D), cong(C-D, D-A), cong(D-A, A-B)
+  topic     : quadrilateral, parallelogram, congruence
+  kind      : theorem
+  proof     :
+    prove : cong(A-B, B-C)
+    prove : cong(B-C, C-D)
+    prove : cong(C-D, D-A)
+    prove : cong(D-A, A-B)
+    step s0 : cong(A-B, B-C) by algebra [h2]
+    step s1 : cong(A-B, C-D) by parallelogram_property_opposite_cong [h1]
+    step s2 : cong(B-C, D-A) by parallelogram_property_opposite_cong [h1]
+    step s3 : cong(B-C, C-D) by cong_transitive [h2, s1]
+    step s4 : cong(C-D, D-A) by algebra [s1, s2, h2]
+    step s5 : cong(D-A, A-B) by algebra [s1, s2, h2]

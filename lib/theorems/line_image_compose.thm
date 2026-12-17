@@ -1,0 +1,9 @@
+theorem line_image_compose(U, T1, T2, L0, L1, L2)
+  objects   :
+    line L0, L1, L2
+    transform U, T1, T2
+  premise   : compositionOf(U, T1, T2)
+  premise   : lineImage(L1, T2, L0), lineImage(L2, T1, L1)
+  conclude  : lineImage(L2, U, L0)
+  topic     : transformation
+  kind      : definition

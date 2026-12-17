@@ -1,0 +1,6 @@
+schema: 1
+name: 切线垂直于过切点的半径
+template: |-
+  ∵ {L} 切 ⊙{O} 于 {T}
+  ∴ {L} ⊥ {O}{T}
+status: reviewed

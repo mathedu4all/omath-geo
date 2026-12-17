@@ -1,0 +1,6 @@
+schema: 1
+name: Opposite sides of a parallelogram are equal
+template: |-
+  ∵ {A}{B}{C}{D} is a parallelogram
+  ∴ {A}{B} = {C}{D} and {B}{C} = {D}{A}
+status: draft

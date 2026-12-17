@@ -1,0 +1,7 @@
+theorem trig_sin_nonzero_def(A, B, C)
+  objects   :
+    point A, B, C
+  premise   : ncoll(A, B, C)
+  conclude  : sin(∠A:B:C) ≠ 0
+  topic     : trigonometry, angle
+  kind       : definition

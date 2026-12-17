@@ -1,0 +1,6 @@
+schema: 1
+name: 邻补角垂直定理
+template: |-
+  ∵ 线性对中的两个角相等
+  ∴ 两条相交直线垂直
+status: reviewed

@@ -1,0 +1,6 @@
+schema: 1
+name: 直线只分出两侧（都与同一点异侧 ⟹ 彼此同侧）
+template: |-
+  ∵ {B}、{C} 都与 {A} 在直线 {P}{Q} 的异侧
+  ∴ {B}、{C} 在直线 {P}{Q} 同侧
+status: reviewed

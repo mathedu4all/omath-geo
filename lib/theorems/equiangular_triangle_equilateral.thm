@@ -1,0 +1,11 @@
+theorem equiangular_triangle_equilateral(A, B, C)
+  objects   :
+    point A, B, C
+  premise   : ncoll(A, B, C), eqangle(∠A:B:C, ∠A:C:B)
+  conclude  : cong(A-B, A-C)
+  topic     : triangle
+  kind      : theorem
+  proof     :
+    prove : cong(A-B, A-C)
+    step s1 : cong(A-B, A-C) by isosceles_triangle_judgment_angle_equal [h2, h1]
+    derive cong(A-B, A-C)

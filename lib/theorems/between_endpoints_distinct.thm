@@ -1,0 +1,8 @@
+theorem between_endpoints_distinct(A, M, B)
+  objects   :
+    point A, M, B
+  premise   : between(A, M, B)
+  conclude  : ¬same_point(A, B)
+  topic     : segment
+  kind      : theorem
+  ref       : hartshorne=none

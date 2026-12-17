@@ -1,0 +1,8 @@
+theorem congruent_triangle_property_line_equal(A, B, C, D, E, F)
+  objects   :
+    point A, B, C, D, E, F
+  premise   : congtri(A:B:C, D:E:F)
+  conclude  : cong(A-B, D-E), cong(B-C, E-F), cong(C-A, F-D)
+  topic     : congruence
+  kind       : definition
+  ref       : hartshorne=none

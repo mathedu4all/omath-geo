@@ -1,0 +1,6 @@
+schema: 1
+name: 圆幂定理（割线）
+template: |-
+  ∵ 过 {P} 的两条割线分别交 ⊙{O} 于 {A}、{B} 和 {C}、{D}
+  ∴ {P}{A}·{P}{B} = {P}{C}·{P}{D}
+status: reviewed

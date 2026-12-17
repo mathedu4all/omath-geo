@@ -1,0 +1,6 @@
+schema: 1
+name: Interior of an angle (split into two same-side conditions)
+template: |-
+  ∵ {P} lies in the interior of ∠{A}{B}{C}
+  ∴ {P} and {C} lie on the same side of line {B}{A}, and {P} and {A} lie on the same side of line {B}{C}
+status: draft

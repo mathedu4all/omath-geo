@@ -1,0 +1,8 @@
+theorem positive_length_distinct(X, Y)
+  objects   :
+    point X, Y
+  premise   : |X-Y| > 0
+  conclude  : ¬same_point(X, Y)
+  topic     : segment
+  kind       : definition
+  ref       : hartshorne=none

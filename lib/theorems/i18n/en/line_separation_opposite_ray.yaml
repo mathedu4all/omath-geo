@@ -1,0 +1,6 @@
+schema: 1
+name: Line separation (a same-side point and an opposite-side point are separated by the dividing point)
+template: |-
+  ∵ {B} lies between {E} and {G}, and {C} lies on ray {B}{E}
+  ∴ {B} lies between {G} and {C}
+status: draft

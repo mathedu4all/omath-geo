@@ -1,0 +1,14 @@
+theorem nine_point_bisects_orthocenter_chord(A, B, C, MA, MB, MC, H, P, Q, W, WN)
+  objects   :
+    point A, B, C, MA, MB, MC, H, P, Q
+    circle W, WN
+  premise   : ncoll(A, B, C)
+  premise   : midp(MA, B, C) ∧ midp(MB, C, A) ∧ midp(MC, A, B)
+  premise   : perp(line(A, H), line(B, C)) ∧ perp(line(B, H), line(C, A))
+  premise   : circumcircleOf(W, A, B, C)
+  premise   : circumcircleOf(WN, MA, MB, MC)
+  premise   : onCircle(P, W)
+  premise   : midp(Q, H, P)
+  conclude  : onCircle(Q, WN)
+  topic     : circle, triangle, segment
+  kind      : theorem

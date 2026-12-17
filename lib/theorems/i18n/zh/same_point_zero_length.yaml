@@ -1,0 +1,6 @@
+schema: 1
+name: 同一点距离为零
+template: |-
+  ∵ {X} 与 {Y} 是同一个点
+  ∴ {X}{Y} = 0
+status: reviewed

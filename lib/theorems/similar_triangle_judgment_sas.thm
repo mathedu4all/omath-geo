@@ -1,0 +1,57 @@
+theorem similar_triangle_judgment_sas(A, B, C, D, E, F)
+  objects   :
+    point A, B, C, D, E, F
+  premise   : eqratio(A-B, D-E, A-C, D-F), eqangle(∠B:A:C, ∠E:D:F)
+  premise   : ncoll(A, B, C)
+  conclude  : simtri(A:B:C, D:E:F)
+  topic     : similarity
+  kind       : theorem
+  proof     :
+    prove : simtri(A:B:C, D:E:F)
+    case c1 : cong(A-B, D-E)
+      step u1 : cong(A-C, D-F)              by algebra                                 [h1, c1, h3]
+      step u2 : congtri(A:B:C, D:E:F)       by congruent_triangle_judgment_sas         [h3, c1, h2, u1]
+      step u3 : simtri(A:B:C, D:E:F)        by algebra                                 [u2]
+      derive simtri(A:B:C, D:E:F)
+    case c2 : |A-B| > |D-E|
+      point P : point_on_ray(ray(A, B))  constraint: cong(A-P, D-E)
+      point Q : point_on_ray(ray(A, C))  constraint: cong(A-Q, D-F)
+      step s0a: |A-B| > |A-P|               by algebra                                 [c2, P]
+      step s0b: between(A, P, B)            by ray_shorter_between                     [P, s0a]
+      step s0f: |D-F| > 0                   by algebra                                 [Q]
+      step s0e: |A-C| > |D-F|               by eqratio_gt_transfer                     [h1, c2, s0f]
+      step s0c: |A-C| > |A-Q|               by algebra                                 [s0e, Q]
+      step s0d: between(A, Q, C)            by ray_shorter_between                     [Q, s0c]
+      step s1 : eqangle(∠P:A:Q, ∠B:A:C)    by angle_ray_transfer                      [P, Q]
+      step s2 : eqangle(∠P:A:Q, ∠E:D:F)    by algebra                                 [s1, h2]
+      step s3 : congtri(A:P:Q, D:E:F)      by congruent_triangle_judgment_sas         [P, s2, Q]
+      step s3a: |A-P| + |P-B| = |A-B|      by segment_sum_split                       [P, s0b]
+      step s3b: |A-Q| + |Q-C| = |A-C|      by segment_sum_split                       [Q, s0d]
+      step s4 : eqratio(A-P, P-B, A-Q, Q-C)
+                                           by algebra                                 [h1, P, Q, s3a, s3b]
+      step s5 : para(line(P, Q), line(B, C), mode:strict)
+                                           by parallel_judgment_ratio_segments        [P, Q, s4, s0b, s0d]
+      step s6 : simtri(A:B:C, A:P:Q)       by parallel_cut_triangle_similar           [P, Q, s5, h3]
+      step s7 : simtri(A:B:C, D:E:F)       by algebra                                 [s6, s3]
+      derive simtri(A:B:C, D:E:F)
+    case c3 : |D-E| > |A-B|
+      point P2 : point_on_ray(ray(D, E))  constraint: cong(D-P2, A-B)
+      point Q2 : point_on_ray(ray(D, F))  constraint: cong(D-Q2, A-C)
+      step v0a: |D-E| > |D-P2|              by algebra                                 [c3, P2]
+      step v0b: between(D, P2, E)           by ray_shorter_between                     [P2, v0a]
+      step v0e: |D-F| > |A-C|               by eqratio_gt_transfer                     [h1, c3, h3]
+      step v0c: |D-F| > |D-Q2|              by algebra                                 [v0e, Q2]
+      step v0d: between(D, Q2, F)           by ray_shorter_between                     [Q2, v0c]
+      step v1 : eqangle(∠P2:D:Q2, ∠E:D:F)  by angle_ray_transfer                      [P2, Q2]
+      step v2 : eqangle(∠P2:D:Q2, ∠B:A:C)  by algebra                                 [v1, h2]
+      step v3 : congtri(D:P2:Q2, A:B:C)    by congruent_triangle_judgment_sas         [P2, v2, Q2, h3]
+      step v3a: |D-P2| + |P2-E| = |D-E|    by segment_sum_split                       [P2, v0b]
+      step v3b: |D-Q2| + |Q2-F| = |D-F|    by segment_sum_split                       [Q2, v0d]
+      step v4 : eqratio(D-P2, P2-E, D-Q2, Q2-F)
+                                           by algebra                                 [h1, P2, Q2, v3a, v3b]
+      step v5 : para(line(P2, Q2), line(E, F), mode:strict)
+                                           by parallel_judgment_ratio_segments        [P2, Q2, v4, v0b, v0d]
+      step v6 : simtri(D:E:F, D:P2:Q2)     by parallel_cut_triangle_similar           [P2, Q2, v5, v3]
+      step v7 : simtri(A:B:C, D:E:F)       by algebra                                 [v6, v3]
+      derive simtri(A:B:C, D:E:F)
+    prove : simtri(A:B:C, D:E:F) by cases [c1, c2, c3]  covers trichotomy(|A-B|, |D-E|)

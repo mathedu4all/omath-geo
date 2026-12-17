@@ -1,0 +1,28 @@
+theorem right_triangle_altitude_similar(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : ∠A:C:B = 90, coll(A, D, B), perp(line(C, D), line(A, B))
+  conclude  : simtri(C:B:D, A:B:C), simtri(A:C:D, A:B:C), simtri(C:B:D, A:C:D)
+  topic     : right_triangle, similarity
+  kind      : theorem
+  proof     :
+    prove : simtri(C:B:D, A:B:C)
+    prove : simtri(A:C:D, A:B:C)
+    prove : simtri(C:B:D, A:C:D)
+    step b1 : ∠A:B:C > 0                by noncollinear_angle_range        [h1]
+    step b2 : ∠C:A:B > 0                by noncollinear_angle_range        [h1]
+    step b3 : ∠A:B:C + ∠B:C:A + ∠C:A:B = 180
+                                        by triangle_angle_sum              [h1]
+    step b4 : 90 > ∠C:A:B               by algebra                         [b3, b1, h1]
+    step b5 : 90 > ∠C:B:A               by algebra                         [b3, b2, h1]
+    step b6 : between(A, D, B)          by foot_between_when_angles_acute  [h1, h2, h3, b4, b5]
+    step s1 : ∠C:D:B = 90               by perpendicular_property_angle    [h3, b6]
+    step s2 : ∠A:D:C = 90               by perpendicular_property_angle    [h3, b6]
+    step s3 : eqangle(∠C:D:B, ∠A:C:B)   by algebra                         [s1, h1]
+    step s4 : simtri(C:B:D, A:B:C)      by similar_triangle_judgment_aa    [s3, h1, b6]
+    step s5 : eqangle(∠A:D:C, ∠A:C:B)   by algebra                         [s2, h1]
+    step s6 : simtri(A:C:D, A:B:C)      by similar_triangle_judgment_aa    [s5, h1, b6]
+    step s7 : eqangle(∠C:D:B, ∠A:D:C)   by algebra                         [s1, s2]
+    step s8 : eqangle(∠B:C:D, ∠B:A:C)   by similar_triangle_property_angle_equal [s4]
+    step s9 : eqangle(∠B:C:D, ∠D:A:C)   by algebra                         [s8, b6]
+    step s10: simtri(C:B:D, A:C:D)      by similar_triangle_judgment_aa    [s7, s9]

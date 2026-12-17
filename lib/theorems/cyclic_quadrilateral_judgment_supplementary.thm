@@ -1,0 +1,54 @@
+theorem cyclic_quadrilateral_judgment_supplementary(A, B, C, D, O, W)
+  objects   :
+    point A, B, C, D, O
+    circle W
+  premise   : isCentre(O, W), onCircle(A, W), onCircle(B, W), onCircle(C, W)
+  premise   : ∠D:A:B + ∠B:C:D = 180
+  premise   : convex_quad(A, B, C, D)
+  conclude  : onCircle(D, W)
+  topic     : circle, cyclic_quadrilateral, quadrilateral
+  kind       : theorem
+  proof     :
+    prove : onCircle(D, W)
+    step d1 : ¬sameSide(B, D, line(A, C), boundary: include) by opposite_side_strict [h6]
+    step d2 : ¬sameSide(A, C, line(B, D), boundary: include) by opposite_side_strict [h6]
+    step q1 : ∠D:A:B + ∠A:B:C + ∠B:C:D + ∠C:D:A = 360 by quadrilateral_angle_sum [d1, d2]
+    step q2 : ∠A:B:C + ∠C:D:A = 180 by algebra [h5, q1]
+    step z : ¬same_point(A, C) by ncoll_distinct [h6]
+    step z1 : |A-C| > 0 by distinct_points_positive_length [z]
+    point M : midpoint(A, C)
+    step m1 : between(A, M, C) by midpoint_between [M, z1]
+    step m2 : inCircle(M, W) by chord_between_incircle [h2, h4, m1]
+    step m3 : ¬same_point(M, B) by circle_interior_boundary_distinct [m2, h3]
+    step m4 : ¬same_point(M, A) by circle_interior_boundary_distinct [m2, h2]
+    step m5 : |A-M| > 0 by distinct_points_positive_length [m4]
+    step m6 : ncoll(M, A, B) by collinear_point_off_line [h6, M, m5]
+    point B2 : extend(B, M)
+    point E : intersection(ray(M, B2), W, select: index=0)
+    step e0 : ¬same_point(M, E) by circle_interior_boundary_distinct [m2, E]
+    step e1 : |M-E| > 0 by distinct_points_positive_length [e0]
+    step e2 : ¬between(E, M, B2) by onRay_collinear_forward [E]
+    step e3 : between(B, M, E) by line_separation_opposite_ray [B2, E, e2, e1]
+    step e4 : ¬sameSide(B, E, line(M, A)) by segment_crosses_line_opposite_side [e3, m6]
+    step e5 : ncoll(E, M, A) by collinear_point_off_line [m6, e3, e1]
+    step e6 : ¬sameSide(B, E, line(A, C)) by opposite_side_line_extend [e4, M, z1]
+    step e8 : ncoll(C, A, E) by collinear_point_off_line [e5, M, z1]
+    step e7 : ¬sameSide(B, E, line(A, C), boundary: include) by opposite_side_strict [e6, h6, e8]
+    step arc : arc(W, C, A) + arc(W, A, C) = 360 by arc_complement [h4, h2, z]
+    step s3 : sameSide(D, E, line(A, C)) by plane_separation_two_classes [d1, e7]
+    case c1 : ccw(A, B, C)
+      step p1 : arc(W, C, A) = 2 * ∠C:B:A by inscribed_angle_half_arc [h1, h3, h4, h2, c1]
+      step p2 : ccw(A, C, E) by opposite_side_ccw [e7, c1]
+      step p3 : arc(W, A, C) = 2 * ∠A:E:C by inscribed_angle_half_arc [h1, E, h2, h4, p2]
+      step p4 : eqangle(∠A:D:C, ∠A:E:C) by algebra [p1, p3, arc, q2]
+      step p5 : onCircle(D, W) by inscribed_angle_converse [h2, h4, E, s3, p4]
+      derive onCircle(D, W)
+    case c2 : ¬ccw(A, B, C)
+      step n0 : ccw(A, C, B) by ccw_flip [c2, h6]
+      step n1 : arc(W, A, C) = 2 * ∠A:B:C by inscribed_angle_half_arc [h1, h3, h2, h4, n0]
+      step n2 : ccw(C, A, E) by opposite_side_ccw [e7, n0]
+      step n3 : arc(W, C, A) = 2 * ∠C:E:A by inscribed_angle_half_arc [h1, E, h4, h2, n2]
+      step n4 : eqangle(∠A:D:C, ∠A:E:C) by algebra [n1, n3, arc, q2]
+      step n5 : onCircle(D, W) by inscribed_angle_converse [h2, h4, E, s3, n4]
+      derive onCircle(D, W)
+    prove : onCircle(D, W) by cases [c1, c2] covers excluded_middle(ccw(A, B, C))

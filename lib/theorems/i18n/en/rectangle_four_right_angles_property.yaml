@@ -1,0 +1,6 @@
+schema: 1
+name: A rectangle has four right angles
+template: |-
+  ∵ a parallelogram has a pair of adjacent sides perpendicular
+  ∴ all four angles are right angles
+status: draft

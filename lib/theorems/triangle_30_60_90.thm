@@ -1,0 +1,38 @@
+theorem triangle_30_60_90(A, B, C)
+  objects   :
+    point A, B, C
+  premise   : ∠A:B:C = 90
+  premise   : ∠B:A:C = 30
+  conclude  : |A-C| = 2 * |B-C|
+  conclude  : |A-B|^2 = 3 * |B-C|^2
+  topic     : right_triangle, trigonometry
+  kind      : theorem
+  ref       : source=Larson, Geometry, Theorem 9.5
+  proof     :
+    point M          : midpoint(A, C)
+    prove : |A-C| = 2 * |B-C|
+    prove : |A-B|^2 = 3 * |B-C|^2
+    step a0 : ∠A:B:C > 0                         by algebra [h1]
+    step a1 : 180 > ∠A:B:C                       by algebra [h1]
+    step s0 : ncoll(A, B, C)                     by angle_range_noncollinear [a0, a1]
+    step s1 : ∠A:B:C + ∠B:C:A + ∠C:A:B = 180     by triangle_angle_sum [s0]
+    step s2 : ∠B:C:A = 60                        by algebra [h1, h2, s1]
+    step s3 : cong(M-A, M-B)                     by right_triangle_hypotenuse_midpoint [h1, M]
+    step s4 : cong(M-A, M-C)                     by midpoint_def [M]
+    step s5 : between(A, M, C)                   by midpoint_between [M]
+    step s6 : cong(M-B, M-C)                     by algebra [s3, s4]
+    step s7 : eqangle(∠M:B:C, ∠M:C:B)            by isosceles_triangle_property_angle_equal [s6]
+    step s8 : eqangle(∠M:C:B, ∠A:C:B)            by algebra [s5]
+    step s9 : ∠M:C:B = 60                        by algebra [s8, s2]
+    step s10 : ∠M:B:C = 60                       by algebra [s7, s9]
+    step b0 : ∠M:B:C > 0                         by algebra [s10]
+    step b1 : 180 > ∠M:B:C                       by algebra [s10]
+    step s11 : ncoll(M, B, C)                    by angle_range_noncollinear [b0, b1]
+    step s12 : ∠M:B:C + ∠B:C:M + ∠C:M:B = 180    by triangle_angle_sum [s11]
+    step s13 : ∠C:M:B = 60                       by algebra [s9, s10, s12]
+    step s14 : eqangle(∠C:B:M, ∠C:M:B)           by algebra [s10, s13]
+    step s15 : cong(C-B, C-M)                    by equiangular_triangle_equilateral [s11, s14]
+    step s16 : |A-M| + |M-C| = |A-C|             by segment_sum_split [s5]
+    step s17 : |A-C| = 2 * |B-C|                 by algebra [s4, s15, s16]
+    step s18 : |A-C|^2 = |C-B|^2 + |B-A|^2       by pythagorean_theorem [h1]
+    step s19 : |A-B|^2 = 3 * |B-C|^2             by algebra [s17, s18]

@@ -1,0 +1,4 @@
+schema: 1
+name: 圆外点定义合成
+template: ∵ {X} 既不在圆内也不在圆上，∴ {X} 在圆 {W} 外。
+status: reviewed

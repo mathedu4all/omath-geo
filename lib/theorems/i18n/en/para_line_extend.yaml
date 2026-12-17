@@ -1,0 +1,6 @@
+schema: 1
+name: Parallelism extends along the line through collinear points
+template: |-
+  ∵ {X}{Y} ∥ {Z}{W} and {Z}, {W}, {W2} are collinear
+  ∴ {X}{Y} ∥ {Z}{W2}
+status: draft

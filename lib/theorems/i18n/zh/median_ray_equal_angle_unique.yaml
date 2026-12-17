@@ -1,0 +1,6 @@
+schema: 1
+name: 同一中线射线上的等角点唯一
+template: |-
+  ∵ {M} 是 {A}{B} 的中点，{C}、{M}、{D} 共线，{C}、{D} 在直线 {A}{B} 同侧，∠{A}{C}{B} = ∠{A}{D}{B}
+  ∴ {C} 与 {D} 重合
+status: draft

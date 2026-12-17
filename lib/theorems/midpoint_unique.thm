@@ -1,0 +1,7 @@
+theorem midpoint_unique(M, N, A, B)
+  objects   :
+    point M, N, A, B
+  premise   : midp(M, A, B), midp(N, A, B)
+  conclude  : same_point(M, N)
+  topic     : segment
+  kind      : definition

@@ -1,0 +1,6 @@
+schema: 1
+name: 底边上一点把三角形分成两块，面积相加
+template: |-
+  ∵ {H} 在 {B}{C} 上（{B}、{C} 之间）
+  ∴ [{A}{B}{C}] = [{A}{B}{H}] + [{A}{H}{C}]
+status: reviewed

@@ -1,0 +1,6 @@
+schema: 1
+name: 平行线整体在另一条的同侧
+template: |-
+  ∵ {A}{B} ∥ {C}{D}
+  ∴ {C}、{D} 在直线 {A}{B} 同侧
+status: reviewed

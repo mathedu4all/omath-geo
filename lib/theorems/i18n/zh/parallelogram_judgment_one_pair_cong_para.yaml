@@ -1,0 +1,6 @@
+schema: 1
+name: 一组对边平行且相等的四边形是平行四边形
+template: |-
+  ∵ {A}{B} ∥ {C}{D} 且 {A}{B} = {C}{D}
+  ∴ {A}{B}{C}{D} 是平行四边形
+status: reviewed

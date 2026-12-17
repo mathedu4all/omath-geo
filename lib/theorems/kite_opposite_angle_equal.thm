@@ -1,0 +1,15 @@
+theorem kite_opposite_angle_equal(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : cong(A-B, A-D), cong(C-B, C-D)
+  premise   : ncoll(A, B, C), ncoll(A, D, C)
+  premise   : ¬parallelogram(A, B, C, D)
+  conclude  : eqangle(∠A:B:C, ∠A:D:C)
+  topic     : quadrilateral, congruence
+  kind       : theorem
+  proof     :
+    prove : eqangle(∠A:B:C, ∠A:D:C)
+    step p1 : cong(B-C, D-C) by algebra [h2]
+    step s1 : cong(A-C, A-C) by segment_reflexive []
+    step s2 : congtri(A:B:C, A:D:C) by congruent_triangle_judgment_sss [h3, h1, p1, s1]
+    step s3 : eqangle(∠A:B:C, ∠A:D:C) by congruent_triangle_property_angle_equal [s2]

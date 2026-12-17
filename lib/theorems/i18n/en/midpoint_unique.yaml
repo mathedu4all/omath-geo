@@ -1,0 +1,6 @@
+schema: 1
+name: The midpoint of a segment is unique
+template: |-
+  ∵ {M} and {N} are both midpoints of {A}{B}
+  ∴ {M} and {N} coincide
+status: draft

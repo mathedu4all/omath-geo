@@ -1,0 +1,6 @@
+schema: 1
+name: Proportional segments on two transversals cut by parallel lines
+template: |-
+  ∵ {A}{B}{C} and {D}{E}{F} lie on two transversals respectively, and {A}{D} ∥ {B}{E} ∥ {C}{F}
+  ∴ {A}{B} : {B}{C} = {D}{E} : {E}{F}
+status: draft

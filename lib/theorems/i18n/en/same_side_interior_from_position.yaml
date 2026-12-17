@@ -1,0 +1,6 @@
+schema: 1
+name: Same-side interior angles from position
+template: |-
+  ∵ {C} and {F} lie toward the inside at {B} and {E} respectively, and {A}, {D} lie on the same side of the transversal {B}{E}
+  ∴ ∠{A}{B}{C} and ∠{D}{E}{F} are same-side interior angles
+status: draft

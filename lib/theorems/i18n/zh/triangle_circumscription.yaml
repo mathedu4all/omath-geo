@@ -1,0 +1,6 @@
+schema: 1
+name: 三角形外接圆存在性
+template: |-
+  ∵ {A}、{B}、{C} 三点不共线
+  ∴ 存在圆心为 O 的圆 W，它是 {A}、{B}、{C} 的外接圆
+status: draft

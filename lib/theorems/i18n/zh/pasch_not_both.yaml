@@ -1,0 +1,6 @@
+schema: 1
+name: Pasch 公理（不会同时穿过两边）
+template: |-
+  ∵ 直线 {P}{Q} 不过 △{A}{B}{C} 的顶点，且穿过边 {A}{B} 与边 {A}{C}
+  ∴ 它不穿过边 {B}{C}
+status: reviewed

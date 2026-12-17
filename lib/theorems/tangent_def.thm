@@ -1,0 +1,10 @@
+theorem tangent_def(L, W, T)
+  objects   :
+    point T
+    line L
+    circle W
+  premise   : tangent(L, W, T)
+  conclude  : onCircle(T, W)
+  topic     : circle
+  kind       : definition
+  ref       : hartshorne=none

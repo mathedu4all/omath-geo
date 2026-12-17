@@ -1,0 +1,6 @@
+schema: 1
+name: Trigonometric values of 45°
+template: |-
+  ∵ ∠{A}{B}{C} = 90° and ∠{B}{A}{C} = 45°
+  ∴ sin∠{B}{A}{C} = cos∠{B}{A}{C}
+status: draft

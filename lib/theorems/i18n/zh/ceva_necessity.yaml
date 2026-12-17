@@ -1,0 +1,4 @@
+schema: 1
+name: 塞瓦定理（必要性）
+template: 三角形ABC的三条cevian线AD、BE、CF共点或平行，则三个有向比AF/FB、BD/DC、CE/EA的乘积为1。
+status: reviewed

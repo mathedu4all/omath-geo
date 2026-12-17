@@ -1,0 +1,7 @@
+theorem similar_circle_compose(W1, T, D, W2)
+  objects   :
+    circle W1, T, D, W2
+  premise   : simCircle(W1, T), simCircle(T, D), sameCircle(D, W2)
+  conclude  : simCircle(W1, W2)
+  topic     : circle, transformation
+  kind      : definition

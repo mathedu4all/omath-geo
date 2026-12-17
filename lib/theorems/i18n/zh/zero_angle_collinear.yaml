@@ -1,0 +1,6 @@
+schema: 1
+name: 零角（共线且两臂同向）
+template: |-
+  ∵ {A}、{B}、{C} 共线且 {A}、{C} 在 {B} 同侧
+  ∴ ∠{A}{B}{C} = 0°
+status: reviewed

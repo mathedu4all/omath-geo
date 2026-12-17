@@ -1,0 +1,6 @@
+schema: 1
+name: 正方形是邻边相等且垂直的平行四边形
+template: |-
+  ∵ {A}{B}{C}{D} 是正方形
+  ∴ 它是平行四边形，且 {A}{B} ⊥ {B}{C}、{A}{B} = {B}{C}
+status: reviewed

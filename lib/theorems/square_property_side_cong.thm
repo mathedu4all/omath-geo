@@ -1,0 +1,8 @@
+theorem square_property_side_cong(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : square(A, B, C, D)
+  conclude  : cong(A-B, B-C), cong(B-C, C-D), cong(C-D, D-A), cong(D-A, A-B)
+  topic     : square
+  kind       : definition
+  ref       : hartshorne=none

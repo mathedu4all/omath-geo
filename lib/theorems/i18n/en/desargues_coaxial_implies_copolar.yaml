@@ -1,0 +1,4 @@
+schema: 1
+name: 'Desargues''s theorem: coaxial implies copolar'
+template: If the intersection points of corresponding sides are collinear, then the lines joining corresponding vertices are concurrent.
+status: draft

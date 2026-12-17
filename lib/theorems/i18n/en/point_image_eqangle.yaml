@@ -1,0 +1,6 @@
+schema: 1
+name: A similarity preserves angles
+template: |-
+  ∵ circle {W2} is the image of circle {W1} under transformation {T} (so {T} is a similarity), {A1}, {B1}, {C1} are the images of {A}, {B}, {C} under {T}, and {A}, {B}, {C} are not collinear
+  ∴ ∠{A}{B}{C} = ∠{A1}{B1}{C1}
+status: draft

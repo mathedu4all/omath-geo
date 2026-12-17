@@ -1,0 +1,6 @@
+schema: 1
+name: Inscribed angle theorem
+template: |-
+  ∵ ∠{B}{A}{C} is an inscribed angle subtending arc {B}{C}
+  ∴ arc {B}{C} = 2∠{B}{A}{C}
+status: draft

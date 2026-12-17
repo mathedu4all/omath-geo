@@ -1,0 +1,23 @@
+theorem median_ray_angle_strict_monotonic(A, B, D, M, C)
+  objects   :
+    point A, B, D, M, C
+  premise   : ncoll(A, B, D), midp(M, A, B), between(D, C, M)
+  conclude  : ∠A:C:B > ∠A:D:B
+  topic     : triangle, angle, circle
+  kind      : theorem
+  proof     :
+    prove : ∠A:C:B > ∠A:D:B
+    step b0 : between(A, M, B) by midpoint_between [h2, h1]
+    step b1 : ¬between(D, M, C) by between_unique_middle [h3]
+    step b2 : ¬between(M, D, C) by between_unique_middle [h3]
+    step i0 : interior(M, ∠A:D:B) by interior_from_segment_point [h1, b0]
+    step i1 : sameSide(M, A, line(D, B)) by interior_sides [i0]
+    step i2 : sameSide(M, B, line(D, A)) by interior_sides [i0]
+    step p0 : sameSide(D, C, line(M, A)) by out_same_side [h3, b1, b0, h1]
+    step p1 : sameSide(M, C, line(D, B)) by out_same_side [h3, b2, i1]
+    step p2 : sameSide(M, C, line(D, A)) by out_same_side [h3, b2, i2]
+    step p3 : sameSide(A, C, line(D, B)) by same_side_transitive [i1, p1]
+    step p4 : sameSide(B, C, line(D, A)) by same_side_transitive [i2, p2]
+    step p5 : sameSide(D, C, line(A, B)) by same_side_line_extend [p0, b0, h1]
+    step s1 : ∠A:C:B > ∠A:D:B by interior_point_angle_greater [p3, p4, p5]
+    derive ∠A:C:B > ∠A:D:B

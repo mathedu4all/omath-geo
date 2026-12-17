@@ -1,0 +1,6 @@
+schema: 1
+name: Perpendicular-parallel postulate
+template: |-
+  ∵ the two base lines are parallel, and two lines are perpendicular to them respectively
+  ∴ the two perpendiculars are parallel
+status: draft

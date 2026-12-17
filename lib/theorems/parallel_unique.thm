@@ -1,0 +1,9 @@
+theorem parallel_unique(A, B, C, m)
+  objects   :
+    point A, B, C
+    line m
+  premise   : para(line(A, B), m, mode:strict), para(line(A, C), m, mode:strict)
+  conclude  : coll(A, B, C)
+  topic     : parallel
+  kind       : axiom
+  ref       : euclid=I.Playfair, hartshorne=hilbert.P

@@ -1,0 +1,4 @@
+schema: 1
+name: The area of a circle is half the product of radius and circumference
+template: ∵ the radius of ⊙{W} is {O}{A} ∴ area = {O}{A}·circumference/2
+status: draft

@@ -1,0 +1,6 @@
+schema: 1
+name: 圆内接四边形对角互补
+template: |-
+  ∵ {A}{B}{C}{D} 是 ⊙ 的内接四边形
+  ∴ ∠{D}{A}{B} + ∠{B}{C}{D} = 180°
+status: reviewed

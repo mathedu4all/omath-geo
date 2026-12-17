@@ -1,0 +1,7 @@
+theorem ts_points_distinct(A, B, P, Q)
+  objects   :
+    point A, B, P, Q
+  premise   : ts(A, B, P, Q)
+  conclude  : ¬same_point(P, Q)
+  topic     : line
+  kind      : theorem

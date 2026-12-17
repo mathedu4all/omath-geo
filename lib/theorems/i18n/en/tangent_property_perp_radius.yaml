@@ -1,0 +1,6 @@
+schema: 1
+name: A tangent is perpendicular to the radius at the point of tangency
+template: |-
+  ∵ {L} is tangent to ⊙{O} at {T}
+  ∴ {L} ⊥ {O}{T}
+status: draft

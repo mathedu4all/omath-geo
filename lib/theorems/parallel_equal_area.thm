@@ -1,0 +1,39 @@
+theorem parallel_equal_area(B, C, D, E)
+  objects   :
+    point B, C, D, E
+  premise   : para(line(B, C), line(D, E), mode:strict)
+  conclude  : area(B:D:E) = area(C:D:E)
+  topic     : area
+  kind       : theorem
+  proof     :
+    point H1         : foot(B, line(D, E))
+    point H2         : foot(C, line(D, E))
+    prove : area(B:D:E) = area(C:D:E)
+    step s1 : area(B:D:E) = |D-E| * |B-H1| / 2
+                                    by triangle_area_base_height              [H1]
+    step s2 : area(C:D:E) = |D-E| * |C-H2| / 2
+                                    by triangle_area_base_height              [H2]
+    case c1 : same_point(H1, H2)
+      step k1 : perp(line(H1, C), line(D, E))   by perp_line_extend [H2, H1]
+      step k2 : coll(H1, B, C)                  by perpendicular_unique [H1, k1]
+      step k3 : para(line(B, C), line(D, H1), mode:strict)  by para_line_extend [h1, H1]
+      step k4 : ncoll(B, C, H1)                 by para_strict_noncollinear [k3]
+      contradiction                             by contradicts [k2, k4]
+    case c2 : ¬same_point(H1, H2)
+      derive ¬same_point(H1, H2)
+    prove : ¬same_point(H1, H2) by cases [c1, c2] covers excluded_middle(same_point(H1, H2))
+    step n1 : ∠B:H1:H2 = 90                     by perpendicular_property_angle [H1, H2]
+    step n1a : ∠B:H1:H2 > 0                     by algebra [n1]
+    step n1b : 180 > ∠B:H1:H2                   by algebra [n1]
+    step n2 : ncoll(B, H1, H2)                  by angle_range_noncollinear [n1a, n1b]
+    step n3 : ∠C:H2:H1 = 90                     by perpendicular_property_angle [H1, H2]
+    step n3a : ∠C:H2:H1 > 0                     by algebra [n3]
+    step n3b : 180 > ∠C:H2:H1                   by algebra [n3]
+    step n4 : ncoll(C, H2, H1)                  by angle_range_noncollinear [n3a, n3b]
+    step s3 : para(line(H1, B), line(H2, C), mode:strict)
+                                    by perpendicular_to_same_line_parallel    [H1, H2, n2, n4]
+    step s4 : parallelogram(B, C, H2, H1)
+                                    by parallelogram_def_intro  [h1, H1, H2, s3]
+    step s5 : cong(C-H2, H1-B)      by parallelogram_property_opposite_cong   [s4]
+    step s6 : area(B:D:E) = area(C:D:E)
+                                    by algebra                                [s1, s2, s5]

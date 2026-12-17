@@ -1,0 +1,6 @@
+schema: 1
+name: 平行于一边的直线截得相似三角形
+template: |-
+  ∵ {D} 在 {A}{B} 上、{E} 在 {A}{C} 上，且 {D}{E} ∥ {B}{C}
+  ∴ △{A}{B}{C} ∽ △{A}{D}{E}
+status: reviewed

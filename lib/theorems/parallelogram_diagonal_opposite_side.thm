@@ -1,0 +1,7 @@
+theorem parallelogram_diagonal_opposite_side(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : parallelogram(A, B, C, D)
+  conclude  : ¬sameSide(B, D, line(A, C))
+  topic     : parallelogram
+  kind       : theorem

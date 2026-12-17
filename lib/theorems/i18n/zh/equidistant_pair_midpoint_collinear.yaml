@@ -1,0 +1,6 @@
+schema: 1
+name: 两个等距点与底边中点共线
+template: |-
+  ∵ {O}{A} = {O}{B}，{P}{A} = {P}{B}，{M} 是 {A}{B} 的中点，{A} ≠ {B}
+  ∴ {O}、{P}、{M} 三点共线
+status: draft

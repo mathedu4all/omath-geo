@@ -1,0 +1,6 @@
+schema: 1
+name: A quadrilateral whose diagonals bisect each other is a parallelogram
+template: |-
+  ∵ {A}{C} and {B}{D} meet at {M} and bisect each other
+  ∴ {A}{B}{C}{D} is a parallelogram
+status: draft

@@ -1,0 +1,6 @@
+schema: 1
+name: On a ray, the nearer point lies between the origin and the farther point
+template: |-
+  ∵ {A}, {X}, {Y} are collinear, {A} does not lie between {X} and {Y}, and {A}{Y} > {A}{X} > 0
+  ∴ {X} lies between {A} and {Y}
+status: draft

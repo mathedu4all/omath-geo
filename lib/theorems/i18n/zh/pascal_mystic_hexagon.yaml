@@ -1,0 +1,4 @@
+schema: 1
+name: 帕斯卡六边形定理
+template: ∵ 六边形 {A}{B}{C}{D}{E}{F} 内接于 ⊙{W}，对边交点为 {P}、{Q}、{R} ∴ {P}{Q}{R} 共线
+status: reviewed

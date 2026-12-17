@@ -1,0 +1,17 @@
+theorem kite_diagonals_perpendicular(A, B, C, D, M)
+  objects   :
+    point A, B, C, D, M
+  premise   : cong(A-B, A-D), cong(C-B, C-D), coll(B, M, D), coll(A, M, C)
+  premise   : ¬same_point(A, C), |B-D| > 0
+  premise   : |A-M| > 0
+  conclude  : ∠A:M:B = 90
+  topic     : quadrilateral, perpendicular
+  kind       : theorem
+  proof     :
+    prove : ∠A:M:B = 90
+    step s1 : |A-C| > 0                  by distinct_points_positive_length    [h5]
+    step s2 : perp(line(A, C), line(B, D))
+                                         by equidistant_pair_perp              [h1, h2, h6, s1]
+    step s3 : perp(line(A, M), line(B, D))
+                                         by perp_line_extend                   [s2, h4]
+    step s4 : ∠A:M:B = 90                by perpendicular_property_angle       [s3, h3]

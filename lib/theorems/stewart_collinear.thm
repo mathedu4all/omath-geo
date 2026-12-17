@@ -1,0 +1,47 @@
+theorem stewart_collinear(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : between(B, D, C), coll(A, B, C)
+  conclude  : |A-B|^2 * |D-C| + |A-C|^2 * |B-D| = |B-C| * (|A-D|^2 + |B-D| * |D-C|)
+  topic     : segment
+  kind       : theorem
+  ref        : hartshorne=none
+  proof     :
+    prove : |A-B|^2 * |D-C| + |A-C|^2 * |B-D| = |B-C| * (|A-D|^2 + |B-D| * |D-C|)
+    step t1 : |B-D| + |D-C| = |B-C|       by segment_sum_split [h5]
+    case c1 : between(A, B, C)
+      step a1 : between(D, B, A)           by between_exchange [h5, c1]
+      step a1b : between(C, D, A)          by between_exchange [h5, c1]
+      step a2 : |D-B| + |B-A| = |D-A|      by segment_sum_split [a1]
+      step a3 : |C-D| + |D-A| = |C-A|      by segment_sum_split [a1b]
+      step a4 : |A-B|^2 * |D-C| + |A-C|^2 * |B-D| = |B-C| * (|A-D|^2 + |B-D| * |D-C|)
+                                           by algebra [t1, a2, a3]
+      derive |A-B|^2 * |D-C| + |A-C|^2 * |B-D| = |B-C| * (|A-D|^2 + |B-D| * |D-C|)
+    case c2 : same_point(A, B)
+      step b1 : |A-B| = 0                  by same_point_zero_length [c2]
+      step b2 : cong(A-D, B-D)             by length_same_point_extend [c2]
+      step b3 : cong(A-C, B-C)             by length_same_point_extend [c2]
+      step b4 : |A-B|^2 * |D-C| + |A-C|^2 * |B-D| = |B-C| * (|A-D|^2 + |B-D| * |D-C|)
+                                           by algebra [t1, b1, b2, b3]
+      derive |A-B|^2 * |D-C| + |A-C|^2 * |B-D| = |B-C| * (|A-D|^2 + |B-D| * |D-C|)
+    case c3 : between(B, A, C)
+      step e1 : |A-B|^2 * |D-C| + |A-C|^2 * |B-D| = |B-C| * (|A-D|^2 + |B-D| * |D-C|)
+                                           by stewart_collinear_inner [h5, c3]
+      derive |A-B|^2 * |D-C| + |A-C|^2 * |B-D| = |B-C| * (|A-D|^2 + |B-D| * |D-C|)
+    case c4 : same_point(A, C)
+      step f1 : |A-C| = 0                  by same_point_zero_length [c4]
+      step f2 : cong(A-D, C-D)             by length_same_point_extend [c4]
+      step f3 : cong(A-B, C-B)             by length_same_point_extend [c4]
+      step f4 : |A-B|^2 * |D-C| + |A-C|^2 * |B-D| = |B-C| * (|A-D|^2 + |B-D| * |D-C|)
+                                           by algebra [t1, f1, f2, f3]
+      derive |A-B|^2 * |D-C| + |A-C|^2 * |B-D| = |B-C| * (|A-D|^2 + |B-D| * |D-C|)
+    case c5 : between(B, C, A)
+      step h1 : between(D, C, A)           by between_exchange [h5, c5]
+      step h1b : between(B, D, A)          by between_exchange [h5, c5]
+      step h2 : |D-C| + |C-A| = |D-A|      by segment_sum_split [h1]
+      step h3 : |B-D| + |D-A| = |B-A|      by segment_sum_split [h1b]
+      step h4 : |A-B|^2 * |D-C| + |A-C|^2 * |B-D| = |B-C| * (|A-D|^2 + |B-D| * |D-C|)
+                                           by algebra [t1, h2, h3]
+      derive |A-B|^2 * |D-C| + |A-C|^2 * |B-D| = |B-C| * (|A-D|^2 + |B-D| * |D-C|)
+    prove : |A-B|^2 * |D-C| + |A-C|^2 * |B-D| = |B-C| * (|A-D|^2 + |B-D| * |D-C|)
+            by cases [c1, c2, c3, c4, c5] covers point_position_on_line(A, B, C)

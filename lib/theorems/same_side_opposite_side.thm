@@ -1,0 +1,9 @@
+theorem same_side_opposite_side(A, B, C, L)
+  objects   :
+    point A, B, C
+    line L
+  premise   : sameSide(A, B, L), ¬sameSide(A, C, L)
+  conclude  : ¬sameSide(B, C, L)
+  topic     : line
+  kind       : theorem
+  ref       : hartshorne=hartshorne.prop.7.1

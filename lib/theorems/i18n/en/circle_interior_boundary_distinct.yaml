@@ -1,0 +1,6 @@
+schema: 1
+name: A point inside a circle differs from a point on it
+template: |-
+  ∵ {M} lies inside circle {W} and {X} lies on circle {W}
+  ∴ {M} and {X} are distinct
+status: draft

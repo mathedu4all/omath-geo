@@ -1,0 +1,7 @@
+theorem trig_right_angle_def(A, B, C)
+  objects   :
+    point A, B, C
+  premise   : perp(line(A, B), line(B, C))
+  conclude  : cos(∠A:B:C) = 0, sin(∠A:B:C) = 1
+  topic     : trigonometry, perpendicular
+  kind       : definition

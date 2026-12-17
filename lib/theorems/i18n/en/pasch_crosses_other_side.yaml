@@ -1,0 +1,6 @@
+schema: 1
+name: Pasch's axiom (entering through one side means leaving through another)
+template: |-
+  ∵ line {P}{Q} crosses side {A}{B} of △{A}{B}{C} but not side {A}{C}
+  ∴ it crosses side {B}{C}
+status: draft

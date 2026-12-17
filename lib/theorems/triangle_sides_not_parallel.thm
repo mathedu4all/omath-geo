@@ -1,0 +1,17 @@
+theorem triangle_sides_not_parallel(A, B, C)
+  objects   :
+    point A, B, C
+  premise   : ncoll(A, B, C)
+  conclude  : ¬para(line(A, B), line(A, C), mode:general)
+  topic     : triangle, parallel
+  kind      : theorem
+  proof     :
+    prove : ¬para(line(A, B), line(A, C), mode:general)
+    point X          : foot(C, line(A, B))
+    case c1 : para(line(A, B), line(A, C), mode:general)
+      step a1 : perp(line(C, X), line(A, C))  by perp_parallel_transfer [c1, X]
+      step a2 : coll(A, B, C)                 by perpendicular_unique   [X, a1]
+      contradiction                           by contradicts            [a2, h1]
+    case c2 : ¬para(line(A, B), line(A, C), mode:general)
+      derive ¬para(line(A, B), line(A, C), mode:general)
+    prove : ¬para(line(A, B), line(A, C), mode:general) by cases [c1, c2] covers excluded_middle(para(line(A, B), line(A, C), mode:general))

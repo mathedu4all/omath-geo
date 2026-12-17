@@ -1,0 +1,6 @@
+schema: 1
+name: An isometry preserves segment congruence
+template: |-
+  ∵ {T} is an isometry, {A1}, {B1}, {C1}, {D1} are the images of {A}, {B}, {C}, {D} under {T}, and {A}{B} = {C}{D}
+  ∴ {A1}{B1} = {C1}{D1}
+status: draft

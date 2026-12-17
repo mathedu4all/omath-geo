@@ -1,0 +1,8 @@
+theorem radius_homothety_center_fixed(H, O, A, B, O2)
+  objects   :
+    point O, A, B, O2
+    transform H
+  premise   : radiusHomothety(H, O, A, B), pointImage(O2, H, O)
+  conclude  : same_point(O2, O)
+  topic     : transformation
+  kind      : definition

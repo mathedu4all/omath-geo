@@ -1,0 +1,4 @@
+schema: 1
+name: A strictly between point differs from the left endpoint
+template: ∵ {M} lies strictly between {A} and {B} ∴ {A} and {M} are distinct
+status: draft

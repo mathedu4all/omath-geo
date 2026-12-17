@@ -1,0 +1,6 @@
+schema: 1
+name: 同点替换（垂直关系里的点）
+template: |-
+  ∵ {X} 与 {Y} 重合，且 {L} ⊥ {A}{X}
+  ∴ {L} ⊥ {A}{Y}
+status: draft

@@ -1,0 +1,6 @@
+schema: 1
+name: A center lying on a chord is its midpoint
+template: |-
+  ∵ {D} and {F} lie on ⊙{O}, and {D}, {O}, {F} are collinear
+  ∴ {O} is the midpoint of chord {D}{F}
+status: draft

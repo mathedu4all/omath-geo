@@ -1,0 +1,6 @@
+schema: 1
+name: A tangent-chord angle is half the intercepted arc (a point not on the diameter)
+template: |-
+  ∵ {A}{T} is tangent to ⊙{W} at {A}, and {X} lies on the circle but not on diameter {A}{O}
+  ∴ arc {A}{X} = 2∠{T}{A}{X}
+status: draft

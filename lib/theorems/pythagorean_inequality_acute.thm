@@ -1,0 +1,24 @@
+theorem pythagorean_inequality_acute(A, B, C)
+  objects   :
+    point A, B, C
+  premise   : ncoll(A, B, C)
+  premise   : |B-C|^2 + |C-A|^2 > |A-B|^2
+  conclude  : 90 > ∠A:C:B
+  topic     : triangle, right_triangle
+  kind      : theorem
+  proof     :
+    prove : 90 > ∠A:C:B
+    line   k  : perp_through(C, line(C, B))
+    circle Wc : circle_center_point(C, A)
+    step p1 : inCircle(C, Wc)                  by circle_center_inside               [Wc]
+    point  D  : intersection(k, Wc, select: index=0)
+    step p0 : ¬same_point(C, D)                by circle_interior_boundary_distinct  [p1, D]
+    step p2 : perp(line(C, D), line(C, B))     by perpendicular_line_segment         [k, D]
+    step p3 : ∠D:C:B = 90                      by perpendicular_property_angle       [p2]
+    step p4 : cong(C-D, C-A)                   by circle_radius_cong                 [Wc, D]
+    step s2 : |D-B|^2 = |B-C|^2 + |C-D|^2      by pythagorean_theorem                [p3]
+    step s3 : |D-B| > |A-B|                    by algebra                            [h2, s2, p4]
+    step r1 : cong(B-C, B-C)                   by segment_reflexive                  []
+    step s4 : ∠D:C:B > ∠A:C:B                  by hinge_theorem_converse             [p4, r1, p3, h1, s3]
+    step s5 : 90 > ∠A:C:B                      by algebra                            [s4, p3]
+    derive 90 > ∠A:C:B

@@ -1,0 +1,6 @@
+schema: 1
+name: Two distinct lines meet in at most one point
+template: |-
+  ∵ {A} does not lie on line {P}{Q}, {D} lies on line {A}{P} and {D} ≠ {P}
+  ∴ {D} does not lie on line {P}{Q}
+status: draft

@@ -1,0 +1,6 @@
+schema: 1
+name: Similar triangles are non-degenerate
+template: |-
+  ∵ △{A}{B}{C} ∽ △{D}{E}{F}
+  ∴ {A}, {B}, {C} are not collinear, and neither are {D}, {E}, {F}
+status: draft

@@ -1,0 +1,27 @@
+theorem two_rays_order_ccw(P, U, X, Z, Y)
+  objects   :
+    point P, U, X, Z, Y
+  premise   : between(P, U, X), between(P, Z, Y), ccw(U, X, Y)
+  conclude  : ccw(Y, Z, U)
+  topic     : line
+  kind      : theorem
+  ref       : hartshorne=none
+  draw      : ray(P, X), ray(P, Y), seg(X, Y), seg(U, Y)
+  proof     :
+    prove : ccw(Y, Z, U)
+    step d1 : ¬between(U, X, P) by between_unique_middle [h1]
+    step d5 : ¬between(Y, P, Z) by between_unique_middle [h2]
+    step d8 : ¬between(X, P, U) by between_unique_middle [h1]
+    step d11 : ¬between(Z, P, Y) by between_unique_middle [h2]
+    step d14 : ¬between(P, Y, Z) by between_unique_middle [h2]
+    step s0 : sameSide(U, P, line(X, Y)) by out_same_side [h1, d1, h3]
+    step s1 : ccw(P, X, Y) by same_side_ccw [s0, h3]
+    step s2 : sameSide(Y, Z, line(P, X)) by out_same_side [h2, d5, s1]
+    step s3 : ccw(P, X, Z) by same_side_ccw [s2, s1]
+    step s4 : sameSide(X, U, line(P, Z)) by out_same_side [h1, d8, s3]
+    step s5 : ccw(P, U, Z) by same_side_ccw [s4, s3]
+    step s6 : sameSide(Z, Y, line(P, U)) by out_same_side [h2, d11, s5]
+    step s7 : ccw(P, U, Y) by same_side_ccw [s6, s5]
+    step s8 : sameSide(P, Z, line(Y, U)) by out_same_side [h2, d14, s7]
+    step s9 : ccw(Y, Z, U) by same_side_ccw [s8, s7]
+    derive ccw(Y, Z, U)

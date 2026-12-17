@@ -1,0 +1,6 @@
+schema: 1
+name: 圆外切线与割线角定理
+template: |-
+  ∵ {P}{T} 为切线，{P}{A}{B} 为割线，A 为近交点
+  ∴ 2∠{B}{P}{T}=弧{T}{B}-弧{A}{T}
+status: reviewed

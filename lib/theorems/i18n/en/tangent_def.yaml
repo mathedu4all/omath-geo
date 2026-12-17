@@ -1,0 +1,6 @@
+schema: 1
+name: The point of tangency lies on the circle
+template: |-
+  ∵ {L} is tangent to circle {W} at {T}
+  ∴ {T} lies on circle {W}
+status: draft

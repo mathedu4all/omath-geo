@@ -1,0 +1,15 @@
+theorem isosceles_bisector_perp_base(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : cong(A-B, A-C), ncoll(A, B, C), eqangle(∠B:A:D, ∠D:A:C)
+  conclude  : perp(A-D, B-C)
+  topic     : isosceles_triangle
+  kind       : theorem
+  ref       : hartshorne=none
+  proof     :
+    point M          : midpoint(B, C)
+    prove : perp(A-D, B-C)
+    step s1 : eqangle(∠B:A:M, ∠M:A:C)   by isosceles_median_bisects_apex       [h1, h2, M]
+    step s2 : coll(A, D, M)             by angle_bisector_ray_unique            [h3, s1, h2]
+    step s3 : perp(A-M, B-C)            by equidistant_perp_bisector_judgment   [h1, M, h2]
+    step s4 : perp(A-D, B-C)            by perp_line_extend                     [s3, s2]

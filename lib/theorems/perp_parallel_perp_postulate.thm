@@ -1,0 +1,9 @@
+theorem perp_parallel_perp_postulate(A1, A2, B1, B2, C1, C2, D1, D2)
+  objects   :
+    point A1, A2, B1, B2, C1, C2, D1, D2
+  premise   : para(line(A1, A2), line(B1, B2), mode:general)
+  premise   : perp(line(A1, A2), line(C1, C2)), perp(line(B1, B2), line(D1, D2))
+  conclude  : para(line(C1, C2), line(D1, D2), mode:general)
+  topic     : parallel, perpendicular
+  kind      : axiom
+  ref       : hartshorne=none

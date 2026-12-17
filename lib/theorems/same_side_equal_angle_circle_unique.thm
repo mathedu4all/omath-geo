@@ -1,0 +1,29 @@
+theorem same_side_equal_angle_circle_unique(A, B, C, D, W1, W2)
+  objects   :
+    point A, B, C, D
+    circle W1, W2
+  premise   : onCircle(A, W1), onCircle(B, W1), onCircle(C, W1)
+  premise   : onCircle(A, W2), onCircle(B, W2), onCircle(D, W2)
+  premise   : sameSide(C, D, line(A, B)), eqangle(∠A:C:B, ∠A:D:B)
+  conclude  : sameCircle(W1, W2)
+  topic     : circle
+  kind      : theorem
+  proof     :
+    point M : midpoint(A, B)
+    prove : sameCircle(W1, W2)
+    step s0 : between(A, M, B) by midpoint_between [M, h7]
+    step s1 : inCircle(M, W2) by chord_between_incircle [h4, h5, s0]
+    point E : intersection(ray(M, C), W2, select: index(0))
+    step s2 : ¬same_point(M, E) by circle_interior_boundary_distinct [s1, E]
+    step s3 : |M-E| > 0 by distinct_points_positive_length [s2]
+    step s4 : coll(E, M, C) by onRay_collinear_forward [E]
+    step s5 : ¬between(E, M, C) by onRay_collinear_forward [E]
+    step s6 : sameSide(C, E, line(M, A)) by out_same_side [s4, s5, s3, s0, h7]
+    step s7 : sameSide(C, E, line(A, B)) by same_side_line_extend [s6, s0]
+    step s8 : sameSide(D, E, line(A, B)) by same_side_transitive [h7, s7]
+    step s9 : eqangle(∠A:E:B, ∠A:D:B) by inscribed_angle_same_arc [h4, h5, h6, E, s8]
+    step s10 : eqangle(∠A:C:B, ∠A:E:B) by algebra [h8, s9]
+    step s11 : same_point(C, E) by median_ray_equal_angle_unique [M, s4, s7, s10]
+    step s12 : onCircle(C, W2) by same_point_substitute [s11, E]
+    step s13 : sameCircle(W1, W2) by circle_unique_by_three_points [h1, h2, h3, h4, h5, s12, h7]
+    derive sameCircle(W1, W2)

@@ -1,0 +1,6 @@
+schema: 1
+name: Radii of the same circle are equal
+template: |-
+  ∵ {A} and {B} both lie on ⊙{O}
+  ∴ {O}{A} = {O}{B}
+status: draft

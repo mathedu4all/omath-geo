@@ -1,0 +1,6 @@
+schema: 1
+name: 共线时三角不等式必有一条不严格
+template: |-
+  ∵ {A}、{B}、{C} 共线，且 {A}{B}+{B}{C}>{A}{C}，{B}{C}+{C}{A}>{A}{B}
+  ∴ {B}{C} ≥ {C}{A}+{A}{B}
+status: reviewed

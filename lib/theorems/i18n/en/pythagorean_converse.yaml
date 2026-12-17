@@ -1,0 +1,6 @@
+schema: 1
+name: Converse of the Pythagorean theorem
+template: |-
+  ∵ {A}{B}² = {B}{C}² + {C}{A}²
+  ∴ ∠{A}{C}{B} = 90°
+status: draft

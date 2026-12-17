@@ -1,0 +1,6 @@
+schema: 1
+name: Law of cosines
+template: |-
+  ∵ {A}, {B}, {C} are not collinear
+  ∴ {A}{B}² = {B}{C}² + {C}{A}² − 2·{B}{C}·{C}{A}·cos∠{B}{C}{A}
+status: draft

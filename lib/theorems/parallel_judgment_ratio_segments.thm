@@ -1,0 +1,20 @@
+theorem parallel_judgment_ratio_segments(A, B, C, D, E)
+  objects   :
+    point A, B, C, D, E
+  premise   : between(A, D, B), between(A, E, C), eqratio(A-D, D-B, A-E, E-C), ncoll(A, B, C)
+  conclude  : para(line(D, E), line(B, C), mode:strict)
+  topic     : parallel, similarity
+  kind       : theorem
+  proof     :
+    prove : para(line(D, E), line(B, C), mode:strict)
+    line  pl         : parallel_through(D, line(B, C))
+    step k0 : ¬para(line(C, B), line(C, A), mode:general) by triangle_sides_not_parallel [h4]
+    point R          : intersection(line(A, C), pl, select: index(0))
+    step s1 : eqratio(A-D, D-B, A-R, R-C)
+                                    by parallel_lines_proportional_segments  [h1, R, h4, pl]
+    step s2 : eqratio(A-R, R-C, A-E, E-C)
+                                    by algebra                               [s1, h3, h1]
+    step s2b : between(A, R, C)     by parallel_cut_inner_between            [h1, R, h4, pl]
+    step s3 : same_point(R, E)      by segment_ratio_point_unique            [h2, s2b, s2]
+    step s4 : para(line(D, E), line(B, C), mode:strict)
+                                    by para_line_extend                      [h1, h4, pl, R, s3]

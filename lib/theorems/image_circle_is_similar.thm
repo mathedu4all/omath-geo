@@ -1,0 +1,8 @@
+theorem image_circle_is_similar(T, W1, W2)
+  objects   :
+    circle W1, W2
+    transform T
+  premise   : circleImage(W2, T, W1)
+  conclude  : simCircle(W1, W2)
+  topic     : circle, transformation
+  kind      : definition

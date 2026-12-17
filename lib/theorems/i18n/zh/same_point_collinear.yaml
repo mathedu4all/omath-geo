@@ -1,0 +1,6 @@
+schema: 1
+name: 重合两点与任意第三点共线
+template: |-
+  ∵ {O} 与 {P} 重合
+  ∴ {O}、{P}、{M} 共线
+status: draft

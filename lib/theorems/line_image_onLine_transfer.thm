@@ -1,0 +1,9 @@
+theorem line_image_onLine_transfer(T, P, P1, L, L1)
+  objects   :
+    point P, P1
+    line L, L1
+    transform T
+  premise   : onLine(P, L), pointImage(P1, T, P), lineImage(L1, T, L)
+  conclude  : onLine(P1, L1)
+  topic     : transformation
+  kind      : definition

@@ -1,0 +1,18 @@
+theorem miquel_circumcircle_collinear(A, B, C, X, Y, Z, W1, W2, W3, W, M)
+  objects   :
+    point A, B, C, X, Y, Z, M
+    circle W1, W2, W3, W
+  premise   : ncoll(A, B, C)
+  premise   : coll(B, C, X)
+  premise   : coll(C, A, Y)
+  premise   : coll(A, B, Z)
+  premise   : ncoll(A, Y, Z) ∧ ncoll(B, Z, X) ∧ ncoll(C, X, Y)
+  premise   : circumcircleOf(W1, A, Y, Z)
+  premise   : circumcircleOf(W2, B, Z, X)
+  premise   : circumcircleOf(W3, C, X, Y)
+  premise   : circumcircleOf(W, A, B, C)
+  premise   : onCircle(M, W1) ∧ onCircle(M, W2) ∧ onCircle(M, W3) ∧ ¬same_point(M, Z)
+  premise   : onCircle(M, W)
+  conclude  : coll(X, Y, Z)
+  topic     : circle, triangle, line
+  kind      : theorem

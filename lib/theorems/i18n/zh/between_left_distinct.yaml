@@ -1,0 +1,4 @@
+schema: 1
+name: 严格居间点不等于左端点
+template: ∵ {M} 严格位于 {A}{B} 之间 ∴ {A}、{M} 不重合
+status: reviewed

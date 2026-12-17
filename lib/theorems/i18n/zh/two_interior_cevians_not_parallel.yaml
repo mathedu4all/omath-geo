@@ -1,0 +1,4 @@
+schema: 1
+name: 三角形内的两条 cevian 不平行
+template: 在 △ABC 中，若 D 在 BC 之间且 E 在 CA 之间，则 AD 与 BE 不平行
+status: reviewed

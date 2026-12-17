@@ -1,0 +1,6 @@
+schema: 1
+name: 三角形面积的 SAS 公式
+template: |-
+  ∵ {A}、{B}、{C} 不共线
+  ∴ S(△{A}{B}{C}) = {B}{C}·{C}{A}·sin∠{B}{C}{A} / 2
+status: draft

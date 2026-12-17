@@ -1,0 +1,6 @@
+schema: 1
+name: 有角平分线的角两边不共线
+template: |-
+  ∵ {L} 是 ∠{A}{B}{C} 的平分线
+  ∴ {A}、{B}、{C} 不共线
+status: draft

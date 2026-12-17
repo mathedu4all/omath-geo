@@ -1,0 +1,8 @@
+theorem congruent_triangle_judgment_sas(A, B, C, D, E, F)
+  objects   :
+    point A, B, C, D, E, F
+  premise   : ncoll(A, B, C), cong(A-B, D-E), eqangle(∠B:A:C, ∠E:D:F), cong(A-C, D-F)
+  conclude  : congtri(A:B:C, D:E:F)
+  topic     : congruence
+  kind       : axiom
+  ref       : euclid=I.4, hartshorne=hilbert.C6

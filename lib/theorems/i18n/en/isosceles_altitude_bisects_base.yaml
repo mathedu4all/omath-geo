@@ -1,0 +1,6 @@
+schema: 1
+name: Three-in-one (altitude ⟹ median)
+template: |-
+  ∵ {A}{B} = {A}{C} and {A}{D} ⊥ {B}{C} at {D}
+  ∴ {D} is the midpoint of {B}{C}
+status: draft

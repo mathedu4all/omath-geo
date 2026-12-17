@@ -1,0 +1,6 @@
+schema: 1
+name: 相似变换保持圆上点
+template: |-
+  ∵ 圆 {W2} 是圆 {W1} 在变换 {T} 下的像，{X2} 是 {X1} 在 {T} 下的像，{X1} 在圆 {W1} 上
+  ∴ {X2} 在圆 {W2} 上
+status: draft

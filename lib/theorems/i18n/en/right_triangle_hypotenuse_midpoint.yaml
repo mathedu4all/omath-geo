@@ -1,0 +1,6 @@
+schema: 1
+name: The midpoint of the hypotenuse of a right triangle is equidistant from the vertices
+template: |-
+  ∵ ∠{A}{C}{B} = 90° and {M} is the midpoint of {A}{B}
+  ∴ {M}{A} = {M}{C}
+status: draft

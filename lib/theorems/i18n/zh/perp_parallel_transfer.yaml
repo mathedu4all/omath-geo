@@ -1,0 +1,6 @@
+schema: 1
+name: 垂直性沿平行线转移
+template: |-
+  ∵ {A1}{A2} ∥ {B1}{B2}，{C1}{C2} ⟂ {A1}{A2}
+  ∴ {C1}{C2} ⟂ {B1}{B2}
+status: reviewed

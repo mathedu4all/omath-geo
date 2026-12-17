@@ -1,0 +1,4 @@
+schema: 1
+name: A point on one of two identical circles also lies on the other
+template: ∵ circles {W1} and {W2} coincide and {X} lies on circle {W1}, ∴ {X} lies on circle {W2}.
+status: draft

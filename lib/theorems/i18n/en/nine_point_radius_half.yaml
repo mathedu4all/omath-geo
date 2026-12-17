@@ -1,0 +1,4 @@
+schema: 1
+name: Nine-point circle radius is half the circumradius
+template: ∵ {N} is the center of the nine-point circle {W} of △{A}{B}{C}, {O} is the circumcenter, and {MA} is the midpoint of {B}{C} ∴ 2·|{N}{MA}| = |{O}{A}|
+status: draft

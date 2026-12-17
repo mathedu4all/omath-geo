@@ -1,0 +1,6 @@
+schema: 1
+name: 内错角位形判据（一般位置）
+template: |-
+  ∵ {C}、{F} 分别在 {B}、{E} 处朝内，{A}、{D} 在截线 {B}{E} 两侧
+  ∴ ∠{A}{B}{C} 与 ∠{D}{E}{F} 是内错角
+status: reviewed

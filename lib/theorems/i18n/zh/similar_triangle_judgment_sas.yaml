@@ -1,0 +1,6 @@
+schema: 1
+name: 相似三角形判定（SAS）
+template: |-
+  ∵ {A}{B}/{D}{E}={A}{C}/{D}{F}，且 ∠{B}{A}{C}=∠{E}{D}{F}
+  ∴ △{A}{B}{C} ∽ △{D}{E}{F}（SAS）
+status: reviewed

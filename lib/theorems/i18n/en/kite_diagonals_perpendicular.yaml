@@ -1,0 +1,6 @@
+schema: 1
+name: The diagonals of a kite are perpendicular
+template: |-
+  ∵ {A}{B} = {A}{D}, {C}{B} = {C}{D}, and the diagonals meet at {M}
+  ∴ ∠{A}{M}{B} = 90°, i.e. {A}{C} ⊥ {B}{D}
+status: draft

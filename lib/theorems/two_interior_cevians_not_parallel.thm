@@ -1,0 +1,9 @@
+theorem two_interior_cevians_not_parallel(A, B, C, D, E)
+  objects   :
+    point A, B, C, D, E
+  premise : ncoll(A, B, C)
+  premise : between(B, D, C)
+  premise : between(C, E, A)
+  conclude : ¬para(line(A, D), line(B, E), mode:strict)
+  topic     : triangle, parallel
+  kind : theorem

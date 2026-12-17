@@ -1,0 +1,6 @@
+schema: 1
+name: The equal-angle point on a median ray is unique
+template: |-
+  ∵ {M} is the midpoint of {A}{B}, {C}, {M}, {D} are collinear, {C} and {D} lie on the same side of line {A}{B}, and ∠{A}{C}{B} = ∠{A}{D}{B}
+  ∴ {C} and {D} coincide
+status: draft

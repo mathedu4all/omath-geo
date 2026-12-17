@@ -1,0 +1,6 @@
+schema: 1
+name: 平行的传递性
+template: |-
+  ∵ {A}{B} ∥ {E}{F}，{C}{D} ∥ {E}{F}
+  ∴ {A}{B} ∥ {C}{D}
+status: reviewed

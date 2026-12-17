@@ -1,0 +1,19 @@
+theorem external_tangent_secant_angle_difference(P, T, A, B, W)
+  objects   :
+    point P, T, A, B
+    circle W
+  premise   : outCircle(P, W), tangent(line(P, T), W, T)
+  premise   : onCircle(T, W), onCircle(A, W), onCircle(B, W), between(P, A, B)
+  premise   : ccw(B, A, T), arc(W, T, B) < 180, arc(W, A, T) < 180
+  conclude  : 2 * ∠B:P:T = arc(W, T, B) - arc(W, A, T)
+  topic     : circle, inscribed_angle
+  kind      : theorem
+  proof     :
+    point O  : circle_center(W)
+    prove : 2 * ∠B:P:T = arc(W, T, B) - arc(W, A, T)
+    step s1 : ∠T:A:B = ∠A:P:T + ∠P:T:A by exterior_angle_theorem [h6]
+    step s2 : arc(W, T, B) = 2 * ∠T:A:B by inscribed_angle_half_arc [O, h4, h3, h5, h7]
+    step s3 : arc(W, A, T) = 2 * ∠A:B:T by inscribed_angle_half_arc [O, h5, h4, h3, h7]
+    step s4 : eqangle(∠P:T:A, ∠P:B:T) by tangent_chord_angle [h2, h4, h5, h6]
+    step s5 : 2 * ∠B:P:T = arc(W, T, B) - arc(W, A, T) by algebra [s1, s2, s3, s4, h6]
+    derive 2 * ∠B:P:T = arc(W, T, B) - arc(W, A, T)

@@ -1,0 +1,6 @@
+schema: 1
+name: 角的和
+template: |-
+  ∵ {D} 在 ∠{A}{B}{C} 内部
+  ∴ ∠{A}{B}{C}=∠{A}{B}{D}+∠{D}{B}{C}
+status: reviewed

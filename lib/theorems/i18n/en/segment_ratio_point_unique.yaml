@@ -1,0 +1,6 @@
+schema: 1
+name: The point dividing a segment in a given ratio is unique
+template: |-
+  ∵ {X} and {Y} both lie between {A} and {C}, and {A}{X}:{X}{C} = {A}{Y}:{Y}{C}
+  ∴ {X} and {Y} are the same point
+status: draft

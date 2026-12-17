@@ -1,0 +1,4 @@
+schema: 1
+name: 帕普斯定理
+template: Given points A, B, and C on a line l and points A', B', and C' on a line l'. The points of intersection P = AB' ∩ A'B, Q = AC' ∩ A'C, and R = BC' ∩ B'C are collinear.
+status: reviewed

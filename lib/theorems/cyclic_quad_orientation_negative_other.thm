@@ -1,0 +1,10 @@
+theorem cyclic_quad_orientation_negative_other(A, B, C, D, W)
+  objects   :
+    point A, B, C, D
+    circle W
+  premise   : onCircle(A, W), onCircle(B, W), onCircle(C, W), onCircle(D, W)
+  premise   : ¬sameSide(B, D, line(A, C), boundary: include)
+  premise   : ¬ccw(A, B, C)
+  conclude  : ccw(C, B, D)
+  topic     : circle, quadrilateral
+  kind      : theorem

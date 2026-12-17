@@ -1,0 +1,14 @@
+theorem reflections_in_intersecting_lines(P, A, B, K, M, FK, FM, U, A2)
+  objects   :
+    point P, A, B, A2
+    line K, M
+    transform FK, FM, U
+  premise   : ncoll(A, P, B)
+  premise   : onLine(P, K), onLine(A, K), onLine(P, M), onLine(B, M)
+  premise   : reflectionTransform(FK, K), reflectionTransform(FM, M)
+  premise   : compositionOf(U, FM, FK), pointImage(A2, U, A)
+  premise   : ∠A:P:B ≤ 90
+  conclude  : rotationAbout(U, P)
+  conclude  : ∠A:P:A2 = 2 * ∠A:P:B
+  topic     : transformation, angle
+  kind      : theorem

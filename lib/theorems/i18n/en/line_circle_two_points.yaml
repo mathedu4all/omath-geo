@@ -1,0 +1,6 @@
+schema: 1
+name: A line meets a circle in at most two points
+template: |-
+  ∵ {U} and {V} are distinct points on the circle, and {X} also lies on the circle and is collinear with them
+  ∴ {X} coincides with {U} or {V}
+status: draft

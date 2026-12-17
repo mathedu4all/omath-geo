@@ -1,0 +1,6 @@
+schema: 1
+name: 圆心垂线平分非直径弦
+template: |-
+  ∵ {D}、{F} 在 ⊙{O} 上，{O}{X} ⟂ {D}{F} 且 {X} 在弦上
+  ∴ {X} 是 {D}{F} 的中点
+status: reviewed

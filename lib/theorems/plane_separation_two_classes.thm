@@ -1,0 +1,9 @@
+theorem plane_separation_two_classes(A, B, C, P, Q)
+  objects   :
+    point A, B, C, P, Q
+  premise   : ncoll(A, P, Q), ncoll(B, P, Q), ncoll(C, P, Q)
+  premise   : ¬sameSide(A, B, line(P, Q)), ¬sameSide(A, C, line(P, Q))
+  conclude  : sameSide(B, C, line(P, Q))
+  topic     : line
+  kind       : theorem
+  ref       : hartshorne=hartshorne.prop.7.1

@@ -1,0 +1,8 @@
+theorem interior_point_angle_greater(A, B, C, P)
+  objects   :
+    point A, B, C, P
+  premise   : sameSide(C, P, line(A, B)), sameSide(A, P, line(B, C)), sameSide(B, P, line(A, C))
+  conclude  : ∠B:P:C > ∠B:A:C
+  topic     : angle, triangle
+  kind      : theorem
+  ref       : hartshorne=none

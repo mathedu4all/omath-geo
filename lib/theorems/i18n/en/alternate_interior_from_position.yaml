@@ -1,0 +1,6 @@
+schema: 1
+name: Alternate interior angles from position (general case)
+template: |-
+  ∵ {C} and {F} lie toward the inside at {B} and {E} respectively, and {A}, {D} lie on opposite sides of the transversal {B}{E}
+  ∴ ∠{A}{B}{C} and ∠{D}{E}{F} are alternate interior angles
+status: draft

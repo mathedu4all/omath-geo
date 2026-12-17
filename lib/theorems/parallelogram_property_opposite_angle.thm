@@ -1,0 +1,27 @@
+theorem parallelogram_property_opposite_angle(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : parallelogram(A, B, C, D)
+  conclude  : eqangle(∠D:A:B, ∠B:C:D), eqangle(∠A:B:C, ∠C:D:A)
+  topic     : parallelogram
+  kind       : theorem
+  proof     :
+    prove : eqangle(∠A:B:C, ∠C:D:A)
+    prove : eqangle(∠D:A:B, ∠B:C:D)
+    step s1 : para(A-B, C-D, mode:strict)          by parallelogram_def       [h1]
+    step s2 : para(B-C, D-A, mode:strict)          by parallelogram_def       [h1]
+    step x1 : ¬sameSide(B, D, line(A, C)) by parallelogram_diagonal_opposite_side [h1]
+    step x2 : alternate_interior(∠B:A:C, ∠D:C:A, line(A, C))
+                                        by alternate_interior_on_segment          [x1, h1]
+    step x3 : alternate_interior(∠B:C:A, ∠D:A:C, line(A, C))
+                                        by alternate_interior_on_segment          [x1, h1]
+    step s3 : eqangle(∠B:A:C, ∠D:C:A) by parallel_property_alternate_interior_angle [s1, x2]
+    step s4 : eqangle(∠B:C:A, ∠D:A:C) by parallel_property_alternate_interior_angle [s2, x3]
+    step s5 : cong(A-C, C-A)          by segment_reflexive                          []
+    step s6 : congtri(B:A:C, D:C:A)   by congruent_triangle_judgment_asa            [s3, s5, s4]
+    step s7 : eqangle(∠A:B:C, ∠C:D:A) by congruent_triangle_property_angle_equal    [s6]
+    step x4 : interior(C, ∠B:A:D)        by parallelogram_vertex_interior_opposite_angle [h1]
+    step x5 : interior(A, ∠B:C:D)        by parallelogram_vertex_interior_opposite_angle [h1]
+    step s8 : ∠D:A:B = ∠D:A:C + ∠C:A:B  by angle_sum_split                         [x4]
+    step s9 : ∠B:C:D = ∠B:C:A + ∠A:C:D  by angle_sum_split                         [x5]
+    step s10: ∠D:A:B = ∠B:C:D           by algebra                                  [s3, s4, s8, s9]

@@ -1,0 +1,27 @@
+theorem rectangle_diagonals_judgment(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : parallelogram(A, B, C, D)
+  premise   : cong(A-C, B-D)
+  conclude  : rectangle(A, B, C, D)
+  topic     : quadrilateral, parallelogram, congruence
+  kind      : theorem
+  proof     :
+    prove : rectangle(A, B, C, D)
+    step p0 : para(A-B, C-D, mode:strict)    by parallelogram_def [h1]
+    step p1 : para(B-C, D-A, mode:strict)    by parallelogram_def [h1]
+    step p2 : cong(B-C, D-A)                 by parallelogram_property_opposite_cong [h1]
+    step n1 : ncoll(A, B, C)                 by para_strict_noncollinear [p1]
+    step n2 : ncoll(A, B, D)                 by para_strict_noncollinear [p1]
+    step c0 : cong(A-B, B-A)          by segment_reflexive []
+    step c1 : congtri(A:B:C, B:A:D)   by congruent_triangle_judgment_sss [n1, c0, p2, h2]
+    step a1 : eqangle(∠A:B:C, ∠B:A:D) by congruent_triangle_property_angle_equal [c1]
+    step q1 : sameSide(C, D, line(A, B))
+                                      by para_strict_same_side [p0]
+    step q2 : same_side_interior(∠D:A:B, ∠C:B:A, line(A, B))
+                                      by same_side_interior_from_position [q1, n1]
+    step a2 : ∠D:A:B + ∠C:B:A = 180   by parallel_property_same_side_interior [p1, n1, n2, q2]
+    step a3 : ∠A:B:C = 90             by algebra [a1, a2]
+    step s1 : perp(A-B, B-C)          by perpendicular_judgment_angle [a3, n1]
+    step s2 : rectangle(A, B, C, D)
+                                      by rectangle_definition_satisfaction [h1, s1]

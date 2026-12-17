@@ -1,0 +1,16 @@
+theorem power_of_point_tangent(P, T, A, B, O, W)
+  objects   :
+    point P, T, A, B, O
+    circle W
+  premise   : isCentre(O, W), tangent(line(P, T), W, T), onCircle(A, W), onCircle(B, W), between(P, A, B)
+  conclude  : |P-T|^2 = |P-A| * |P-B|
+  topic     : circle
+  kind       : theorem
+  proof     :
+    prove : |P-T|^2 = |P-A| * |P-B|
+    step d1 : ncoll(P, T, A) by tangent_secant_noncollinear [h1, h2, h5, h3, h4]
+    step s1 : eqangle(∠P:T:A, ∠P:B:T)   by tangent_chord_angle              [h2, h5, h3, h4]
+    step s3 : simtri(P:T:A, P:B:T)      by similar_triangle_judgment_aa     [s1, d1]
+    step s4 : eqratio(P-T, P-B, P-A, P-T)
+                                        by similar_triangle_property_ratio  [s3]
+    step s5 : |P-T|^2 = |P-A| * |P-B|   by equation_multiply_nonzero        [s4, h5]

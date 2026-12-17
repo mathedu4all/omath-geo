@@ -1,0 +1,6 @@
+schema: 1
+name: 同底等高的三角形面积相等
+template: |-
+  ∵ {B}{C} ∥ {D}{E}
+  ∴ [{B}{D}{E}] = [{C}{D}{E}]
+status: reviewed

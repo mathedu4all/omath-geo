@@ -1,0 +1,6 @@
+schema: 1
+name: 反射保持线段与角度
+template: |-
+  ∵ {A}、{B}、{C} 分别关于同一直线的像为 {A2}、{B2}、{C2}
+  ∴ 对应线段全等且对应角相等
+status: reviewed

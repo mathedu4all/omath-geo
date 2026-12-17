@@ -1,0 +1,6 @@
+schema: 1
+name: Area of a quadrilateral with perpendicular diagonals
+template: |-
+  ∵ the diagonals {A}{C} and {B}{D} meet at {P} and {A}{C} ⊥ {B}{D}
+  ∴ S({A}{B}{C}{D}) = {A}{C}·{B}{D} / 2
+status: draft

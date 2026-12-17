@@ -1,0 +1,6 @@
+schema: 1
+name: Two directed arcs make a full circle
+template: |-
+  ∵ {P} and {Q} both lie on ⊙{W}
+  ∴ arc {P}{Q} + arc {Q}{P} = 360°
+status: draft

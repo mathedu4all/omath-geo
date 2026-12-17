@@ -1,0 +1,6 @@
+schema: 1
+name: 角平分方向的唯一性
+template: |-
+  ∵ {P}、{Q} 都与 ∠{A}{B}{C} 的两臂等夹角
+  ∴ {B}、{P}、{Q} 共线
+status: reviewed

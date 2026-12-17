@@ -1,0 +1,6 @@
+schema: 1
+name: Triangle inequality
+template: |-
+  ∵ {A}, {B}, {C} are not collinear
+  ∴ {A}{B} + {B}{C} > {A}{C}
+status: draft

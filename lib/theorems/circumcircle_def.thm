@@ -1,0 +1,8 @@
+theorem circumcircle_def(A, B, C, W)
+  objects   :
+    point A, B, C
+    circle W
+  premise   : circumcircleOf(W, A, B, C)
+  conclude  : ncoll(A, B, C), onCircle(A, W), onCircle(B, W), onCircle(C, W)
+  topic     : triangle, circle
+  kind      : definition

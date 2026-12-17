@@ -1,0 +1,6 @@
+schema: 1
+name: The directed power of a point inside a circle is negative
+template: |-
+  ∵ {P} lies inside circle {W} (with center {O}), {A} and {B} lie on circle {W}, and {P}, {A}, {B} are collinear
+  ∴ the product of directed lengths {P}{A}·{P}{B} along {A}{B} is negative
+status: draft

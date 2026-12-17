@@ -1,0 +1,8 @@
+theorem farthest_point_through_center(D, F, G, H)
+  objects   :
+    point D, F, G, H
+  premise   : between(D, H, F), cong(H-D, H-G), |D-G| > 0
+  conclude  : |D-F| > |G-F|
+  topic     : circle, segment
+  kind       : theorem
+  ref       : hartshorne=none

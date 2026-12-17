@@ -1,0 +1,6 @@
+schema: 1
+name: With acute angles at both ends the foot lies between them
+template: |-
+  ∵ △{A}{B}{C} is acute at both {A} and {B}, and {H} is the foot of the perpendicular from {C} to {A}{B}
+  ∴ {H} lies between {A} and {B}
+status: draft

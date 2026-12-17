@@ -1,0 +1,6 @@
+schema: 1
+name: 角平分线上的点与两臂夹角相等
+template: |-
+  ∵ {L} 平分 ∠{A}{B}{C}，{P} 在 {L} 上
+  ∴ ∠{P}{B}{A} = ∠{P}{B}{C}
+status: reviewed

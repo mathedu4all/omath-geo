@@ -1,0 +1,65 @@
+theorem angle_bisector_ratio_theorem(A, B, C, D, L)
+  objects   :
+    point A, B, C, D
+    ray L
+  premise   : isAngleBisector(L, ∠B:A:C), onRay(D, L), onLine(D, L), coll(B, C, D)
+  conclude  : eqratio(A-B, A-C, D-B, D-C)
+  topic     : angle_bisector, similarity
+  kind      : theorem
+  proof     :
+    prove : eqratio(A-B, A-C, D-B, D-C)
+    line  l : parallel_through(C, L)
+    point K : point_on_line(L)  constraint: ¬same_point(K, A)
+    step k0 : onLine(A, L)              by angle_bisector_def                  [h1]
+    step k1 : ncoll(K, A, B)            by angle_bisector_point_off_side       [h1, K]
+    step k2 : ¬para(line(A, K), line(A, B), mode:general) by triangle_sides_not_parallel [k1]
+    point E : intersection(l, line(A, B), select: index=0)
+    step n0 : ncoll(B, A, C)            by angle_bisector_ncoll                [h1]
+    case dc1 : same_point(D, A)
+      step e1 : coll(B, C, A)           by same_point_substitute               [h3, h4, h2, dc1]
+      contradiction                    by contradicts                         [n0, e1]
+    case dc2 : ¬same_point(D, A)
+      step i0 : interior(D, ∠B:A:C)
+                                          by angle_bisector_ray_interior [h3, h4, h2, h1, dc2]
+      step i1 : between(B, D, C)         by crossbar [i0, h3, h4, h2]
+      step sL : onLine(A, L)              by angle_bisector_def                  [h1]
+      step p1 : sameSide(C, E, line(A, D))
+                                          by para_strict_same_side             [l]
+      step p2 : ¬sameSide(C, B, line(A, D))
+                                          by segment_crosses_line_opposite_side [i1]
+      step p3 : ¬sameSide(E, B, line(A, D))
+                                          by same_side_opposite_side           [p1, p2]
+      step p4 : ¬sameSide(E, B, line(A, D), boundary: include)
+                                          by opposite_side_strict              [p3, sL, i1]
+      step p5 : between(E, A, B)          by opposite_side_crossing_between     [p4, n0, E]
+      step p6 : sameSide(D, C, line(A, B)) by interior_sides                    [i0]
+      step p6b : sameSide(D, B, line(A, C)) by interior_sides                   [i0]
+      step p7 : ¬sameSide(E, B, line(A, C))
+                                          by segment_crosses_line_opposite_side [p5, sL]
+      step p8 : ¬sameSide(D, E, line(A, C))
+                                          by same_side_opposite_side           [p6b, p7]
+      step p9 : alternate_interior(∠D:A:C, ∠A:C:E, line(A, C))
+                                          by alternate_interior_on_segment      [p8, i1, sL]
+      step p10 : ¬between(B, E, A)         by between_unique_middle             [p5]
+      step p11 : corresponding(∠C:E:B, ∠D:A:B, line(E, A))
+                                          by corresponding_from_position        [p6, E, sL, p10, p5]
+      step s0 : eqangle(∠D:A:B, ∠D:A:C)
+                                          by angle_bisector_property_angle_equal [h1, h3, h4, h2]
+      step s1 : eqangle(∠D:A:B, ∠B:E:C)
+                                          by parallel_property_corresponding_angle    [l, sL, p11]
+      step s2 : eqangle(∠D:A:C, ∠A:C:E)
+                                          by parallel_property_alternate_interior_angle [l, i1, sL, p9]
+      step s3 : eqangle(∠A:E:C, ∠A:C:E)  by algebra                              [s0, s1, s2, p5]
+      step s4 : cong(A-C, A-E)           by isosceles_triangle_judgment_angle_equal [s3, sL]
+      step r1 : eqangle(∠A:B:D, ∠A:B:C)  by algebra                              [i1]
+      step r2 : eqangle(∠A:B:C, ∠E:B:C)  by algebra                              [p5]
+      step r3 : eqangle(∠A:B:D, ∠E:B:C)  by eqangle_transitive                   [r1, r2]
+      step s7 : simtri(A:B:D, E:B:C)     by similar_triangle_judgment_aa         [s1, r3, i1]
+      step s8 : eqratio(A-B, E-B, B-D, B-C)
+                                          by similar_triangle_property_ratio     [s7]
+      step s10: |E-A| + |A-B| = |E-B|     by segment_sum_split                    [p5]
+      step s11: |B-D| + |D-C| = |B-C|     by segment_sum_split                    [i1]
+      step s9 : eqratio(A-B, A-C, D-B, D-C)
+                                          by algebra                              [s8, s4, s10, s11]
+      derive eqratio(A-B, A-C, D-B, D-C)
+    prove : eqratio(A-B, A-C, D-B, D-C) by cases [dc1, dc2] covers excluded_middle(same_point(D, A))

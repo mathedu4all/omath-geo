@@ -1,0 +1,6 @@
+schema: 1
+name: The diagonals of a rectangle are congruent
+template: |-
+  ∵ {A}{B}{C}{D} is a rectangle
+  ∴ {A}{C}={B}{D}
+status: draft

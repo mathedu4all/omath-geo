@@ -1,0 +1,12 @@
+theorem point_image_perp(T, A, B, C, D, A1, B1, C1, D1, W1, W2)
+  objects   :
+    point A, B, C, D, A1, B1, C1, D1
+    circle W1, W2
+    transform T
+  premise   : circleImage(W2, T, W1)
+  premise   : pointImage(A1, T, A), pointImage(B1, T, B)
+  premise   : pointImage(C1, T, C), pointImage(D1, T, D)
+  premise   : perp(A-B, C-D)
+  conclude  : perp(A1-B1, C1-D1)
+  topic     : transformation
+  kind      : definition

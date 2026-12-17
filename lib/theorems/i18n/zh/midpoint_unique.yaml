@@ -1,0 +1,6 @@
+schema: 1
+name: 线段中点唯一
+template: |-
+  ∵ {M}、{N} 都是 {A}{B} 的中点
+  ∴ {M} 与 {N} 重合
+status: draft

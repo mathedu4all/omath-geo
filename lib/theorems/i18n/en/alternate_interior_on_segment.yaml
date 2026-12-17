@@ -1,0 +1,6 @@
+schema: 1
+name: Alternate interior angles from position (transversal as a side)
+template: |-
+  ∵ {P} and {Q} lie on opposite sides of line {A}{B}
+  ∴ ∠{P}{A}{B} and ∠{Q}{B}{A} are alternate interior angles
+status: draft

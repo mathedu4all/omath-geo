@@ -1,0 +1,6 @@
+schema: 1
+name: Power of a point (tangent-secant)
+template: |-
+  ∵ {P}{T} is tangent to ⊙{O} at {T}, and a secant through {P} meets the circle at {A} and {B}
+  ∴ {P}{T}² = {P}{A}·{P}{B}
+status: draft

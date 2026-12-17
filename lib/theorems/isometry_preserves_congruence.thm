@@ -1,0 +1,11 @@
+theorem isometry_preserves_congruence(T, A, B, C, D, A1, B1, C1, D1)
+  objects   :
+    point A, B, C, D, A1, B1, C1, D1
+    transform T
+  premise   : isometry(T)
+  premise   : pointImage(A1, T, A), pointImage(B1, T, B)
+  premise   : pointImage(C1, T, C), pointImage(D1, T, D)
+  premise   : cong(A-B, C-D)
+  conclude  : cong(A1-B1, C1-D1)
+  topic     : transformation, congruence
+  kind      : definition

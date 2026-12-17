@@ -1,0 +1,6 @@
+schema: 1
+name: Uniqueness of the bisecting direction
+template: |-
+  ∵ {P} and {Q} each make equal angles with the two arms of ∠{A}{B}{C}
+  ∴ {B}, {P}, {Q} are collinear
+status: draft

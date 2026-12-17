@@ -1,0 +1,6 @@
+schema: 1
+name: Two perpendicular lines have a unique common point
+template: |-
+  ∵ lines {L} ⊥ {M}, and {P}, {Q} both lie on {L} and on {M}
+  ∴ {P} and {Q} coincide
+status: draft

@@ -1,0 +1,8 @@
+theorem area_invariance(A, B, C, D, E, F)
+  objects   :
+    point A, B, C, D, E, F
+  premise   : congtri(A:B:C, D:E:F)
+  conclude  : area(A:B:C) = area(D:E:F)
+  topic     : area, congruence
+  kind       : axiom
+  ref       : hartshorne=hilbert.area.2

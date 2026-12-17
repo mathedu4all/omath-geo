@@ -1,0 +1,6 @@
+schema: 1
+name: Crossbar (a ray inside an angle meets the opposite side)
+template: |-
+  ∵ {D} lies in the interior of ∠{B}{A}{C}, and {X} is the intersection of line {A}{D} and line {B}{C}
+  ∴ {X} lies between {B} and {C}
+status: draft

@@ -1,0 +1,6 @@
+schema: 1
+name: Two points determine a line (collinearity is transitive)
+template: |-
+  ∵ {A}, {M}, {O} are collinear, {A}, {M}, {C} are collinear, and {A} ≠ {M}
+  ∴ {A}, {O}, {C} are collinear
+status: draft

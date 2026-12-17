@@ -1,0 +1,6 @@
+schema: 1
+name: 角内部（拆成两侧同侧）
+template: |-
+  ∵ {P} 在 ∠{A}{B}{C} 内部
+  ∴ {P} 与 {C} 在直线 {B}{A} 同侧，{P} 与 {A} 在直线 {B}{C} 同侧
+status: reviewed

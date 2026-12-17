@@ -1,0 +1,7 @@
+theorem onRay_collinear_forward(M, C, X)
+  objects   :
+    point M, C, X
+  premise   : onRay(X, ray(M, C))
+  conclude  : coll(X, M, C), ¬between(X, M, C)
+  topic     : line
+  kind      : definition

@@ -1,0 +1,6 @@
+schema: 1
+name: A point inside an angle making equal angles with both arms lies on the bisector
+template: |-
+  ∵ {P} lies in the interior of ∠{A}{B}{C} and ∠{P}{B}{A} = ∠{P}{B}{C}
+  ∴ {P} lies on the bisector {L} of ∠{A}{B}{C}
+status: draft

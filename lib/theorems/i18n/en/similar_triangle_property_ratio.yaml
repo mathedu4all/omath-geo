@@ -1,0 +1,6 @@
+schema: 1
+name: Corresponding sides of similar triangles are proportional
+template: |-
+  ∵ △{A}{B}{C} ∽ △{D}{E}{F}
+  ∴ {A}{B}/{D}{E}={B}{C}/{E}{F}={C}{A}/{F}{D}
+status: draft

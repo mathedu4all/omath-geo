@@ -1,0 +1,6 @@
+schema: 1
+name: A positive homothety fixes its center
+template: |-
+  ∵ transformation {H} is the positive homothety centered at {O} with ratio {O}{B} : {O}{A}, and {O2} is the image of {O} under {H}
+  ∴ {O2} and {O} coincide
+status: draft

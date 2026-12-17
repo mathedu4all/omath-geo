@@ -1,0 +1,8 @@
+theorem zero_angle_collinear(A, B, C)
+  objects   :
+    point A, B, C
+  premise   : coll(A, B, C), ¬between(A, B, C), |A-B| > 0, |B-C| > 0
+  conclude  : ∠A:B:C = 0
+  topic     : angle
+  kind       : definition
+  ref       : hartshorne=none

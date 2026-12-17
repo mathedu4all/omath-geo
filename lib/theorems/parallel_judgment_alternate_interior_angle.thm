@@ -1,0 +1,30 @@
+theorem parallel_judgment_alternate_interior_angle(A, B, C, D, E, F)
+  objects   :
+    point A, B, C, D, E, F
+  premise   : alternate_interior(∠A:B:C, ∠D:E:F, line(B, E)), eqangle(∠A:B:C, ∠D:E:F)
+  premise   : ncoll(A, B, E), ncoll(D, B, E)
+  conclude  : para(line(A, B), line(D, E), mode:strict)
+  topic     : parallel
+  kind       : theorem
+  proof     :
+    point A2         : extend(A, B)
+    point C2         : extend(C, B)
+    prove : para(line(A, B), line(D, E), mode:strict)
+    step u1 : ¬sameSide(A, D, line(B, E))  by alternate_interior_def [h1, h3, h4]
+    step u2 : coll(B, E, C)                by alternate_interior_def [h1, h3, h4]
+    step u3 : coll(B, E, F)                by alternate_interior_def [h1, h3, h4]
+    step u4 : ¬between(C, B, E)            by alternate_interior_def [h1, h3, h4]
+    step u5 : |B-C| > 0                    by alternate_interior_def [h1, h3, h4]
+    step u6 : ¬between(F, E, B)            by alternate_interior_def [h1, h3, h4]
+    step u7 : |E-F| > 0                    by alternate_interior_def [h1, h3, h4]
+    step n1 : ncoll(C, B, A)              by collinear_point_off_line          [h3, u2, u5]
+    step s1 : eqangle(∠A:B:C, ∠A2:B:C2)   by vertical_angle_equal              [A2, C2, n1]
+    step s2 : eqangle(∠A2:B:C2, ∠D:E:F)   by algebra                           [h2, s1]
+    step t1 : between(C2, B, E)           by line_separation_opposite_ray      [C2, u2, u4, h3]
+    step t2 : ¬sameSide(A, A2, line(B, E)) by segment_crosses_line_opposite_side [A2, h3]
+    step t3 : sameSide(A2, D, line(B, E)) by plane_separation_two_classes      [h3, A2, h4, t2, u1]
+    step n2 : ncoll(A2, B, E)             by collinear_point_off_line          [h3, A2]
+    step t4 : corresponding(∠D:E:F, ∠A2:B:C2, line(E, B))
+                                          by corresponding_from_position       [u3, u6, u7, C2, t3, h4, A2, t1]
+    step s3 : para(line(D, E), line(A2, B), mode:strict) by parallel_judgment_corresponding_angle [t4, s2, h4, n2]
+    step s4 : para(line(A, B), line(D, E), mode:strict) by para_line_extend                 [s3, A2]

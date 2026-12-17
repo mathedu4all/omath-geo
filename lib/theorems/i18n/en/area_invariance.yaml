@@ -1,0 +1,6 @@
+schema: 1
+name: Congruent triangles have equal areas
+template: |-
+  ∵ △{A}{B}{C} ≌ △{D}{E}{F}
+  ∴ [{A}{B}{C}] = [{D}{E}{F}]
+status: draft

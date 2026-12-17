@@ -1,0 +1,6 @@
+schema: 1
+name: 中点严格居间
+template: |-
+  ∵ {M} 是 {A}{B} 的中点且 {A} ≠ {B}
+  ∴ {M} 在 {A}{B} 之间
+status: reviewed

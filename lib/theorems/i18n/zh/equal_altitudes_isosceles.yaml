@@ -1,0 +1,4 @@
+schema: 1
+name: 两高相等的三角形是等腰三角形
+template: ∵ 在 △{A}{B}{C} 中，{A}{D} ⊥ {B}{C}，{B}{E} ⊥ {A}{C}，且 |{A}{D}| = |{B}{E}| ∴ |{A}{C}| = |{B}{C}|
+status: draft

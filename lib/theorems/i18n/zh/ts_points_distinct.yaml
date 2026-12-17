@@ -1,0 +1,4 @@
+schema: 1
+name: 严格异侧两点不重合
+template: ∵ {P}、{Q} 关于 {AB} 严格异侧 ∴ {P}、{Q} 不重合
+status: reviewed

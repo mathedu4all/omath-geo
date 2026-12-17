@@ -1,0 +1,6 @@
+schema: 1
+name: Points on a named line are collinear with its defining points
+template: |-
+  ∵ {A}, {B}, {P} all lie on line {L} and {A}≠{B}
+  ∴ {A}, {B}, {P} are collinear
+status: draft

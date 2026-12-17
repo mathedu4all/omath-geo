@@ -1,0 +1,6 @@
+schema: 1
+name: 对顶角相等
+template: |-
+  ∵ {A}、{P}、{C} 共线且 {P} 在中间，{B}、{P}、{D} 共线且 {P} 在中间
+  ∴ ∠{A}{P}{B}=∠{C}{P}{D}（对顶角）
+status: reviewed

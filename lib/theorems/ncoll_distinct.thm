@@ -1,0 +1,8 @@
+theorem ncoll_distinct(A, B, C)
+  objects   :
+    point A, B, C
+  premise   : ncoll(A, B, C)
+  conclude  : ¬same_point(A, B), ¬same_point(B, C), ¬same_point(C, A)
+  topic     : line
+  kind      : definition
+  ref       : hartshorne=hilbert.I1

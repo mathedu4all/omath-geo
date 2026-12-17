@@ -1,0 +1,4 @@
+schema: 1
+name: 九点圆圆心为外心与垂心的中点
+template: ∵ {N} 是 △{A}{B}{C} 九点圆 {W} 的圆心，{O} 是外心，{H} 是垂心 ∴ {N} 是 {O}{H} 的中点
+status: draft

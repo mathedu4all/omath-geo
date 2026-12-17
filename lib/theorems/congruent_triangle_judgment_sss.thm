@@ -1,0 +1,27 @@
+theorem congruent_triangle_judgment_sss(A, B, C, D, E, F)
+  objects   :
+    point A, B, C, D, E, F
+  premise   : ncoll(A, B, C), cong(A-B, D-E), cong(B-C, E-F), cong(C-A, F-D)
+  conclude  : congtri(A:B:C, D:E:F)
+  topic     : congruence
+  kind       : theorem
+  ref       : euclid=I.8
+  proof     :
+    prove : congtri(A:B:C, D:E:F)
+    step t1 : |A-B| + |B-C| > |A-C|     by triangle_inequality           [h1]
+    step t2 : |B-C| + |C-A| > |B-A|     by triangle_inequality           [h1]
+    step t3 : |C-A| + |A-B| > |C-B|     by triangle_inequality           [h1]
+    step t4 : |D-E| + |E-F| > |D-F|     by algebra                       [t1, h2, h3, h4]
+    step t5 : |E-F| + |F-D| > |D-E|     by algebra                       [t2, h2, h3, h4]
+    step t6 : |F-D| + |D-E| > |E-F|     by algebra                       [t3, h2, h3, h4]
+    step t7 : ncoll(D, E, F)            by triangle_inequality_converse  [t4, t5, t6]
+    case c1 : eqangle(∠B:A:C, ∠E:D:F)
+      step u1 : congtri(A:B:C, D:E:F)   by congruent_triangle_judgment_sas [h1, h2, c1, h4]
+      derive congtri(A:B:C, D:E:F)
+    case c2 : ∠B:A:C > ∠E:D:F
+      step v1 : |B-C| > |E-F|           by hinge_theorem                   [h2, h4, t7, h1, c2]
+      contradiction                      by contradicts                     [v1, h3]
+    case c3 : ∠E:D:F > ∠B:A:C
+      step w1 : |E-F| > |B-C|           by hinge_theorem                   [h2, h4, h1, t7, c3]
+      contradiction                      by contradicts                     [w1, h3]
+    prove : congtri(A:B:C, D:E:F) by cases [c1, c2, c3] covers trichotomy(∠B:A:C, ∠E:D:F)

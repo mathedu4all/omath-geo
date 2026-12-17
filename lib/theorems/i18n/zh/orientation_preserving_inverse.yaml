@@ -1,0 +1,6 @@
+schema: 1
+name: 保定向变换的逆仍保定向
+template: |-
+  ∵ 变换 {U} 是 {T} 的逆变换，{T} 保持定向
+  ∴ {U} 保持定向
+status: draft

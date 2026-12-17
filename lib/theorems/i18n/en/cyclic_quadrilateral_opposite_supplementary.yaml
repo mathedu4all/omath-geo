@@ -1,0 +1,6 @@
+schema: 1
+name: Opposite angles of a cyclic quadrilateral are supplementary
+template: |-
+  ∵ {A}{B}{C}{D} is a quadrilateral inscribed in a ⊙
+  ∴ ∠{D}{A}{B} + ∠{B}{C}{D} = 180°
+status: draft

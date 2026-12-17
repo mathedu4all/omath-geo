@@ -1,0 +1,7 @@
+theorem altitudes_concurrent_exists(A, B, C)
+  objects   :
+    point A, B, C
+  premise   : ncoll(A, B, C)
+  conclude  : exists (line lA, line lB, line lC, point H) : perp(lA, line(B, C)) ∧ onLine(A, lA) ∧ perp(lB, line(C, A)) ∧ onLine(B, lB) ∧ perp(lC, line(A, B)) ∧ onLine(C, lC) ∧ onLine(H, lA) ∧ onLine(H, lB) ∧ onLine(H, lC)
+  topic     : triangle, perpendicular
+  kind      : theorem

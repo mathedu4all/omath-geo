@@ -1,0 +1,6 @@
+schema: 1
+name: 直角三角形外心是斜边中点
+template: |-
+  ∵ ∠{A}{C}{B} = 90°，{O} 是 △{A}{B}{C} 的外心
+  ∴ {O} 是 {A}{B} 的中点
+status: draft

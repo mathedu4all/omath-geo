@@ -1,0 +1,6 @@
+schema: 1
+name: 两射线近远点确定另一侧方位
+template: |-
+  ∵ {U} 在 {P}、{X} 之间，{Z} 在 {P}、{Y} 之间，{U}→{X}→{Y} 为逆时针方向
+  ∴ {Y}→{Z}→{U} 为逆时针方向
+status: draft

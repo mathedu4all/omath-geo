@@ -1,0 +1,8 @@
+theorem isometry_compose(U, T1, T2)
+  objects   :
+    transform U, T1, T2
+  premise   : compositionOf(U, T1, T2)
+  premise   : isometry(T1), isometry(T2)
+  conclude  : isometry(U)
+  topic     : transformation
+  kind      : definition

@@ -1,0 +1,6 @@
+schema: 1
+name: 两端锐角时垂足在两端之间
+template: |-
+  ∵ △{A}{B}{C} 在 {A}、{B} 处都是锐角，{H} 是 {C} 到 {A}{B} 的垂足
+  ∴ {H} 落在 {A}、{B} 之间
+status: reviewed

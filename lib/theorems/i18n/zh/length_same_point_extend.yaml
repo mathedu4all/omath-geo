@@ -1,0 +1,6 @@
+schema: 1
+name: 长度沿同一点延伸
+template: |-
+  ∵ {X} 与 {Y} 是同一个点
+  ∴ {X}{Z} = {Y}{Z}
+status: reviewed

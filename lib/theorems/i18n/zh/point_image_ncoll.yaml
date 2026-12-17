@@ -1,0 +1,6 @@
+schema: 1
+name: 仿射点像保持非共线
+template: |-
+  ∵ {A1}、{B1}、{C1} 分别是 {A}、{B}、{C} 在变换 {T} 下的像，{A}、{B}、{C} 三点不共线
+  ∴ {A1}、{B1}、{C1} 三点不共线
+status: draft

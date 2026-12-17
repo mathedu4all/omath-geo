@@ -1,0 +1,8 @@
+theorem circle_area_formula(O, A, W)
+  objects   :
+    point O, A
+    circle W
+  premise   : isCentre(O, W), onCircle(A, W)
+  conclude  : circleArea(W) = |O-A| * circumference(W) / 2
+  topic     : circle, area
+  kind      : axiom

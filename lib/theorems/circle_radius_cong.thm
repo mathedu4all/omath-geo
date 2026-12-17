@@ -1,0 +1,9 @@
+theorem circle_radius_cong(A, B, O, W)
+  objects   :
+    point A, B, O
+    circle W
+  premise   : onCircle(A, W), onCircle(B, W), isCentre(O, W)
+  conclude  : cong(O-A, O-B)
+  topic     : circle
+  kind       : definition
+  ref       : r), hartshorne=euclid.definition.15

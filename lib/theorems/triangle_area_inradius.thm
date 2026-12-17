@@ -1,0 +1,13 @@
+theorem triangle_area_inradius(A, B, C, I, D)
+  objects   :
+    point A, B, C, I, D
+  premise   : ncoll(A, B, C)
+  premise   : dist(I, line(A, B)) = dist(I, line(B, C))
+  premise   : dist(I, line(B, C)) = dist(I, line(C, A))
+  premise   : interior(I, ∠C:A:B)
+  premise   : interior(I, ∠A:B:C)
+  premise   : coll(B, C, D)
+  premise   : perp(line(I, D), line(B, C))
+  conclude  : 2 * area(A:B:C) = |I-D| * (|A-B| + |B-C| + |C-A|)
+  topic     : area, triangle, angle_bisector
+  kind      : theorem

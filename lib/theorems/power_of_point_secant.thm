@@ -1,0 +1,14 @@
+theorem power_of_point_secant(P, A, B, C, D, O, W)
+  objects   :
+    point P, A, B, C, D, O
+    circle W
+  premise   : isCentre(O, W), onCircle(A, W), onCircle(B, W), onCircle(C, W), onCircle(D, W), coll(P, A, B), coll(P, C, D), between(P, A, B), between(P, C, D)
+  conclude  : |P-A| * |P-B| = |P-C| * |P-D|
+  topic     : circle
+  kind       : theorem
+  proof     :
+    prove : |P-A| * |P-B| = |P-C| * |P-D|
+    step f1 : |P-A| * |P-B| = |O-P|^2 - |O-A|^2  by power_of_point_formula [h1, h2, h3, h8]
+    step f2 : |P-C| * |P-D| = |O-P|^2 - |O-C|^2  by power_of_point_formula [h1, h4, h7, h5, h9]
+    step f3 : cong(O-A, O-C)                     by circle_radius_cong     [h2, h4, h1]
+    step f4 : |P-A| * |P-B| = |P-C| * |P-D|      by algebra                [f1, f2, f3]

@@ -1,0 +1,16 @@
+theorem rectangle_four_right_angles_property(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : parallelogram(A, B, C, D), perp(A-B, B-C)
+  conclude  : perp(B-C, C-D), perp(C-D, D-A), perp(D-A, A-B)
+  topic     : quadrilateral, parallelogram, perpendicular
+  kind      : theorem
+  proof     :
+    prove : perp(B-C, C-D)
+    prove : perp(C-D, D-A)
+    prove : perp(D-A, A-B)
+    step p1 : para(A-B, C-D, mode:strict) by parallelogram_def [h1]
+    step p2 : para(B-C, D-A, mode:strict) by parallelogram_def [h1]
+    step s1 : perp(B-C, C-D) by perp_parallel_transfer [p1, h2]
+    step s2 : perp(D-A, A-B) by perp_parallel_transfer [p2, h2]
+    step s3 : perp(C-D, D-A) by perp_parallel_transfer [p2, s1]

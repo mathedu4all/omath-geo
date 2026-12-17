@@ -1,0 +1,4 @@
+schema: 1
+name: 同侧等角判定共圆（圆周角定理的逆定理）
+template: ∵ {P}、{Q}、{S} 在圆 {W} 上，{X} 与 {S} 在 {P}{Q} 同侧且 ∠{P}{X}{Q} = ∠{P}{S}{Q}，∴ {X} 在圆 {W} 上
+status: reviewed

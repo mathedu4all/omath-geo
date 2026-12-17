@@ -1,0 +1,38 @@
+theorem inscribed_angle_converse(P, Q, S, X, W)
+  objects   :
+    point P, Q, S, X
+    circle W
+  premise   : onCircle(P, W), onCircle(Q, W), onCircle(S, W)
+  premise   : sameSide(X, S, line(P, Q)), eqangle(∠P:X:Q, ∠P:S:Q)
+  conclude  : onCircle(X, W)
+  topic     : circle, inscribed_angle
+  kind      : theorem
+  proof     :
+    prove : onCircle(X, W)
+    step n1  : ncoll(P, Q, X)                       by same_side_noncollinear   [h4]
+    point M1         : midpoint(P, Q)
+    point M2         : midpoint(Q, X)
+    line  k1         : perp_bisector(P, Q)
+    line  k2         : perp_bisector(Q, X)
+    point N1         : point_on_line(k1)  constraint: ¬same_point(N1, M1)
+    point N2         : point_on_line(k2)  constraint: ¬same_point(N2, M2)
+    step m1  : onLine(M1, k1)                       by perp_bisector_def        [k1, M1]
+    step m2  : onLine(M2, k2)                       by perp_bisector_def        [k2, M2]
+    step t1  : perp(line(N1, M1), line(P, Q))       by perp_bisector_property   [k1, M1, N1]
+    step t2  : perp(line(N2, M2), line(Q, X))       by perp_bisector_property   [k2, M2, N2]
+    step t3  : ¬para(line(N1, M1), line(N2, M2), mode:strict)
+                                                    by perps_to_two_sides_not_parallel [t1, t2, n1]
+    point O          : intersection(line(N1, M1), line(N2, M2), select: index=0)
+    step o1  : onLine(O, k1)                        by line_membership_from_collinear [m1, N1, O]
+    step o2  : onLine(O, k2)                        by line_membership_from_collinear [m2, N2, O]
+    step o3  : cong(O-P, O-Q)                       by perp_bisector_equidistant [k1, o1, M1]
+    step o4  : cong(O-Q, O-X)                       by perp_bisector_equidistant [k2, o2, M2]
+    step o5  : cong(O-P, O-X)                       by algebra                  [o3, o4]
+    step d1  : ¬same_point(P, Q)                    by ncoll_distinct           [n1]
+    step d2  : ¬same_point(O, P)                    by equidistant_point_distinct [o3, d1]
+    circle V         : circle_center_point(O, P)
+    step v1  : onCircle(Q, V)                       by circle_radius_onCircle   [V, o3]
+    step v2  : onCircle(X, V)                       by circle_radius_onCircle   [V, o5]
+    step s1  : sameCircle(W, V) by same_side_equal_angle_circle_unique [h1, h2, h3, V, v1, v2, h4, h5]
+    step s2  : onCircle(X, W) by sameCircle_onCircle_transfer [s1, v2]
+    derive onCircle(X, W)

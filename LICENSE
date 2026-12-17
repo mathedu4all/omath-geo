@@ -1,0 +1,30 @@
+                    GNU AFFERO GENERAL PUBLIC LICENSE
+                       Version 3, 19 November 2007
+
+ Copyright (C) 2026 MathCrowd (https://omath.fun / https://geo.omath.fun)
+
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU Affero General Public License as published
+ by the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU Affero General Public License for more details.
+
+ You should have received a copy of the GNU Affero General Public License
+ along with this program.  If not, see <https://www.gnu.org/licenses/agpl-3.0.en.html>.
+
+------------------------------------------------------------------------
+SCOPE & COMMERCIAL DUAL-LICENSING
+------------------------------------------------------------------------
+- Software & Formalization Code (`lib/`, `scripts/`, `lean/`, `blueprint/web/`):
+  Licensed under GNU AGPL-3.0-only.
+- Theorem Corpora, Bilingual i18n, Blueprint Tasks & Benchmark Data
+  (`lib/theorems/*.thm`, `lib/theorems/i18n/`, `benchmark/`, `blueprint/tasks.yaml`):
+  Licensed under CC BY-NC-SA 4.0 (see `LICENSE-DATA`).
+- Commercial Licensing:
+  If you wish to use OMathGeo software or datasets in a proprietary / commercial
+  product or hosted SaaS service without AGPL-3.0 source-disclosure or NC
+  restrictions, please contact MathCrowd for a commercial license.

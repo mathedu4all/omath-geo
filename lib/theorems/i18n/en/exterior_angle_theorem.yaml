@@ -1,0 +1,6 @@
+schema: 1
+name: Exterior angle theorem
+template: |-
+  ∵ {D} lies on the extension of {A}{C}
+  ∴ ∠{B}{C}{D} = ∠{C}{A}{B} + ∠{A}{B}{C}
+status: draft
