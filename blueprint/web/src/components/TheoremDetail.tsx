@@ -108,10 +108,13 @@ export function TheoremDetail({ data, locale, embedAvailableIds }: Props) {
 
   const [rawFlow, setRawFlow] = useState<FlowData | null>(null)
   const [flowSettled, setFlowSettled] = useState(false)
-  const [tab, setTab] = useState<'twoCol' | 'tree' | 'thm' | 'lean' | 'deps'>('twoCol')
+  const [isNarrow, setIsNarrow] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 1024px)').matches : false,
+  )
+  const [tab, setTab] = useState<'canvas' | 'twoCol' | 'tree' | 'thm' | 'lean' | 'deps'>('twoCol')
   const [hideImplicit, setHideImplicit] = useState(true)
   const [copiedKey, setCopiedKey] = useState<string | null>(null)
-  const [canvasCollapsed, setCanvasCollapsed] = useState(false)
+  const [canvasMounted, setCanvasMounted] = useState(false)
   const [embedReady, setEmbedReady] = useState(false)
   const [embedSynced, setEmbedSynced] = useState(false)
   const embedSyncedRef = useRef(false)
@@ -135,7 +138,22 @@ export function TheoremDetail({ data, locale, embedAvailableIds }: Props) {
   }, [])
 
   useEffect(() => {
+    const mq = window.matchMedia('(max-width: 1024px)')
+    const onChange = (e: MediaQueryListEvent) => setIsNarrow(e.matches)
+    setIsNarrow(mq.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+
+  useEffect(() => {
+    if (!isNarrow && tab === 'canvas') {
+      setTab(node?.hasProof ? 'twoCol' : node?.thmSource ? 'thm' : 'lean')
+    }
+  }, [isNarrow, tab, node])
+
+  useEffect(() => {
     setRawFlow(null)
+    setCanvasMounted(false)
     setEmbedReady(false)
     setEmbedSynced(false)
     embedSyncedRef.current = false
@@ -264,10 +282,16 @@ export function TheoremDetail({ data, locale, embedAvailableIds }: Props) {
 
   const hasEmbed = !!node && embedAvailableIds.has(node.id)
   useEffect(() => {
-    if (!hasEmbed || !flowSettled || embedReady) return
+    if (hasEmbed && (!isNarrow || tab === 'canvas')) {
+      setCanvasMounted(true)
+    }
+  }, [hasEmbed, isNarrow, tab])
+
+  useEffect(() => {
+    if (!hasEmbed || !flowSettled || embedReady || (isNarrow && !canvasMounted)) return
     const timer = setTimeout(() => setEmbedReady(true), 5000)
     return () => clearTimeout(timer)
-  }, [hasEmbed, flowSettled, embedReady])
+  }, [hasEmbed, flowSettled, embedReady, isNarrow, canvasMounted])
   const embedTargetOrigin = useMemo(() => {
     try {
       return new URL(data.embedBaseUrl).origin
@@ -327,75 +351,61 @@ export function TheoremDetail({ data, locale, embedAvailableIds }: Props) {
     })
   }
 
+  const embedCanvasEl = (
+    <div style={{ position: 'relative', flex: 1, minHeight: 0, display: 'flex' }}>
+      {!embedReady && (
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            background: '#f8fafc',
+            color: '#64748b',
+            fontSize: 13,
+            pointerEvents: 'none',
+            zIndex: 2,
+          }}
+        >
+          {locale === 'zh' ? '正在加载交互几何画布…' : 'Loading interactive geometry canvas…'}
+        </div>
+      )}
+      {embedReady && !embedSynced && (
+        <div
+          style={{
+            position: 'absolute',
+            bottom: 10,
+            left: 10,
+            padding: '3px 8px',
+            borderRadius: 999,
+            background: 'rgba(15, 23, 42, 0.72)',
+            color: '#f8fafc',
+            fontSize: 11,
+            pointerEvents: 'none',
+            zIndex: 3,
+          }}
+        >
+          {locale === 'zh' ? '等待画布就绪联动…' : 'Syncing canvas…'}
+        </div>
+      )}
+      {flowSettled && (
+        <iframe
+          ref={iframeRef}
+          src={embedUrl}
+          title={node[locale].name}
+          allow="clipboard-write"
+          onLoad={() => setTimeout(() => setEmbedReady(true), 1200)}
+        />
+      )}
+    </div>
+  )
+
   return (
     <div className="detail-shell">
-      {hasEmbed && (
-        <div className={`detail-embed ${canvasCollapsed ? 'is-collapsed' : ''}`}>
-          <div className="mobile-canvas-bar">
-            <span>{locale === 'zh' ? '交互几何画布' : 'Interactive Geometry Canvas'}</span>
-            <button
-              type="button"
-              className="chip"
-              onClick={() => setCanvasCollapsed((v) => !v)}
-            >
-              {canvasCollapsed
-                ? locale === 'zh'
-                  ? '展开画布'
-                  : 'Show Canvas'
-                : locale === 'zh'
-                  ? '收起画布'
-                  : 'Hide Canvas'}
-            </button>
-          </div>
-          {!canvasCollapsed && (
-            <div style={{ position: 'relative', flex: 1, minHeight: 0, display: 'flex' }}>
-              {!embedReady && (
-                <div
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    background: '#f8fafc',
-                    color: '#64748b',
-                    fontSize: 13,
-                    pointerEvents: 'none',
-                    zIndex: 2,
-                  }}
-                >
-                  {locale === 'zh' ? '正在加载交互几何画布…' : 'Loading interactive geometry canvas…'}
-                </div>
-              )}
-              {embedReady && !embedSynced && (
-                <div
-                  style={{
-                    position: 'absolute',
-                    bottom: 10,
-                    left: 10,
-                    padding: '3px 8px',
-                    borderRadius: 999,
-                    background: 'rgba(15, 23, 42, 0.72)',
-                    color: '#f8fafc',
-                    fontSize: 11,
-                    pointerEvents: 'none',
-                    zIndex: 3,
-                  }}
-                >
-                  {locale === 'zh' ? '等待画布就绪联动…' : 'Syncing canvas…'}
-                </div>
-              )}
-              {flowSettled && (
-                <iframe
-                  ref={iframeRef}
-                  src={embedUrl}
-                  title={node[locale].name}
-                  allow="clipboard-write"
-                  onLoad={() => setTimeout(() => setEmbedReady(true), 1200)}
-                />
-              )}
-            </div>
-          )}
+      {hasEmbed && !isNarrow && (
+        <div className="detail-embed">
+          {embedCanvasEl}
         </div>
       )}
 
@@ -734,6 +744,11 @@ export function TheoremDetail({ data, locale, embedAvailableIds }: Props) {
                 </button>
               </>
             )}
+            {hasEmbed && isNarrow && (
+              <button className={`chip ${tab === 'canvas' ? 'active' : ''}`} onClick={() => setTab('canvas')}>
+                {t.tabCanvas}
+              </button>
+            )}
             {node.thmSource && (
               <button className={`chip ${tab === 'thm' ? 'active' : ''}`} onClick={() => setTab('thm')}>
                 {t.tabThm}
@@ -850,6 +865,15 @@ export function TheoremDetail({ data, locale, embedAvailableIds }: Props) {
               </div>
             )
           })()}
+
+          {hasEmbed && isNarrow && canvasMounted && (
+            <div
+              className="detail-canvas-tab"
+              style={{ display: tab === 'canvas' ? 'flex' : 'none' }}
+            >
+              {embedCanvasEl}
+            </div>
+          )}
 
           {flow && (tab === 'twoCol' || tab === 'tree') && (
             <SelectionProvider
