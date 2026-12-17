@@ -221,7 +221,7 @@ export function LandingPage({ data, locale }: Props) {
         <section className="landing-hero">
           <div className="landing-hero-copy">
             <span className="landing-badge">{t.badge}</span>
-            <h2 className="landing-title">{t.title}</h2>
+            <h1 className="landing-title">{t.title}</h1>
             <p className="landing-subtitle">{t.subtitle}</p>
             <div className="landing-cta-row">
               <Link to="/graph" className="btn primary landing-btn-lg">
@@ -254,7 +254,7 @@ export function LandingPage({ data, locale }: Props) {
         {/* Three Visual Experiences */}
         <section className="landing-section">
           <div className="landing-section-head">
-            <h3>{t.secTitle}</h3>
+            <h2>{t.secTitle}</h2>
             <p>{t.secSub}</p>
           </div>
           <div className="landing-cards">
@@ -267,7 +267,7 @@ export function LandingPage({ data, locale }: Props) {
                   >
                     {c.tag}
                   </span>
-                  <h4>{c.title}</h4>
+                  <h3>{c.title}</h3>
                   <p>{c.desc.replace('{nodes}', String(s.graph_nodes))}</p>
                 </div>
                 <Link to={c.link} className="landing-card-link" style={{ color: c.accent }}>
@@ -294,7 +294,7 @@ export function LandingPage({ data, locale }: Props) {
         {/* Developer & Researcher Quickstart */}
         <section className="landing-section">
           <div className="landing-section-head">
-            <h3>{t.quickTitle}</h3>
+            <h2>{t.quickTitle}</h2>
             <p>{t.quickSub}</p>
           </div>
           <div className="landing-cards">
@@ -314,7 +314,7 @@ export function LandingPage({ data, locale }: Props) {
                       {copiedId === q.id ? t.copiedBtn : t.copyBtn}
                     </button>
                   </div>
-                  <h4>{q.title}</h4>
+                  <h3>{q.title}</h3>
                   <p style={{ marginBottom: 10 }}>{q.desc}</p>
                   <pre className="code-block" style={{ margin: '6px 0 0', fontSize: 11, padding: '10px 12px' }}>
                     {q.code}

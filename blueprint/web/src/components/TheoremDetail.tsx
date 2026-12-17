@@ -111,6 +111,7 @@ export function TheoremDetail({ data, locale, embedAvailableIds }: Props) {
   const [tab, setTab] = useState<'twoCol' | 'tree' | 'thm' | 'lean' | 'deps'>('twoCol')
   const [hideImplicit, setHideImplicit] = useState(true)
   const [copiedKey, setCopiedKey] = useState<string | null>(null)
+  const [canvasCollapsed, setCanvasCollapsed] = useState(false)
   const [embedReady, setEmbedReady] = useState(false)
   const [embedSynced, setEmbedSynced] = useState(false)
   const embedSyncedRef = useRef(false)
@@ -329,51 +330,71 @@ export function TheoremDetail({ data, locale, embedAvailableIds }: Props) {
   return (
     <div className="detail-shell">
       {hasEmbed && (
-        <div className="detail-embed" style={{ position: 'relative' }}>
-          {!embedReady && (
-            <div
-              style={{
-                position: 'absolute',
-                inset: 0,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                background: '#f8fafc',
-                color: '#64748b',
-                fontSize: 13,
-                pointerEvents: 'none',
-                zIndex: 2,
-              }}
+        <div className={`detail-embed ${canvasCollapsed ? 'is-collapsed' : ''}`}>
+          <div className="mobile-canvas-bar">
+            <span>{locale === 'zh' ? '交互几何画布' : 'Interactive Geometry Canvas'}</span>
+            <button
+              type="button"
+              className="chip"
+              onClick={() => setCanvasCollapsed((v) => !v)}
             >
-              {locale === 'zh' ? '正在加载交互几何画布…' : 'Loading interactive geometry canvas…'}
+              {canvasCollapsed
+                ? locale === 'zh'
+                  ? '展开画布'
+                  : 'Show Canvas'
+                : locale === 'zh'
+                  ? '收起画布'
+                  : 'Hide Canvas'}
+            </button>
+          </div>
+          {!canvasCollapsed && (
+            <div style={{ position: 'relative', flex: 1, minHeight: 0, display: 'flex' }}>
+              {!embedReady && (
+                <div
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    background: '#f8fafc',
+                    color: '#64748b',
+                    fontSize: 13,
+                    pointerEvents: 'none',
+                    zIndex: 2,
+                  }}
+                >
+                  {locale === 'zh' ? '正在加载交互几何画布…' : 'Loading interactive geometry canvas…'}
+                </div>
+              )}
+              {embedReady && !embedSynced && (
+                <div
+                  style={{
+                    position: 'absolute',
+                    bottom: 10,
+                    left: 10,
+                    padding: '3px 8px',
+                    borderRadius: 999,
+                    background: 'rgba(15, 23, 42, 0.72)',
+                    color: '#f8fafc',
+                    fontSize: 11,
+                    pointerEvents: 'none',
+                    zIndex: 3,
+                  }}
+                >
+                  {locale === 'zh' ? '等待画布就绪联动…' : 'Syncing canvas…'}
+                </div>
+              )}
+              {flowSettled && (
+                <iframe
+                  ref={iframeRef}
+                  src={embedUrl}
+                  title={node[locale].name}
+                  allow="clipboard-write"
+                  onLoad={() => setTimeout(() => setEmbedReady(true), 1200)}
+                />
+              )}
             </div>
-          )}
-          {embedReady && !embedSynced && (
-            <div
-              style={{
-                position: 'absolute',
-                bottom: 10,
-                left: 10,
-                padding: '3px 8px',
-                borderRadius: 999,
-                background: 'rgba(15, 23, 42, 0.72)',
-                color: '#f8fafc',
-                fontSize: 11,
-                pointerEvents: 'none',
-                zIndex: 3,
-              }}
-            >
-              {locale === 'zh' ? '等待画布就绪联动…' : 'Syncing canvas…'}
-            </div>
-          )}
-          {flowSettled && (
-            <iframe
-              ref={iframeRef}
-              src={embedUrl}
-              title={node[locale].name}
-              allow="clipboard-write"
-              onLoad={() => setTimeout(() => setEmbedReady(true), 1200)}
-            />
           )}
         </div>
       )}
@@ -412,7 +433,7 @@ export function TheoremDetail({ data, locale, embedAvailableIds }: Props) {
             )}
             <code style={{ fontSize: 12, color: '#64748b' }}>{node.id}</code>
           </div>
-          <h2>{node[locale].name}</h2>
+          <h1>{node[locale].name}</h1>
           {node[locale].statement && (
             <pre style={{ whiteSpace: 'pre-wrap', fontFamily: 'inherit', fontSize: 13, margin: '8px 0 0', color: '#334155' }}>
               {node[locale].statement}
@@ -850,7 +871,7 @@ export function TheoremDetail({ data, locale, embedAvailableIds }: Props) {
 
           {tab === 'thm' && node.thmSource && (
             <div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div className="code-header">
                 <strong>{t.thmHeader}</strong>
                 <button className="chip" onClick={() => copyText('thm', node.thmSource || '')}>
                   {copiedKey === 'thm' ? t.copied : t.copyCode}
@@ -864,7 +885,7 @@ export function TheoremDetail({ data, locale, embedAvailableIds }: Props) {
             <div>
               {node.mathlibTheorem && (
                 <>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <div className="code-header">
                     <strong>{t.mathlibTheoremHeader}</strong>
                     <button className="chip" onClick={() => copyText('mathlib', node.mathlibTheorem || '')}>
                       {copiedKey === 'mathlib' ? t.copied : t.copyCode}
@@ -879,7 +900,7 @@ export function TheoremDetail({ data, locale, embedAvailableIds }: Props) {
               )}
               {node.leanStatement && !node.leanProof && (
                 <>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: node.mathlibTheorem ? 12 : 0 }}>
+                  <div className="code-header" style={{ marginTop: node.mathlibTheorem ? 12 : 0 }}>
                     <strong>{t.leanStmtHeader}</strong>
                     <button className="chip" onClick={() => copyText('stmt', node.leanStatement)}>
                       {copiedKey === 'stmt' ? t.copied : t.copyCode}
@@ -890,7 +911,7 @@ export function TheoremDetail({ data, locale, embedAvailableIds }: Props) {
               )}
               {node.leanProof && (
                 <div id="lean-proof-section" ref={leanProofRef} style={{ marginTop: node.mathlibTheorem ? 12 : 0 }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <div className="code-header">
                     <strong>{t.leanProofHeader}</strong>
                     <button className="chip" onClick={() => copyText('proof', node.leanProof)}>
                       {copiedKey === 'proof' ? t.copied : t.copyCode}
@@ -928,7 +949,7 @@ export function TheoremDetail({ data, locale, embedAvailableIds }: Props) {
                 ].join('\n')
                 return (
                   <div style={{ marginTop: 16, paddingTop: 12, borderTop: '1px solid #e2e8f0' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <div className="code-header">
                       <strong>{t.verifyLocallyHeader}</strong>
                       <button className="chip" onClick={() => copyText('verify', verifyCmd)}>
                         {copiedKey === 'verify' ? t.copied : t.copyCode}
@@ -938,7 +959,7 @@ export function TheoremDetail({ data, locale, embedAvailableIds }: Props) {
                       {t.verifyLocallyDesc}
                     </p>
                     <pre className="code-block">{verifyCmd}</pre>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 10 }}>
+                    <div className="code-header" style={{ marginTop: 10 }}>
                       <span style={{ fontSize: 12, color: '#475569' }}>{t.requirePkgLabel}</span>
                       <button className="chip" onClick={() => copyText('require', requireSnippet)}>
                         {copiedKey === 'require' ? t.copied : t.copyCode}

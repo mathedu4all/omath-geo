@@ -157,7 +157,7 @@ export function PlaygroundView({ locale }: Props) {
         <div className="track-section" style={{ marginBottom: 16 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
             <div>
-              <h2 style={{ marginBottom: 4 }}>{t.playgroundTitle}</h2>
+              <h1 className="playground-title">{t.playgroundTitle}</h1>
               <p style={{ margin: 0, fontSize: 13, color: '#475569' }}>{t.playgroundSubtitle}</p>
             </div>
             {quota && (
@@ -188,16 +188,16 @@ export function PlaygroundView({ locale }: Props) {
           </div>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: 16 }}>
+        <div className="playground-grid">
           <div className="track-section" style={{ marginBottom: 0 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+            <div className="playground-pane-head">
               <strong>{locale === 'zh' ? '.thm 源码输入' : '.thm DSL Input'}</strong>
               <input
                 type="password"
+                className="playground-key-input"
                 value={apiKey}
                 onChange={(e) => setApiKey(e.target.value)}
                 placeholder={locale === 'zh' ? '可选：商业版 Bearer API Key' : 'Optional: Commercial API Key'}
-                style={{ fontSize: 12, padding: '4px 8px', border: '1px solid #cbd5e1', borderRadius: 6, width: 210 }}
               />
             </div>
             <textarea
@@ -217,7 +217,7 @@ export function PlaygroundView({ locale }: Props) {
                 boxSizing: 'border-box',
               }}
             />
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 10 }}>
+            <div className="playground-pane-foot">
               <span style={{ fontSize: 12, color: '#64748b' }}>
                 {locale === 'zh'
                   ? '注：本 API 仅执行 .thm → Lean 4 确定性转写，不执行 lake build。'
@@ -232,7 +232,7 @@ export function PlaygroundView({ locale }: Props) {
           </div>
 
           <div className="track-section" style={{ marginBottom: 0 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+            <div className="playground-pane-head">
               <strong>{locale === 'zh' ? '转写结果与诊断' : 'Elaboration Output & Diagnostics'}</strong>
               {result?.ok && result.lean_code && (
                 <button className="chip" onClick={copyLean}>

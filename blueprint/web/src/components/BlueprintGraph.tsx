@@ -157,6 +157,7 @@ export function BlueprintGraph({ data, locale }: Props) {
   const [relayoutTick, setRelayoutTick] = useState(0)
   const [focusId, setFocusId] = useState<string | null>(null)
   const [coneMode, setConeMode] = useState<ConeMode>('onehop')
+  const [filtersOpen, setFiltersOpen] = useState(false)
   const [tip, setTip] = useState<{ x: number; y: number; n: BlueprintNode } | null>(null)
   const [pop, setPop] = useState<{ x: number; y: number; n: BlueprintNode } | null>(null)
 
@@ -495,109 +496,123 @@ export function BlueprintGraph({ data, locale }: Props) {
   }, [pop])
 
   return (
-    <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+    <div className="graph-page">
+      <h1 className="sr-only">{t.navGraph}</h1>
       <div className="toolbar">
-        <input
-          className="search-input"
-          value={query}
-          onChange={(e) => {
-            setFocusId(null)
-            setQuery(e.target.value)
-          }}
-          placeholder={t.searchPlaceholder}
-        />
+        <div className="toolbar-primary">
+          <input
+            className="search-input"
+            value={query}
+            onChange={(e) => {
+              setFocusId(null)
+              setQuery(e.target.value)
+            }}
+            placeholder={t.searchPlaceholder}
+            aria-label={t.searchPlaceholder}
+          />
+          <button
+            type="button"
+            className={`chip toolbar-filter-toggle ${filtersOpen ? 'active' : ''}`}
+            onClick={() => setFiltersOpen((v) => !v)}
+            aria-expanded={filtersOpen}
+          >
+            {locale === 'zh' ? (filtersOpen ? '收起筛选' : '筛选/布局') : filtersOpen ? 'Hide' : 'Filters'}
+          </button>
+        </div>
 
-        {FILTER_STATUSES.map((st) => {
-          const active = statusFilter === st && !chainMode
-          const label = st === 'all' ? t.allStatuses : STATUS_META[st][locale]
-          const dotColor = st === 'all' ? undefined : NODE_COLOR[st]
-          return (
-            <button
-              key={st}
-              className={`chip ${active ? 'active' : ''}`}
-              onClick={() => {
-                setFocusId(null)
-                setStatusFilter(st)
-              }}
-            >
-              {dotColor && (
-                <span
-                  style={{
-                    display: 'inline-block',
-                    width: 8,
-                    height: 8,
-                    borderRadius: '50%',
-                    background: active ? '#fff' : dotColor,
-                    marginRight: 5,
-                  }}
-                />
-              )}
-              {label}
-            </button>
-          )
-        })}
-
-        <span style={{ flex: 1 }} />
-
-        {!chainMode && (
-          <>
-            {(['ring', 'grid', 'dagre', 'force'] as LayoutKind[]).map((lk) => (
+        <div className={`toolbar-filters ${filtersOpen ? 'open' : ''}`}>
+          {FILTER_STATUSES.map((st) => {
+            const active = statusFilter === st && !chainMode
+            const label = st === 'all' ? t.allStatuses : STATUS_META[st][locale]
+            const dotColor = st === 'all' ? undefined : NODE_COLOR[st]
+            return (
               <button
-                key={lk}
-                className={`chip ${layout === lk ? 'active' : ''}`}
+                key={st}
+                className={`chip ${active ? 'active' : ''}`}
                 onClick={() => {
-                  setLayout(lk)
-                  setShowEdges(lk === 'dagre' || lk === 'force')
+                  setFocusId(null)
+                  setStatusFilter(st)
                 }}
               >
-                {LAYOUT_LABELS[locale][lk]}
+                {dotColor && (
+                  <span
+                    style={{
+                      display: 'inline-block',
+                      width: 8,
+                      height: 8,
+                      borderRadius: '50%',
+                      background: active ? '#fff' : dotColor,
+                      marginRight: 5,
+                    }}
+                  />
+                )}
+                {label}
               </button>
-            ))}
-            <label style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12, color: '#475569' }}>
-              <input type="checkbox" checked={showEdges} onChange={(e) => setShowEdges(e.target.checked)} />
-              {locale === 'zh' ? '显示连线' : 'Edges'}
-            </label>
-            <label style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12, color: '#475569' }}>
-              <input type="checkbox" checked={skeletonOnly} onChange={(e) => setSkeletonOnly(e.target.checked)} />
-              {t.skeletonLabel}
-            </label>
-          </>
-        )}
+            )
+          })}
 
-        {chainMode && (
-          <>
-            {(['onehop', 'prereqs', 'unlocks'] as ConeMode[]).map((cm) => (
-              <button
-                key={cm}
-                className={`chip ${coneMode === cm ? 'active' : ''}`}
-                onClick={() => setConeMode(cm)}
-              >
-                {cm === 'onehop' ? t.coneOneHop : cm === 'prereqs' ? t.conePrereqs : t.coneUnlocks}
+          <span className="toolbar-spacer" />
+
+          {!chainMode && (
+            <>
+              {(['ring', 'grid', 'dagre', 'force'] as LayoutKind[]).map((lk) => (
+                <button
+                  key={lk}
+                  className={`chip ${layout === lk ? 'active' : ''}`}
+                  onClick={() => {
+                    setLayout(lk)
+                    setShowEdges(lk === 'dagre' || lk === 'force')
+                  }}
+                >
+                  {LAYOUT_LABELS[locale][lk]}
+                </button>
+              ))}
+              <label className="toolbar-check">
+                <input type="checkbox" checked={showEdges} onChange={(e) => setShowEdges(e.target.checked)} />
+                {locale === 'zh' ? '显示连线' : 'Edges'}
+              </label>
+              <label className="toolbar-check">
+                <input type="checkbox" checked={skeletonOnly} onChange={(e) => setSkeletonOnly(e.target.checked)} />
+                {t.skeletonLabel}
+              </label>
+            </>
+          )}
+
+          {chainMode && (
+            <>
+              {(['onehop', 'prereqs', 'unlocks'] as ConeMode[]).map((cm) => (
+                <button
+                  key={cm}
+                  className={`chip ${coneMode === cm ? 'active' : ''}`}
+                  onClick={() => setConeMode(cm)}
+                >
+                  {cm === 'onehop' ? t.coneOneHop : cm === 'prereqs' ? t.conePrereqs : t.coneUnlocks}
+                </button>
+              ))}
+              <label className="toolbar-check">
+                <input type="checkbox" checked={skeletonOnly} onChange={(e) => setSkeletonOnly(e.target.checked)} />
+                {t.skeletonLabel}
+              </label>
+              <button className="btn primary" onClick={() => setFocusId(null)}>
+                ← {t.backToGlobal}
               </button>
-            ))}
-            <label style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12, color: '#475569' }}>
-              <input type="checkbox" checked={skeletonOnly} onChange={(e) => setSkeletonOnly(e.target.checked)} />
-              {t.skeletonLabel}
-            </label>
-            <button className="btn primary" onClick={() => setFocusId(null)}>
-              ← {t.backToGlobal}
-            </button>
-          </>
-        )}
+            </>
+          )}
 
-        <button
-          className="btn"
-          onClick={() => {
-            if (layout === 'force') setRelayoutTick((x) => x + 1)
-            else cyRef.current?.fit(undefined, chainMode ? 52 : 28)
-          }}
-        >
-          {locale === 'zh' ? '适应画布' : 'Fit'}
-        </button>
+          <button
+            className="btn"
+            onClick={() => {
+              if (layout === 'force') setRelayoutTick((x) => x + 1)
+              else cyRef.current?.fit(undefined, chainMode ? 52 : 28)
+            }}
+          >
+            {locale === 'zh' ? '适应画布' : 'Fit'}
+          </button>
 
-        <span style={{ fontSize: 12, color: '#64748b' }}>
-          {visibleNodes.length} {locale === 'zh' ? '个节点' : 'nodes'}
-        </span>
+          <span className="toolbar-count">
+            {visibleNodes.length} {locale === 'zh' ? '个节点' : 'nodes'}
+          </span>
+        </div>
       </div>
 
       <div className="graph-wrap">
@@ -605,20 +620,10 @@ export function BlueprintGraph({ data, locale }: Props) {
 
         {tip && (!pop || pop.n.id !== tip.n.id) && (
           <div
+            className="graph-tip"
             style={{
-              position: 'absolute',
               left: tip.x + 14,
               top: tip.y + 14,
-              pointerEvents: 'none',
-              zIndex: 15,
-              background: 'rgba(15, 23, 42, 0.92)',
-              color: '#fff',
-              padding: '7px 11px',
-              borderRadius: 7,
-              fontSize: 12,
-              lineHeight: 1.5,
-              maxWidth: 320,
-              boxShadow: '0 6px 18px rgba(15,23,42,0.22)',
             }}
           >
             <div style={{ fontWeight: 600 }}>{tip.n[locale].name}</div>

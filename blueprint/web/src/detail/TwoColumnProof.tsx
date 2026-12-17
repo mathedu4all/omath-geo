@@ -245,13 +245,14 @@ export default function TwoColumnProof({
   ]
 
   return (
-    <div ref={wrapRef}>
+    <div ref={wrapRef} className="two-col-wrap">
       <Table<Item>
         size="small"
         rowKey="key"
         pagination={false}
         columns={columns}
         dataSource={items}
+        scroll={{ x: 540 }}
         sticky
         onRow={(it) => ({
           'data-row-id': it.row?.id,

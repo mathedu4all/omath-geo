@@ -24,6 +24,14 @@ export function TracksView({ data, locale }: Props) {
   return (
     <div className="page-scroll">
       <div className="container">
+        <header className="tracks-page-head">
+          <h1>{locale === 'zh' ? '开放认领赛道与证明优化' : 'Open Formalization Tracks & Proof Optimization'}</h1>
+          <p>
+            {locale === 'zh'
+              ? '无需 Lean 4 基础，挑一条开放定理或高收益优化候选，用 AI 协作提交经过 Lean 4 与 Mathlib4 内核校验的 PR。'
+              : 'Pick a starter theorem, classical theorem, or proof-golf candidate and submit a Lean 4 / Mathlib4 kernel-verified PR with AI.'}
+          </p>
+        </header>
         {track0_starter.length > 0 && (
           <section className="track-section">
             <h2>{t.track0Title} ({track0_starter.length})</h2>

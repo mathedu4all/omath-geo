@@ -1,4 +1,5 @@
 import GeoLib.Mathlib.Bridge
+import GeoLib.Mathlib.PredicateBridge
 import GeoLib.Mathlib.CoreAxioms
 import GeoLib.Mathlib.OrderUnproved
 import GeoLib.Mathlib.AngleUnproved
