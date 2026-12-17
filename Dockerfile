@@ -1,6 +1,6 @@
 # Multi-stage Dockerfile for OMathGeo Blueprint static site (geo.omath.fun)
 
-FROM python:3.12-slim AS data-builder
+FROM python:3.12-slim-bookworm AS data-builder
 WORKDIR /app
 RUN pip install --no-cache-dir pyyaml sympy
 COPY lib/ lib/

@@ -634,16 +634,28 @@ export function BlueprintGraph({ data, locale }: Props) {
         {pop && popStyle && (
           <div className="popover" style={{ ...popStyle, right: 'auto' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-              <span
-                className="badge"
-                style={{
-                  background: STATUS_META[pop.n.status].bg,
-                  borderColor: STATUS_META[pop.n.status].border,
-                  color: STATUS_META[pop.n.status].color,
-                }}
-              >
-                {STATUS_META[pop.n.status][locale]}
-              </span>
+              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
+                <span
+                  className="badge"
+                  style={{
+                    background: STATUS_META[pop.n.status].bg,
+                    borderColor: STATUS_META[pop.n.status].border,
+                    color: STATUS_META[pop.n.status].color,
+                  }}
+                >
+                  {STATUS_META[pop.n.status][locale]}
+                </span>
+                {pop.n.verificationTier === 'mathlib_proved' && (
+                  <span className="badge" style={{ color: '#166534', background: '#dcfce7', borderColor: '#86efac' }}>
+                    {t.tierMathlibProved}
+                  </span>
+                )}
+                {pop.n.verificationTier === 'mathlib_backed' && (
+                  <span className="badge" style={{ color: '#1d4ed8', background: '#dbeafe', borderColor: '#93c5fd' }}>
+                    {t.tierMathlibBacked}
+                  </span>
+                )}
+              </div>
               <button
                 onClick={() => setPop(null)}
                 style={{ border: 'none', background: 'transparent', fontSize: 16, cursor: 'pointer', color: '#64748b' }}
@@ -656,17 +668,22 @@ export function BlueprintGraph({ data, locale }: Props) {
             {pop.n.reference && <div style={{ fontSize: 11, color: '#64748b', marginTop: 2 }}>{pop.n.reference}</div>}
             {pop.n[locale].statement && <pre className="stmt">{pop.n[locale].statement}</pre>}
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', fontSize: 12, color: '#475569' }}>
+              {pop.n.hasProof && pop.n.proofSteps !== undefined && (
+                <span>
+                  {t.metricSteps}: <b>{pop.n.proofSteps}/{pop.n.auxConstructions ?? 0}</b>
+                </span>
+              )}
               <span>
                 {t.depthBadge}: <b>{pop.n.depth ?? depths.get(pop.n.id) ?? 0}</b>
               </span>
+              {pop.n.pastLightCone !== undefined && pop.n.kind === 'theorem' && (
+                <span>
+                  {t.metricPastCone}: <b>{pop.n.pastLightCone}</b>
+                </span>
+              )}
               <span>
                 {t.unlocksBadge}: <b>{pop.n.unlocksCount ?? pop.n.usedBy.length}</b>
               </span>
-              {pop.n.machineCodeSteps !== undefined && pop.n.machineCodeSteps > 0 && (
-                <span>
-                  {t.mcStepsBadge}: <b>{pop.n.machineCodeSteps}</b>
-                </span>
-              )}
             </div>
             <div className="btn-row">
               {pop.n.id !== focusId && (

@@ -23,6 +23,11 @@ sys.path.insert(0, str(ROOT))
 
 from lib.theorems import TOPIC_ZH_TO_EN
 from lib.theorems import load as load_theorems
+from lib.theorems.metrics import (
+    EUCLIDEAN_AXIOMS,
+    compute_library_metrics,
+    select_optimization_candidates,
+)
 from lib.theorems.texts import theorem_text
 from lib.viz.flow_tree import build_flow
 
@@ -77,11 +82,23 @@ def _extract_mathlib_data() -> tuple[dict[str, str], set[str], set[str]]:
                 mathlib_theorems[m.group(1)] = code
 
     model_verified: set[str] = set(mathlib_theorems.keys())
+    mathlib_root = LEAN_DIR / "Mathlib.lean"
+    if mathlib_root.exists():
+        m_inst = re.search(
+            r"instance\s+instUnprovedStatementsE2\s*:\s*GeoLib\.UnprovedStatements\s+E2\s+where\b(.*?)(?:\n(?:instance|theorem|lemma|end)\b|\Z)",
+            mathlib_root.read_text(encoding="utf-8"),
+            re.S,
+        )
+        if m_inst:
+            for name in re.findall(r"^\s+([a-z][A-Za-z0-9_]+)\s*:=", m_inst.group(1), re.M):
+                model_verified.add(re.sub(r"_c\d+$", "", name))
     for fname in ("OrderUnproved.lean", "AngleUnproved.lean", "CircleUnproved.lean"):
         p = mathlib_dir / fname
         if p.exists():
-            for name in re.findall(r"^(?:theorem|lemma)\s+([A-Za-z0-9_]+)_R2\b", p.read_text(encoding="utf-8"), re.M):
-                model_verified.add(re.sub(r"_c\d+$", "", name))
+            txt = p.read_text(encoding="utf-8")
+            for name in re.findall(r"^(?:theorem|lemma)\s+(?:u_([A-Za-z0-9_]+)|([A-Za-z0-9_]+)_R2)\b", txt, re.M):
+                raw = name[0] or name[1]
+                model_verified.add(re.sub(r"_c\d+$", "", raw))
     core_ax = LEAN_DIR / "Model" / "R2" / "CoreAxioms.lean"
     if core_ax.exists():
         for name in re.findall(r"\b([a-z][A-Za-z0-9_]+)\s*:=", core_ax.read_text(encoding="utf-8")):
@@ -122,15 +139,7 @@ def _extract_deps(proof_code: str, all_ids: set[str], self_id: str) -> list[str]
     return sorted(deps)
 
 
-PARALLEL_AXIOMS = {
-    "parallel_unique",
-    "parallel_judgment_corresponding_angle",
-    "parallel_judgment_alternate_interior_angle",
-    "parallel_judgment_same_side_interior",
-    "perp_parallel_transfer",
-    "perp_parallel_iff",
-    "perpendicular_to_same_line_parallel",
-}
+PARALLEL_AXIOMS = set(EUCLIDEAN_AXIOMS)
 
 
 def _count_lean_steps(proof_code: str) -> int:
@@ -401,6 +410,12 @@ def build_blueprint_data(out_dir: Path, *, write_flows: bool = True) -> dict:
         mc_memo[u] = val
         return val
 
+    lib_metrics = compute_library_metrics(
+        lib,
+        implicit_ids=implicit,
+        deps_override={tid: n["deps"] for tid, n in nodes_by_id.items() if tid in lib and n["leanVerified"]},
+    )
+
     for tid, node in nodes_by_id.items():
         anc = _ancestors(tid)
         desc = _descendants(tid)
@@ -408,6 +423,18 @@ def build_blueprint_data(out_dir: Path, *, write_flows: bool = True) -> dict:
         node["unlocksCount"] = len(desc)
         node["isNeutral"] = (tid not in PARALLEL_AXIOMS) and not bool(anc & PARALLEL_AXIOMS)
         node["machineCodeSteps"] = _machine_steps(tid)
+        m = lib_metrics.get(tid)
+        if m is not None:
+            node["axiomCount"] = m.axiom_count
+            node["axioms"] = list(m.axioms)
+            node["pastLightCone"] = m.past_light_cone
+            node["implicitDeps"] = m.implicit_deps
+            node["directImplicitDeps"] = m.direct_implicit_deps
+            node["directRefs"] = m.direct_refs
+            node["proofSteps"] = m.proof_steps
+            node["auxConstructions"] = m.aux_constructions
+            node["dagSteps"] = m.dag_steps
+            node["expandedSteps"] = m.expanded_steps
 
     # 2. Transitive Reduction (Skeleton edges): edge (u -> v) is skeleton iff no intermediate node w != u,v
     #    has w in usedBy(u) (or reachable from u) and v in descendants(w) (i.e. u ->+ w ->+ v).
@@ -434,8 +461,22 @@ def build_blueprint_data(out_dir: Path, *, write_flows: bool = True) -> dict:
             "topics": n_["topics"],
             "unlocksCount": n_["unlocksCount"],
             "depth": n_["depth"],
+            "modelVerified": bool(n_.get("modelVerified")),
         })
     implicit_tasks.sort(key=lambda x: (-x["unlocksCount"], x["id"]))
+
+    # 4. Proof Optimization Challenge candidates (Wolfram-inspired Proof Golf & Refactor)
+    optimization_candidates = []
+    for item in select_optimization_candidates(lib_metrics, lib, limit=10):
+        n_ = nodes_by_id.get(item["id"])
+        if not n_:
+            continue
+        optimization_candidates.append({
+            **item,
+            "title_en": n_["en"]["name"],
+            "title_zh": n_["zh"]["name"],
+            "topics": n_["topics"],
+        })
 
     # Write bilingual flow JSONs for all proved theorems in exported_ids
     flow_count = 0
@@ -490,7 +531,11 @@ def build_blueprint_data(out_dir: Path, *, write_flows: bool = True) -> dict:
         "summary": summary,
         "nodes": [nodes_by_id[k] for k in sorted(nodes_by_id)],
         "edges": edges,
-        "tracks": {**tracks, "implicit_tasks": implicit_tasks},
+        "tracks": {
+            **tracks,
+            "implicit_tasks": implicit_tasks,
+            "optimization_candidates": optimization_candidates,
+        },
     }
 
     out_dir.mkdir(parents=True, exist_ok=True)

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { Tooltip } from 'antd'
 import { STATUS_META, UI } from '../i18n'
 import type { BlueprintData, Locale } from '../types'
 
@@ -9,12 +10,58 @@ interface Props {
 
 export function TracksView({ data, locale }: Props) {
   const t = UI[locale]
-  const { track1_theorems, track3_axioms } = data.tracks
+  const { track0_starter = [], track1_theorems, track3_axioms } = data.tracks
   const implicitTasks = data.tracks.implicit_tasks ?? []
+  const optCandidates = data.tracks.optimization_candidates ?? []
+
+  const optReasonLabel = (reason: string) => {
+    if (reason === 'high_leverage') return t.optReasonHighLeverage
+    if (reason === 'implicit_debt') return t.optReasonImplicitDebt
+    if (reason === 'many_aux') return t.optReasonManyAux
+    return t.optReasonLongProof
+  }
 
   return (
     <div className="page-scroll">
       <div className="container">
+        {track0_starter.length > 0 && (
+          <section className="track-section">
+            <h2>{t.track0Title} ({track0_starter.length})</h2>
+            <p className="task-meta" style={{ margin: '-6px 0 12px', fontSize: 13 }}>
+              {t.track0Subtitle}
+            </p>
+            <div className="task-grid">
+              {track0_starter.map((item) => {
+                const url = `${data.repoUrl}/blob/main/AI_CONTRIBUTE.md#track-0`
+                return (
+                  <div key={item.id} className="task-card">
+                    <div>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, marginBottom: 6 }}>
+                        <span className="badge" style={{ color: '#166534', background: '#dcfce7', borderColor: '#86efac' }}>
+                          {t.track0StarterBadge}
+                        </span>
+                        <span className="task-meta">{item.difficulty}</span>
+                      </div>
+                      <h4>{locale === 'zh' ? item.title_zh : item.title_en}</h4>
+                      <div className="task-meta" style={{ marginTop: 4 }}>
+                        <code>{item.id}</code> · {item.reference}
+                      </div>
+                    </div>
+                    <div className="btn-row">
+                      <Link className="btn" to={`/t/${item.id}`}>
+                        {t.openDetail}
+                      </Link>
+                      <a className="btn primary" href={url} target="_blank" rel="noreferrer">
+                        {t.claimIssue}
+                      </a>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          </section>
+        )}
+
         <section className="track-section">
           <h2>{t.track1Title} ({track1_theorems.length})</h2>
           <div className="task-grid">
@@ -50,19 +97,119 @@ export function TracksView({ data, locale }: Props) {
           </div>
         </section>
 
+        {optCandidates.length > 0 && (
+          <section className="track-section">
+            <h2>{t.trackOptTitle} ({optCandidates.length})</h2>
+            <p className="task-meta" style={{ margin: '-6px 0 12px', fontSize: 13 }}>
+              {t.trackOptSubtitle}
+            </p>
+            <div className="task-grid">
+              {optCandidates.map((item) => {
+                const url = `${data.repoUrl}/blob/main/AI_CONTRIBUTE.md#proof-optimization`
+                return (
+                  <div key={item.id} className="task-card">
+                    <div>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, marginBottom: 6 }}>
+                        <span className="badge" style={{ color: '#9a3412', background: '#ffedd5', borderColor: '#fdba74' }}>
+                          {optReasonLabel(item.reason)}
+                        </span>
+                        <span className="task-meta">
+                          {item.isNeutral ? t.metricNeutralShort : t.metricEuclideanShort}
+                        </span>
+                      </div>
+                      <h4>{locale === 'zh' ? item.title_zh : item.title_en}</h4>
+                      <div className="task-meta" style={{ marginTop: 4 }}>
+                        <code>{item.id}</code>
+                      </div>
+                      <div className="opt-metrics-row">
+                        <Tooltip
+                          title={
+                            locale === 'zh'
+                              ? `当前证明含 ${item.proofSteps} 条推理步、${item.auxConstructions} 个辅助构造（越少越简洁）`
+                              : `${item.proofSteps} DSL steps and ${item.auxConstructions} auxiliary constructions (lower is cleaner)`
+                          }
+                        >
+                          <span className="opt-chip">
+                            {t.metricSteps}: <strong>{item.proofSteps}/{item.auxConstructions}</strong>
+                          </span>
+                        </Tooltip>
+                        <Tooltip
+                          title={
+                            locale === 'zh'
+                              ? `从公理到本定理的最长依赖路径长度为 ${item.depth}（越浅越好）`
+                              : `Longest dependency chain from axioms is ${item.depth} (shallower is better)`
+                          }
+                        >
+                          <span className="opt-chip">
+                            {t.metricDepth}: <strong>{item.depth}</strong>
+                          </span>
+                        </Tooltip>
+                        <Tooltip
+                          title={
+                            locale === 'zh'
+                              ? `全库有 ${item.futureLightCone} 个下游节点依赖本定理（优化收益高）`
+                              : `${item.futureLightCone} downstream nodes depend on this theorem (high optimization leverage)`
+                          }
+                        >
+                          <span className="opt-chip" style={{ color: '#0f766e', borderColor: '#99f6e4', background: '#f0fdfa' }}>
+                            {t.metricFutureCone}: <strong>{item.futureLightCone}</strong>
+                          </span>
+                        </Tooltip>
+                        <Tooltip
+                          title={
+                            locale === 'zh'
+                              ? `传递依赖 ${item.implicitDeps} 条隐式图示原语（越少综合纯度越高）`
+                              : `Transitively uses ${item.implicitDeps} implicit diagrammatic lemmas (lower is purer)`
+                          }
+                        >
+                          <span
+                            className="opt-chip"
+                            style={
+                              item.implicitDeps === 0
+                                ? { color: '#15803d', borderColor: '#bbf7d0', background: '#f0fdf4' }
+                                : { color: '#b45309', borderColor: '#fde68a', background: '#fffbeb' }
+                            }
+                          >
+                            {t.metricImplicit}: <strong>{item.implicitDeps}</strong>
+                          </span>
+                        </Tooltip>
+                      </div>
+                    </div>
+                    <div className="btn-row">
+                      <Link className="btn" to={`/t/${item.id}`}>
+                        {t.openDetail}
+                      </Link>
+                      <a className="btn primary" href={url} target="_blank" rel="noreferrer">
+                        {t.improveProofBtn}
+                      </a>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          </section>
+        )}
+
         <section className="track-section">
           <h2>{t.track2Title} ({implicitTasks.length})</h2>
+          <p className="task-meta" style={{ margin: '-6px 0 12px', fontSize: 13 }}>
+            {t.track2Subtitle}
+          </p>
           <div className="task-grid">
             {implicitTasks.map((item) => {
               const url = `${data.repoUrl}/blob/main/AI_CONTRIBUTE.md#track-2`
               return (
                 <div key={item.id} className="task-card">
                   <div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, marginBottom: 6 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 6, marginBottom: 6 }}>
                       <span className="badge" style={{ color: '#0f766e', background: '#ccfbf1', borderColor: '#0d9488' }}>
                         {t.unlocksBadge} {item.unlocksCount}
                       </span>
-                      <span className="task-meta">{t.depthBadge} {item.depth}</span>
+                      {item.modelVerified && (
+                        <span className="badge" style={{ color: '#1d4ed8', background: '#dbeafe', borderColor: '#93c5fd' }}>
+                          {t.tierMathlibBacked}
+                        </span>
+                      )}
                     </div>
                     <h4>{locale === 'zh' ? item.title_zh : item.title_en}</h4>
                     <div className="task-meta" style={{ marginTop: 4 }}>
@@ -88,8 +235,9 @@ export function TracksView({ data, locale }: Props) {
           <div className="task-grid" style={{ marginBottom: 14 }}>
             {track3_axioms.model_soundness.map((m) => {
               const isDone = m.status === 'done'
+              const isMathlib = m.id === 'mathlib4_zero_axiom_bridge'
               const url = isDone
-                ? `${data.repoUrl}/blob/main/lean/GeoLib/Model/R2.lean`
+                ? `${data.repoUrl}/blob/main/${isMathlib ? 'lean/GeoLib/Mathlib/Theorems.lean' : 'lean/GeoLib/Model/R2.lean'}`
                 : `${data.repoUrl}/blob/main/AI_CONTRIBUTE.md#track-3`
               return (
                 <div key={m.id} className="task-card">
@@ -102,13 +250,13 @@ export function TracksView({ data, locale }: Props) {
                           : { color: '#6d28d9', background: '#ede9fe', borderColor: '#7c3aed' }
                       }
                     >
-                      {isDone ? t.modelVerifiedBadge : 'ℝ×ℝ Model'}
+                      {isDone ? (isMathlib ? t.mathlibVerifiedBadge : t.modelVerifiedBadge) : 'ℝ×ℝ Model'}
                     </span>
                     <h4 style={{ marginTop: 6 }}>{locale === 'zh' ? m.title_zh : m.title_en}</h4>
                   </div>
                   <div className="btn-row">
                     <a className={isDone ? 'btn' : 'btn primary'} href={url} target="_blank" rel="noreferrer">
-                      {isDone ? t.viewModelSource : t.claimIssue}
+                      {isDone ? (isMathlib ? t.viewMathlibSource : t.viewModelSource) : t.claimIssue}
                     </a>
                   </div>
                 </div>

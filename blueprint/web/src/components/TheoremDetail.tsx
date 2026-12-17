@@ -1,6 +1,6 @@
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { Switch } from 'antd'
+import { Switch, Tooltip } from 'antd'
 import { STATUS_META, UI } from '../i18n'
 import type { BlueprintData, FlowData, Locale } from '../types'
 import TwoColumnProof from '../detail/TwoColumnProof'
@@ -384,33 +384,6 @@ export function TheoremDetail({ data, locale, embedAvailableIds }: Props) {
             <span className="badge" style={{ color: meta.color, background: meta.bg, borderColor: meta.border }}>
               {meta[locale]}
             </span>
-            {node.kind === 'theorem' && node.isNeutral !== undefined && (
-              <span
-                className="badge"
-                style={{
-                  color: node.isNeutral ? '#0369a1' : '#7c3aed',
-                  background: node.isNeutral ? '#e0f2fe' : '#f3e8ff',
-                  borderColor: node.isNeutral ? '#38bdf8' : '#c084fc',
-                }}
-              >
-                {node.isNeutral ? t.neutralBadge : t.euclideanBadge}
-              </span>
-            )}
-            {node.depth !== undefined && (
-              <span className="badge" style={{ color: '#475569', background: '#f1f5f9', borderColor: '#cbd5e1' }}>
-                {t.depthBadge} {node.depth}
-              </span>
-            )}
-            {node.unlocksCount !== undefined && node.unlocksCount > 0 && (
-              <span className="badge" style={{ color: '#0f766e', background: '#ccfbf1', borderColor: '#5eead4' }}>
-                {t.unlocksBadge} {node.unlocksCount}
-              </span>
-            )}
-            {node.machineCodeSteps !== undefined && node.machineCodeSteps > 0 && (
-              <span className="badge" style={{ color: '#92400e', background: '#fef3c7', borderColor: '#fcd34d' }}>
-                {t.mcStepsBadge}: {node.machineCodeSteps}
-              </span>
-            )}
             {node.verificationTier === 'mathlib_proved' && (
               <span className="badge" style={{ color: '#166534', background: '#dcfce7', borderColor: '#86efac' }}>
                 {t.tierMathlibProved}
@@ -431,6 +404,11 @@ export function TheoremDetail({ data, locale, embedAvailableIds }: Props) {
                 {t.modelVerifiedBadge}
               </span>
             )}
+            {!node.hasProof && node.unlocksCount !== undefined && node.unlocksCount > 0 && (
+              <span className="badge" style={{ color: '#0f766e', background: '#ccfbf1', borderColor: '#5eead4' }}>
+                {t.unlocksBadge} {node.unlocksCount}
+              </span>
+            )}
             <code style={{ fontSize: 12, color: '#64748b' }}>{node.id}</code>
           </div>
           <h2>{node[locale].name}</h2>
@@ -439,6 +417,287 @@ export function TheoremDetail({ data, locale, embedAvailableIds }: Props) {
               {node[locale].statement}
             </pre>
           )}
+          {node.hasProof && (() => {
+            const maxDepth = Math.max(1, data.summary.max_depth ?? 18)
+            const verifiedTotal = Math.max(1, data.summary.verified_nodes || 183)
+            const depthPct = Math.min(100, Math.round(((node.depth ?? 0) / maxDepth) * 100))
+            const pastPct = Math.min(100, Math.round(((node.pastLightCone ?? 0) / Math.max(1, verifiedTotal * 0.45)) * 100))
+            const futurePct = Math.min(100, Math.round(((node.unlocksCount ?? 0) / Math.max(1, verifiedTotal * 0.65)) * 100))
+            const isZh = locale === 'zh'
+
+            return (
+              <div className="proof-metrics-bar">
+                {node.isNeutral !== undefined && (
+                  <Tooltip
+                    placement="bottom"
+                    styles={{ root: { maxWidth: 340 } }}
+                    title={
+                      <div style={{ fontSize: 12, lineHeight: 1.55 }}>
+                        <div style={{ fontWeight: 700, marginBottom: 4 }}>
+                          {isZh ? '几何层级与公理足迹（Axiom Footprint）' : 'Geometry Tier & Axiom Footprint'}
+                        </div>
+                        <div>
+                          {isZh
+                            ? node.isNeutral
+                              ? '中性几何：整个证明链不依赖平行公设（P5），在双曲几何中同样成立。'
+                              : '欧氏几何：证明链直接或间接依赖平行公设（P5）相关公理。'
+                            : node.isNeutral
+                              ? 'Neutral Geometry: proof does not use Euclid’s Parallel Postulate (P5); holds in hyperbolic geometry too.'
+                              : 'Euclidean Geometry: proof transitively relies on Parallel Postulate (P5) axioms.'}
+                        </div>
+                        {node.axioms && node.axioms.length > 0 && (
+                          <div style={{ marginTop: 6, opacity: 0.9 }}>
+                            {isZh ? `依赖公理 (${node.axiomCount ?? node.axioms.length})：` : `Axioms (${node.axiomCount ?? node.axioms.length}): `}
+                            <code>{node.axioms.join(', ')}</code>
+                          </div>
+                        )}
+                        <div style={{ marginTop: 4, color: '#93c5fd' }}>
+                          {isZh ? '越少越好；摆脱平行公设属于最高级改进。' : 'Lower is better; eliminating P5 is a Tier-1 improvement.'}
+                        </div>
+                      </div>
+                    }
+                  >
+                    <div
+                      className="metric-pill"
+                      style={{
+                        background: node.isNeutral ? '#f0f9ff' : '#faf5ff',
+                        borderColor: node.isNeutral ? '#bae6fd' : '#e9d5ff',
+                      }}
+                    >
+                      <div className="metric-top">
+                        <span className="metric-label">{t.metricGeometry}</span>
+                        <span className="metric-hint">ⓘ</span>
+                      </div>
+                      <div className="metric-val" style={{ color: node.isNeutral ? '#0369a1' : '#7c3aed' }}>
+                        {node.isNeutral ? t.metricNeutralShort : t.metricEuclideanShort}
+                        {node.axiomCount !== undefined && (
+                          <span className="metric-sub"> · {node.axiomCount} {t.metricAxioms}</span>
+                        )}
+                      </div>
+                    </div>
+                  </Tooltip>
+                )}
+
+                {node.proofSteps !== undefined && (
+                  <Tooltip
+                    placement="bottom"
+                    styles={{ root: { maxWidth: 340 } }}
+                    title={
+                      <div style={{ fontSize: 12, lineHeight: 1.55 }}>
+                        <div style={{ fontWeight: 700, marginBottom: 4 }}>
+                          {isZh ? '证明长度与展开成本（Local vs Machine Code）' : 'Proof Length & Axiom Expansion Cost'}
+                        </div>
+                        <div>
+                          {isZh
+                            ? `当前证明含 ${node.proofSteps} 条推理步、${node.auxConstructions ?? 0} 个辅助构造、直接引用 ${node.directRefs ?? 0} 条规则。`
+                            : `${node.proofSteps} DSL steps, ${node.auxConstructions ?? 0} auxiliary constructions, ${node.directRefs ?? 0} direct rule citations.`}
+                        </div>
+                        {(node.dagSteps || node.expandedSteps) && (
+                          <div style={{ marginTop: 6, opacity: 0.92 }}>
+                            {node.dagSteps ? (
+                              <div>
+                                {isZh
+                                  ? `• DAG 累计步数（去重记忆）：${node.dagSteps} 步`
+                                  : `• DAG Total Steps (memoized): ${node.dagSteps}`}
+                              </div>
+                            ) : null}
+                            {node.expandedSteps ? (
+                              <div>
+                                {isZh
+                                  ? `• 展开至公理“机器码”步数：${node.expandedSteps.toLocaleString()} 步`
+                                  : `• Axiom Machine-Code Expansion: ${node.expandedSteps.toLocaleString()}`}
+                              </div>
+                            ) : null}
+                          </div>
+                        )}
+                        <div style={{ marginTop: 4, color: '#93c5fd' }}>
+                          {isZh
+                            ? '步数与辅助构造越少越直观；DAG 步数用于防止“靠引用重型定理刷短步数”。'
+                            : 'Fewer steps & aux constructions improve readability; DAG total steps prevent gaming with heavy lemmas.'}
+                        </div>
+                      </div>
+                    }
+                  >
+                    <div className="metric-pill">
+                      <div className="metric-top">
+                        <span className="metric-label">{t.metricSteps}</span>
+                        <span className="metric-hint">ⓘ</span>
+                      </div>
+                      <div className="metric-val">
+                        {node.proofSteps} <span className="metric-sub">/ {node.auxConstructions ?? 0}</span>
+                      </div>
+                      <div className="metric-bar">
+                        <div
+                          className="metric-bar-fill"
+                          style={{
+                            width: `${Math.min(100, Math.round((node.proofSteps / 45) * 100))}%`,
+                            background: node.proofSteps >= 25 ? '#f59e0b' : '#3b82f6',
+                          }}
+                        />
+                      </div>
+                    </div>
+                  </Tooltip>
+                )}
+
+                {node.depth !== undefined && (
+                  <Tooltip
+                    placement="bottom"
+                    styles={{ root: { maxWidth: 320 } }}
+                    title={
+                      <div style={{ fontSize: 12, lineHeight: 1.55 }}>
+                        <div style={{ fontWeight: 700, marginBottom: 4 }}>
+                          {isZh ? '因果深度（Wolfram Causal Depth）' : 'Causal Depth (Wolfram Foliation Slice)'}
+                        </div>
+                        <div>
+                          {isZh
+                            ? `从公理出发到本定理的最长依赖路径长度为 ${node.depth}（全库最大深度 ${maxDepth}）。`
+                            : `Longest dependency chain from axioms to this theorem is ${node.depth} (library max: ${maxDepth}).`}
+                        </div>
+                        <div style={{ marginTop: 4, color: '#93c5fd' }}>
+                          {isZh ? '越浅越好：意味着无需绕远路依赖更深层定理。' : 'Shallower is better: reaches the result closer to the axioms.'}
+                        </div>
+                      </div>
+                    }
+                  >
+                    <div className="metric-pill">
+                      <div className="metric-top">
+                        <span className="metric-label">{t.metricDepth}</span>
+                        <span className="metric-hint">ⓘ</span>
+                      </div>
+                      <div className="metric-val">
+                        {node.depth} <span className="metric-sub">/ {maxDepth}</span>
+                      </div>
+                      <div className="metric-bar">
+                        <div className="metric-bar-fill" style={{ width: `${depthPct}%`, background: '#6366f1' }} />
+                      </div>
+                    </div>
+                  </Tooltip>
+                )}
+
+                {node.pastLightCone !== undefined && (
+                  <Tooltip
+                    placement="bottom"
+                    styles={{ root: { maxWidth: 320 } }}
+                    title={
+                      <div style={{ fontSize: 12, lineHeight: 1.55 }}>
+                        <div style={{ fontWeight: 700, marginBottom: 4 }}>
+                          {isZh ? '前置定理数（Past Light Cone）' : 'Prerequisite Theorems (Past Light Cone)'}
+                        </div>
+                        <div>
+                          {isZh
+                            ? `完整读懂并证明本定理，累计需要预先建立 ${node.pastLightCone} 条上游定理（不含公理与定义）。`
+                            : `Requires ${node.pastLightCone} transitive upstream theorems (excluding axioms & definitions).`}
+                        </div>
+                        <div style={{ marginTop: 4, color: '#93c5fd' }}>
+                          {isZh ? '越小越好：知识前置负担更轻、更自洽。' : 'Smaller is better: lighter prerequisite burden.'}
+                        </div>
+                      </div>
+                    }
+                  >
+                    <div className="metric-pill">
+                      <div className="metric-top">
+                        <span className="metric-label">{t.metricPastCone}</span>
+                        <span className="metric-hint">ⓘ</span>
+                      </div>
+                      <div className="metric-val">{node.pastLightCone}</div>
+                      <div className="metric-bar">
+                        <div className="metric-bar-fill" style={{ width: `${pastPct}%`, background: '#0ea5e9' }} />
+                      </div>
+                    </div>
+                  </Tooltip>
+                )}
+
+                {node.unlocksCount !== undefined && (
+                  <Tooltip
+                    placement="bottom"
+                    styles={{ root: { maxWidth: 320 } }}
+                    title={
+                      <div style={{ fontSize: 12, lineHeight: 1.55 }}>
+                        <div style={{ fontWeight: 700, marginBottom: 4 }}>
+                          {isZh ? '支撑下游定理（Future Light Cone）' : 'Downstream Impact (Future Light Cone)'}
+                        </div>
+                        <div>
+                          {isZh
+                            ? `全库共有 ${node.unlocksCount} 个下游节点直接或间接依赖本定理。`
+                            : `${node.unlocksCount} downstream nodes transitively depend on this theorem.`}
+                        </div>
+                        <div style={{ marginTop: 4, color: '#5eead4' }}>
+                          {isZh ? '越大越基础：优化高支撑定理会连带缩短整片下游图谱。' : 'Higher means more foundational: optimizing it benefits all downstream theorems.'}
+                        </div>
+                      </div>
+                    }
+                  >
+                    <div className="metric-pill">
+                      <div className="metric-top">
+                        <span className="metric-label">{t.metricFutureCone}</span>
+                        <span className="metric-hint">ⓘ</span>
+                      </div>
+                      <div className="metric-val" style={{ color: '#0f766e' }}>{node.unlocksCount}</div>
+                      <div className="metric-bar">
+                        <div className="metric-bar-fill" style={{ width: `${futurePct}%`, background: '#14b8a6' }} />
+                      </div>
+                    </div>
+                  </Tooltip>
+                )}
+
+                {node.implicitDeps !== undefined && (
+                  <Tooltip
+                    placement="bottom"
+                    styles={{ root: { maxWidth: 320 } }}
+                    title={
+                      <div style={{ fontSize: 12, lineHeight: 1.55 }}>
+                        <div style={{ fontWeight: 700, marginBottom: 4 }}>
+                          {isZh ? '隐式图示原语（Implicit Debt）' : 'Implicit Diagrammatic Lemmas'}
+                        </div>
+                        <div>
+                          {isZh
+                            ? `传递依赖 ${node.implicitDeps} 条图示/次序原语（其中当前证明直接引用 ${node.directImplicitDeps ?? 0} 条）。这些原语已由 Mathlib4 零公理托底，但尚未全部写为纯综合证明。`
+                            : `Transitively uses ${node.implicitDeps} implicit order/diagram primitives (${node.directImplicitDeps ?? 0} direct). All are proved in Mathlib4, awaiting optional pure synthetic proofs.`}
+                        </div>
+                        <div style={{ marginTop: 4, color: '#86efac' }}>
+                          {isZh ? '越少越好（0 表示纯综合零隐式依赖）。' : 'Lower is better (0 = zero implicit dependencies).'}
+                        </div>
+                      </div>
+                    }
+                  >
+                    <div
+                      className="metric-pill"
+                      style={
+                        node.implicitDeps === 0
+                          ? { background: '#f0fdf4', borderColor: '#bbf7d0' }
+                          : { background: '#fffbeb', borderColor: '#fde68a' }
+                      }
+                    >
+                      <div className="metric-top">
+                        <span className="metric-label">{t.metricImplicit}</span>
+                        <span className="metric-hint">ⓘ</span>
+                      </div>
+                      <div
+                        className="metric-val"
+                        style={{ color: node.implicitDeps === 0 ? '#15803d' : '#b45309' }}
+                      >
+                        {node.implicitDeps}
+                        {(node.directImplicitDeps ?? 0) > 0 && (
+                          <span className="metric-sub">
+                            {' '}({isZh ? `直接 ${node.directImplicitDeps}` : `direct ${node.directImplicitDeps}`})
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </Tooltip>
+                )}
+
+                <a
+                  className="metric-cta"
+                  href={`${data.repoUrl}/blob/main/AI_CONTRIBUTE.md#proof-optimization`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {t.improveProofCta}
+                </a>
+              </div>
+            )
+          })()}
         </div>
 
         <div className="detail-tabs">

@@ -40,6 +40,16 @@ export interface BlueprintNode {
   unlocksCount?: number
   isNeutral?: boolean
   machineCodeSteps?: number
+  axiomCount?: number
+  axioms?: string[]
+  pastLightCone?: number
+  implicitDeps?: number
+  directImplicitDeps?: number
+  directRefs?: number
+  proofSteps?: number
+  auxConstructions?: number
+  dagSteps?: number
+  expandedSteps?: number
 }
 
 export interface BlueprintEdge {
@@ -57,6 +67,24 @@ export interface ImplicitTask {
   topics: string[]
   unlocksCount: number
   depth: number
+  modelVerified?: boolean
+}
+
+export interface OptimizationCandidate {
+  id: string
+  title_en: string
+  title_zh: string
+  topics: string[]
+  reason: 'high_leverage' | 'implicit_debt' | 'many_aux' | 'long_proof' | string
+  score: number
+  proofSteps: number
+  auxConstructions: number
+  depth: number
+  pastLightCone: number
+  futureLightCone: number
+  axiomCount: number
+  implicitDeps: number
+  isNeutral: boolean
 }
 
 export interface Track1Item {
@@ -104,6 +132,10 @@ export interface BlueprintData {
     core_textbook_verified: number
     core_textbook_total: number
     closure_theorems_exported: number
+    mathlib_exported_nodes?: number
+    model_verified_nodes?: number
+    mathlib_backed_nodes?: number
+    track0_starter_theorems?: number
     track1_open_theorems: number
     track2_compiler_gaps: number
     track3_builtin_axioms_remaining: number
@@ -128,7 +160,9 @@ export interface BlueprintData {
   nodes: BlueprintNode[]
   edges: BlueprintEdge[]
   tracks: {
+    track0_starter?: Track1Item[]
     track1_theorems: Track1Item[]
+    optimization_candidates?: OptimizationCandidate[]
     track2_compiler: Track2Item[]
     implicit_tasks?: ImplicitTask[]
     track3_axioms: {

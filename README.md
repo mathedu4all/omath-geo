@@ -9,7 +9,7 @@ English | [简体中文](README.zh-CN.md)
 [![Blueprint](https://img.shields.io/badge/Blueprint-geo.omath.fun-16a34a.svg)](https://geo.omath.fun)
 [![Paper](https://img.shields.io/badge/Paper-PDF-b91c1c.svg)](docs/paper/omathgeo_arxiv.pdf)
 
-OMathGeo provides a controlled, textbook-readable synthetic geometry proof DSL (with bilingual `en`/`zh` metadata, two-column proof & proof-tree renderers) and a **deterministic, zero-`sorry`, zero-search-tactic** compiler to Lean 4 (no `simp`/`linarith`/`nlinarith`/`omega`, no `Mathlib.Geometry.*`). The initial open-source release covers the plane-geometry core of Larson *Geometry* Chapters 1–11 (**137/137 = 100% Lean-verified** proved `basic` theorems; **183** proved theorems exported in `GeoLib.Proofs` & native `GeoLib.Mathlib.Theorems`) together with an interactive online Blueprint at <https://geo.omath.fun> (**430 nodes**, **198** `Statements` 100% aligned).
+OMathGeo provides a controlled, textbook-readable synthetic geometry proof DSL (with bilingual `en`/`zh` metadata, two-column proof & proof-tree renderers) and a **deterministic, zero-`sorry`, zero-search-tactic** compiler to Lean 4 (no `simp`/`linarith`/`nlinarith`/`omega`, no SMT solvers). The initial open-source release covers the plane-geometry core of Larson *Geometry* Chapters 1–11 (**137/137 = 100% Lean-verified** proved `basic` theorems; **183** proved theorems exported in both synthetic `GeoLib.Proofs` and zero-axiom native Mathlib4 `GeoLib.Mathlib.Theorems`) together with an interactive online Blueprint at <https://geo.omath.fun> (**430 nodes**, **198** `Statements` 100% aligned).
 
 ---
 
@@ -44,7 +44,7 @@ At first glance, compiling a high-level `.thm` DSL to Lean 4 might sound similar
 Unlike bottom-up Tarskian developments that require thousands of point-order lemmas before reaching triangle congruence, OMathGeo adopts a **top-down pedagogical curriculum architecture** aligned with secondary and undergraduate synthetic geometry (Birkhoff metric postulates + Hilbert incidence/order postulates + curriculum congruence/parallel postulates):
 
 - **0 Global `axiom` Declarations**: `#print axioms GeoLib.Proofs.proof_*` depends strictly on Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`). All geometric assumptions live explicitly as `Prop` fields inside the `[EuclidGeomAxioms Pt]` typeclass (`lean/GeoLib/`).
-- **Machine-Audited Axiom Footprint & Zero-Axiom Mathlib4 Bridge ([`docs/AXIOMS.md`](docs/AXIOMS.md))**: Across the 315-entry `basic` closure, `scripts/audit_axioms.py` tracks `CoreAxioms` and **41** `implicit` diagram-order primitives (all discharged in `GeoLib.Mathlib`).
+- **Machine-Audited Axiom Footprint & Zero-Axiom Mathlib4 Bridge ([`docs/AXIOMS.md`](docs/AXIOMS.md))**: Across the 326-entry `basic` closure, `scripts/audit_axioms.py` tracks `CoreAxioms` and **41** `implicit` diagram-order primitives (all discharged in `GeoLib.Mathlib`).
 - **Zero-Axiom Native Mathlib4 Theorem Package (`GeoLib.Mathlib.Theorems`)**: `instance : EuclidGeomAxioms (EuclideanSpace ℝ (Fin 2))` is fully proved without `sorry` or custom axioms using Mathlib4's convex-analysis and sphere libraries (`#print axioms GeoLib.Mathlib.euclidGeomAxioms_E2_consistent` uses only Lean's three standard axioms), and all **183** proved synthetic theorems are exported with **zero `GeoLib.*` wrappers** into `GeoLib.Mathlib.Theorems`.
 
 ---
@@ -55,18 +55,56 @@ Unlike bottom-up Tarskian developments that require thousands of point-order lem
 OMathGeo/
 ├── lib/
 │   ├── dsl/              # Controlled Euclidean geometry proof DSL & parser
-│   ├── theorems/         # 315-entry basic closure (.thm) + bilingual i18n/{en,zh}
+│   ├── theorems/         # 326-entry basic closure (.thm) + bilingual i18n/{en,zh}
 │   └── viz/              # Two-column proof & proof-tree renderers
 ├── lean/
 │   └── GeoLib/           # Synthetic proofs (GeoLib.Proofs) & native Mathlib4 theorem package (GeoLib.Mathlib.Theorems)
-├── benchmark/            # Public Track A/B Autoformalization Benchmark & 315-entry catalog
-├── blueprint/            # Open-source Blueprint web app (geo.omath.fun) & 3-track tasks.yaml
+├── benchmark/            # Public Track A/B Autoformalization Benchmark & upstream signature catalog
+├── blueprint/            # Open-source Blueprint web app (geo.omath.fun) & 4-track tasks.yaml
 ├── scripts/              # i18n check, DSL doc gen, axiom audit, Blueprint data & LLM runner
 ├── docs/
 │   ├── DSL.md            # Complete .thm syntax, 60 predicates, 43 constructions & 23 built-in rules
 │   └── AXIOMS.md         # Auto-generated Lean 4 EuclidGeomAxioms footprint audit
-└── CONTRIBUTING.md       # Guide for Blueprint Tracks 1, 2, and 3
+└── CONTRIBUTING.md       # Guide for Blueprint Tracks 0–3 & Proof Optimization
 ```
+
+---
+
+## Use OMathGeo in Your Lean 4 Project
+
+All **183** proved theorems are exported as a standalone, zero-custom-axiom Mathlib4 package (`GeoLib.Mathlib.Theorems` on `EuclideanSpace ℝ (Fin 2)` — strictly Lean's 3 standard axioms, zero `sorry`). Match your project's `lean-toolchain` to [`lean/lean-toolchain`](lean/lean-toolchain) (`v4.19.0`) and add `GeoLib` as a Lake dependency:
+
+**Option A — `lakefile.lean`:**
+```lean
+require GeoLib from git
+  "https://github.com/mathedu4all/omath-geo.git" @ "main" / "lean"
+```
+
+**Option B — `lakefile.toml`:**
+```toml
+[[require]]
+name = "GeoLib"
+git = "https://github.com/mathedu4all/omath-geo.git"
+rev = "main"
+subDir = "lean"
+```
+
+Then fetch dependencies and import theorems directly:
+```bash
+lake update GeoLib && lake exe cache get && lake build
+```
+
+```lean
+import GeoLib.Mathlib.Theorems
+
+open GeoLib.Mathlib.Theorems
+
+#check @pythagorean_theorem
+#print axioms pythagorean_theorem
+-- 'GeoLib.Mathlib.Theorems.pythagorean_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+> Want abstract synthetic proofs parameterized by `[EuclidGeomAxioms Pt]` instead of `EuclideanSpace ℝ (Fin 2)`? Import `GeoLib.Proofs` directly.
 
 ---
 
@@ -125,13 +163,15 @@ python3 scripts/run_benchmark_llm.py \
 ## Contributing (Blueprint Tracks & AI-Agent Quickstart)
 
 > **Beginner / AI-Agent Friendly (WorkBuddy, Claude Code, Cursor, Codex):**
-> Clone this repo, open your AI coding agent, and point it to [`AGENTS.md`](AGENTS.md) (`CLAUDE.md`). Your agent can pick a Track 1 theorem, write `.thm` + `i18n/{en,zh}`, validate syntax locally via `scripts/check_thm.py`, compile via the Hosted Verify API (**free for individual contributors & sponsors**), and independently type-check the returned Lean 4 proof in your local `lake env lean` kernel!
+> Clone this repo, open your AI coding agent, and point it to [`AGENTS.md`](AGENTS.md) (`CLAUDE.md`). Start with **Track 0** (6 beginner-friendly core textbook trapezoid theorems) or pick a Track 1 theorem, write `.thm` + `i18n/{en,zh}`, validate syntax locally via `scripts/check_thm.py`, compile via the Hosted Verify API (**free for individual contributors & sponsors**), and independently type-check the returned Lean 4 proof in your local `lake env lean` kernel!
 
-We welcome contributions across three tracks on <https://geo.omath.fun/tracks>:
+We welcome contributions across four tracks on <https://geo.omath.fun/tracks>:
 
+0. **Track 0 — Beginner Starter: Core Textbook Trapezoids (6 theorems, Good First PR)**: Short, familiar middle-school trapezoid theorems with locked formal statements — ideal for your very first `.thm` + Lean 4 PR.
 1. **Track 1 — Formalize Classical & Olympiad Theorems (`.thm` + `i18n`, Zero Lean Barrier)**: Pick an open theorem, write a readable synthetic proof in `.thm`, run `python3 scripts/check_thm.py <id> [--remote --lean]`, and open a PR.
-2. **Track 2 — Diagrammatic & Order Foundations (`implicit .thm`, Zero Lean Barrier)**: Prove open GeoCoq-style betweenness, plane-separation, and incidence `implicit` lemmas in `.thm` (sorted by downstream *Unlock Count*) using strictly lower-level core axioms and non-dependent verified theorems.
-3. ~~**Track 3 — Lean 4 Axiom Discharge & `ℝ × ℝ` Model Soundness (*Completed* · 100% Local `lake build`)**: `BuiltinHelpers` has been eliminated (179 helpers proved from `[CoreAxioms Pt]` in `lean/GeoLib/Builtins.lean`), and `instance : CoreAxioms (ℝ × ℝ)` is kernel-verified in `lean/GeoLib/Model/R2.lean` (zero `sorry`, zero custom axioms). Reviews and further minimality reductions of `PrimitiveSymmetryAxioms` are welcome.~~ *(Completed)*
+2. **Proof Optimization — Improve an Existing Proof (`--diff-metrics`, Single-DAG Policy)**: Every theorem keeps one canonical proof in the DAG. Optimize any proved `.thm` against 6 Wolfram-inspired metamathematical metrics (Axiom Footprint / Neutral Geometry, Implicit Deps, Causal Depth, Past Light Cone, DAG Total Steps, and Aux/Step Count) and verify Pareto dominance locally with `python3 scripts/check_thm.py <id> --diff-metrics`.
+3. **Track 2 — Optional Synthetic Proofs for Implicit Primitives (`implicit .thm`, Mathlib4-Backed)**: All 41 `implicit` diagram-order primitives are already proved with zero custom axioms in `GeoLib.Mathlib` on Mathlib4 `E2`; writing pure synthetic `.thm` proofs (sorted by downstream *Unlock Count*) is an optional community challenge.
+4. ~~**Track 3 — Lean 4 Axiom Discharge, `ℝ × ℝ` Model & Mathlib4 Zero-Axiom Bridge (*Completed* · 100% Local `lake build`)**: `BuiltinHelpers` has been eliminated (**180** helpers proved from `[CoreAxioms Pt]` in `lean/GeoLib/Builtins.lean`), `instance : CoreAxioms (ℝ × ℝ)` is kernel-verified in `lean/GeoLib/Model/R2.lean`, and all 41 `implicit` primitives + 183 theorems are proved with zero custom axioms on Mathlib4 `EuclideanSpace ℝ (Fin 2)` (`GeoLib.Mathlib.Theorems`).~~ *(Completed)*
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md) for step-by-step instructions.
 

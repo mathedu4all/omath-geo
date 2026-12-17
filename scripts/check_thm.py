@@ -31,6 +31,13 @@ sys.path.insert(0, str(ROOT))
 from lib.dsl import parser as dsl_parser  # noqa: E402
 from lib.dsl import rules as R  # noqa: E402
 from lib.theorems import load as load_theorems  # noqa: E402
+from lib.theorems import parse_theorem  # noqa: E402
+from lib.theorems.metrics import (  # noqa: E402
+    METRIC_FIELDS,
+    ProofMetrics,
+    compare_proof_metrics,
+    compute_library_metrics,
+)
 from lib.viz.flow_tree import build_flow  # noqa: E402
 
 DEFAULT_API_URL = "https://geo.omath.fun/api/verify"
@@ -201,9 +208,100 @@ def verify_lean_locally(tid: str, lean_code: str) -> tuple[bool, str]:
         tmp_path.unlink(missing_ok=True)
 
 
+def _fmt_metric_val(field: str, val: object) -> str:
+    if field == "is_neutral":
+        return "Neutral" if val else "Euclidean (P5)"
+    return str(val)
+
+
+def print_metrics(m: ProofMetrics) -> None:
+    """Print Wolfram-inspired metamathematical proof quality metrics."""
+    print(f"\n[METRICS] {m.theorem_id} (Wolfram Empirical Metamathematics):")
+    print(f"  Geometry          : {'Neutral Geometry (no P5)' if m.is_neutral else 'Euclidean (uses P5)'}")
+    print(f"  Axiom Footprint   : {m.axiom_count}" + (f" ({', '.join(m.axioms)})" if m.axioms else ""))
+    print(f"  Implicit Deps     : {m.implicit_deps} (direct: {m.direct_implicit_deps})")
+    print(f"  Causal Depth      : {m.depth}")
+    print(f"  Past Light Cone   : {m.past_light_cone} upstream theorems")
+    print(f"  Future Light Cone : {m.future_light_cone} downstream nodes")
+    print(f"  DSL Steps / Aux   : {m.proof_steps} steps, {m.aux_constructions} aux constructions, {m.direct_refs} direct refs")
+    print(f"  DAG / Expanded    : {m.dag_steps} DAG steps / {m.expanded_steps} expanded axiom-tree cost")
+
+
+def _load_baseline_theorem(tid: str, base: str):
+    """Load baseline Theorem from a file path or git revision (default HEAD)."""
+    p = Path(base)
+    if p.exists() and p.is_file():
+        return parse_theorem(p.read_text(encoding="utf-8"), p.name), str(p)
+    rel = f"lib/theorems/{tid}.thm"
+    proc = subprocess.run(
+        ["git", "show", f"{base}:{rel}"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode != 0:
+        raise RuntimeError(f"Could not read baseline '{base}:{rel}' ({proc.stderr.strip()})")
+    return parse_theorem(proc.stdout, f"{tid}.thm"), f"{base}:{rel}"
+
+
+def print_diff_metrics(tid: str, base: str) -> int:
+    """Compare working-tree theorem proof against baseline using single-DAG Pareto metrics."""
+    lib_new = load_theorems()
+    if tid not in lib_new:
+        print(f"[METRICS FAIL] Theorem '{tid}' not found.")
+        return 1
+    try:
+        old_thm, base_label = _load_baseline_theorem(tid, base)
+    except Exception as exc:  # noqa: BLE001
+        print(f"[METRICS FAIL] {exc}")
+        return 1
+
+    lib_old = dict(lib_new)
+    lib_old[tid] = old_thm
+    m_old = compute_library_metrics(lib_old)[tid]
+    m_new = compute_library_metrics(lib_new)[tid]
+
+    if not m_old.has_proof:
+        print(f"\n[DIFF METRICS] {tid}: baseline ({base_label}) has no proof; showing new proof metrics.")
+        print_metrics(m_new)
+        return 0
+
+    cmp = compare_proof_metrics(m_old, m_new)
+    print(f"\n[DIFF METRICS] {tid}  ({base_label} -> working tree)")
+    print(f"  {'Metric':<20} {'Before':<16} {'After':<16} {'Delta'}")
+    print(f"  {'-' * 20} {'-' * 16} {'-' * 16} {'-' * 12}")
+    for field_name, label, _ in METRIC_FIELDS:
+        d = cmp["deltas"][field_name]
+        old_s = _fmt_metric_val(field_name, d["old"])
+        new_s = _fmt_metric_val(field_name, d["new"])
+        if field_name == "is_neutral":
+            delta_s = "Neutral!" if (not d["old"] and d["new"]) else ("+P5" if (d["old"] and not d["new"]) else "=")
+        else:
+            dv = d["delta"]
+            delta_s = f"{dv:+d}" if isinstance(dv, int) and dv != 0 else "="
+        print(f"  {label:<20} {old_s:<16} {new_s:<16} {delta_s}")
+
+    verdict = cmp["verdict"]
+    tier = f" — {cmp['tier']}" if cmp["tier"] else ""
+    print(f"\n  Verdict: {verdict}{tier}")
+    if verdict == "STRICTLY_BETTER":
+        print("  Ready to replace the single canonical proof (Pareto improvement, zero DAG cycles).")
+    elif verdict == "TRADE_OFF":
+        print(
+            f"  Improved: {', '.join(cmp['improved'])} | Worsened: {', '.join(cmp['worsened'])}. "
+            "Single-DAG policy keeps one canonical proof per theorem; explain the trade-off in your PR."
+        )
+    elif verdict == "REGRESSION":
+        print("  New proof is Pareto-worse than baseline; consider keeping or refining the original proof.")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Check an OMathGeo .thm file locally and optionally via Verify API + Lean 4")
     ap.add_argument("theorem_id", help="Theorem ID (stem of lib/theorems/<id>.thm)")
+    ap.add_argument("--metrics", action="store_true", help="Print Wolfram-inspired proof quality metrics")
+    ap.add_argument("--diff-metrics", action="store_true", help="Compare proof quality metrics against baseline (default: HEAD)")
+    ap.add_argument("--base", default="HEAD", help="Git ref or file path for --diff-metrics baseline (default: HEAD)")
     ap.add_argument("--remote", action="store_true", help="Compile .thm -> Lean 4 via Hosted Verify API")
     ap.add_argument("--lean", action="store_true", help="Verify returned Lean 4 code in local `lake env lean` kernel")
     ap.add_argument("--save-lean", type=Path, default=None, help="Optional path to save returned Lean 4 code")
@@ -219,6 +317,14 @@ def main() -> int:
             print(f"  - {e}")
         return 1
     print(f"[LOCAL OK] {args.theorem_id}: DSL syntax, DAG acyclicity, and EN/ZH i18n/flow_tree passed.")
+
+    if args.diff_metrics:
+        rc = print_diff_metrics(args.theorem_id, args.base)
+        if rc != 0:
+            return rc
+    elif args.metrics:
+        lib = load_theorems()
+        print_metrics(compute_library_metrics(lib)[args.theorem_id])
 
     if not args.remote:
         return 0

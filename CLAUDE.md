@@ -9,7 +9,7 @@ This guide is written for AI coding agents (**WorkBuddy**, **Claude Code**, **Cu
 | Path | What it is |
 |---|---|
 | `docs/DSL.md` | **Canonical `.thm` grammar**, 60 geometric predicates, 43 auxiliary constructions, 23 built-in rules, and 23 topic slugs. |
-| `blueprint/tasks.yaml` | Open tasks across **Track 1** (new theorems), **Track 2** (`implicit .thm` order foundations), and **Track 3** (`Builtins.lean` `BuiltinHelpers` reduction & `ℝ × ℝ` model). |
+| `blueprint/tasks.yaml` | Open tasks across **Track 0** (6 beginner-friendly core textbook starter theorems), **Track 1** (classical/olympiad theorems), **Track 2** (optional `implicit .thm` synthetic proofs), and **Track 3** (completed Lean 4 foundations & Mathlib4 bridge). |
 | `benchmark/catalog.jsonl` | One-line formal signatures of all 315 closure axioms, definitions, and theorems (fast lookup before citing a rule). |
 | `lib/theorems/<id>.thm` | Theorem statements & synthetic proofs (`objects:`, `premise:`, `conclude:`, `topic:`, `kind:`, `proof:`). |
 | `lib/theorems/i18n/{en,zh}/<id>.yaml` | Paired English & Chinese theorem titles and statement templates. |
@@ -20,15 +20,15 @@ This guide is written for AI coding agents (**WorkBuddy**, **Claude Code**, **Cu
 
 ## 2. Architecture Boundary (Important!)
 
-- **Local repository** contains the complete DSL parser, 315-entry closure (152 Lean-verified closure theorems; 163 repo-wide; 0 global `axiom`s), bilingual renderers, Blueprint web app, and Lean 4 `GeoLib` (`lake build` verifies all existing proofs with zero `sorry`).
+- **Local repository** contains the complete DSL parser, 326-entry closure (**183** Lean-verified & Mathlib4-exported theorems; 0 global `axiom`s), bilingual renderers, Blueprint web app, and Lean 4 `GeoLib` + `GeoLibMathlib` (`lake build` verifies all existing proofs with zero `sorry`).
 - **DSL → Lean 4 compilation** runs via the **Hosted Verify API** (`POST https://geo.omath.fun/api/verify`, free API keys available for individual contributors and sponsors) and maintainer CI.
 - **Trustless verification**: Once the Verify API compiles your `.thm` into Lean 4 code, `scripts/check_thm.py <id> --remote --lean` runs **`lake env lean` on your own machine**, so you independently verify the proof in the Lean 4 kernel before opening a PR!
 
 ---
 
-## 3. Step-by-Step Agent Workflow (Track 1: Formalize a Theorem)
+## 3. Step-by-Step Agent Workflow (Track 0 & Track 1: Formalize a Theorem)
 
-When a user says *"Help me prove `<theorem_id>`"* or *"Pick an easy Track 1 theorem and prove it"*:
+When a user says *"Help me prove `<theorem_id>`"* or *"Pick an easy starter theorem and prove it"*:
 
 ### Step 0 — Authenticate GitHub CLI (`gh`) & Claim the Theorem
 1. Check `gh auth status`. If `gh` is missing, install it; if not logged in, guide the user through `gh auth login`.
@@ -39,7 +39,7 @@ When a user says *"Help me prove `<theorem_id>`"* or *"Pick an easy Track 1 theo
    ```
 
 ### Step 1 — Pick a Task & Read the Spec
-1. Inspect `blueprint/tasks.yaml` under `track1_theorems` (filter `status: ready`, `difficulty: good_first` for beginners).
+1. Inspect `blueprint/tasks.yaml` under `track0_starter` (recommended for first-time contributors: 6 short core textbook trapezoid theorems) or `track1_theorems` (filter `status: ready`, `difficulty: good_first`).
 2. Read `docs/DSL.md` to confirm exact predicate names, construction operators, and syntax.
 3. Search `benchmark/catalog.jsonl` to see which upstream theorems already exist (avoid reinventing lemmas!).
 
@@ -53,12 +53,14 @@ Create/update these 3 files:
 2. `lib/theorems/i18n/en/<id>.yaml` (`schema: 1`, `name:`, `template:`, `status: draft`)
 3. `lib/theorems/i18n/zh/<id>.yaml` (`schema: 1`, `name:`, `template:`, `status: draft`)
 
-### Step 3 — Local Syntax, DAG & i18n Check (Fast, Offline)
+### Step 3 — Local Syntax, DAG, i18n & Proof Metrics Check (Fast, Offline)
 ```bash
-python3 scripts/check_thm.py <id>
+python3 scripts/check_thm.py <id> --metrics
 python3 scripts/check_i18n.py
+# When optimizing an existing proof (single-DAG Pareto check against HEAD):
+python3 scripts/check_thm.py <id> --diff-metrics
 ```
-Fix any parse errors, unknown rule IDs, cycles, or missing i18n keys immediately.
+Fix any parse errors, unknown rule IDs, cycles, or missing i18n keys immediately. When refactoring an existing proof, aim for `Verdict: STRICTLY_BETTER` (never add a second proof to the canonical DAG).
 
 ### Step 4 — Remote Compile + Local Lean 4 Kernel Verification Loop
 **Quota & Rate-Limit Guard (Important!):**
@@ -90,7 +92,7 @@ Before writing any `by <rule_id> [...]` step, verify that the cited rule is perm
 
 | Track | Allowed to Cite | Strictly Forbidden |
 |---|---|---|
-| **Track 1** (`track1_theorems`) | • Core axioms (`kind: axiom` in `benchmark/catalog.jsonl`)<br>• 23 built-in rules in `docs/DSL.md`<br>• Definitions & `verified` theorems strictly upstream in the DAG | • `ready`, `planned`, or `compiler_gap` theorems<br>• The target theorem itself or any downstream theorem (no cycles)<br>• Parallel-postulate theorems if the target is **Neutral Geometry** |
+| **Track 0 & Track 1** (`track0_starter`, `track1_theorems`) | • Core axioms (`kind: axiom` in `benchmark/catalog.jsonl`)<br>• 23 built-in rules in `docs/DSL.md`<br>• Definitions & `verified` theorems strictly upstream in the DAG | • `ready`, `planned`, or `compiler_gap` theorems<br>• The target theorem itself or any downstream theorem (no cycles)<br>• Parallel-postulate theorems if the target is **Neutral Geometry** |
 | **Track 2** (`track2_implicit`) | • Core axioms, definitions, built-in rules, and `verified` theorems that do **not** depend on the target lemma | • **Any other unproved `implicit` lemma** (never shift axiom debt)<br>• Any theorem that directly or transitively cites the target lemma |
 
 How to check what exists:
@@ -149,9 +151,9 @@ Some theorems (`status: planned` or `status: compiler_gap` in `blueprint/tasks.y
 
 ---
 
-## 5. Track 3 Workflow (Lean 4 Axiom Architecture & ℝ × ℝ Model — Completed, 100% Local)
+## 5. Track 3 Workflow (Lean 4 Axiom Architecture, ℝ × ℝ Model & Mathlib4 Bridge — Completed)
 
-Track 3A (`BuiltinHelpers` eliminated: 178 → 0, with 179 helpers proved in `lean/GeoLib/Builtins.lean`) and Track 3B (`instance : CoreAxioms (ℝ × ℝ)` in `lean/GeoLib/Model/R2.lean`, zero `sorry`, zero custom axioms, zero `Mathlib.Geometry.*`) are both **completed and Lean-kernel verified**.
+Track 3A (`BuiltinHelpers` eliminated: 178 → 0, with **180** helpers proved in `lean/GeoLib/Builtins.lean`), Track 3B (`instance : CoreAxioms (ℝ × ℝ)` in `lean/GeoLib/Model/R2.lean`, zero `sorry`, zero custom axioms, zero `Mathlib.Geometry.*`), and Track 3C (`GeoLib.Mathlib` discharging all 41 `UnprovedStatements` and exporting **183** native Mathlib4 theorems into `GeoLib.Mathlib.Theorems`) are all **completed and Lean-kernel verified**.
 
 When adding or tightening any core axiom or predicate definition:
 1. Keep `GeoLib.lean` (theorem layer) strictly isolated from `GeoLib.Model.*` and `Mathlib.Geometry.*`.

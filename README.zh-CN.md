@@ -9,9 +9,9 @@
 [![Blueprint](https://img.shields.io/badge/Blueprint-geo.omath.fun-16a34a.svg)](https://geo.omath.fun)
 [![Paper](https://img.shields.io/badge/Paper-PDF-b91c1c.svg)](docs/paper/omathgeo_arxiv.pdf)
 
-OMathGeo 提供一套人类可读的教科书级合成几何证明 DSL（配套中英双语 `i18n`、两栏证明、证明树与代数推导展开渲染），以及一个**零 `sorry`、零黑盒搜索策略**（不使用 `simp`/`linarith`/`nlinarith`/`omega`，不导入 `Mathlib.Geometry.*`）的 Lean 4 确定性编译器。
+OMathGeo 提供一套人类可读的教科书级合成几何证明 DSL（配套中英双语 `i18n`、两栏证明、证明树与代数推导展开渲染），以及一个**零 `sorry`、零黑盒搜索策略**（不使用 `simp`/`linarith`/`nlinarith`/`omega`，无 SMT 求解器）的 Lean 4 确定性编译器。
 
-首期开源覆盖美国主流中学教材 Larson *Geometry* 第 1–11 章平面几何核心定理集 `basic`（**137/137 = 100% 已证 `basic` 定理通过 Lean 4 内核验真**；全库 **183 条**已证定理已导出至 `GeoLib.Proofs` 与原生 `GeoLib.Mathlib.Theorems`），并配套在线交互 Blueprint（<https://geo.omath.fun>，**430 节点**、**198 条** `Statements` 零盲区对齐）。
+首期开源覆盖美国主流中学教材 Larson *Geometry* 第 1–11 章平面几何核心定理集 `basic`（**137/137 = 100% 已证 `basic` 定理通过 Lean 4 内核验真**；全库 **183 条**已证定理同时导出为综合证明 `GeoLib.Proofs` 与零自定义公理的原生 Mathlib4 定理包 `GeoLib.Mathlib.Theorems`），并配套在线交互 Blueprint（<https://geo.omath.fun>，**430 节点**、**198 条** `Statements` 零盲区对齐）。
 
 ---
 
@@ -46,7 +46,7 @@ OMathGeo 提供一套人类可读的教科书级合成几何证明 DSL（配套�
 不同于从极小一阶公理出发、需要先证数千条点序引理才能触及三角形全等的自底向上 Tarski 路线，OMathGeo 采用与中学/大学合成几何课程粒度对齐的**自顶向下教学级公理架构**（融合 Birkhoff 度量公设、Hilbert 关联/顺序公理与课标核心全等/平行公设）：
 
 - **全库 0 条全局 `axiom` 声明**：运行 `#print axioms GeoLib.Proofs.proof_*` 仅依赖 Lean 标准内核公理（`propext`、`Classical.choice`、`Quot.sound`）。全部几何前提均作为显式 `Prop` 字段收拢于 `[EuclidGeomAxioms Pt]` Typeclass（`lean/GeoLib/`）。
-- **机器自动审计的公理足迹与零公理 Mathlib4 桥接（[`docs/AXIOMS.md`](docs/AXIOMS.md)）**：在 315 条 `basic` 依赖闭环上，`scripts/audit_axioms.py` 精确审计出 `CoreAxioms` 与 **41 条**待综合补证的 `implicit` 图示原语（已通过 `GeoLib.Mathlib` 全部卸载至 Mathlib4）。
+- **机器自动审计的公理足迹与零公理 Mathlib4 桥接（[`docs/AXIOMS.md`](docs/AXIOMS.md)）**：在 326 条 `basic` 依赖闭环上，`scripts/audit_axioms.py` 精确审计出 `CoreAxioms` 与 **41 条**待综合补证的 `implicit` 图示原语（已通过 `GeoLib.Mathlib` 全部零公理卸载至 Mathlib4）。
 - **零公理原生 Mathlib4 定理包（`GeoLib.Mathlib.Theorems`）**：在 `EuclideanSpace ℝ (Fin 2)` 上完整构造了 `instance : EuclidGeomAxioms E2`（41 条 `implicit` 图示次序原语全部由 Mathlib4 凸分析与球面库零 `sorry`、零自定义公理证通，`#print axioms GeoLib.Mathlib.euclidGeomAxioms_E2_consistent` 严格仅含 Lean 三大标准公理），全部 **183 条**已证定理已自动特化导出为**零 `GeoLib.*` 包装、100% 原生 Mathlib4 签名**的 `GeoLib.Mathlib.Theorems`。
 
 ---
@@ -57,18 +57,56 @@ OMathGeo 提供一套人类可读的教科书级合成几何证明 DSL（配套�
 OMathGeo/
 ├── lib/
 │   ├── dsl/              # 受控欧氏几何证明 DSL 与解析器
-│   ├── theorems/         # 315 条 basic 依赖闭环 (.thm) 与中英双语 i18n/{en,zh}
+│   ├── theorems/         # 326 条 basic 依赖闭环 (.thm) 与中英双语 i18n/{en,zh}
 │   └── viz/              # 两栏证明与证明树渲染器
 ├── lean/
 │   └── GeoLib/           # 综合证明（GeoLib.Proofs）与原生 Mathlib4 定理包（GeoLib.Mathlib.Theorems）
-├── benchmark/            # 公开 Track A/B 自动形式化评测集与 315 条定理签名目录
-├── blueprint/            # 开源 Blueprint 前端（geo.omath.fun）与三赛道任务清单
+├── benchmark/            # 公开 Track A/B 自动形式化评测集与上游定理签名目录
+├── blueprint/            # 开源 Blueprint 前端（geo.omath.fun）与四赛道任务清单
 ├── scripts/              # i18n 校验、DSL 手册、公理审计、Blueprint 数据与 LLM 基线脚本
 ├── docs/
 │   ├── DSL.md            # 完整 .thm 语法规范、60 个谓词、43 种作图原语与 23 条内建规则手册
 │   └── AXIOMS.md         # 自动生成的 Lean 4 EuclidGeomAxioms 公理足迹审计表
-└── CONTRIBUTING.md       # Blueprint 三赛道贡献指南
+└── CONTRIBUTING.md       # Blueprint Track 0–3 与证明优化贡献指南
 ```
+
+---
+
+## 在你的 Lean 4 项目中安装使用
+
+全部 **183 条**已证定理已导出为独立的零自定义公理 Mathlib4 定理包（`GeoLib.Mathlib.Theorems`，基于 `EuclideanSpace ℝ (Fin 2)`，仅依赖 Lean 三大标准公理，零 `sorry`）。将你的项目 `lean-toolchain` 对齐 [`lean/lean-toolchain`](lean/lean-toolchain)（`v4.19.0`），然后按以下方式引入依赖：
+
+**方式 A — `lakefile.lean`：**
+```lean
+require GeoLib from git
+  "https://github.com/mathedu4all/omath-geo.git" @ "main" / "lean"
+```
+
+**方式 B — `lakefile.toml`：**
+```toml
+[[require]]
+name = "GeoLib"
+git = "https://github.com/mathedu4all/omath-geo.git"
+rev = "main"
+subDir = "lean"
+```
+
+拉取依赖与 Mathlib 预编译缓存并导入定理：
+```bash
+lake update GeoLib && lake exe cache get && lake build
+```
+
+```lean
+import GeoLib.Mathlib.Theorems
+
+open GeoLib.Mathlib.Theorems
+
+#check @pythagorean_theorem
+#print axioms pythagorean_theorem
+-- 'GeoLib.Mathlib.Theorems.pythagorean_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+> 若希望基于抽象 `[EuclidGeomAxioms Pt]` Typeclass 调用综合证明，可直接 `import GeoLib.Proofs`。
 
 ---
 
@@ -127,13 +165,15 @@ python3 scripts/run_benchmark_llm.py \
 ## 参与贡献（Blueprint 赛道 & AI Agent 零门槛上手）
 
 > **小白 + AI Agent（WorkBuddy / Claude Code / Cursor / Codex）零门槛流程：**
-> 克隆仓库后直接打开你的 AI 编程助手，它会自动读取根目录的 [`AGENTS.md`](AGENTS.md)（同步镜像为 `CLAUDE.md`）：自动从 Track 1 选一个开放定理 → 查 [`docs/DSL.md`](docs/DSL.md) 写 `.thm` 和双语 `i18n` → 本地运行 `scripts/check_thm.py` 校验语法 → 调用托管 Verify API（**前期对个人贡献者与赞助方免费**）拿到编译后的 Lean 4 代码 → 在你本地 `lake env lean` 内核独立验真 → 直接提 PR！
+> 克隆仓库后直接打开你的 AI 编程助手，它会自动读取根目录的 [`AGENTS.md`](AGENTS.md)（同步镜像为 `CLAUDE.md`）：推荐先从 **Track 0**（6 条经典中学梯形定理，新手首单）或 Track 1 选一个开放定理 → 查 [`docs/DSL.md`](docs/DSL.md) 写 `.thm` 和双语 `i18n` → 本地运行 `scripts/check_thm.py` 校验语法 → 调用托管 Verify API（**前期对个人贡献者与赞助方免费**）拿到编译后的 Lean 4 代码 → 在你本地 `lake env lean` 内核独立验真 → 直接提 PR！
 
-欢迎在 <https://geo.omath.fun/tracks>（国内镜像 <https://geo.mathcrowd.cn/tracks>）认领以下三类任务（详见 [`CONTRIBUTING.md`](CONTRIBUTING.md)）：
+欢迎在 <https://geo.omath.fun/tracks>（国内镜像 <https://geo.mathcrowd.cn/tracks>）认领以下四类任务（详见 [`CONTRIBUTING.md`](CONTRIBUTING.md)）：
 
+0. **Track 0 — 新手入门：核心教材剩余 6 条梯形定理（首单推荐 · 零 Lean 门槛）**：题干已锁定、篇幅短且直观的中学等腰梯形与中位线定理，专门留给刚接触 OMathGeo / Lean 4 的新手练手提第一个 PR。
 1. **Track 1 — 经典与竞赛定理形式化（`.thm` + `i18n`，零 Lean 门槛）**：无需懂 Lean 语法，按 DSL 写出清晰合成证明并配中英双语说明，通过 `scripts/check_thm.py` + 托管 Verify API / 本地 Lean 4 复核后提交 PR。
-2. **Track 2 — 图示与次序基础引理补证（`implicit .thm`，零 Lean 门槛）**：用更底层的核心公理与无循环依赖的已证定理，在 `.thm` 中补证教材常省略的居间、平面分离与关联序引理（按解锁下游定理数排序）。
-3. ~~**Track 3 — Lean 4 底层公理归约 & `ℝ × ℝ` 模型相容性证明（已完成 · 100% 本地 `lake build` 可复核）**：`BuiltinHelpers` 已清零（179 条辅助引理在 `lean/GeoLib/Builtins.lean` 中由 `[CoreAxioms Pt]` 证完），完整 `ℝ × ℝ` 相容性模型已在 `lean/GeoLib/Model/R2.lean` 中通过 Lean 4 内核验真（零 `sorry`、零自定义 `axiom`）。欢迎审阅并提出进一步精简 `PrimitiveSymmetryAxioms` 的 PR。~~（已完成）
+2. **证明优化挑战 — 改进已有定理的主证明（`--diff-metrics` · 单主证明 DAG）**：为保证全局 DAG 唯一无环，每条定理保留唯一主证明。你可以基于 6 项 Wolfram 元数学量化指标（公理足迹/中性几何、隐式原语、因果深度、前置光锥、DAG 累计步数、辅助构造与步数）优化任意已有 `.thm`，本地运行 `python3 scripts/check_thm.py <id> --diff-metrics` 确认 Pareto 严格更优后提 PR 替换主证明。
+3. **Track 2 — 图示原语的纯综合补证（`implicit .thm` · 可选挑战，已由 Mathlib4 零公理托底）**：41 条图示与次序原语均已在 `GeoLib.Mathlib` 中基于 Mathlib4 `E2` 零自定义公理证通，不再构成公理债；社区可自愿将其改写为纯综合 `.thm` 证明（按解锁下游定理数排序）。
+4. ~~**Track 3 — Lean 4 底层公理归约、`ℝ × ℝ` 模型与 Mathlib4 零公理桥接（已完成 · 100% 本地 `lake build` 可复核）**：`BuiltinHelpers` 已清零（**180 条**辅助引理在 `lean/GeoLib/Builtins.lean` 中由 `[CoreAxioms Pt]` 证完），完整 `ℝ × ℝ` 相容性模型已在 `lean/GeoLib/Model/R2.lean` 中通过 Lean 4 内核验真，且全部 41 条图示原语与 183 条定理已在 Mathlib4 `EuclideanSpace ℝ (Fin 2)` 上零自定义公理证通导出（`GeoLib.Mathlib.Theorems`）。~~（已完成）
 
 ---
 

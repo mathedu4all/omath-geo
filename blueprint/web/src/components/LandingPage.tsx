@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { BlueprintData, Locale } from '../types'
 
@@ -11,7 +12,7 @@ const COPY = {
     badge: 'OMathGeo · AI × Lean 4 开放欧氏几何计划',
     title: '让机器证明，重归人类可读',
     subtitle:
-      'AI 正在改写数学证明，但大多数形式化系统仍像难以读懂的黑盒。OMathGeo 用零 SMT、零搜索黑盒的合成语言重构两千多年的欧氏几何：每一步推理既能通过 Lean 4 内核验真，又能直接读成双语两栏证明、证明树与可交互画布——无需懂 Lean，任何爱好者都可以借助 AI 亲手参与这场形式化变革。',
+      'AI 正在改写数学证明，但大多数形式化系统仍像难以读懂的黑盒。OMathGeo 用零 SMT、零搜索黑盒的合成语言重构两千多年的欧氏几何：每一步推理既直接导出为零自定义公理的原生 Mathlib4 / Lean 4 定理（183 条零 sorry 定理仅依赖 Lean 三大标准公理），又能读成双语两栏证明、证明树与可交互画布——无需懂 Lean，任何人都可以借助 AI 亲手参与共创。',
     ctaGraph: '探索几何公理图谱 →',
     ctaExample: '看懂勾股定理如何机检',
     ctaTracks: '用 AI 认领一条定理',
@@ -30,8 +31,8 @@ const COPY = {
       },
       {
         tag: '02 · 告别黑盒证明',
-        title: '两栏证明、证明树与动态画布同步',
-        desc: '拒绝 SMT 黑盒“猜过去”。每一步人能看懂的推导都 1-to-1 编译到 Lean 4 内核；点击任意步骤，动态画布同步高亮线段与角弧，隐含的“看图说话”前提可一键展开或折叠。',
+        title: '两栏证明、量化指标与原生 Mathlib4 同步',
+        desc: '拒绝 SMT 黑盒“猜过去”。每一步人能看懂的推导都 1-to-1 编译到 Lean 4 并导出原生 Mathlib4 定理；动态画布随步骤高亮联动，配套 6 项 Wolfram 元数学指标与本地一键核验指南。',
         link: '/t/pythagorean_theorem',
         cta: '体验勾股定理证明 →',
         accent: '#0891b2',
@@ -39,8 +40,8 @@ const COPY = {
       },
       {
         tag: '03 · 人人可用 AI 参与',
-        title: '零 Lean 门槛，和 AI 共写严谨证明',
-        desc: '无需掌握 Lean 4 也能参与形式化数学。认领一条开放定理，用接近教材的 .thm 语言与 AI 协作写推导，系统会给出精确的步骤级诊断，并由 Lean 4 内核完成最终验真。',
+        title: '零 Lean 门槛：新手首单与证明优化',
+        desc: '无需掌握 Lean 4 也能参与形式化数学。从 Track 0 新手梯形首单或 Track 1 经典定理起步，或挑战优化已有主证明（单主证明 DAG + Pareto 自动评分），让 Lean 4 内核为你的证明背书。',
         link: '/tracks',
         cta: '进入开放认领赛道 →',
         accent: '#16a34a',
@@ -50,9 +51,48 @@ const COPY = {
     statsTitle: '当前蓝图实时进度',
     stats: [
       { key: 'verified', label: '核心教材已验真' },
-      { key: 'closure', label: '闭包导出定理' },
+      { key: 'mathlib', label: 'Mathlib4 零公理定理' },
       { key: 'nodes', label: '蓝图节点 / 依赖边' },
-      { key: 'axioms', label: '内置公理归约' },
+      { key: 'axioms', label: '底层公理归约（已完成）' },
+    ],
+    quickTitle: '开发者与研究者快速上手',
+    quickSub: '无论你是想直接导入 Lean 4 定理包、用 AI 参与贡献，还是跑 LLM 自动形式化评测，都可以按需一键开始',
+    copyBtn: '复制',
+    copiedBtn: '已复制',
+    quickCards: [
+      {
+        id: 'lean-pkg',
+        tag: 'Lean 4 定理包 · 零自定义公理',
+        title: '在你的 Lean 4 项目中安装使用',
+        desc: '将全套 183 条原生 Mathlib4 欧氏几何定理直接引入你的 Lake 工程（严格仅依赖 Lean 三大标准公理，零 sorry）：',
+        code:
+          'require GeoLib from git\n  "https://github.com/mathedu4all/omath-geo.git" @ "main" / "lean"\n\n-- 你的 .lean 文件中直接导入：\nimport GeoLib.Mathlib.Theorems\n#check @GeoLib.Mathlib.Theorems.pythagorean_theorem',
+        cta: '查看 Mathlib4 定理清单 →',
+        href: 'https://github.com/mathedu4all/omath-geo/blob/main/lean/GeoLib/Mathlib/Theorems.lean',
+        internal: false,
+      },
+      {
+        id: 'contribute',
+        tag: '零 Lean 门槛 · AI Agent 协作',
+        title: '参与贡献：新手首单 & 证明优化',
+        desc: '从 Track 0（6 条中学梯形首单）或 Track 1 认领新定理，也可基于 6 项 Wolfram 量化指标优化已有主证明（单主证明 DAG）：',
+        code:
+          'git clone https://github.com/mathedu4all/omath-geo.git\n# 校验语法/DAG 并查看证明指标或 Pareto 对比\npython3 scripts/check_thm.py pythagorean_theorem --metrics\npython3 scripts/check_thm.py <id> --diff-metrics',
+        cta: '浏览开放赛道与优化榜 →',
+        href: '/tracks',
+        internal: true,
+      },
+      {
+        id: 'benchmark',
+        tag: '132 题双语评测 · Track A / B',
+        title: '运行 LLM 自动形式化评测',
+        desc: '在 132 道 Lean 4 核验几何题上评测任意 OpenAI 兼容模型（支持英文/中文分步大纲与端到端无大纲证明）：',
+        code:
+          'python3 scripts/run_benchmark_llm.py \\\n  --dataset benchmark/public.jsonl --split test_public \\\n  --track A --locale zh --model deepseek-chat \\\n  --base-url https://api.deepseek.com/v1 --max-turns 1 \\\n  --out results/preds.jsonl',
+        cta: '查看 Benchmark 说明与榜单 →',
+        href: 'https://github.com/mathedu4all/omath-geo/blob/main/README.zh-CN.md#omathgeo-自动形式化评测基准benchmark',
+        internal: false,
+      },
     ],
     sponsorTitle: '支持本项目 · 接受科研算力与企业资助',
     sponsorBody:
@@ -64,7 +104,7 @@ const COPY = {
     badge: 'OMathGeo · Open AI × Lean 4 Euclidean Geometry',
     title: 'Machine-Verified Proofs, Readable by Humans',
     subtitle:
-      'AI is transforming mathematical proof, yet most formal systems remain opaque black boxes. OMathGeo rebuilds Euclidean geometry with zero SMT and zero search tactics: every step is both Lean 4 kernel-verified and human-readable as bilingual two-column proofs, proof trees, and live diagrams—so anyone can see how AI proves theorems and co-author formal math without knowing Lean.',
+      'AI is transforming mathematical proof, yet most formal systems remain opaque black boxes. OMathGeo rebuilds Euclidean geometry with zero SMT and zero search tactics: every proof exports directly to zero-custom-axiom native Mathlib4 / Lean 4 theorems (183 zero-sorry theorems using only Lean’s 3 standard axioms) while staying human-readable as bilingual two-column proofs, proof trees, and live diagrams.',
     ctaGraph: 'Explore Geometry Blueprint →',
     ctaExample: 'See Pythagorean Proof Live',
     ctaTracks: 'Co-Author a Theorem with AI',
@@ -83,8 +123,8 @@ const COPY = {
       },
       {
         tag: '02 · Zero Black-Box Rigor',
-        title: 'Two-Column, Proof Tree & Live Canvas in Sync',
-        desc: 'No SMT solvers guessing behind the scenes. Every human-readable step compiles 1-to-1 to Lean 4; click any step to highlight matching geometry on the interactive canvas, with implicit diagrammatic steps toggleable.',
+        title: 'Two-Column, Proof Metrics & Native Mathlib4',
+        desc: 'No SMT solvers guessing behind the scenes. Every step compiles 1-to-1 to Lean 4 and native Mathlib4 theorems; interactive diagrams sync on click alongside 6 Wolfram metamathematical metrics and local verification commands.',
         link: '/t/pythagorean_theorem',
         cta: 'Inspect Pythagorean Proof →',
         accent: '#0891b2',
@@ -92,8 +132,8 @@ const COPY = {
       },
       {
         tag: '03 · Open to Everyone + AI',
-        title: 'Zero Lean Barrier: Prove Theorems with AI',
-        desc: 'You do not need to know Lean 4 to join formal mathematics. Claim an open theorem, collaborate with AI in readable .thm syntax, get step-level diagnostic feedback, and ship kernel-verified Lean 4 proofs.',
+        title: 'Zero Lean Barrier: Starter PRs & Proof Golf',
+        desc: 'Start with a beginner-friendly Track 0 trapezoid theorem, formalize a Track 1 classical theorem, or submit a Pareto-better proof scored on a single canonical DAG—all with step-level AI diagnostics and Lean 4 verification.',
         link: '/tracks',
         cta: 'Browse Open Tracks →',
         accent: '#16a34a',
@@ -103,9 +143,48 @@ const COPY = {
     statsTitle: 'Live Blueprint Progress',
     stats: [
       { key: 'verified', label: 'Core Textbook Verified' },
-      { key: 'closure', label: 'Closure Theorems' },
+      { key: 'mathlib', label: 'Zero-Axiom Mathlib4 Theorems' },
       { key: 'nodes', label: 'Graph Nodes / Edges' },
-      { key: 'axioms', label: 'Builtin Axioms Proved' },
+      { key: 'axioms', label: 'Axiom Discharge (Done)' },
+    ],
+    quickTitle: 'Quickstart for Lean Developers, Contributors & Researchers',
+    quickSub: 'Install our native Mathlib4 theorem package, co-author or optimize proofs with AI, or benchmark your LLM in minutes',
+    copyBtn: 'Copy',
+    copiedBtn: 'Copied',
+    quickCards: [
+      {
+        id: 'lean-pkg',
+        tag: 'Lean 4 Package · Zero Custom Axioms',
+        title: 'Use in Your Lean 4 Project',
+        desc: 'Require GeoLib via Lake to import all 183 native Mathlib4 Euclidean geometry theorems (zero sorry, strictly standard Lean axioms):',
+        code:
+          'require GeoLib from git\n  "https://github.com/mathedu4all/omath-geo.git" @ "main" / "lean"\n\n-- In your .lean file:\nimport GeoLib.Mathlib.Theorems\n#check @GeoLib.Mathlib.Theorems.pythagorean_theorem',
+        cta: 'Browse Mathlib4 Theorems →',
+        href: 'https://github.com/mathedu4all/omath-geo/blob/main/lean/GeoLib/Mathlib/Theorems.lean',
+        internal: false,
+      },
+      {
+        id: 'contribute',
+        tag: 'Zero Lean Barrier · AI-Agent Ready',
+        title: 'Contribute: Track 0 Starter & Proof Golf',
+        desc: 'Claim a Track 0 starter theorem or Track 1 classical theorem, or submit a Pareto-better proof scored by 6 Wolfram metrics (single-DAG):',
+        code:
+          'git clone https://github.com/mathedu4all/omath-geo.git\n# Check syntax/DAG and inspect or diff proof metrics\npython3 scripts/check_thm.py pythagorean_theorem --metrics\npython3 scripts/check_thm.py <id> --diff-metrics',
+        cta: 'Open Tracks & Optimization Board →',
+        href: '/tracks',
+        internal: true,
+      },
+      {
+        id: 'benchmark',
+        tag: '132 Verified Problems · Track A / B',
+        title: 'Run the LLM Autoformalization Benchmark',
+        desc: 'Evaluate any OpenAI-compatible model on 132 Lean-verified geometry theorems across bilingual outline (Track A) and outline-free (Track B):',
+        code:
+          'python3 scripts/run_benchmark_llm.py \\\n  --dataset benchmark/public.jsonl --split test_public \\\n  --track A --locale en --model deepseek-chat \\\n  --base-url https://api.deepseek.com/v1 --max-turns 1 \\\n  --out results/preds.jsonl',
+        cta: 'Read Benchmark Guide & Baselines →',
+        href: 'https://github.com/mathedu4all/omath-geo/blob/main/README.md#omathgeo-autoformalization-benchmark',
+        internal: false,
+      },
     ],
     sponsorTitle: 'Support OMathGeo · Compute Grants & Sponsorship',
     sponsorBody:
@@ -118,12 +197,19 @@ const COPY = {
 export function LandingPage({ data, locale }: Props) {
   const t = COPY[locale]
   const s = data.summary
+  const [copiedId, setCopiedId] = useState<string | null>(null)
   const videoSrc = locale === 'zh' ? '/video/promo-zh.mp4' : '/video/promo-en.mp4'
   const builtinsTotal = s.track3_builtin_axioms_proved + s.track3_builtin_axioms_remaining
 
+  const copySnippet = (id: string, text: string) => {
+    navigator.clipboard?.writeText(text).catch(() => {})
+    setCopiedId(id)
+    window.setTimeout(() => setCopiedId((cur) => (cur === id ? null : cur)), 1500)
+  }
+
   const statValues: Record<string, string> = {
     verified: `${s.core_textbook_verified} / ${s.core_textbook_total}`,
-    closure: `${s.closure_theorems_exported}`,
+    mathlib: `${s.mathlib_exported_nodes ?? s.closure_theorems_exported}`,
     nodes: `${s.graph_nodes} / ${s.graph_edges}`,
     axioms: `${s.track3_builtin_axioms_proved} / ${builtinsTotal}`,
   }
@@ -200,6 +286,55 @@ export function LandingPage({ data, locale }: Props) {
               <div key={st.key} className="landing-stat-item">
                 <div className="landing-stat-val">{statValues[st.key]}</div>
                 <div className="landing-stat-label">{st.label}</div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Developer & Researcher Quickstart */}
+        <section className="landing-section">
+          <div className="landing-section-head">
+            <h3>{t.quickTitle}</h3>
+            <p>{t.quickSub}</p>
+          </div>
+          <div className="landing-cards">
+            {t.quickCards.map((q) => (
+              <div key={q.id} className="landing-feature-card">
+                <div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                    <span className="landing-card-tag" style={{ color: '#0f766e', backgroundColor: '#f0fdfa', marginBottom: 8 }}>
+                      {q.tag}
+                    </span>
+                    <button
+                      type="button"
+                      className="chip"
+                      style={{ fontSize: 11, padding: '2px 8px' }}
+                      onClick={() => copySnippet(q.id, q.code)}
+                    >
+                      {copiedId === q.id ? t.copiedBtn : t.copyBtn}
+                    </button>
+                  </div>
+                  <h4>{q.title}</h4>
+                  <p style={{ marginBottom: 10 }}>{q.desc}</p>
+                  <pre className="code-block" style={{ margin: '6px 0 0', fontSize: 11, padding: '10px 12px' }}>
+                    {q.code}
+                  </pre>
+                </div>
+                {q.internal ? (
+                  <Link to={q.href} className="landing-card-link" style={{ color: '#2563eb' }}>
+                    {q.cta}
+                  </Link>
+                ) : (
+                  <a
+                    href={q.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="landing-card-link"
+                    style={{ color: '#2563eb' }}
+                  >
+                    {q.cta}
+                  </a>
+                )}
               </div>
             ))}
           </div>

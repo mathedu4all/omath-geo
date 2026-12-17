@@ -98,7 +98,9 @@ export default function App() {
           <div className="metric-head">
             <span className="metric-title">{t.openTheorems}</span>
             <span className="metric-val" style={{ color: '#1d4ed8' }}>
-              {s.track1_open_theorems} open
+              {(s.track0_starter_theorems ?? 0) > 0
+                ? `${s.track0_starter_theorems} starter · ${s.track1_open_theorems} open`
+                : `${s.track1_open_theorems} open`}
             </span>
           </div>
           <div className="bar-track">
@@ -109,12 +111,12 @@ export default function App() {
         <div className="metric-card">
           <div className="metric-head">
             <span className="metric-title">{t.compilerGaps}</span>
-            <span className="metric-val" style={{ color: '#0f766e' }}>
-              {s.track3_implicit_unproved} open
+            <span className="metric-val" style={{ color: '#15803d' }}>
+              {s.mathlib_exported_nodes ?? s.closure_theorems_exported} ✓
             </span>
           </div>
           <div className="bar-track">
-            <div className="bar-fill" style={{ width: '100%', background: '#5eead4' }} />
+            <div className="bar-fill" style={{ width: '100%', background: '#22c55e' }} />
           </div>
         </div>
 

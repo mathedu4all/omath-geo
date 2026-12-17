@@ -26,14 +26,24 @@
 Help me contribute a proof to OMathGeo:
 1. Clone https://github.com/mathedu4all/omath-geo.git and read AGENTS.md and docs/DSL.md first.
 2. Check if GitHub CLI (`gh`) is installed and authenticated; if not, install it and guide me through `gh auth login`.
-3. Inspect `blueprint/tasks.yaml`, check that `<theorem_id>` (or pick an unclaimed `status: ready` theorem in Track 1 / Track 2) has no open claim issue, and claim it using `gh issue create`.
+3. Inspect `blueprint/tasks.yaml`, check that `<theorem_id>` (or pick an unclaimed `status: ready` theorem in Track 0 for beginners, or Track 1 / Track 2) has no open claim issue, and claim it using `gh issue create`.
 4. Follow `AGENTS.md` to co-author the readable `.thm` proof and EN/ZH i18n with me, then verify with `python3 scripts/check_thm.py <theorem_id>` and `python3 scripts/check_i18n.py`.
 5. Fork / create a feature branch and open a Pull Request with `gh pr create` linking the claim issue.
 ```
 
 ---
 
-## 三大赛道速览 / Contribution Tracks
+## 四大赛道速览 / Contribution Tracks
+
+<a id="track-0"></a>
+### Track 0 · 新手入门：核心教材基础定理（6 条梯形定理 · 首单推荐）
+- 任务清单：`blueprint/tasks.yaml` → `track0_starter`（核心教材 `basic` 中剩余的 6 条经典梯形定理，题干已锁定、前提简洁，专门留给刚接触 OMathGeo / Lean 4 的新手完成首单 PR）。
+- 认领命令参考：
+  ```bash
+  gh issue create --repo mathedu4all/omath-geo \
+    --title "[Good First] <theorem_id>" \
+    --body "Claiming Track 0 starter theorem \`<theorem_id>\` via AI agent."
+  ```
 
 <a id="track-1"></a>
 ### Track 1 · 经典与竞赛定理形式化（`.thm` + 双语 i18n，零 Lean 门槛）
@@ -45,9 +55,19 @@ Help me contribute a proof to OMathGeo:
     --body "Claiming Track 1 theorem \`<theorem_id>\` via AI agent."
   ```
 
+<a id="proof-optimization"></a>
+### 证明优化挑战 · Proof Golf & Refactor（改进已有定理的主证明）
+- 除了补充未证明定理，也欢迎优化已有证明！为保证全局依赖 DAG 唯一且无环，**每条定理保留唯一主证明**。
+- 我们基于 Stephen Wolfram *The Empirical Metamathematics of Euclid and Beyond*（arXiv:2107.07337）设计了 6 项确定性量化指标：**几何层级（能否摆脱平行公设 P5）**、**公理足迹（Axiom Footprint）**、**隐式原语依赖（Implicit Deps）**、**因果深度（Causal Depth）**、**前置光锥（Past Light Cone）**、**步数与辅助构造（Steps / Aux / DAG Total Steps）**。
+- 修改 `lib/theorems/<theorem_id>.thm` 后，运行本地自动评分与 Pareto 对比：
+  ```bash
+  python3 scripts/check_thm.py <theorem_id> --diff-metrics
+  ```
+- 若输出 `STRICTLY_BETTER`（且全库 DAG 无环、通过 Lean 4 验真），即可直接替换主证明；若为 `TRADE_OFF`，请在 PR 说明取舍理由供维护者评审。
+
 <a id="track-2"></a>
-### Track 2 · 图示与次序基础引理补证（`implicit .thm`，零 Lean 门槛）
-- 任务清单：`blueprint/tasks.yaml` → `track2_implicit`（按解锁下游定理数排序，证掉一条即可消除多条教材定理的隐含前提）。
+### Track 2 · 图示原语的纯综合补证（`implicit .thm` · 可选挑战，已由 Mathlib4 零公理托底）
+- 任务清单：`blueprint/tasks.yaml` → `track2_implicit`（41 条图示与次序原语均已在 `GeoLib.Mathlib` 零自定义公理证通，社区可自愿将其改写为纯综合 `.thm` 证明）。
 - 认领命令参考：
   ```bash
   gh issue create --repo mathedu4all/omath-geo \
@@ -56,21 +76,15 @@ Help me contribute a proof to OMathGeo:
   ```
 
 <a id="track-3"></a>
-### Track 3 · Lean 4 底层公理归约与 `ℝ × ℝ` 模型相容（`.lean`，100% 本地 `lake build`）
-- 任务清单：`docs/AXIOMS.md` 与 `blueprint/tasks.yaml` → `track3_*`。
-- 认领命令参考：
-  ```bash
-  gh issue create --repo mathedu4all/omath-geo \
-    --title "[Axiom] <task_id>" \
-    --body "Claiming Track 3 Lean 4 axiom reduction / R2 model task \`<task_id>\`."
-  ```
+### Track 3 · Lean 4 底层公理清零与 Mathlib4 零公理桥接（已完成）
+- Track 3A（180 条 `BuiltinHelpers` 归约）、Track 3B（`ℝ × ℝ` 坐标模型相容）与 Track 3C（Mathlib4 `E2` 零公理桥接及 183 条原生定理导出）均已完成并通过 `lake build` 验真；详见 `docs/AXIOMS.md` 与 `lean/GeoLib/Mathlib/Theorems.lean`。
 
 ---
 
 ## 常见问题 / FAQ
 
 - **我完全不会 Lean 4，可以参与吗？**
-  完全可以。Track 1 和 Track 2 只需要用接近中学几何两栏证明的 `.thm` 语言写推导；提交 PR 后，CI 会自动编译到 Lean 4 内核并把精确到步骤的诊断意见回复在 PR 下，你可以继续让 AI 助手根据报错修改，直到通过 Lean 4 验真。
+  完全可以。Track 0、Track 1 和 Track 2 都只需要用接近中学几何两栏证明的 `.thm` 语言写推导（新手推荐先从 Track 0 的 6 条梯形定理开始）；提交 PR 后，CI 会自动编译到 Lean 4 内核并把精确到步骤的诊断意见回复在 PR 下，你可以继续让 AI 助手根据报错修改，直到通过 Lean 4 验真。
 - **为什么推荐使用 `gh`？**
   使用 `gh auth login` 一次登录后，AI 助手可以帮你自动查重认领 Issue、自动 Fork 仓库、推送分支并创建 PR，省去在网页上反复点选和配 SSH Key 的麻烦。
 - **更多细节**：
