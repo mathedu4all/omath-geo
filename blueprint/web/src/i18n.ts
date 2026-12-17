@@ -202,6 +202,7 @@ export const STATUS_META: Record<
   { color: string; bg: string; border: string; en: string; zh: string }
 > = {
   verified: { color: '#15803d', bg: '#dcfce7', border: '#16a34a', en: 'Lean Verified', zh: 'Lean 已验真' },
+  mathlib_backed: { color: '#0369a1', bg: '#e0f2fe', border: '#0284c7', en: 'Mathlib4 Backed', zh: 'Mathlib4 托底原语' },
   ready: { color: '#1d4ed8', bg: '#dbeafe', border: '#2563eb', en: 'Ready to Claim', zh: '可认领' },
   compiler_gap: { color: '#b45309', bg: '#fef3c7', border: '#d97706', en: 'DSL-Proved (Compiler Roadmap)', zh: 'DSL 已证（编译器路线图）' },
   planned: { color: '#475569', bg: '#f1f5f9', border: '#94a3b8', en: 'Planned', zh: '规划中' },

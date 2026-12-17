@@ -390,7 +390,7 @@ export function TheoremDetail({ data, locale, embedAvailableIds }: Props) {
                 {t.tierMathlibProved}
               </span>
             )}
-            {node.verificationTier === 'mathlib_backed' && (
+            {node.verificationTier === 'mathlib_backed' && node.status !== 'mathlib_backed' && (
               <span className="badge" style={{ color: '#1d4ed8', background: '#dbeafe', borderColor: '#93c5fd' }}>
                 {t.tierMathlibBacked}
               </span>
@@ -741,7 +741,7 @@ export function TheoremDetail({ data, locale, embedAvailableIds }: Props) {
             if (node.status === 'planned') {
               const blockingDeps = node.deps.filter((d) => {
                 const st = nodeById.get(d)?.status
-                return st !== 'verified' && st !== 'axiom' && st !== 'definition'
+                return st !== 'verified' && st !== 'mathlib_backed' && st !== 'axiom' && st !== 'definition'
               })
               const missingThm = !node.thmSource
               return (

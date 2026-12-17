@@ -229,6 +229,9 @@ def build_blueprint_data(out_dir: Path, *, write_flows: bool = True) -> dict:
         zh_name, zh_stmt = _format_statement(tid, "zh")
         is_proved = tid in lean_proofs
         has_dsl = bool(t.proof)
+        mathlib_sig = mathlib_theorems.get(tid, "")
+        is_model_verified = (tid in model_verified_ids) or (t.kind in ("axiom", "definition"))
+        is_witness_audited = tid in witness_audited_ids
         if t.kind == "axiom":
             status = "axiom"
         elif t.kind == "definition":
@@ -237,6 +240,8 @@ def build_blueprint_data(out_dir: Path, *, write_flows: bool = True) -> dict:
             status = "verified"
         elif has_dsl:
             status = "compiler_gap"
+        elif is_model_verified:
+            status = "mathlib_backed"
         else:
             status = "ready"
 
@@ -254,9 +259,6 @@ def build_blueprint_data(out_dir: Path, *, write_flows: bool = True) -> dict:
         if not lean_stmt and is_proved:
             lean_stmt = lean_proofs[tid].split(":= by", 1)[0].strip()
 
-        mathlib_sig = mathlib_theorems.get(tid, "")
-        is_model_verified = (tid in model_verified_ids) or (t.kind in ("axiom", "definition"))
-        is_witness_audited = tid in witness_audited_ids
         if t.kind == "axiom":
             verification_tier = "axiom"
         elif t.kind == "definition":
@@ -296,7 +298,7 @@ def build_blueprint_data(out_dir: Path, *, write_flows: bool = True) -> dict:
             continue
         prereqs = [p for p in (item.get("prereqs") or []) if p in nodes_by_id or any(x["id"] == p for x in tracks.get("track1_theorems", []))]
         all_prereqs_green = all(
-            nodes_by_id.get(p, {}).get("status") in ("verified", "axiom", "definition")
+            nodes_by_id.get(p, {}).get("status") in ("verified", "mathlib_backed", "axiom", "definition")
             for p in prereqs
         )
         status = "ready" if (item.get("status") != "planned" and all_prereqs_green) else "planned"

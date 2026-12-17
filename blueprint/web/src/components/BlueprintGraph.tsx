@@ -20,6 +20,7 @@ type ConeMode = 'onehop' | 'prereqs' | 'unlocks'
 const FILTER_STATUSES: Array<'all' | NodeStatus> = [
   'all',
   'verified',
+  'mathlib_backed',
   'ready',
   'planned',
   'axiom',
@@ -30,6 +31,7 @@ const NODE_COLOR: Record<NodeStatus, string> = {
   axiom: '#7c3aed',
   definition: '#0891b2',
   verified: '#16a34a',
+  mathlib_backed: '#0284c7',
   ready: '#2563eb',
   compiler_gap: '#d97706',
   planned: '#dc2626',
@@ -649,7 +651,7 @@ export function BlueprintGraph({ data, locale }: Props) {
                     {t.tierMathlibProved}
                   </span>
                 )}
-                {pop.n.verificationTier === 'mathlib_backed' && (
+                {pop.n.verificationTier === 'mathlib_backed' && pop.n.status !== 'mathlib_backed' && (
                   <span className="badge" style={{ color: '#1d4ed8', background: '#dbeafe', borderColor: '#93c5fd' }}>
                     {t.tierMathlibBacked}
                   </span>

@@ -2,6 +2,7 @@ export type Locale = 'en' | 'zh'
 
 export type NodeStatus =
   | 'verified'
+  | 'mathlib_backed'
   | 'ready'
   | 'compiler_gap'
   | 'planned'
