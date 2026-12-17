@@ -102,6 +102,7 @@ export function TheoremDetail({ data, locale, embedAvailableIds }: Props) {
   const leanProofRef = useRef<HTMLDivElement | null>(null)
 
   const node = useMemo(() => data.nodes.find((n) => n.id === id), [data.nodes, id])
+  const nodeById = useMemo(() => new Map(data.nodes.map((n) => [n.id, n])), [data.nodes])
   const knownNodeIds = useMemo(() => new Set(data.nodes.map((n) => n.id)), [data.nodes])
   const implicitRules = useMemo(() => getImplicitRules(data), [data])
 
@@ -735,15 +736,99 @@ export function TheoremDetail({ data, locale, embedAvailableIds }: Props) {
         </div>
 
         <div className="detail-body">
-          {!node.leanVerified && !node.hasProof && node.kind === 'theorem' && (
-            <div className="claim-banner">
-              <strong>{t.noProofYet}</strong>
-              <p style={{ margin: '6px 0 10px', fontSize: 13 }}>{t.claimBannerBody}</p>
-              <a className="btn primary" href={claimUrl} target="_blank" rel="noreferrer">
-                {t.claimIssue}
-              </a>
-            </div>
-          )}
+          {!node.leanVerified && !node.hasProof && node.kind === 'theorem' && (() => {
+            const isZh = locale === 'zh'
+            if (node.status === 'planned') {
+              const blockingDeps = node.deps.filter((d) => {
+                const st = nodeById.get(d)?.status
+                return st !== 'verified' && st !== 'axiom' && st !== 'definition'
+              })
+              const missingThm = !node.thmSource
+              return (
+                <div
+                  className="claim-banner"
+                  style={{ background: '#f8fafc', borderColor: '#cbd5e1' }}
+                >
+                  <strong style={{ color: '#334155' }}>
+                    {isZh ? '规划中（暂未解锁直接认领）' : 'Planned — Not Yet Ready to Claim'}
+                  </strong>
+                  <p style={{ margin: '6px 0 8px', fontSize: 13, color: '#475569' }}>
+                    {isZh
+                      ? '该定理处于规划队列，需满足以下前置条件后自动解锁为「可认领（Ready to Claim）」：'
+                      : 'This theorem is in the roadmap queue and will unlock as Ready to Claim once the following prerequisites are met:'}
+                  </p>
+                  <ul style={{ margin: '0 0 10px 18px', padding: 0, fontSize: 13, color: '#334155', lineHeight: 1.7 }}>
+                    {blockingDeps.length > 0 && (
+                      <li>
+                        {isZh ? '尚有未证完的前置依赖定理：' : 'Blocking upstream theorems not yet verified: '}
+                        <span style={{ display: 'inline-flex', flexWrap: 'wrap', gap: 6, marginLeft: 4 }}>
+                          {blockingDeps.map((d) => {
+                            const dn = nodeById.get(d)
+                            return (
+                              <Link key={d} className="chip" to={`/t/${d}`} style={{ fontSize: 12 }}>
+                                {dn ? `${dn[locale].name} (${d})` : d}
+                              </Link>
+                            )
+                          })}
+                        </span>
+                      </li>
+                    )}
+                    {missingThm && (
+                      <li>
+                        {isZh
+                          ? '正式 `.thm` 形式化题干尚未编写落盘（需先确定谓词与前提签名）。'
+                          : 'Formal `.thm` statement has not been locked yet (predicates & premises pending).'}
+                      </li>
+                    )}
+                  </ul>
+                  <Link className="btn" to="/tracks">
+                    {isZh ? '去开放赛道挑一条「可认领」定理 →' : 'Pick a Ready Theorem on Open Tracks →'}
+                  </Link>
+                </div>
+              )
+            }
+
+            if (node.verificationTier === 'mathlib_backed') {
+              return (
+                <div
+                  className="claim-banner"
+                  style={{ background: '#f0f9ff', borderColor: '#bae6fd' }}
+                >
+                  <strong style={{ color: '#0369a1' }}>
+                    {isZh
+                      ? '已由 Mathlib4 零公理证通 · 可选纯综合补证（Track 2）'
+                      : 'Already Proved in Mathlib4 · Optional Synthetic Proof Challenge (Track 2)'}
+                  </strong>
+                  <p style={{ margin: '6px 0 10px', fontSize: 13, color: '#334155' }}>
+                    {isZh
+                      ? '该图示/次序原语已在 GeoLib.Mathlib（EuclideanSpace ℝ (Fin 2)）上零自定义公理证通，不再构成公理债。如果你希望用纯综合 .thm 推导取代它，仍欢迎认领挑战！'
+                      : 'This diagrammatic/order primitive is already proved with zero custom axioms in GeoLib.Mathlib on EuclideanSpace ℝ (Fin 2). Writing a pure synthetic .thm proof is an optional community challenge.'}
+                  </p>
+                  <a className="btn primary" href={`${data.repoUrl}/blob/main/AI_CONTRIBUTE.md#track-2`} target="_blank" rel="noreferrer">
+                    {t.claimIssue}
+                  </a>
+                </div>
+              )
+            }
+
+            const isTrack0 = node.set === 'basic'
+            const targetUrl = isTrack0
+              ? `${data.repoUrl}/blob/main/AI_CONTRIBUTE.md#track-0`
+              : claimUrl
+            return (
+              <div className="claim-banner">
+                <strong>
+                  {isTrack0
+                    ? (isZh ? '★ 新手首单推荐（Track 0）· 前置已就绪，可立即认领！' : '★ Good First PR (Track 0) · Ready to Claim Now!')
+                    : (isZh ? '前置依赖已全绿，题干已锁定 · 可立即认领！' : 'All Prerequisites Verified & Statement Locked · Ready to Claim!')}
+                </strong>
+                <p style={{ margin: '6px 0 10px', fontSize: 13 }}>{t.claimBannerBody}</p>
+                <a className="btn primary" href={targetUrl} target="_blank" rel="noreferrer">
+                  {t.claimIssue}
+                </a>
+              </div>
+            )
+          })()}
 
           {flow && (tab === 'twoCol' || tab === 'tree') && (
             <SelectionProvider
