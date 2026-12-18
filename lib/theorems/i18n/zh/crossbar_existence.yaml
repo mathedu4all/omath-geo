@@ -1,0 +1,4 @@
+schema: 1
+name: Crossbar 存在性定理
+template: 若 P 是 △ABC 的内部点，则射线 AP 与边 BC 相交于 B、C 之间的某点
+status: reviewed

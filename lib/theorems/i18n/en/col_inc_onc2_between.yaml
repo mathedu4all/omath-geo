@@ -1,0 +1,6 @@
+schema: 1
+name: A point on a chord between two points on a circle lies strictly between them
+template: |-
+  ∵ {U} and {V} are two distinct points on a circle, and {P} lies inside the circle and is collinear with {UV}
+  ∴ {P} lies between {U} and {V}
+status: draft

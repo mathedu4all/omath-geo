@@ -1,0 +1,6 @@
+schema: 1
+name: 圆心与弦中点连线垂直于弦
+template: |-
+  ∵ {A}、{B} 在 ⊙{O} 上，{M} 是弦 {A}{B} 的中点，{M}≠{O}
+  ∴ {O}{M} ⟂ {A}{B}
+status: reviewed

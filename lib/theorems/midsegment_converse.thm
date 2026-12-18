@@ -1,0 +1,28 @@
+theorem midsegment_converse(A, B, C, P, Q)
+  objects   :
+    point A, B, C, P, Q
+  premise   : ncoll(A, B, C)
+  premise   : midp(P, A, B), para(line(P, Q), line(B, C), mode:strict), coll(A, Q, C)
+  conclude  : midp(Q, A, C)
+  topic     : triangle
+  kind       : theorem
+  proof     :
+    point Q_prime    : midpoint(A, C)
+    line  LAC        : line(A, C)
+    prove : midp(Q, A, C)
+    step s1 : para(line(P, Q_prime), line(B, C), mode:strict)
+                                        by triangle_midsegment              [h2, Q_prime, h1]
+    step s2 : coll(P, Q, Q_prime)       by parallel_unique                   [h3, s1]
+    step s3 : ncoll(P, A, C)            by collinear_point_off_line           [h1, h2]
+    step dAC : ¬same_point(A, C)        by ncoll_distinct                     [h1]
+    step s4 : coll(A, Q_prime, C)        by midpoint_def                        [Q_prime]
+    step s5 : onLine(Q, LAC)            by line_membership_from_collinear      [LAC, h4, dAC]
+    step s6 : onLine(Q_prime, LAC)      by line_membership_from_collinear      [LAC, s4, dAC]
+    case c1 : same_point(Q, Q_prime)
+      step c1_s7 : midp(Q, A, C)        by same_point_substitute              [c1, Q_prime]
+      derive midp(Q, A, C)
+    case c2 : ¬same_point(Q, Q_prime)
+      step c2_s7 : onLine(P, LAC)      by line_membership_from_collinear      [LAC, s5, s6, s2, c2]
+      step c2_s8 : coll(A, C, P)       by line_membership_collinear            [LAC, s5, s6, c2_s7, dAC]
+      contradiction                    by contradicts                          [s3, c2_s8]
+    prove : midp(Q, A, C) by cases [c1, c2] covers excluded_middle(same_point(Q, Q_prime))

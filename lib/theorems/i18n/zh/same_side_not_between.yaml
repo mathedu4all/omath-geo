@@ -1,0 +1,6 @@
+schema: 1
+name: 同侧两点之间没有该直线上的点
+template: |-
+  ∵ {X}、{P} 在直线 {A}{C} 的同侧
+  ∴ {A} 不在 {X}、{P} 之间
+status: draft

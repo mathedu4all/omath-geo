@@ -1,0 +1,6 @@
+schema: 1
+name: 过顶点的截线分平行线段成相同比
+template: |-
+  ∵ {D}{E} ∥ {B}{C}，{A}、{P}、{Q} 共线，{P} 在 {B}{C} 上、{Q} 在 {D}{E} 上
+  ∴ {B}{P} : {P}{C} = {D}{Q} : {Q}{E}
+status: reviewed

@@ -1,0 +1,9 @@
+theorem chord_collinear_exterior_order(W, U, V, X)
+  objects   :
+    point U, V, X
+    circle W
+  premise : onCircle(U,W), onCircle(V,W), ¬same_point(U,V), coll(U,V,X)
+  premise : outCircle(X,W)
+  conclude : between(X,U,V) ∨ between(X,V,U)
+  topic     : circle
+  kind : theorem

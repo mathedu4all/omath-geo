@@ -1,0 +1,6 @@
+schema: 1
+name: Equal angles on the same side give the same ray
+template: |-
+  ∵ the two angles are equal and {C}, {D} lie on the same side of {AB}
+  ∴ {C} and {D} lie on the same ray from {B}
+status: draft

@@ -1,0 +1,6 @@
+schema: 1
+name: The circumcenter and a point on the circle determine the circumcircle
+template: |-
+  ∵ {O} is the circumcenter of △{A}{B}{C} and the center of circle {W}, and {A} lies on circle {W}
+  ∴ circle {W} is the circumcircle of {A}, {B}, {C}
+status: draft

@@ -1,0 +1,6 @@
+schema: 1
+name: 居间内传递
+template: |-
+  ∵ {B} 在 {A}{D} 之间，{C} 在 {B}{D} 之间
+  ∴ {B} 在 {A}{C} 之间
+status: reviewed

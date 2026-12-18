@@ -1,0 +1,6 @@
+schema: 1
+name: Two external angle bisectors and the third internal bisector are concurrent (excenter)
+template: |-
+  ∵ {D} lies on the extension of {B}{A}, {F} lies on the extension of {B}{C}, and the bisectors {L1}, {L2} of exterior angles ∠{D}{A}{C} and ∠{F}{C}{A} meet at {E}
+  ∴ ∠{A}{B}{E} = ∠{E}{B}{C}
+status: draft

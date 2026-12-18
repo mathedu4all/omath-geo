@@ -1,0 +1,20 @@
+theorem external_angle_bisector_equidistant(P, A, B, C, D, L)
+  objects   :
+    point P, A, B, C, D
+    line L
+  premise   : between(A, B, D), isAngleBisector(L, ∠D:B:C), onLine(P, L), |P-B| > 0
+  conclude  : dist(P, line(B, A)) = dist(P, line(B, C))
+  topic     : angle_bisector, distance
+  kind      : theorem
+  proof     :
+    prove : dist(P, line(B, A)) = dist(P, line(B, C))
+    step s1 : dist(P, line(B, D)) = dist(P, line(B, C)) by angle_bisector_equidistant [h2, h3, h4]
+    step n0 : ¬same_point(P, B) by positive_length_distinct [h4]
+    step n1 : ncoll(P, B, D) by angle_bisector_point_off_side [h2, h3, n0]
+    point Q : foot(P, line(B, D))
+    step s2 : dist(P, line(B, D)) = |P-Q| by point_line_distance_def [Q]
+    step d1 : ¬same_point(B, D) by between_right_distinct [h1]
+    step d2 : |B-D| > 0 by distinct_points_positive_length [d1]
+    step c1 : coll(B, A, Q) by collinear_transitive [h1, Q, d2]
+    step s3 : dist(P, line(B, A)) = |P-Q| by point_line_distance_def [c1, Q, h1]
+    step s4 : dist(P, line(B, A)) = dist(P, line(B, C)) by algebra [s1, s2, s3]

@@ -1,0 +1,16 @@
+theorem square_property_area(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : square(A, B, C, D)
+  conclude  : area(A:B:C:D) = |A-B|^2
+  topic     : square, area
+  kind       : theorem
+  proof     :
+    prove : area(A:B:C:D) = |A-B|^2
+    step s1 : parallelogram(A, B, C, D)   by square_def     [h1]
+    step s2 : perp(A-B, B-C)              by square_def     [h1]
+    step s3 : cong(A-B, B-C)              by square_def     [h1]
+    step s3b : rectangle(A, B, C, D)      by rectangle_definition_satisfaction [s1, s2]
+    step s4 : area(A:B:C:D) = |A-B| * |B-C|
+                                          by area_rectangle [s3b]
+    step s5 : area(A:B:C:D) = |A-B|^2     by algebra        [s4, s3]

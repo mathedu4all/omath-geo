@@ -1,0 +1,6 @@
+schema: 1
+name: Parallelogram law
+template: |-
+  ∵ {A}{B}{C}{D} is a parallelogram
+  ∴ {A}{B}² + {B}{C}² + {C}{D}² + {D}{A}² = {A}{C}² + {B}{D}²
+status: draft

@@ -1,0 +1,6 @@
+schema: 1
+name: Power of a point inside a circle (bisected chord)
+template: |-
+  ∵ {P} is the midpoint of chord {T}{S}, and {A}{B} is another chord through {P}
+  ∴ {P}{T}² = {P}{A}·{P}{B}
+status: draft

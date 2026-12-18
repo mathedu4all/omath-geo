@@ -10,8 +10,9 @@ Trusted base:
 - Declares 5 geometric object sorts (points `P`, `Line`, `Ray`, `Circle`, `Transform`),
   total metric functions, and primitive predicates; non-degeneracy domains are supplied
   explicitly by the exporter from `Theorem.wfd` and theorem premises.
-- A coordinate model `instance : EuclidGeom (EuclideanSpace ℝ (Fin 2))` is planned
-  in `GeoLib/Model/R2.lean` (Blueprint Track 3C).
+- A coordinate model `instance : CoreAxioms (ℝ × ℝ)` is proved in `GeoLib/Model/R2.lean`,
+  and a zero-custom-axiom Mathlib4 bridge `instance : EuclidGeomAxioms (EuclideanSpace ℝ (Fin 2))`
+  is proved in `GeoLib/Mathlib/`.
 -/
 
 namespace GeoLib

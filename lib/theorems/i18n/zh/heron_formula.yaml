@@ -1,0 +1,6 @@
+schema: 1
+name: 海伦公式
+template: |-
+  ∵ {A}、{B}、{C} 不共线
+  ∴ 16·S(△{A}{B}{C})² = (a+b+c)(a+b−c)(a−b+c)(−a+b+c)，其中 a、b、c 为三边长
+status: draft

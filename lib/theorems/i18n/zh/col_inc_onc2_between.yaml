@@ -1,0 +1,6 @@
+schema: 1
+name: 圆上两点的弦内点严格居中
+template: |-
+  ∵ {U}、{V} 是圆上不同两点，{P} 在圆内且与 {UV} 共线
+  ∴ {P} 在 {U}、{V} 之间
+status: reviewed

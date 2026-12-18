@@ -1,0 +1,16 @@
+theorem parallel_property_corresponding_angle_directed(A, B, C, D, E, F)
+  objects   :
+    point A, B, C, D, E, F
+  premise   : para(line(A, B), line(D, E), mode:strict), ncoll(B, E, A), ncoll(B, E, D)
+  premise   : coll(B, E, C), sameSide(A, D, line(B, E)), ¬between(C, B, E), |B-C| > 0
+  premise   : between(B, E, F)
+  conclude  : eqangle(∠A:B:C, ∠D:E:F)
+  topic     : parallel
+  kind       : theorem
+  proof     :
+    prove : eqangle(∠A:B:C, ∠D:E:F)
+    step s0 : same_side_interior(∠A:B:C, ∠D:E:B, line(B, E))
+                                          by same_side_interior_from_position [h5, h4, h6, h7, h2]
+    step s1 : ∠A:B:C + ∠D:E:B = 180       by parallel_property_same_side_interior [h1, h2, s0, h3]
+    step s2 : ∠B:E:D + ∠D:E:F = 180       by straight_angle                       [h8, h3]
+    step s3 : eqangle(∠A:B:C, ∠D:E:F)     by algebra                              [s1, s2]

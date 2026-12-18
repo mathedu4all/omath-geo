@@ -1,0 +1,6 @@
+schema: 1
+name: 弦中点在圆内
+template: |-
+  ∵ {U}、{V} 是圆上不同两点，{M} 是弦 {UV} 的中点
+  ∴ {M} 严格在圆内
+status: reviewed

@@ -1,0 +1,9 @@
+theorem col_inc_onc2_between(W, U, V, P)
+  objects   :
+    point U, V, P
+    circle W
+  premise   : ¬same_point(U,V), onCircle(U,W), onCircle(V,W), coll(U,V,P), inCircle(P,W)
+  conclude  : between(U,P,V)
+  topic     : circle
+  kind      : theorem
+  ref       : hartshorne=none

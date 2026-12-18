@@ -1,0 +1,6 @@
+schema: 1
+name: The line from the center to a chord's midpoint is perpendicular to the chord
+template: |-
+  ∵ {A} and {B} lie on ⊙{O}, {M} is the midpoint of chord {A}{B}, and {M}≠{O}
+  ∴ {O}{M} ⟂ {A}{B}
+status: draft

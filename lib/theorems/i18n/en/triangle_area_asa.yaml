@@ -1,0 +1,6 @@
+schema: 1
+name: Triangle area (ASA formula)
+template: |-
+  ∵ {A}, {B}, {C} are not collinear
+  ∴ S(△{A}{B}{C}) = {B}{C}²·sin∠{A}{B}{C}·sin∠{A}{C}{B} / (2·sin∠{B}{A}{C})
+status: draft

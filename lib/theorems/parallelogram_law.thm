@@ -1,0 +1,24 @@
+theorem parallelogram_law(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : parallelogram(A, B, C, D)
+  conclude  : |A-B|^2 + |B-C|^2 + |C-D|^2 + |D-A|^2 = |A-C|^2 + |B-D|^2
+  topic     : parallelogram
+  kind       : theorem
+  proof     :
+    prove : |A-B|^2 + |B-C|^2 + |C-D|^2 + |D-A|^2 = |A-C|^2 + |B-D|^2
+    step q1 : ¬sameSide(B, D, line(A, C))   by parallelogram_diagonal_opposite_side [h1]
+    step q2 : ¬para(line(A, C), line(B, D), mode:strict)
+                                        by opposite_sides_not_parallel           [q1]
+    point M          : intersection(line(A, C), line(B, D), select: index(0))
+    step s1 : midp(M, A, C)             by parallelogram_property_diagonal_bisect [h1, M]
+    step s2 : midp(M, B, D)             by parallelogram_property_diagonal_bisect [h1, M]
+    step s3 : |B-A|^2 + |B-C|^2 = 2 * |B-M|^2 + 2 * |A-M|^2
+                                        by apollonius_theorem                  [s1, h1]
+    step s4 : |D-A|^2 + |D-C|^2 = 2 * |D-M|^2 + 2 * |A-M|^2
+                                        by apollonius_theorem                  [s1, h1]
+    step s5 : |A-C| = 2 * |A-M|         by midpoint_def                        [s1]
+    step s6 : |B-D| = 2 * |B-M|         by midpoint_def                        [s2]
+    step s7 : cong(B-M, M-D)            by midpoint_def                        [s2]
+    step s8 : |A-B|^2 + |B-C|^2 + |C-D|^2 + |D-A|^2 = |A-C|^2 + |B-D|^2
+                                        by algebra                     [s3, s4, s5, s6, s7]

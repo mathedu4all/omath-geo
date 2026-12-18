@@ -1,0 +1,29 @@
+theorem excenter_off_line(A, B, C, D, F, L1, L2, E)
+  objects   :
+    point A, B, C, D, F, E
+    line L1, L2
+  premise   : between(B, A, D), isAngleBisector(L1, ∠D:A:C), onLine(E, L1)
+  premise   : between(B, C, F), isAngleBisector(L2, ∠F:C:A), onLine(E, L2)
+  conclude  : ncoll(E, A, B)
+  topic     : triangle, angle_bisector
+  kind      : theorem
+  proof     :
+    prove : ncoll(E, A, B)
+    step n1 : ncoll(D, A, C) by angle_bisector_ncoll [h2]
+    step n2 : ¬same_point(B, A) by between_left_distinct [h1]
+    step n3 : |A-B| > 0 by distinct_points_positive_length [n2]
+    step n4 : ncoll(A, B, C) by collinear_point_off_line [n1, h1, n3]
+    step n5 : ¬same_point(A, C) by ncoll_distinct [n4]
+    step n6 : |A-C| > 0 by distinct_points_positive_length [n5]
+    case c1 : same_point(E, A)
+      step ea0 : |E-C| = |A-C| by length_same_point_extend [c1]
+      step ea1 : |E-C| > 0 by algebra [n6, ea0]
+      step ea2 : ¬same_point(E, C) by positive_length_distinct [ea1]
+      step ea3 : ncoll(E, C, A) by angle_bisector_point_off_side [h5, h6, ea2]
+      step ea4 : coll(E, C, A) by same_point_collinear [c1]
+      contradiction by contradicts [ea3, ea4]
+    case c2 : ¬same_point(E, A)
+      step p4 : ncoll(E, A, D) by angle_bisector_point_off_side [h2, h3, c2]
+      step q0 : ncoll(E, A, B) by collinear_point_off_line [p4, h1, n3]
+      derive ncoll(E, A, B)
+    prove : ncoll(E, A, B) by cases [c1, c2]

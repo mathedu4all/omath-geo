@@ -1,0 +1,6 @@
+schema: 1
+name: A midpoint of a degenerate segment is that point
+template: |-
+  ∵ {M} is the midpoint of the degenerate segment {AA}
+  ∴ {M} coincides with {A}
+status: draft

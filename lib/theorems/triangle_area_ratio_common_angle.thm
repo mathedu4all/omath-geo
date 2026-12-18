@@ -1,0 +1,25 @@
+theorem triangle_area_ratio_common_angle(A, B, C, D, E)
+  objects   :
+    point A, B, C, D, E
+  premise   : coll(A, B, D), coll(B, C, E), ncoll(D, B, E), ncoll(A, B, C)
+  conclude  : area(A:B:C) / area(D:B:E) = |B-A| * |B-C| / (|B-D| * |B-E|)
+  topic     : area, triangle
+  kind       : theorem
+  proof     :
+    prove : area(A:B:C) / area(D:B:E) = |B-A| * |B-C| / (|B-D| * |B-E|)
+    step z1 : ¬same_point(B, C)            by ncoll_distinct [h4]
+    step z2 : ¬same_point(B, D)            by ncoll_distinct [h3]
+    step z3 : ¬same_point(B, E)            by ncoll_distinct [h3]
+    step n1 : ncoll(C, B, D)               by collinear_point_off_line [h3, h2, z1]
+    point H1 : foot(C, line(B, D))
+    step ar1 : area(C:B:D) = |B-D| * |C-H1| / 2 by triangle_area_base_height [H1]
+    step ar1p : 2 * area(C:B:D) = |B-D| * |C-H1| by algebra [ar1]
+    point H2 : foot(D, line(B, E))
+    step ar2 : area(D:B:E) = |B-E| * |D-H2| / 2 by triangle_area_base_height [H2]
+    step ar2p : 2 * area(D:B:E) = |B-E| * |D-H2| by algebra [ar2]
+    step r1 : area(A:B:C) / area(D:B:C) = |A-B| / |B-D|
+                                           by triangle_area_ratio_shared_base [h1, n1]
+    step r2 : area(C:B:D) / area(E:B:D) = |C-B| / |B-E|
+                                           by triangle_area_ratio_shared_base [h2, h3]
+    step r3 : area(A:B:C) / area(D:B:E) = |B-A| * |B-C| / (|B-D| * |B-E|)
+                                           by algebra [r1, r2, ar1p, ar2p, h3, n1, z2, z3, H1, H2]

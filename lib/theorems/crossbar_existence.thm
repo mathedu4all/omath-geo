@@ -1,0 +1,32 @@
+theorem crossbar_existence(A, B, C, P)
+  objects   :
+    point A, B, C, P
+  premise   : interior(P, ∠B:A:C)
+  premise   : sameSide(P, A, line(B, C))
+  conclude  : exists (point X) : onRay(X, ray(A, P)) ∧ between(B, X, C)
+  topic     : triangle, line
+  kind      : theorem
+  proof     :
+    point A, B, C
+    point P          : free_point
+    given w1         : interior(P, ∠B:A:C)
+    given w2         : sameSide(P, A, line(B, C))
+    premise h1 : interior(P, ∠B:A:C)
+    premise h2 : sameSide(P, A, line(B, C))
+    prove : exists (point X) : onRay(X, ray(A, P)) ∧ between(B, X, C)
+    step s1  : ¬sameSide(B, C, line(A, P), boundary: include) by interior_opposite_sides [h1]
+    step s2  : sameSide(P, C, line(A, B))       by interior_sides             [h1]
+    step s3  : sameSide(P, B, line(A, C))       by interior_sides             [h1]
+    step s4  : ncoll(A, B, C)                   by same_side_noncollinear     [s2]
+    step s5  : ¬same_point(B, C)                by ncoll_distinct             [s4]
+    step s6  : ¬para(line(A, P), line(B, C), mode:strict) by opposite_sides_not_parallel [s1, s5]
+    point X          : intersection(line(A, P), line(B, C), select: index=0)
+    step s7  : between(B, X, C)                 by opposite_side_crossing_between [s1, X]
+    step s8  : ¬between(B, C, X)                by between_unique_middle      [s7]
+    step s9  : ¬same_point(X, C)                by between_right_distinct     [s7]
+    step s10 : |X-C| > 0                        by distinct_points_positive_length [s9]
+    step s11 : sameSide(B, X, line(C, A))       by out_same_side              [X, s8, s10, s4]
+    step s12 : sameSide(P, X, line(A, C))       by same_side_transitive       [s3, s11]
+    step s13 : ¬between(X, A, P)                by same_side_not_between      [s12]
+    step s14 : onRay(X, ray(A, P))              by onRay_from_collinear_forward [X, s13]
+    step e0  : exists (point X) : onRay(X, ray(A, P)) ∧ between(B, X, C) by exists_intro [X, s14, s7]

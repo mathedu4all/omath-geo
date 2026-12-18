@@ -1,0 +1,4 @@
+schema: 1
+name: A collinear point outside the circle lies on an extension of the chord
+template: If a point outside a circle is collinear with the endpoints of a chord, then one endpoint of the chord lies between that point and the other endpoint.
+status: draft

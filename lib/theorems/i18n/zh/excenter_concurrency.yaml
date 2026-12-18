@@ -1,0 +1,6 @@
+schema: 1
+name: 两条外角平分线与第三条内角平分线共点（旁心）
+template: |-
+  ∵ {D} 在 {B}{A} 延长线上，{F} 在 {B}{C} 延长线上，外角 ∠{D}{A}{C} 与 ∠{F}{C}{A} 的平分线 {L1}、{L2} 交于 {E}
+  ∴ ∠{A}{B}{E} = ∠{E}{B}{C}
+status: reviewed

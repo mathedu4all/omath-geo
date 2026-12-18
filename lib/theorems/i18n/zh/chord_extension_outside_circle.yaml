@@ -1,0 +1,4 @@
+schema: 1
+name: 弦的延长线点严格在圆外
+template: 两端在圆上的弦向一端延长，延长所得点严格在圆外。
+status: reviewed

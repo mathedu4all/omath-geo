@@ -1,0 +1,6 @@
+schema: 1
+name: 外心和半径点确定外接圆
+template: |-
+  ∵ {O} 是 △{A}{B}{C} 的外心，也是圆 {W} 的圆心，{A} 在圆 {W} 上
+  ∴ 圆 {W} 是 {A}、{B}、{C} 的外接圆
+status: draft

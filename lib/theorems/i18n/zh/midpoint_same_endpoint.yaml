@@ -1,0 +1,6 @@
+schema: 1
+name: 同一点作端点时中点退化为该点
+template: |-
+  ∵ {M} 是退化线段 {AA} 的中点
+  ∴ {M} 与 {A} 重合
+status: reviewed

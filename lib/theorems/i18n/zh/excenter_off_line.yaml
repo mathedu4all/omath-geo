@@ -1,0 +1,6 @@
+schema: 1
+name: 旁心不与三角形邻边共线
+template: |-
+  ∵ {D} 在 {B}{A} 延长线上，{F} 在 {B}{C} 延长线上，外角 ∠{D}{A}{C} 与 ∠{F}{C}{A} 的平分线 {L1}、{L2} 交于 {E}
+  ∴ {E}、{A}、{B} 不共线
+status: draft

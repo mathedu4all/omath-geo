@@ -1,0 +1,6 @@
+schema: 1
+name: Area ratio of triangles sharing an angle
+template: |-
+  ∵ {D} lies on line {A}{B}, {E} lies on line {B}{C}, and △{A}{B}{C} and △{D}{B}{E} are non-degenerate
+  ∴ S(△{A}{B}{C}) / S(△{D}{B}{E}) = ({B}{A}·{B}{C}) / ({B}{D}·{B}{E})
+status: draft

@@ -1,0 +1,22 @@
+theorem parallelogram_area_base_height(A, B, C, D, H)
+  objects   :
+    point A, B, C, D, H
+  premise   : parallelogram(A, B, C, D), coll(A, B, H), perp(line(C, H), line(A, B))
+  conclude  : area(A:B:C:D) = |A-B| * |C-H|
+  topic     : area, parallelogram
+  kind       : theorem
+  proof     :
+    prove : area(A:B:C:D) = |A-B| * |C-H|
+    step n0 : para(line(A, B), line(C, D), mode:strict)  by parallelogram_def [h1]
+    step n1 : ncoll(A, B, C)               by para_strict_noncollinear [n0]
+    step s1 : ¬sameSide(B, D, line(A, C))  by parallelogram_diagonal_opposite_side [h1]
+    step s2 : area(A:B:C:D) = area(A:B:C) + area(A:C:D)
+                                           by area_additivity_diagonal [s1]
+    step s3 : cong(A-B, C-D)               by parallelogram_property_opposite_cong [h1]
+    step s4 : cong(B-C, D-A)               by parallelogram_property_opposite_cong [h1]
+    step s5 : cong(C-A, A-C)               by segment_reflexive []
+    step s6 : congtri(A:B:C, C:D:A)        by congruent_triangle_judgment_sss [n1, s3, s4, s5]
+    step s7 : area(A:B:C) = area(C:D:A)    by area_invariance [s6]
+    step s8 : area(C:A:B) = |A-B| * |C-H| / 2
+                                           by triangle_area_base_height [h2, h3]
+    step s9 : area(A:B:C:D) = |A-B| * |C-H| by algebra [s2, s7, s8]

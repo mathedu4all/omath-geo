@@ -1,0 +1,6 @@
+schema: 1
+name: Opposite sides plus equal alternate angles give parallel lines
+template: |-
+  ∵ {B} and {D} lie on opposite sides of {AC}, and ∠{B}{A}{C}=∠{D}{C}{A}
+  ∴ {AB} ∥ {CD}
+status: draft

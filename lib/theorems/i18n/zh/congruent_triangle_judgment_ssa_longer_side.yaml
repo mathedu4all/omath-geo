@@ -1,0 +1,7 @@
+schema: 1
+name: 全等三角形判定（SSA + 对边为较长边）
+template: |-
+  ∵ {A}{B} = {D}{E}，{A}{C} = {D}{F}，∠{A}{B}{C} = ∠{D}{E}{F}，
+  且 {A}{C} > {A}{B}
+  ∴ △{A}{B}{C} ≌ △{D}{E}{F}
+status: reviewed

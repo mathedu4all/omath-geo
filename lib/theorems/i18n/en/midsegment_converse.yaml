@@ -1,0 +1,6 @@
+schema: 1
+name: Converse of the midsegment theorem
+template: |-
+  ∵ {P} is the midpoint of {A}{B}, {P}{Q} ∥ {B}{C}, and {Q} lies on {A}{C}
+  ∴ {Q} is the midpoint of {A}{C}
+status: draft

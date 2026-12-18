@@ -1,0 +1,15 @@
+theorem chord_midpoint_perpendicular(O, A, B, M, W)
+  objects   :
+    point O, A, B, M
+    circle W
+  premise   : onCircle(A, W), onCircle(B, W), isCentre(O, W), midp(M, A, B)
+  premise   : |M-O| > 0, |A-B| > 0
+  conclude  : perp(O-M, A-B)
+  topic     : circle
+  kind      : theorem
+  ref       : hartshorne=none
+  proof     :
+    prove : perp(O-M, A-B)
+    step s1 : cong(O-A, O-B) by circle_radius_cong [h1, h2, h3]
+    step s2 : perp(O-M, A-B) by equidistant_perp_bisector_judgment [s1, h4, h5, h6]
+    derive perp(O-M, A-B)

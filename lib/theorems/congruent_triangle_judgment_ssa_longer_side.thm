@@ -1,0 +1,34 @@
+theorem congruent_triangle_judgment_ssa_longer_side(A, B, C, D, E, F)
+  objects   :
+    point A, B, C, D, E, F
+  premise   : ncoll(A, B, C), cong(A-B, D-E), cong(A-C, D-F), eqangle(∠A:B:C, ∠D:E:F)
+  premise   : |A-C| > |A-B|
+  conclude  : congtri(A:B:C, D:E:F)
+  topic     : triangle, congruence
+  kind       : theorem
+  proof     :
+    prove : congtri(A:B:C, D:E:F)
+    case c1 : cong(B-C, E-F)
+      step u1 : congtri(A:B:C, D:E:F)  by congruent_triangle_judgment_sss [h2, h3, c1, h1]
+      derive congtri(A:B:C, D:E:F)
+    case c2 : |E-F| > |B-C|
+      point H : point_on_segment(E, F) constraint: |E-H| = |B-C|
+      step t1 : congtri(B:A:C, E:D:H)  by congruent_triangle_judgment_sas [h2, h4, H, h1]
+      step t2 : cong(A-C, D-H)         by congruent_triangle_property_line_equal [t1]
+      step t3 : cong(D-F, D-H)         by cong_transitive                 [h3, t2]
+      step t4 : eqangle(∠D:H:F, ∠D:F:H) by isosceles_triangle_property_angle_equal [t3]
+      step t4b: |D-F| > |D-E|          by algebra                         [h2, h3, h5]
+      step t5 : ∠D:E:F > ∠D:F:E        by side_angle_inequality           [t4b]
+      step t6 : ∠D:H:F > ∠D:E:H        by exterior_angle_inequality       [H, t1]
+      contradiction                     by contradicts                     [t5, t6, t4]
+    case c3 : |B-C| > |E-F|
+      point J : point_on_segment(B, C) constraint: |B-J| = |E-F|
+      step v1 : congtri(E:D:F, B:A:J)  by congruent_triangle_judgment_sas [h2, h4, J]
+      step v2 : cong(D-F, A-J)         by congruent_triangle_property_line_equal [v1]
+      step v3 : cong(A-C, A-J)         by cong_transitive                 [h3, v2]
+      step v4 : eqangle(∠A:J:C, ∠A:C:J) by isosceles_triangle_property_angle_equal [v3]
+      step v5 : ∠A:B:C > ∠A:C:B        by side_angle_inequality           [h1, h5]
+      step v6 : ∠A:J:C > ∠A:B:J        by exterior_angle_inequality       [J, h1]
+      contradiction                     by contradicts                     [v5, v6, v4]
+    prove : congtri(A:B:C, D:E:F)
+            by cases [c1, c2, c3]  covers trichotomy(|B-C|, |E-F|)

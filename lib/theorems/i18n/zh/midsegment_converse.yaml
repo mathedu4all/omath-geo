@@ -1,0 +1,6 @@
+schema: 1
+name: 中位线逆定理
+template: |-
+  ∵ {P} 是 {A}{B} 的中点，{P}{Q} ∥ {B}{C}，{Q} 在 {A}{C} 上
+  ∴ {Q} 是 {A}{C} 的中点
+status: reviewed

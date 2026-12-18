@@ -1,0 +1,16 @@
+theorem same_side_not_between(X, P, A, C)
+  objects   :
+    point X, P, A, C
+  premise   : sameSide(X, P, line(A, C))
+  conclude  : ¬between(X, A, P)
+  topic     : line
+  kind      : theorem
+  proof     :
+    prove : ¬between(X, A, P)
+    step n1 : ncoll(A, C, X)                     by same_side_noncollinear [h1]
+    case c1 : between(X, A, P)
+      step a1 : ¬sameSide(X, P, line(A, C))      by segment_crosses_line_opposite_side [c1, n1]
+      contradiction                              by contradicts [a1, h1]
+    case c2 : ¬between(X, A, P)
+      derive ¬between(X, A, P)
+    prove : ¬between(X, A, P) by cases [c1, c2] covers excluded_middle(between(X, A, P))

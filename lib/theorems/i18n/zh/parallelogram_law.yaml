@@ -1,0 +1,6 @@
+schema: 1
+name: 平行四边形定律
+template: |-
+  ∵ {A}{B}{C}{D} 是平行四边形
+  ∴ {A}{B}² + {B}{C}² + {C}{D}² + {D}{A}² = {A}{C}² + {B}{D}²
+status: reviewed

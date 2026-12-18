@@ -1,0 +1,6 @@
+schema: 1
+name: Parallel lines make corresponding angles equal (directed)
+template: |-
+  ∵ {A}{B} ∥ {D}{E}, {C} points inward at {B}, {F} points outward at {E}, and {A}, {D} lie on the same side of the transversal {B}{E}
+  ∴ ∠{A}{B}{C} = ∠{D}{E}{F}
+status: draft

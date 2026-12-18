@@ -1,0 +1,82 @@
+theorem parallel_cut_cevian_ratio(A, B, C, D, E, P, Q)
+  objects   :
+    point A, B, C, D, E, P, Q
+  premise   : ncoll(A, B, C), coll(A, D, B), coll(A, E, C)
+  premise   : para(line(D, E), line(B, C), mode:strict), coll(B, C, P), coll(D, E, Q), coll(A, P, Q)
+  conclude  : eqratio(B-P, P-C, D-Q, Q-E)
+  topic     : parallel, similarity
+  kind      : theorem
+  proof     :
+    prove : eqratio(B-P, P-C, D-Q, Q-E)
+    step k1 : ncoll(D, E, B)                by para_strict_noncollinear [h12]
+    step k2 : ncoll(D, E, C)                by para_strict_noncollinear [h12]
+    case c1 : same_point(D, A)
+      step a1 : coll(E, C, D)               by coll_same_point_extend [h11, c1]
+      contradiction                         by contradicts [a1, k2]
+    case c2 : ¬same_point(D, A) ∧ same_point(E, A)
+      step b1 : coll(D, B, E)               by coll_same_point_extend [h10, c2]
+      contradiction                         by contradicts [b1, k1]
+    case c3 : ¬same_point(D, A) ∧ ¬same_point(E, A) ∧ same_point(P, B) ∧ same_point(Q, D)
+      step d1 : |B-P| = 0                   by same_point_zero_length [c3]
+      step d2 : |D-Q| = 0                   by same_point_zero_length [c3]
+      step d3 : eqratio(B-P, P-C, D-Q, Q-E) by algebra [d1, d2]
+      derive eqratio(B-P, P-C, D-Q, Q-E)
+    case c4 : ¬same_point(D, A) ∧ ¬same_point(E, A) ∧ same_point(P, B) ∧ ¬same_point(Q, D)
+      step e1 : |Q-D| > 0                   by distinct_points_positive_length [c4]
+      step e2 : |D-A| > 0                   by distinct_points_positive_length [c4]
+      step e3 : ¬same_point(A, B)           by ncoll_distinct [h9]
+      step e4 : |B-A| > 0                   by distinct_points_positive_length [e3]
+      step e5 : coll(A, B, Q)               by coll_same_point_extend [h15, c4]
+      step e6 : ncoll(Q, D, B)              by collinear_point_off_line [k1, h14, e1]
+      step e7 : ncoll(A, D, Q)              by collinear_point_off_line [e6, h10, e2]
+      step e8 : ncoll(B, A, Q)              by collinear_point_off_line [e7, h10, e4]
+      contradiction                         by contradicts [e5, e8]
+    case c5 : ¬same_point(D, A) ∧ ¬same_point(E, A) ∧ ¬same_point(P, B) ∧ same_point(P, C) ∧ same_point(Q, E)
+      step f1 : |C-P| = 0                   by same_point_zero_length [c5]
+      step f2 : |E-Q| = 0                   by same_point_zero_length [c5]
+      step f3 : eqratio(B-P, P-C, D-Q, Q-E) by algebra [f1, f2]
+      derive eqratio(B-P, P-C, D-Q, Q-E)
+    case c6 : ¬same_point(D, A) ∧ ¬same_point(E, A) ∧ ¬same_point(P, B) ∧ same_point(P, C) ∧ ¬same_point(Q, E)
+      step h1 : |Q-E| > 0                   by distinct_points_positive_length [c6]
+      step h2 : |E-A| > 0                   by distinct_points_positive_length [c6]
+      step h3 : ¬same_point(C, A)           by ncoll_distinct [h9]
+      step h4 : |C-A| > 0                   by distinct_points_positive_length [h3]
+      step h5 : coll(A, C, Q)               by coll_same_point_extend [h15, c6]
+      step h6 : ncoll(Q, E, C)              by collinear_point_off_line [k2, h14, h1]
+      step h7 : ncoll(A, E, Q)              by collinear_point_off_line [h6, h11, h2]
+      step h8 : ncoll(C, A, Q)              by collinear_point_off_line [h7, h11, h4]
+      contradiction                         by contradicts [h5, h8]
+    case c7 : ¬same_point(D, A) ∧ ¬same_point(E, A) ∧ ¬same_point(P, B) ∧ ¬same_point(P, C) ∧ same_point(Q, D)
+      step m1 : |P-B| > 0                   by distinct_points_positive_length [c7]
+      step m2 : |D-A| > 0                   by distinct_points_positive_length [c7]
+      step m3 : ncoll(P, B, A)              by collinear_point_off_line [h9, h13, m1]
+      step m4 : ncoll(D, A, P)              by collinear_point_off_line [m3, h10, m2]
+      step m5 : coll(A, P, D)               by coll_same_point_extend [h15, c7]
+      contradiction                         by contradicts [m5, m4]
+    case c8 : ¬same_point(D, A) ∧ ¬same_point(E, A) ∧ ¬same_point(P, B) ∧ ¬same_point(P, C) ∧ ¬same_point(Q, D) ∧ same_point(Q, E)
+      step o1 : |P-C| > 0                   by distinct_points_positive_length [c8]
+      step o2 : |E-A| > 0                   by distinct_points_positive_length [c8]
+      step o3 : ncoll(P, C, A)              by collinear_point_off_line [h9, h13, o1]
+      step o4 : ncoll(E, A, P)              by collinear_point_off_line [o3, h11, o2]
+      step o5 : coll(A, P, E)               by coll_same_point_extend [h15, c8]
+      contradiction                         by contradicts [o5, o4]
+    case c9 : ¬same_point(D, A) ∧ ¬same_point(E, A) ∧ ¬same_point(P, B) ∧ ¬same_point(P, C) ∧ ¬same_point(Q, D) ∧ ¬same_point(Q, E)
+      step n1  : |P-B| > 0                  by distinct_points_positive_length [c9]
+      step n2  : |P-C| > 0                  by distinct_points_positive_length [c9]
+      step n5  : ncoll(P, B, A)             by collinear_point_off_line [h9, h13, n1]
+      step n6  : ncoll(P, C, A)             by collinear_point_off_line [h9, h13, n2]
+      step n7  : para(line(D, E), line(P, B), mode:strict) by para_line_extend [h12, h13]
+      step n8  : para(line(P, B), line(Q, D), mode:strict) by para_line_extend [n7, h14]
+      step n9  : simtri(tri(A, B, P), tri(A, D, Q))        by parallel_cut_triangle_similar [h10, h15, n8, n5]
+      step n10 : eqratio(B-P, D-Q, A-P, A-Q)              by similar_triangle_property_ratio [n9]
+      step n11 : para(line(D, E), line(P, C), mode:strict) by para_line_extend [h12, h13]
+      step n12 : para(line(P, C), line(Q, E), mode:strict) by para_line_extend [n11, h14]
+      step n13 : simtri(tri(A, C, P), tri(A, E, Q))        by parallel_cut_triangle_similar [h11, h15, n12, n6]
+      step n14 : eqratio(C-P, E-Q, A-P, A-Q)              by similar_triangle_property_ratio [n13]
+      step n15 : ncoll(A, D, Q)             by simtri_noncollinear [n9]
+      step n16 : ¬same_point(Q, A)          by ncoll_distinct [n15]
+      step n17 : |Q-A| > 0                  by distinct_points_positive_length [n16]
+      step n18 : eqratio(B-P, P-C, D-Q, Q-E) by algebra [n10, n14, n17]
+      derive eqratio(B-P, P-C, D-Q, Q-E)
+    prove : eqratio(B-P, P-C, D-Q, Q-E)
+            by cases [c1, c2, c3, c4, c5, c6, c7, c8, c9] covers propositional

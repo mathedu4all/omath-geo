@@ -1,0 +1,6 @@
+schema: 1
+name: A line through a vertex divides parallel segments in the same ratio
+template: |-
+  ∵ {D}{E} ∥ {B}{C}, {A}, {P}, {Q} are collinear, {P} lies on {B}{C}, and {Q} lies on {D}{E}
+  ∴ {B}{P} : {P}{C} = {D}{Q} : {Q}{E}
+status: draft

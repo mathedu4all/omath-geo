@@ -1,0 +1,6 @@
+schema: 1
+name: 异侧加对应角等式推出平行
+template: |-
+  ∵ {B}、{D} 关于 {AC} 异侧，且 ∠{B}{A}{C}=∠{D}{C}{A}
+  ∴ {AB} ∥ {CD}
+status: reviewed

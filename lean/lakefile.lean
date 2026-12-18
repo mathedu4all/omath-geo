@@ -13,6 +13,10 @@ require mathlib from git
 lean_lib «GeoLib» where
 
 @[default_target]
+lean_lib «GeoLibOpenProblems» where
+  roots := #[`GeoLib.OpenProblems]
+
+@[default_target]
 lean_lib «GeoLibModel» where
   roots := #[`GeoLib.Model.R2]
 

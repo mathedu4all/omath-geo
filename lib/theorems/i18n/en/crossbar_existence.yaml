@@ -1,0 +1,4 @@
+schema: 1
+name: Crossbar existence theorem
+template: If P is an interior point of △ABC, then ray AP meets side BC at some point between B and C.
+status: draft

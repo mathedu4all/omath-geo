@@ -1,0 +1,6 @@
+schema: 1
+name: Area of a parallelogram = base × height
+template: |-
+  ∵ {A}{B}{C}{D} is a parallelogram, {H} lies on line {A}{B}, and {C}{H} ⊥ {A}{B}
+  ∴ S({A}{B}{C}{D}) = {A}{B}·{C}{H}
+status: draft

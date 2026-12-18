@@ -1,0 +1,8 @@
+theorem chord_extension_outside_circle(W, U, V, X)
+  objects   :
+    point U, V, X
+    circle W
+  premise : onCircle(U,W), onCircle(V,W), between(U,V,X)
+  conclude : outCircle(X,W)
+  topic     : circle
+  kind : theorem

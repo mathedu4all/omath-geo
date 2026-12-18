@@ -1,0 +1,6 @@
+schema: 1
+name: The area of a square is the side length squared
+template: |-
+  ∵ {A}{B}{C}{D} is a square
+  ∴ [{A}{B}{C}{D}] = {A}{B}²
+status: draft

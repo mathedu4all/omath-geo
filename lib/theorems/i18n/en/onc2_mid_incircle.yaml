@@ -1,0 +1,6 @@
+schema: 1
+name: A chord's midpoint lies inside the circle
+template: |-
+  ∵ {U} and {V} are two distinct points on the circle, and {M} is the midpoint of chord {UV}
+  ∴ {M} lies strictly inside the circle
+status: draft

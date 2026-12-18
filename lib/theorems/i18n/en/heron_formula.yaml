@@ -1,0 +1,6 @@
+schema: 1
+name: Heron's formula
+template: |-
+  ∵ {A}, {B}, {C} are not collinear
+  ∴ 16·S(△{A}{B}{C})² = (a+b+c)(a+b−c)(a−b+c)(−a+b+c), where a, b, c are the side lengths
+status: draft

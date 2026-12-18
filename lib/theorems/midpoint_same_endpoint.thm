@@ -1,0 +1,8 @@
+theorem midpoint_same_endpoint(M, A)
+  objects   :
+    point M, A
+  premise   : midp(M,A,A)
+  conclude  : same_point(M,A)
+  topic     : segment
+  kind      : theorem
+  ref       : hartshorne=none

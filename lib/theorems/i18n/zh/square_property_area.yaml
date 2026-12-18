@@ -1,0 +1,6 @@
+schema: 1
+name: 正方形面积等于边长平方
+template: |-
+  ∵ {A}{B}{C}{D} 是正方形
+  ∴ [{A}{B}{C}{D}] = {A}{B}²
+status: reviewed

@@ -1,0 +1,7 @@
+schema: 1
+name: Triangle congruence criterion (SSA with the opposite side the longer one)
+template: |-
+  ∵ {A}{B} = {D}{E}, {A}{C} = {D}{F}, ∠{A}{B}{C} = ∠{D}{E}{F},
+  and {A}{C} > {A}{B}
+  ∴ △{A}{B}{C} ≌ △{D}{E}{F}
+status: draft

@@ -1,0 +1,9 @@
+theorem onc2_mid_incircle(O, W, U, V, M)
+  objects   :
+    point O, U, V, M
+    circle W
+  premise   : isCentre(O,W), ¬same_point(U,V), onCircle(U,W), onCircle(V,W), midp(M,U,V)
+  conclude  : inCircle(M,W)
+  topic     : circle
+  kind      : theorem
+  ref       : hartshorne=none

@@ -1,0 +1,6 @@
+schema: 1
+name: An excenter is non-collinear with the adjacent triangle side
+template: |-
+  ∵ {D} lies on the extension of {B}{A}, {F} lies on the extension of {B}{C}, and the bisectors {L1}, {L2} of exterior angles ∠{D}{A}{C} and ∠{F}{C}{A} meet at {E}
+  ∴ {E}, {A}, {B} are non-collinear
+status: draft

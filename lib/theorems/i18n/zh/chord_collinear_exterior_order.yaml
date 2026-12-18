@@ -1,0 +1,4 @@
+schema: 1
+name: 圆外共线点位于弦的延长线上
+template: 圆外点与弦两端共线，则弦的一端位于该点与另一端之间。
+status: reviewed

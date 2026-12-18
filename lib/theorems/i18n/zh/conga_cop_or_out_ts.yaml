@@ -1,0 +1,6 @@
+schema: 1
+name: 等角时同射线或严格异侧
+template: |-
+  ∵ ∠{A}{B}{C} = ∠{A}{B}{C'}
+  ∴ {C}、{C'} 从 {B} 出发同射线，或关于 {AB} 严格异侧
+status: reviewed

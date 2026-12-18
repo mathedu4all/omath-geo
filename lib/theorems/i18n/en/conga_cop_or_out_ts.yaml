@@ -1,0 +1,6 @@
+schema: 1
+name: Equal angles give the same ray or strictly opposite sides
+template: |-
+  ∵ ∠{A}{B}{C} = ∠{A}{B}{C'}
+  ∴ {C} and {C'} lie on the same ray from {B}, or strictly on opposite sides of {AB}
+status: draft

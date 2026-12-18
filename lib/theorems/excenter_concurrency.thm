@@ -1,0 +1,95 @@
+theorem excenter_concurrency(A, B, C, D, F, L1, L2, E)
+  objects   :
+    point A, B, C, D, F, E
+    line L1, L2
+  premise   : between(B, A, D), isAngleBisector(L1, ∠D:A:C), onLine(E, L1)
+  premise   : between(B, C, F), isAngleBisector(L2, ∠F:C:A), onLine(E, L2)
+  conclude  : eqangle(∠A:B:E, ∠E:B:C)
+  topic     : triangle, angle_bisector
+  kind      : theorem
+  proof     :
+    prove : eqangle(∠A:B:E, ∠E:B:C)
+    step n1 : ncoll(D, A, C) by angle_bisector_ncoll [h2]
+    step n2 : ¬same_point(B, A) by between_left_distinct [h1]
+    step n3 : |A-B| > 0 by distinct_points_positive_length [n2]
+    step n4 : ncoll(A, B, C) by collinear_point_off_line [n1, h1, n3]
+    step n5 : ¬same_point(A, C) by ncoll_distinct [n4]
+    step n6 : |A-C| > 0 by distinct_points_positive_length [n5]
+    step q0 : ncoll(E, A, B) by excenter_off_line [h1, h2, h3, h4, h5, h6]
+    step r0 : ncoll(E, C, B) by excenter_off_line [h4, h5, h6, h1, h2, h3]
+    step p2 : ¬same_point(E, A) by ncoll_distinct [q0]
+    step p3 : |E-A| > 0 by distinct_points_positive_length [p2]
+    step p0a : ¬same_point(E, C) by ncoll_distinct [r0]
+    step p0 : |E-C| > 0 by distinct_points_positive_length [p0a]
+    point Q : foot(E, line(A, B))
+    point R : foot(E, line(B, C))
+    case c_qb_rb : same_point(Q, B) ∧ same_point(R, B)
+      step qb1 : perp(line(B, A), line(E, B)) by same_point_substitute [Q, c_qb_rb]
+      step qb2 : perp(line(B, C), line(E, B)) by same_point_substitute [R, c_qb_rb]
+      step qb3 : coll(B, A, C) by perpendicular_unique [qb1, qb2]
+      contradiction by contradicts [qb3, n4]
+    case c_qb : same_point(Q, B) ∧ ¬same_point(R, B)
+      step qbs1 : dist(E, line(A, B)) = dist(E, line(A, C)) by external_angle_bisector_equidistant [h1, h2, h3, p3]
+      step qbs2 : dist(E, line(C, B)) = dist(E, line(C, A)) by external_angle_bisector_equidistant [h4, h5, h6, p0]
+      step qbs3 : dist(E, line(A, B)) = dist(E, line(B, C)) by algebra [qbs1, qbs2]
+      step qbs4 : dist(E, line(A, B)) = |E-Q| by point_line_distance_def [Q]
+      step qbs5 : dist(E, line(B, C)) = |E-R| by point_line_distance_def [R]
+      step qbs6 : cong(E-Q, E-R) by algebra [qbs3, qbs4, qbs5]
+      step qr4 : |R-B| > 0 by distinct_points_positive_length [c_qb]
+      step qr1 : ∠E:R:B = 90 by perpendicular_property_angle [R, c_qb]
+      step qr2 : |E-B|^2 = |E-R|^2 + |R-B|^2 by pythagorean_theorem [qr1]
+      step qr3 : |E-Q| = |E-B| by length_same_point_extend [c_qb]
+      step qr4a : |Q-B| = 0 by same_point_zero_length [c_qb]
+      step qr5 : |R-B|^2 = |Q-B|^2 by algebra [qbs6, qr2, qr3, qr4a]
+      step qr6 : cong(R-B, Q-B) by algebra [qr5]
+      step qr6b : |R-B| = 0 by algebra [qr6, qr4a]
+      contradiction by contradicts [qr4, qr6b]
+    case c_rb : ¬same_point(Q, B) ∧ same_point(R, B)
+      step rbs1 : dist(E, line(A, B)) = dist(E, line(A, C)) by external_angle_bisector_equidistant [h1, h2, h3, p3]
+      step rbs2 : dist(E, line(C, B)) = dist(E, line(C, A)) by external_angle_bisector_equidistant [h4, h5, h6, p0]
+      step rbs3 : dist(E, line(A, B)) = dist(E, line(B, C)) by algebra [rbs1, rbs2]
+      step rbs4 : dist(E, line(A, B)) = |E-Q| by point_line_distance_def [Q]
+      step rbs5 : dist(E, line(B, C)) = |E-R| by point_line_distance_def [R]
+      step rbs6 : cong(E-Q, E-R) by algebra [rbs3, rbs4, rbs5]
+      step rq3b : |Q-B| > 0 by distinct_points_positive_length [c_rb]
+      step rq1 : ∠E:Q:B = 90 by perpendicular_property_angle [Q, c_rb]
+      step rq2 : |E-B|^2 = |E-Q|^2 + |Q-B|^2 by pythagorean_theorem [rq1]
+      step rq3 : |E-R| = |E-B| by length_same_point_extend [c_rb]
+      step rq3a : |R-B| = 0 by same_point_zero_length [c_rb]
+      step rq4 : |Q-B|^2 = |R-B|^2 by algebra [rbs6, rq2, rq3, rq3a]
+      step rq5 : cong(Q-B, R-B) by algebra [rq4]
+      step rq5b : |Q-B| = 0 by algebra [rq5, rq3a]
+      contradiction by contradicts [rq3b, rq5b]
+    case c2 : ¬same_point(Q, B) ∧ ¬same_point(R, B)
+      step p1 : ncoll(E, C, A) by angle_bisector_point_off_side [h5, h6, p0a]
+      step p4 : ncoll(E, A, D) by angle_bisector_point_off_side [h2, h3, p2]
+      step p5 : ncoll(E, C, F) by angle_bisector_point_off_side [h5, h6, p0a]
+      step a1 : ∠B:A:E + ∠E:A:D = 180 by straight_angle [h1, p4]
+      step a2 : eqangle(∠E:A:D, ∠E:A:C) by angle_bisector_property_angle_equal [h2, h3]
+      step a3 : ∠B:A:E + ∠E:A:C = 180 by algebra [a1, a2]
+      step a4 : ∠B:C:E + ∠E:C:F = 180 by straight_angle [h4, p5]
+      step a5 : eqangle(∠E:C:F, ∠E:C:A) by angle_bisector_property_angle_equal [h5, h6]
+      step a6 : ∠A:C:E + ∠E:C:B = 180 by algebra [a4, a5]
+      step s1 : dist(E, line(A, B)) = dist(E, line(A, C)) by external_angle_bisector_equidistant [h1, h2, h3, p3]
+      step s2 : dist(E, line(C, B)) = dist(E, line(C, A)) by external_angle_bisector_equidistant [h4, h5, h6, p0]
+      step s3 : dist(E, line(A, B)) = dist(E, line(B, C)) by algebra [s1, s2]
+      step s4 : dist(E, line(A, B)) = |E-Q| by point_line_distance_def [Q]
+      step s5 : dist(E, line(B, C)) = |E-R| by point_line_distance_def [R]
+      step s6 : cong(E-Q, E-R) by algebra [s3, s4, s5]
+      step qb_pos : |Q-B| > 0 by distinct_points_positive_length [c2]
+      step rb_pos : |R-B| > 0 by distinct_points_positive_length [c2]
+      step s7 : ∠E:Q:B = 90 by perpendicular_property_angle [Q, c2]
+      step s8 : ∠E:R:B = 90 by perpendicular_property_angle [R, c2]
+      step s9 : cong(B-E, B-E) by segment_reflexive []
+      step s10 : congtri(B:E:Q, B:E:R) by congruent_triangle_judgment_hsr [s6, s7, s8, s9]
+      step s11 : eqangle(∠E:B:Q, ∠E:B:R) by congruent_triangle_property_angle_equal [s10]
+      step s12 : ∠B:A:E + ∠A:E:B + ∠E:B:A = 180 by triangle_angle_sum [q0]
+      step s13 : ∠A:C:E + ∠C:E:A + ∠E:A:C = 180 by triangle_angle_sum [p1]
+      step s14 : ∠C:B:E + ∠B:E:C + ∠E:C:B = 180 by triangle_angle_sum [r0]
+      step s15 : ∠A:E:B > 0 by noncollinear_angle_range [q0]
+      step s15b : ∠C:E:A > 0 by noncollinear_angle_range [p1]
+      step s15c : ∠B:E:C > 0 by noncollinear_angle_range [r0]
+      step s15_lt : 180 > ∠A:B:E + ∠E:B:C by algebra [a3, a6, s12, s13, s14, s15, s15b, s15c]
+      step s16 : eqangle(∠A:B:E, ∠E:B:C) by algebra [s11, Q, R, s15_lt]
+      derive eqangle(∠A:B:E, ∠E:B:C)
+    prove : eqangle(∠A:B:E, ∠E:B:C) by cases [c_qb_rb, c_qb, c_rb, c2] covers propositional

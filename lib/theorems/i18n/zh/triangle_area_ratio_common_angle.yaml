@@ -1,0 +1,6 @@
+schema: 1
+name: 共角三角形的面积比
+template: |-
+  ∵ {D} 在直线 {A}{B} 上，{E} 在直线 {B}{C} 上，且 △{A}{B}{C}、△{D}{B}{E} 都不退化
+  ∴ S(△{A}{B}{C}) / S(△{D}{B}{E}) = ({B}{A}·{B}{C}) / ({B}{D}·{B}{E})
+status: draft

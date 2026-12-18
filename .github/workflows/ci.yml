@@ -29,6 +29,7 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
           cd lean && lake exe cache get && lake build
+          cd .. && python3 scripts/check_lean_axioms.py
       - name: Verify added/modified .thm proofs via Hosted Verify API + Lean 4 kernel
         if: github.event_name == 'pull_request'
         env:

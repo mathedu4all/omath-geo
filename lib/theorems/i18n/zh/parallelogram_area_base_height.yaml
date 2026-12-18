@@ -1,0 +1,6 @@
+schema: 1
+name: 平行四边形面积 = 底 × 高
+template: |-
+  ∵ 四边形 {A}{B}{C}{D} 是平行四边形，{H} 在直线 {A}{B} 上，且 {C}{H} ⊥ {A}{B}
+  ∴ S({A}{B}{C}{D}) = {A}{B}·{C}{H}
+status: draft

@@ -1,0 +1,8 @@
+theorem ts_conga_parallel(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : ts(A,C,B,D), eqangle(∠B:A:C, ∠D:C:A)
+  conclude  : para(line(A,B), line(C,D))
+  topic     : parallel
+  kind      : theorem
+  ref       : hartshorne=none

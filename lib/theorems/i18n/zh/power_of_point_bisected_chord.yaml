@@ -1,0 +1,6 @@
+schema: 1
+name: 圆内幂定理（被平分的弦）
+template: |-
+  ∵ {P} 是弦 {T}{S} 的中点，{A}{B} 是过 {P} 的另一条弦
+  ∴ {P}{T}² = {P}{A}·{P}{B}
+status: reviewed

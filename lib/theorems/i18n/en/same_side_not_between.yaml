@@ -1,0 +1,6 @@
+schema: 1
+name: No point of a line lies between two points on the same side of it
+template: |-
+  ∵ {X} and {P} lie on the same side of line {A}{C}
+  ∴ {A} does not lie between {X} and {P}
+status: draft

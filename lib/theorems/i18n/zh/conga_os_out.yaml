@@ -1,0 +1,6 @@
+schema: 1
+name: 同侧且等角则同射线
+template: |-
+  ∵ 两角相等且 {C}、{D} 关于 {AB} 同侧
+  ∴ {C}、{D} 从 {B} 出发同射线
+status: reviewed

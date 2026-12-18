@@ -1,0 +1,8 @@
+theorem conga_os_out(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : ncoll(A,B,C), ncoll(A,B,D), eqangle(∠A:B:C, ∠A:B:D), os(A,B,C,D)
+  conclude  : out(B,C,D)
+  topic     : angle
+  kind      : theorem
+  ref       : hartshorne=none

@@ -1,0 +1,6 @@
+schema: 1
+name: A point on an external angle bisector is equidistant from the lines containing the two sides
+template: |-
+  ∵ {D} lies on the extension of {A}{B}, {L} bisects the exterior angle ∠{D}{B}{C}, {P} lies on {L} and {P}≠{B}
+  ∴ {P} is equidistant from lines {B}{A} and {B}{C}
+status: draft

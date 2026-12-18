@@ -1,0 +1,17 @@
+theorem circumcircle_from_center_point(A, B, C, O, W)
+  objects   :
+    point A, B, C, O
+    circle W
+  premise   : isCircumcenter(O, A, B, C), isCentre(O, W), onCircle(A, W)
+  conclude  : circumcircleOf(W, A, B, C)
+  topic     : triangle, circle
+  kind      : theorem
+  proof     :
+    prove : circumcircleOf(W, A, B, C)
+    step s0 : ncoll(A, B, C) by circumcenter_def [h1]
+    step s1 : cong(O-A, O-B) by circumcenter_def [h1]
+    step s2 : cong(O-A, O-C) by circumcenter_def [h1]
+    step s3 : onCircle(B, W) by circle_radius_onCircle [h2, h3, s1]
+    step s4 : onCircle(C, W) by circle_radius_onCircle [h2, h3, s2]
+    step s5 : circumcircleOf(W, A, B, C) by circumcircle_intro [s0, h3, s3, s4]
+    derive circumcircleOf(W, A, B, C)

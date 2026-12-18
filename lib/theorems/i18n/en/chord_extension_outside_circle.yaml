@@ -1,0 +1,4 @@
+schema: 1
+name: A point on the extension of a chord lies strictly outside the circle
+template: If a chord with both endpoints on a circle is extended past one endpoint, the resulting point lies strictly outside the circle.
+status: draft

@@ -1,0 +1,6 @@
+schema: 1
+name: Inner transitivity of betweenness
+template: |-
+  ∵ {B} lies between {A} and {D}, and {C} lies between {B} and {D}
+  ∴ {B} lies between {A} and {C}
+status: draft

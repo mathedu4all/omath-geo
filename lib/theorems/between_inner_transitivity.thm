@@ -1,0 +1,8 @@
+theorem between_inner_transitivity(A, B, C, D)
+  objects   :
+    point A, B, C, D
+  premise   : between(A, B, D), between(B, C, D)
+  conclude  : between(A, B, C)
+  topic     : segment
+  kind      : theorem
+  ref       : hartshorne=none
