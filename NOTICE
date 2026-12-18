@@ -4,11 +4,19 @@ Copyright 2026 MathCrowd
 This product includes software, formal geometric proofs, and benchmark datasets
 developed by MathCrowd (https://omath.fun / https://geo.omath.fun).
 
-Dual-Licensing Summary:
-- Code (`lib/`, `scripts/`, `lean/`, `blueprint/web/`): GNU AGPL-3.0-only (see `LICENSE`).
-- Data & Benchmarks (`lib/theorems/`, `benchmark/`, `blueprint/tasks.yaml`):
-  CC BY-NC-SA 4.0 (see `LICENSE-DATA`).
+Multi-Component Licensing Summary:
+- Lean 4 Library (`lean/**`): Apache-2.0 (see `LICENSE-APACHE` and `lean/LICENSE`),
+  compatible with Lean 4 and Mathlib4.
+- Python Tooling & Blueprint Web App (`lib/`, `scripts/`, `blueprint/web/`):
+  GNU AGPL-3.0-only (see `LICENSE`).
+- Benchmark Datasets (`benchmark/**`): CC BY 4.0 (see `LICENSE-BENCHMARK`).
+- Theorem Corpora, Bilingual i18n & Blueprint Tasks (`lib/theorems/`,
+  `blueprint/tasks.yaml`): CC BY-NC-SA 4.0 (see `LICENSE-DATA`).
+- Closed-Source Hosted Services: The DSL -> Lean 4 compiler and interactive
+  geometry visualization engine are proprietary to MathCrowd and accessed via
+  private hosted APIs/services.
 - Commercial Licensing: Available from MathCrowd for proprietary / commercial use.
-- Contributor License Grant: Contributions submitted to OMathGeo are dual-licensed
-  under the outbound open-source licenses above and the Contributor License Grant
-  in `CONTRIBUTING.md`.
+- Contributor License Grant: Active repository contributions (Pull Requests and
+  Issue patches) are governed by the Contributor License Grant in `CONTRIBUTING.md`.
+  Calls to the Hosted Verify API for local debugging or benchmark evaluation do
+  NOT trigger the CLA.

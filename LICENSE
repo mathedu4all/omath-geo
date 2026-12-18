@@ -17,14 +17,26 @@
  along with this program.  If not, see <https://www.gnu.org/licenses/agpl-3.0.en.html>.
 
 ------------------------------------------------------------------------
-SCOPE & COMMERCIAL DUAL-LICENSING
+SCOPE & MULTI-COMPONENT LICENSING
 ------------------------------------------------------------------------
-- Software & Formalization Code (`lib/`, `scripts/`, `lean/`, `blueprint/web/`):
-  Licensed under GNU AGPL-3.0-only.
-- Theorem Corpora, Bilingual i18n, Blueprint Tasks & Benchmark Data
-  (`lib/theorems/*.thm`, `lib/theorems/i18n/`, `benchmark/`, `blueprint/tasks.yaml`):
+- Lean 4 Formalization Library (`lean/**`):
+  Licensed independently under Apache-2.0 (see `LICENSE-APACHE` and `lean/LICENSE`),
+  compatible with Lean 4 and Mathlib4 for unrestricted downstream import and
+  upstreaming (not subject to AGPL-3.0 or CC BY-NC-SA 4.0).
+- Python Tooling & Blueprint Web App (`lib/`, `scripts/`, `blueprint/web/`):
+  Licensed under GNU AGPL-3.0-only (this file).
+- Autoformalization Benchmark Datasets (`benchmark/**`):
+  Licensed under CC BY 4.0 (see `LICENSE-BENCHMARK`), permitting academic and
+  commercial AI-lab evaluation with attribution.
+- Theorem Corpora, Bilingual i18n & Blueprint Tasks
+  (`lib/theorems/*.thm`, `lib/theorems/i18n/**`, `blueprint/tasks.yaml`):
   Licensed under CC BY-NC-SA 4.0 (see `LICENSE-DATA`).
+- Closed-Source Hosted Services:
+  The DSL -> Lean 4 compiler and interactive geometry visualization engine are
+  proprietary to MathCrowd, are not included in this repository, and are accessed
+  via private hosted APIs/services.
 - Commercial Licensing:
-  If you wish to use OMathGeo software or datasets in a proprietary / commercial
-  product or hosted SaaS service without AGPL-3.0 source-disclosure or NC
-  restrictions, please contact MathCrowd for a commercial license.
+  If you wish to use OMathGeo AGPL-3.0 software or CC BY-NC-SA 4.0 theorem corpora
+  in a proprietary / commercial product or hosted SaaS service without AGPL-3.0
+  source-disclosure or NC restrictions, please contact MathCrowd for a commercial
+  license.

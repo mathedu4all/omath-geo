@@ -4,8 +4,10 @@
 
 English | [简体中文](README.zh-CN.md)
 
-[![License: AGPL v3](https://img.shields.io/badge/Code-AGPL_3.0-blue.svg)](LICENSE)
-[![Data: CC BY-NC-SA 4.0](https://img.shields.io/badge/Data-CC_BY--NC--SA_4.0-orange.svg)](LICENSE-DATA)
+[![Lean 4: Apache-2.0](https://img.shields.io/badge/Lean_4-Apache_2.0-22c55e.svg)](LICENSE-APACHE)
+[![Code: AGPL v3](https://img.shields.io/badge/Code-AGPL_3.0-blue.svg)](LICENSE)
+[![Benchmark: CC BY 4.0](https://img.shields.io/badge/Benchmark-CC_BY_4.0-0ea5e9.svg)](LICENSE-BENCHMARK)
+[![Theorems: CC BY-NC-SA 4.0](https://img.shields.io/badge/Theorems-CC_BY--NC--SA_4.0-orange.svg)](LICENSE-DATA)
 [![Blueprint](https://img.shields.io/badge/Blueprint-geo.omath.fun-16a34a.svg)](https://geo.omath.fun)
 [![Paper](https://img.shields.io/badge/Paper-PDF-b91c1c.svg)](docs/paper/omathgeo_arxiv.pdf)
 
@@ -45,7 +47,7 @@ At first glance, compiling a high-level `.thm` DSL to Lean 4 might sound similar
 
 Unlike bottom-up Tarskian developments that require thousands of point-order lemmas before reaching triangle congruence, OMathGeo adopts a **top-down pedagogical curriculum architecture** aligned with secondary and undergraduate synthetic geometry (Birkhoff metric postulates + Hilbert incidence/order postulates + curriculum congruence/parallel postulates):
 
-- **0 Global `axiom` Declarations**: `#print axioms GeoLib.Proofs.proof_*` depends strictly on Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`). All geometric assumptions live explicitly as `Prop` fields inside the `[EuclidGeomAxioms Pt]` typeclass (`lean/GeoLib/`).
+- **0 Global `axiom` Declarations**: `#print axioms` on every theorem in `GeoLib.Mathlib.Theorems` and `GeoLib.Proofs` (enforced in CI via [`scripts/check_lean_axioms.py`](scripts/check_lean_axioms.py)) depends strictly on Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`). All geometric assumptions live explicitly as `Prop` fields inside the `[EuclidGeomAxioms Pt]` typeclass (`lean/GeoLib/`).
 - **Machine-Audited Axiom Footprint & Zero-Axiom Mathlib4 Bridge ([`docs/AXIOMS.md`](docs/AXIOMS.md))**: Across the 430-node graph, all **198** foundational `Statements.lean` entries without `.thm` proofs are formally verified without custom axioms—**21** axioms and **136** predicate definitions in `GeoLib.Model.R2` / `CoreAxioms`, plus **41** diagrammatic/order primitives proved directly on Mathlib4 `E2` in `GeoLib.Mathlib` (no synthetic `.thm` proofs needed).
 - **Zero-Axiom Native Mathlib4 Theorem Package (`GeoLib.Mathlib.Theorems`)**: `instance : EuclidGeomAxioms (EuclideanSpace ℝ (Fin 2))` is fully proved without `sorry` or custom axioms using Mathlib4's convex-analysis and sphere libraries (`#print axioms GeoLib.Mathlib.euclidGeomAxioms_E2_consistent` uses only Lean's three standard axioms), and all **183** proved synthetic theorems are exported with **zero `GeoLib.*` wrappers** into `GeoLib.Mathlib.Theorems`.
 
@@ -57,8 +59,8 @@ OMathGeo follows a clear open-core boundary so that **every mathematical claim i
 
 | Component | Availability | Details |
 |---|---|---|
-| DSL spec & parser (`lib/dsl/`), theorem library & i18n (`lib/theorems/`), text/proof-tree renderers (`lib/viz/text.py`, `lib/viz/flow_tree.py`) | **Open-Source** | Included in this repository under AGPL-3.0 / CC BY-NC-SA 4.0 |
-| Lean 4 library (`GeoLib.Proofs`, `GeoLib.Model.R2`, `GeoLib.Mathlib`, `GeoLib.Mathlib.Theorems`), Blueprint frontend (`blueprint/web/`), public benchmark (`benchmark/`) | **Open-Source** | Independently type-checked locally with `cd lean && lake build` |
+| DSL spec & parser (`lib/dsl/`), theorem library & i18n (`lib/theorems/`), text/proof-tree renderers (`lib/viz/text.py`, `lib/viz/flow_tree.py`) | **Open-Source** | Included in this repository under AGPL-3.0 (tooling) / CC BY-NC-SA 4.0 (theorem corpora & i18n) |
+| Lean 4 library (`lean/GeoLib/**`), Blueprint frontend (`blueprint/web/`), public benchmark (`benchmark/**`) | **Open-Source** | `lean/` is **Apache-2.0** (Mathlib4-compatible, locally verifiable via `cd lean && lake build`), `benchmark/` is **CC BY 4.0**, `blueprint/web/` is **AGPL-3.0** |
 | **DSL → Lean 4 compiler & Mathlib4 exporter** (`lib/lean_export/`, `scripts/export_mathlib_theorems.py`) | **Closed-Source (Private API)** | Not published in this repo; accessed via the Hosted Verify API (`POST https://geo.omath.fun/api/verify`). Acts strictly as an untrusted elaborator — every generated Lean proof is verified independently by the open-source Lean 4 kernel |
 | **Interactive geometry visualization engine** (dynamic figure generation, interactive Math DSL canvas & algebraic-derivation visualization) | **Closed-Source (Private API / Service)** | Not published in this repo; served via MathCrowd's private hosted visualization service/API (`omath.fun` / `mathcrowd.cn`) and embedded by the open-source Blueprint frontend |
 
@@ -142,8 +144,9 @@ python3 -c "from lib.theorems import load; from lib.viz.flow_tree import build_f
 python3 scripts/gen_dsl_doc.py --check
 python3 scripts/audit_axioms.py --check
 
-# 4. Independently verify all Lean 4 proofs in the Lean 4 kernel
+# 4. Independently verify all Lean 4 proofs (including OpenProblems.lean) & run `#print axioms` on every exported theorem
 cd lean && lake exe cache get && lake build
+cd .. && python3 scripts/check_lean_axioms.py
 ```
 
 ---
@@ -229,9 +232,11 @@ To sponsor OMathGeo or discuss compute/research partnerships, please reach out t
 
 ## License
 
-- **Code** (`lib/`, `scripts/`, `lean/`, `blueprint/web/`): [GNU AGPL-3.0](LICENSE)
-- **Theorem Library, Bilingual i18n & Benchmark Datasets** (`lib/theorems/`, `benchmark/`, `blueprint/tasks.yaml`): [CC BY-NC-SA 4.0](LICENSE-DATA)
+- **Lean 4 Formalization Library** (`lean/**`, including `GeoLib.Proofs`, `GeoLib.Model.R2`, `GeoLib.Mathlib`, `GeoLib.Mathlib.Theorems`, `GeoLib.OpenProblems`): [Apache-2.0](LICENSE-APACHE) (also in [`lean/LICENSE`](lean/LICENSE)) — fully compatible with Lean 4 and Mathlib4 for unrestricted downstream `import` and upstreaming.
+- **Python Tooling & Blueprint Web App** (`lib/`, `scripts/`, `blueprint/web/`): [GNU AGPL-3.0](LICENSE)
+- **Autoformalization Benchmark Datasets** (`benchmark/**`): [CC BY 4.0](LICENSE-BENCHMARK) — permits academic and commercial AI-lab evaluation with attribution.
+- **Theorem Library, Bilingual i18n & Blueprint Tasks** (`lib/theorems/`, `blueprint/tasks.yaml`): [CC BY-NC-SA 4.0](LICENSE-DATA)
 - **Closed-Source Hosted Services**: The DSL → Lean 4 compiler (including Mathlib4 export tooling) and the interactive geometry visualization / figure rendering engine are proprietary to MathCrowd, are not included in this repository, and are accessed via private hosted APIs/services.
-- **Commercial Licensing & CLA**: 100% free for academic research, publications, personal study, and open-source contributions. Contributions are governed by the dual-licensing CLA in [`CONTRIBUTING.md`](CONTRIBUTING.md). For proprietary or commercial SaaS / AI tutoring integration, please contact MathCrowd for a commercial license.
+- **CLA & Hosted Verify API Boundary**: Active repository contributions (Pull Requests and Issue patches) are governed by the dual-licensing CLA in [`CONTRIBUTING.md`](CONTRIBUTING.md). Calling the Hosted Verify API (`POST /api/verify`) for local debugging or Benchmark scoring of LLM outputs is **explicitly excluded from the CLA** — payloads are compiled in memory and are not stored for training or redistribution. For commercial licensing of AGPL-3.0 tooling or CC BY-NC-SA 4.0 theorem corpora, please contact MathCrowd.
 
 Textbook references (Euclid's *Elements*, Hartshorne *Geometry: Euclid and Beyond*, Larson *Geometry*, Leonard et al. *Classical Geometry*) are cited by canonical theorem number only; all formal statements, proofs, and translations in this repository are original works.

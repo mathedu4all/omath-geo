@@ -1,0 +1,24 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (C) 2026 MathCrowd (https://omath.fun / https://geo.omath.fun)
+
+This license applies to the OMathGeo Autoformalization Benchmark datasets:
+  - `benchmark/**` (including `benchmark/public.jsonl` and `benchmark/catalog.jsonl`)
+
+You are free to:
+  - Share — copy and redistribute the material in any medium or format for any
+    purpose, even commercially.
+  - Adapt — remix, transform, and build upon the material for any purpose,
+    even commercially.
+
+Under the following terms:
+  - Attribution — You must give appropriate credit to MathCrowd / OMathGeo,
+    provide a link to the license, and indicate if changes were made.
+  - No additional restrictions — You may not apply legal terms or technological
+    measures that legally restrict others from doing anything the license permits.
+
+This permissive license is chosen specifically so academic researchers and
+commercial AI labs alike can evaluate models on the OMathGeo Benchmark and
+publish reproducible scores without NonCommercial friction.
+
+Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode

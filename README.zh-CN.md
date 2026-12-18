@@ -4,8 +4,10 @@
 
 [English](README.md) | 简体中文
 
-[![License: AGPL v3](https://img.shields.io/badge/Code-AGPL_3.0-blue.svg)](LICENSE)
-[![Data: CC BY-NC-SA 4.0](https://img.shields.io/badge/Data-CC_BY--NC--SA_4.0-orange.svg)](LICENSE-DATA)
+[![Lean 4: Apache-2.0](https://img.shields.io/badge/Lean_4-Apache_2.0-22c55e.svg)](LICENSE-APACHE)
+[![Code: AGPL v3](https://img.shields.io/badge/Code-AGPL_3.0-blue.svg)](LICENSE)
+[![Benchmark: CC BY 4.0](https://img.shields.io/badge/Benchmark-CC_BY_4.0-0ea5e9.svg)](LICENSE-BENCHMARK)
+[![Theorems: CC BY-NC-SA 4.0](https://img.shields.io/badge/Theorems-CC_BY--NC--SA_4.0-orange.svg)](LICENSE-DATA)
 [![Blueprint](https://img.shields.io/badge/Blueprint-geo.omath.fun-16a34a.svg)](https://geo.omath.fun)
 [![Paper](https://img.shields.io/badge/Paper-PDF-b91c1c.svg)](docs/paper/omathgeo_arxiv.pdf)
 
@@ -47,7 +49,7 @@ OMathGeo 提供一套人类可读的教科书级合成几何证明 DSL（配套�
 
 不同于从极小一阶公理出发、需要先证数千条点序引理才能触及三角形全等的自底向上 Tarski 路线，OMathGeo 采用与中学/大学合成几何课程粒度对齐的**自顶向下教学级公理架构**（融合 Birkhoff 度量公设、Hilbert 关联/顺序公理与课标核心全等/平行公设）：
 
-- **全库 0 条全局 `axiom` 声明**：运行 `#print axioms GeoLib.Proofs.proof_*` 仅依赖 Lean 标准内核公理（`propext`、`Classical.choice`、`Quot.sound`）。全部几何前提均作为显式 `Prop` 字段收拢于 `[EuclidGeomAxioms Pt]` Typeclass（`lean/GeoLib/`）。
+- **全库 0 条全局 `axiom` 声明**：CI 通过 [`scripts/check_lean_axioms.py`](scripts/check_lean_axioms.py) 对 `GeoLib.Mathlib.Theorems` 与 `GeoLib.Proofs` 中全部 183 条定理逐一执行 `#print axioms`，确认严格仅依赖 Lean 三大标准内核公理（`propext`、`Classical.choice`、`Quot.sound`）。全部几何前提均作为显式 `Prop` 字段收拢于 `[EuclidGeomAxioms Pt]` Typeclass（`lean/GeoLib/`）。
 - **机器自动审计的公理足迹与零公理 Mathlib4 桥接（[`docs/AXIOMS.md`](docs/AXIOMS.md)）**：全库无 `.thm` 证明的 **198 条** `Statements.lean` 底座条目已全部形式化验真——其中 **21 条**核心公理与 **136 条**谓词定义在 `GeoLib.Model.R2` / `CoreAxioms` 证通相容性，**41 条**图示与次序原语直接在 `GeoLib.Mathlib` 基于 Mathlib4 `E2` 零公理证通（无需再补 `.thm` 证明）。
 - **零公理原生 Mathlib4 定理包（`GeoLib.Mathlib.Theorems`）**：在 `EuclideanSpace ℝ (Fin 2)` 上完整构造了 `instance : EuclidGeomAxioms E2`（41 条 `implicit` 图示次序原语全部由 Mathlib4 凸分析与球面库零 `sorry`、零自定义公理证通，`#print axioms GeoLib.Mathlib.euclidGeomAxioms_E2_consistent` 严格仅含 Lean 三大标准公理），全部 **183 条**已证定理已自动特化导出为**零 `GeoLib.*` 包装、100% 原生 Mathlib4 签名**的 `GeoLib.Mathlib.Theorems`。
 
@@ -59,8 +61,8 @@ OMathGeo 采用清晰的 Open-Core 边界：**所有数学命题与证明产物 
 
 | 模块 | 开放状态 | 说明 |
 |---|---|---|
-| DSL 规范与解析器（`lib/dsl/`）、定理库与双语 `i18n`（`lib/theorems/`）、两栏证明与证明树渲染（`lib/viz/text.py`、`lib/viz/flow_tree.py`） | **开源** | 包含在本仓库中，分别采用 AGPL-3.0 / CC BY-NC-SA 4.0 |
-| Lean 4 定理库（`GeoLib.Proofs`、`GeoLib.Model.R2`、`GeoLib.Mathlib`、`GeoLib.Mathlib.Theorems`）、Blueprint 前端（`blueprint/web/`）、公开评测集（`benchmark/`） | **开源** | 可在本地通过 `cd lean && lake build` 独立完成内核验真 |
+| DSL 规范与解析器（`lib/dsl/`）、定理库与双语 `i18n`（`lib/theorems/`）、两栏证明与证明树渲染（`lib/viz/text.py`、`lib/viz/flow_tree.py`） | **开源** | 包含在本仓库中，分别采用 AGPL-3.0（工具代码）/ CC BY-NC-SA 4.0（定理库与双语教学文本） |
+| Lean 4 定理库（`lean/GeoLib/**`）、Blueprint 前端（`blueprint/web/`）、公开评测集（`benchmark/**`） | **开源** | `lean/` 采用 **Apache-2.0**（与 Mathlib4 兼容，可本地 `cd lean && lake build` 独立验真），`benchmark/` 采用 **CC BY 4.0**，`blueprint/web/` 采用 **AGPL-3.0** |
 | **DSL → Lean 4 编译器与 Mathlib4 导出器**（`lib/lean_export/`、`scripts/export_mathlib_theorems.py`） | **不开源（私有 API）** | 不包含在本仓库中，通过托管 Verify API（`POST https://geo.omath.fun/api/verify`）提供调用；按 De Bruijn 原则仅作为不可信前端，编译产物由开源 Lean 4 内核独立把关 |
 | **交互式几何可视化引擎**（动态几何画布生成、题图渲染、交互嵌入与代数推导可视化） | **不开源（私有 API / 服务）** | 不包含在本仓库中，由 MathCrowd 私有可视化服务（`omath.fun` / `mathcrowd.cn`）提供，开源 Blueprint 前端通过嵌入接口调用展示 |
 
@@ -144,8 +146,9 @@ python3 -c "from lib.theorems import load; from lib.viz.flow_tree import build_f
 python3 scripts/gen_dsl_doc.py --check
 python3 scripts/audit_axioms.py --check
 
-# 4. 在 Lean 4 内核中独立复核全部已发布证明
+# 4. 在 Lean 4 内核中独立复核全部已发布证明（含 OpenProblems.lean），并对全部导出定理执行 `#print axioms`
 cd lean && lake exe cache get && lake build
+cd .. && python3 scripts/check_lean_axioms.py
 ```
 
 ---
@@ -229,9 +232,11 @@ OMathGeo 坚持开源开放，对学术研究、数学教学与个人开源贡�
 
 ## 开源协议与商业双授权
 
-- **代码部分**（`lib/`、`scripts/`、`lean/`、`blueprint/web/`）：采用 [GNU AGPL-3.0](LICENSE) 开源；
-- **定理库、双语 i18n 与 Benchmark 数据集**（`lib/theorems/`、`benchmark/`、`blueprint/tasks.yaml`）：采用 [CC BY-NC-SA 4.0](LICENSE-DATA)（署名-非商业性使用-相同方式共享）；
+- **Lean 4 形式化定理库**（`lean/**`，含 `GeoLib.Proofs`、`GeoLib.Model.R2`、`GeoLib.Mathlib`、`GeoLib.Mathlib.Theorems`、`GeoLib.OpenProblems`）：采用 [Apache-2.0](LICENSE-APACHE)（同步附于 [`lean/LICENSE`](lean/LICENSE)）——与 Lean 4 和 Mathlib4 完全兼容，支持任意下游项目 `import` 及向上游 Mathlib4 贡献；
+- **Python 工具与 Blueprint 前端**（`lib/`、`scripts/`、`blueprint/web/`）：采用 [GNU AGPL-3.0](LICENSE) 开源；
+- **自动形式化评测基准集**（`benchmark/**`）：采用 [CC BY 4.0](LICENSE-BENCHMARK)（署名即可使用，允许高校及商业 AI 实验室无障碍开展模型评测与发表榜单）；
+- **定理库、双语 i18n 与 Blueprint 任务清单**（`lib/theorems/`、`blueprint/tasks.yaml`）：采用 [CC BY-NC-SA 4.0](LICENSE-DATA)（署名-非商业性使用-相同方式共享）；
 - **闭源托管服务声明**：DSL → Lean 4 编译器（含 Mathlib4 导出脚本）以及交互式几何可视化/题图渲染引擎归 MathCrowd 私有，不在本仓库开源，通过私有托管 API / 服务对外提供；
-- **商业授权与贡献者协议（CLA）**：高校科研、论文评测、个人学习与开源社区贡献完全免费；外部贡献适用 [`CONTRIBUTING.md`](CONTRIBUTING.md) 中的双授权贡献者许可条款（CLA）。如需用于闭源商业产品或商业教育智能体 SaaS 服务，请联系 MathCrowd 获取商业授权。
+- **CLA 与 Hosted Verify API 边界**：仅主动向本仓库提交的 Pull Request 与 Issue 补丁适用 [`CONTRIBUTING.md`](CONTRIBUTING.md) 中的双授权贡献者许可条款（CLA）。通过 Hosted Verify API（`POST /api/verify`）进行本地调试或提交大模型输出做 Benchmark 评分**明确不适用 CLA**——请求仅在内存中编译返回诊断，不落盘保存提交内容用于训练或分发。如需将 AGPL-3.0 工具链或 CC BY-NC-SA 4.0 定理语料用于闭源商业产品或教育 SaaS，请联系 MathCrowd 获取商业授权。
 
 教材出处（Euclid *Elements*、Hartshorne *Geometry: Euclid and Beyond*、Larson *Geometry*、Leonard 等 *Classical Geometry*）仅保留规范定理编号索引；本仓库所有形式化陈述、证明与中英双语文本均为原创。

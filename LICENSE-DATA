@@ -4,11 +4,16 @@ Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
 Copyright (C) 2026 MathCrowd (https://omath.fun / https://geo.omath.fun)
 
 This license applies to the OMathGeo theorem library, bilingual translations,
-Blueprint task metadata, and Autoformalization Benchmark datasets:
+and Blueprint task metadata:
   - `lib/theorems/*.thm`
   - `lib/theorems/i18n/**`
-  - `benchmark/**`
   - `blueprint/tasks.yaml`
+
+Note:
+  - The Lean 4 formalization library (`lean/**`) is licensed independently under
+    Apache-2.0 (see `LICENSE-APACHE` and `lean/LICENSE`).
+  - The Autoformalization Benchmark datasets (`benchmark/**`) are licensed
+    independently under CC BY 4.0 (see `LICENSE-BENCHMARK`).
 
 You are free to:
   - Share — copy and redistribute the material in any medium or format
