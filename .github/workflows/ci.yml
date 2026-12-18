@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -27,3 +29,38 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
           cd lean && lake exe cache get && lake build
+      - name: Verify added/modified .thm proofs via Hosted Verify API + Lean 4 kernel
+        if: github.event_name == 'pull_request'
+        env:
+          OMATH_GEO_API_KEY: ${{ secrets.OMATH_GEO_API_KEY }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git fetch origin "${BASE_REF}"
+          python3 - <<'PY'
+          import os, subprocess, sys
+          from pathlib import Path
+          from lib.theorems import parse_theorem
+
+          base_ref = os.environ["BASE_REF"]
+          base_sha = subprocess.check_output(
+              ["git", "rev-parse", f"origin/{base_ref}"], text=True
+          ).strip()
+          changed = subprocess.check_output(
+              ["git", "diff", "--name-only", "--diff-filter=AM", f"{base_sha}...HEAD", "--", "lib/theorems/*.thm"],
+              text=True,
+          ).splitlines()
+          thm_files = [Path(p) for p in changed if p.endswith(".thm") and Path(p).exists()]
+          if not thm_files:
+              print("No added or modified lib/theorems/*.thm files in this PR.")
+              sys.exit(0)
+
+          print(f"Found {len(thm_files)} added/modified .thm file(s): {[p.stem for p in thm_files]}")
+          for p in thm_files:
+              tid = p.stem
+              thm = parse_theorem(p.read_text(encoding="utf-8"), p.name)
+              cmd = [sys.executable, "scripts/check_thm.py", tid]
+              if thm.proof_body.strip():
+                  cmd.extend(["--remote", "--lean"])
+              print(f"==> Running: {' '.join(cmd)}")
+              subprocess.run(cmd, check=True)
+          PY

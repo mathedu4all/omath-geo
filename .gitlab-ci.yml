@@ -7,6 +7,10 @@ verify-python:
   image: python:3.12-slim-bookworm
   tags:
     - k8s-runner
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule" || $GITHUB_PULL == "true"
+      when: never
+    - when: on_success
   variables:
     PIP_INDEX_URL: "https://mirrors.aliyun.com/pypi/simple/"
     PIP_TRUSTED_HOST: "mirrors.aliyun.com"
@@ -26,7 +30,7 @@ github_sync:
     - verify-python
   rules:
     - if: $CI_COMMIT_TAG =~ /^v/ && $GITHUB_KEY
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $GITHUB_KEY
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $GITHUB_KEY && $CI_PIPELINE_SOURCE != "schedule" && $GITHUB_PULL != "true"
       when: manual
       allow_failure: true
   script:
@@ -34,13 +38,90 @@ github_sync:
     - mkdir -p ~/.ssh && chmod 700 ~/.ssh
     - ssh-keyscan github.com > ~/.ssh/known_hosts
     - chmod 644 ~/.ssh/known_hosts
-    - printf '%s\n' "$GITHUB_KEY" > ~/.ssh/github.key
+    - printf '%s\n' "$GITHUB_KEY" | tr -d '\r' > ~/.ssh/github.key
     - chmod 400 ~/.ssh/github.key
     - git remote remove github 2>/dev/null || true
     - git remote add github git@github.com:mathedu4all/omath-geo.git
+    - export GIT_SSH_COMMAND='ssh -i ~/.ssh/github.key -o IdentitiesOnly=yes'
+    - git fetch github main
+    - |
+      if ! git merge-base --is-ancestor github/main HEAD; then
+        echo "❌ Refusing to overwrite GitHub main: github/main has commits not yet pulled into GitLab (e.g. merged external PRs)."
+        echo "   Run the 'github_pull' job first so GitHub commits are preserved without force-pushing."
+        exit 1
+      fi
     - |
       if [ -n "${CI_COMMIT_TAG:-}" ]; then
-        GIT_SSH_COMMAND='ssh -i ~/.ssh/github.key -o IdentitiesOnly=yes' git push -f github HEAD:refs/heads/main "refs/tags/${CI_COMMIT_TAG}"
+        git push github HEAD:refs/heads/main "refs/tags/${CI_COMMIT_TAG}"
       else
-        GIT_SSH_COMMAND='ssh -i ~/.ssh/github.key -o IdentitiesOnly=yes' git push -f github HEAD:refs/heads/main --tags
+        git push github HEAD:refs/heads/main --tags
+      fi
+
+github_pull:
+  stage: sync
+  image: alpine:3.20
+  tags:
+    - k8s-runner
+  needs: []
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule" && $GITHUB_KEY && $CI_BOT_KEY
+    - if: $CI_PIPELINE_SOURCE == "trigger" && $GITHUB_KEY && $CI_BOT_KEY
+    - if: $GITHUB_PULL == "true" && $GITHUB_KEY && $CI_BOT_KEY
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $GITHUB_KEY && $CI_BOT_KEY
+      when: manual
+      allow_failure: true
+  script:
+    - apk add --no-cache openssh-client git curl
+    - mkdir -p ~/.ssh && chmod 700 ~/.ssh
+    - ssh-keyscan github.com >> ~/.ssh/known_hosts 2>/dev/null
+    - ssh-keyscan "${CI_SERVER_HOST}" >> ~/.ssh/known_hosts 2>/dev/null
+    - chmod 644 ~/.ssh/known_hosts
+    - printf '%s\n' "$GITHUB_KEY" | tr -d '\r' > ~/.ssh/github.key
+    - printf '%s\n' "$CI_BOT_KEY" | tr -d '\r' > ~/.ssh/gitlab.key
+    - chmod 400 ~/.ssh/github.key ~/.ssh/gitlab.key
+    - |
+      set -eu
+      TMP="$(mktemp -d)"
+      GIT_SSH_COMMAND='ssh -i ~/.ssh/gitlab.key -o IdentitiesOnly=yes'         git clone --branch main "git@${CI_SERVER_HOST}:${CI_PROJECT_PATH}.git" "$TMP/repo"
+      cd "$TMP/repo"
+      git config user.name "MathCrowd CI Bot"
+      git config user.email "ci-bot@mathcrowd.cn"
+      git remote add github git@github.com:mathedu4all/omath-geo.git
+      GIT_SSH_COMMAND='ssh -i ~/.ssh/github.key -o IdentitiesOnly=yes' git fetch github main
+
+      if git merge-base --is-ancestor github/main HEAD; then
+        echo "GitLab main is already up to date with GitHub main."
+        exit 0
+      fi
+
+      if git merge --ff-only github/main; then
+        echo "Fast-forwarded GitLab main from GitHub main."
+      else
+        git merge --no-edit github/main
+        echo "Merged GitHub main into GitLab main (preserving both histories)."
+      fi
+
+      SYNC_REF="main"
+      if GIT_SSH_COMMAND='ssh -i ~/.ssh/gitlab.key -o IdentitiesOnly=yes' git push origin HEAD:refs/heads/main; then
+        echo "Pushed GitHub updates to GitLab main."
+      else
+        echo "Direct push to GitLab main rejected (protected branch?); pushing to chore/pull-from-github and opening MR..."
+        BRANCH="chore/pull-from-github"
+        SYNC_REF="$BRANCH"
+        git checkout -B "$BRANCH"
+        GIT_SSH_COMMAND='ssh -i ~/.ssh/gitlab.key -o IdentitiesOnly=yes' git push --force origin "$BRANCH"
+        if [ -n "${CI_BOT_TOKEN:-}" ]; then
+          EXISTING=$(curl -sf --header "PRIVATE-TOKEN: ${CI_BOT_TOKEN}"             "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/merge_requests?source_branch=${BRANCH}&state=opened"             | sed -n 's/.*"iid":\([0-9]*\).*/\1/p' | awk 'NR==1')
+          if [ -z "$EXISTING" ]; then
+            curl -sf -X POST --header "PRIVATE-TOKEN: ${CI_BOT_TOKEN}"               --data-urlencode "source_branch=${BRANCH}"               --data-urlencode "target_branch=main"               --data-urlencode "title=chore: pull external PR commits from GitHub main"               --data-urlencode "remove_source_branch=true"               "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/merge_requests" >/dev/null
+          fi
+        fi
+      fi
+
+      if [ -n "${UPSTREAM_SYNC_PROJECT:-}" ] && [ -n "${CI_BOT_TOKEN:-}" ]; then
+        UPSTREAM_ENC="$(printf '%s' "$UPSTREAM_SYNC_PROJECT" | sed 's|/|%2F|g')"
+        curl -sf -X POST           --header "PRIVATE-TOKEN: ${CI_BOT_TOKEN}"           --header "Content-Type: application/json"           --data "{\"ref\":\"main\",\"variables\":[{\"key\":\"SYNC_FROM_OMATH_GEO\",\"value\":\"true\"},{\"key\":\"SYNC_OMATH_GEO_REF\",\"value\":\"${SYNC_REF}\"}]}"           "${CI_API_V4_URL}/projects/${UPSTREAM_ENC}/pipeline" >/dev/null
+        echo "Triggered upstream theorem-library sync pipeline (ref=${SYNC_REF})."
+      else
+        echo "UPSTREAM_SYNC_PROJECT or CI_BOT_TOKEN not set; skipping upstream sync trigger."
       fi

@@ -184,6 +184,7 @@ def verify_lean_locally(tid: str, lean_code: str) -> tuple[bool, str]:
         "import GeoLib.Proofs\n\n"
         "namespace GeoLib.Proofs\n"
         f"{renamed}\n"
+        f"#print axioms local_check_{tid}\n"
         "end GeoLib.Proofs\n"
     )
     with tempfile.NamedTemporaryFile(
@@ -199,9 +200,19 @@ def verify_lean_locally(tid: str, lean_code: str) -> tuple[bool, str]:
             text=True,
             timeout=180,
         )
-        if proc.returncode == 0:
-            return True, ""
-        return False, (proc.stderr or proc.stdout).strip()[:1200]
+        if proc.returncode != 0:
+            return False, (proc.stderr or proc.stdout).strip()[:1200]
+        combined = f"{proc.stdout}\n{proc.stderr}"
+        m_ax = re.search(r"depends on axioms:\s*\[([^\]]*)\]", combined)
+        if m_ax:
+            allowed = {"propext", "Classical.choice", "Quot.sound"}
+            used = {a.strip() for a in m_ax.group(1).split(",") if a.strip()}
+            disallowed = sorted(used - allowed)
+            if disallowed:
+                return False, f"Disallowed Lean axioms in proof: {', '.join(disallowed)}"
+        elif "does not depend on any axioms" not in combined:
+            return False, f"Could not verify `#print axioms` output:\n{combined.strip()[:800]}"
+        return True, ""
     except FileNotFoundError:
         return False, "`lake` not found on PATH. Install Lean 4 via elan (https://github.com/leanprover/elan)."
     finally:
