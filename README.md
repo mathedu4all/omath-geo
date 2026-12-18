@@ -9,7 +9,9 @@ English | [简体中文](README.zh-CN.md)
 [![Blueprint](https://img.shields.io/badge/Blueprint-geo.omath.fun-16a34a.svg)](https://geo.omath.fun)
 [![Paper](https://img.shields.io/badge/Paper-PDF-b91c1c.svg)](docs/paper/omathgeo_arxiv.pdf)
 
-OMathGeo provides a controlled, textbook-readable synthetic geometry proof DSL (with bilingual `en`/`zh` metadata, two-column proof & proof-tree renderers) and a **deterministic, zero-`sorry`, zero-search-tactic** compiler to Lean 4 (no `simp`/`linarith`/`nlinarith`/`omega`, no SMT solvers). Across the interactive online Blueprint at <https://geo.omath.fun> (**430 nodes**, **381 kernel-verified with zero custom axioms**: **183** proved synthetic theorems exported in both `GeoLib.Proofs` and native Mathlib4 `GeoLib.Mathlib.Theorems`, plus **198** verified `Statements.lean` foundations = **21** axioms + **136** predicate definitions + **41** Mathlib4 zero-axiom diagrammatic/order primitives), it covers **137/137 (100%)** proved `basic` theorems of Larson *Geometry* Chapters 1–11 while leaving **49** open theorems (**6** Track 0 starter + **43** Track 1) for community formalization.
+OMathGeo provides a controlled, textbook-readable synthetic geometry proof DSL (with bilingual `en`/`zh` metadata, two-column proof & proof-tree renderers) paired with a **deterministic, zero-`sorry`, zero-search-tactic** compilation pipeline to Lean 4 (no `simp`/`linarith`/`nlinarith`/`omega`, no SMT solvers in `GeoLib.Proofs`). Across the interactive online Blueprint at <https://geo.omath.fun> (**430 nodes**, **381 kernel-verified with zero custom axioms**: **183** proved synthetic theorems exported in both `GeoLib.Proofs` and native Mathlib4 `GeoLib.Mathlib.Theorems`, plus **198** verified `Statements.lean` foundations = **21** axioms + **136** predicate definitions + **41** Mathlib4 zero-axiom diagrammatic/order primitives), it covers **137/137 (100%)** proved `basic` theorems of Larson *Geometry* Chapters 1–11 while leaving **49** open theorems (**6** Track 0 starter + **43** Track 1) for community formalization.
+
+> **Open-Source vs. Private API Notice:** All `.thm` sources, DSL parser, bilingual i18n, two-column/proof-tree renderers, Blueprint web frontend, benchmark datasets, and compiled Lean 4 / Mathlib4 libraries (`lean/GeoLib/`) are open-source in this repository and **100% independently verifiable via `cd lean && lake build`**. The **DSL → Lean 4 compiler** (and Mathlib4 export pipeline) and the **interactive geometry visualization / figure rendering engine** are **not open-sourced**; they are operated by MathCrowd and provided through private hosted APIs/services (see [Open-Source vs. Private API Scope](#open-source-vs-private-api-scope)).
 
 ---
 
@@ -18,7 +20,7 @@ OMathGeo provides a controlled, textbook-readable synthetic geometry proof DSL (
 - **Textbook-Scale Verified Core**: **381/430** Blueprint nodes are kernel-verified with zero custom axioms and zero `sorry` (**183** `.thm`-proved theorems including **137/137** proved `basic` theorems, plus **21** axioms, **136** predicate definitions, and **41** Mathlib4-proved diagrammatic/order primitives).
 - **Topological Direct Proofs**: Every proved upstream theorem is invoked directly via `proof_<dep>` in topological order (`0` leaked theorem axioms in `#print axioms`).
 - **Zero Global `axiom`s — Explicit Pedagogical Typeclass Base**: The entire `GeoLib` Lean 4 library declares **0 global `axiom`s**; all geometric postulates, predicate characterizations, ruler-and-compass existence witnesses, and transitional order lemmas are packaged inside `[EuclidGeomAxioms Pt]` and audited automatically in [`docs/AXIOMS.md`](docs/AXIOMS.md).
-- **Bilingual Human-Readable Proofs**: Deterministic rendering of formal `.thm` proofs into English & Chinese two-column proofs, proof trees, and step-by-step algebraic derivations (`lib/viz/`).
+- **Bilingual Human-Readable Proofs**: Deterministic rendering of formal `.thm` proofs into English & Chinese two-column proofs and proof trees (`lib/viz/text.py`, `lib/viz/flow_tree.py`); interactive geometry figures and algebraic-derivation visualizations are served via MathCrowd's private visualization service.
 - **Interactive Blueprint**: Explore the dependency DAG, proof trees, Lean 4 code, interactive geometry figures, and open community tasks at <https://geo.omath.fun>.
 
 ---
@@ -49,6 +51,19 @@ Unlike bottom-up Tarskian developments that require thousands of point-order lem
 
 ---
 
+## Open-Source vs. Private API Scope
+
+OMathGeo follows a clear open-core boundary so that **every mathematical claim is 100% open and locally kernel-verifiable**, while MathCrowd's compilation and interactive rendering engines remain proprietary services:
+
+| Component | Availability | Details |
+|---|---|---|
+| DSL spec & parser (`lib/dsl/`), theorem library & i18n (`lib/theorems/`), text/proof-tree renderers (`lib/viz/text.py`, `lib/viz/flow_tree.py`) | **Open-Source** | Included in this repository under AGPL-3.0 / CC BY-NC-SA 4.0 |
+| Lean 4 library (`GeoLib.Proofs`, `GeoLib.Model.R2`, `GeoLib.Mathlib`, `GeoLib.Mathlib.Theorems`), Blueprint frontend (`blueprint/web/`), public benchmark (`benchmark/`) | **Open-Source** | Independently type-checked locally with `cd lean && lake build` |
+| **DSL → Lean 4 compiler & Mathlib4 exporter** (`lib/lean_export/`, `scripts/export_mathlib_theorems.py`) | **Closed-Source (Private API)** | Not published in this repo; accessed via the Hosted Verify API (`POST https://geo.omath.fun/api/verify`). Acts strictly as an untrusted elaborator — every generated Lean proof is verified independently by the open-source Lean 4 kernel |
+| **Interactive geometry visualization engine** (dynamic figure generation, interactive Math DSL canvas & algebraic-derivation visualization) | **Closed-Source (Private API / Service)** | Not published in this repo; served via MathCrowd's private hosted visualization service/API (`omath.fun` / `mathcrowd.cn`) and embedded by the open-source Blueprint frontend |
+
+---
+
 ## Repository Structure
 
 ```text
@@ -56,7 +71,7 @@ OMathGeo/
 ├── lib/
 │   ├── dsl/              # Controlled Euclidean geometry proof DSL & parser
 │   ├── theorems/         # 429 .thm entries (183 proved, 21 axioms, 136 defs, 41 Mathlib4 primitives, 48 open) + i18n/{en,zh}
-│   └── viz/              # Two-column proof & proof-tree renderers
+│   └── viz/              # Two-column proof & proof-tree renderers (text.py, flow_tree.py; interactive figure viz via private API)
 ├── lean/
 │   └── GeoLib/           # Synthetic proofs (GeoLib.Proofs) & native Mathlib4 theorem package (GeoLib.Mathlib.Theorems)
 ├── benchmark/            # Public Track A/B Autoformalization Benchmark & upstream signature catalog
@@ -216,6 +231,7 @@ To sponsor OMathGeo or discuss compute/research partnerships, please reach out t
 
 - **Code** (`lib/`, `scripts/`, `lean/`, `blueprint/web/`): [GNU AGPL-3.0](LICENSE)
 - **Theorem Library, Bilingual i18n & Benchmark Datasets** (`lib/theorems/`, `benchmark/`, `blueprint/tasks.yaml`): [CC BY-NC-SA 4.0](LICENSE-DATA)
+- **Closed-Source Hosted Services**: The DSL → Lean 4 compiler (including Mathlib4 export tooling) and the interactive geometry visualization / figure rendering engine are proprietary to MathCrowd, are not included in this repository, and are accessed via private hosted APIs/services.
 - **Commercial Licensing & CLA**: 100% free for academic research, publications, personal study, and open-source contributions. Contributions are governed by the dual-licensing CLA in [`CONTRIBUTING.md`](CONTRIBUTING.md). For proprietary or commercial SaaS / AI tutoring integration, please contact MathCrowd for a commercial license.
 
 Textbook references (Euclid's *Elements*, Hartshorne *Geometry: Euclid and Beyond*, Larson *Geometry*, Leonard et al. *Classical Geometry*) are cited by canonical theorem number only; all formal statements, proofs, and translations in this repository are original works.

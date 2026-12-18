@@ -9,9 +9,11 @@
 [![Blueprint](https://img.shields.io/badge/Blueprint-geo.omath.fun-16a34a.svg)](https://geo.omath.fun)
 [![Paper](https://img.shields.io/badge/Paper-PDF-b91c1c.svg)](docs/paper/omathgeo_arxiv.pdf)
 
-OMathGeo 提供一套人类可读的教科书级合成几何证明 DSL（配套中英双语 `i18n`、两栏证明、证明树与代数推导展开渲染），以及一个**零 `sorry`、零黑盒搜索策略**（不使用 `simp`/`linarith`/`nlinarith`/`omega`，无 SMT 求解器）的 Lean 4 确定性编译器。
+OMathGeo 提供一套人类可读的教科书级合成几何证明 DSL（配套中英双语 `i18n`、两栏证明与证明树渲染），并配套一条**零 `sorry`、零黑盒搜索策略**（`GeoLib.Proofs` 中不使用 `simp`/`linarith`/`nlinarith`/`omega`，无 SMT 求解器）的 Lean 4 确定性编译管线。
 
 在线交互 Blueprint（<https://geo.omath.fun>，共 **430 节点**）中已有 **381 个节点实现零自定义公理闭环**——包括 **183 条**已由 `.thm` 综合证明并同时导出至 `GeoLib.Proofs` 与原生 Mathlib4 定理包 `GeoLib.Mathlib.Theorems` 的定理（含 Larson *Geometry* 第 1–11 章 `basic` 已证定理 **137/137 = 100%**），以及 **198 条**无需 `.thm` 证明的已验真底座条目（**21 条**核心公理 + **136 条**谓词定义 + **41 条**在 Mathlib4 `E2` 直接证通的图示与次序原语）；其余 **49 条**开放定理（**6 条** Track 0 新手梯形 + **43 条** Track 1 经典定理）面向社区开放共创。
+
+> **开源范围与私有 API 声明：** 本仓库完整开源 `.thm` 定理与证明源码、DSL 解析器、中英双语 `i18n`、两栏证明/证明树文本渲染、Blueprint 前端、公开评测集以及全部编译产出的 Lean 4 / Mathlib4 库（`lean/GeoLib/`），所有数学结论均可本地通过 `cd lean && lake build` **100% 独立核验**。**DSL → Lean 4 编译器**（含 Mathlib4 导出管线）与**交互式几何图形可视化/代数推导渲染引擎**均**不开源**，由 MathCrowd 以私有托管 API / 服务形式提供（详见[开源范围与私有 API 边界](#开源范围与私有-api-边界)）。
 
 ---
 
@@ -20,7 +22,7 @@ OMathGeo 提供一套人类可读的教科书级合成几何证明 DSL（配套�
 - **教材级全覆盖与零公理闭环**：Blueprint **430 节点中 381 个已零自定义公理、零 `sorry` 验真**（**183 条** `.thm` 综合已证定理（含 `basic` **137/137**）+ **21 条**公理 + **136 条**谓词定义 + **41 条** Mathlib4 原语）。
 - **拓扑序直连证明**：所有上游已证定理按 DAG 拓扑序直接调用 `proof_<dep>`，`#print axioms` 中 **0 处**已证定理泄漏。
 - **零全局 `axiom` 的教学级公理底座**：整个 `GeoLib` Lean 4 库包含 **0 条全局 `axiom` 声明**；所有几何公设、谓词定义、尺规作图存在性与待消减序引理均显式封装在 `[EuclidGeomAxioms Pt]` Typeclass 中，并由脚本在 [`docs/AXIOMS.md`](docs/AXIOMS.md) 中全自动审计。
-- **双语可读证明渲染**：通过 `lib/viz/` 将 `.thm` 确定性渲染为中/英两栏证明、树状证明流与逐步代数推导。
+- **双语可读证明渲染**：通过 `lib/viz/text.py` 与 `lib/viz/flow_tree.py` 将 `.thm` 确定性渲染为中/英两栏证明与树状证明流；交互式几何画布与逐步代数推导可视化由 MathCrowd 私有可视化服务提供。
 - **交互式 Blueprint**：访问 <https://geo.omath.fun> 浏览依赖图、证明树、Lean 4 源码、交互几何画布与社区开放赛道。
 
 ---
@@ -51,6 +53,19 @@ OMathGeo 提供一套人类可读的教科书级合成几何证明 DSL（配套�
 
 ---
 
+## 开源范围与私有 API 边界
+
+OMathGeo 采用清晰的 Open-Core 边界：**所有数学命题与证明产物 100% 开源且可在本地 Lean 4 内核独立复核**，而编译引擎与交互图形可视化引擎保持闭源并通过私有托管 API / 服务对外提供：
+
+| 模块 | 开放状态 | 说明 |
+|---|---|---|
+| DSL 规范与解析器（`lib/dsl/`）、定理库与双语 `i18n`（`lib/theorems/`）、两栏证明与证明树渲染（`lib/viz/text.py`、`lib/viz/flow_tree.py`） | **开源** | 包含在本仓库中，分别采用 AGPL-3.0 / CC BY-NC-SA 4.0 |
+| Lean 4 定理库（`GeoLib.Proofs`、`GeoLib.Model.R2`、`GeoLib.Mathlib`、`GeoLib.Mathlib.Theorems`）、Blueprint 前端（`blueprint/web/`）、公开评测集（`benchmark/`） | **开源** | 可在本地通过 `cd lean && lake build` 独立完成内核验真 |
+| **DSL → Lean 4 编译器与 Mathlib4 导出器**（`lib/lean_export/`、`scripts/export_mathlib_theorems.py`） | **不开源（私有 API）** | 不包含在本仓库中，通过托管 Verify API（`POST https://geo.omath.fun/api/verify`）提供调用；按 De Bruijn 原则仅作为不可信前端，编译产物由开源 Lean 4 内核独立把关 |
+| **交互式几何可视化引擎**（动态几何画布生成、题图渲染、交互嵌入与代数推导可视化） | **不开源（私有 API / 服务）** | 不包含在本仓库中，由 MathCrowd 私有可视化服务（`omath.fun` / `mathcrowd.cn`）提供，开源 Blueprint 前端通过嵌入接口调用展示 |
+
+---
+
 ## 目录结构
 
 ```text
@@ -58,7 +73,7 @@ OMathGeo/
 ├── lib/
 │   ├── dsl/              # 受控欧氏几何证明 DSL 与解析器
 │   ├── theorems/         # 429 条 .thm（183 已证、21 公理、136 定义、41 Mathlib4 原语、48 待证）与 i18n/{en,zh}
-│   └── viz/              # 两栏证明与证明树渲染器
+│   └── viz/              # 两栏证明与证明树渲染器（text.py、flow_tree.py；交互几何可视化由私有 API 提供）
 ├── lean/
 │   └── GeoLib/           # 综合证明（GeoLib.Proofs）与原生 Mathlib4 定理包（GeoLib.Mathlib.Theorems）
 ├── benchmark/            # 公开 Track A/B 自动形式化评测集与上游定理签名目录
@@ -216,6 +231,7 @@ OMathGeo 坚持开源开放，对学术研究、数学教学与个人开源贡�
 
 - **代码部分**（`lib/`、`scripts/`、`lean/`、`blueprint/web/`）：采用 [GNU AGPL-3.0](LICENSE) 开源；
 - **定理库、双语 i18n 与 Benchmark 数据集**（`lib/theorems/`、`benchmark/`、`blueprint/tasks.yaml`）：采用 [CC BY-NC-SA 4.0](LICENSE-DATA)（署名-非商业性使用-相同方式共享）；
+- **闭源托管服务声明**：DSL → Lean 4 编译器（含 Mathlib4 导出脚本）以及交互式几何可视化/题图渲染引擎归 MathCrowd 私有，不在本仓库开源，通过私有托管 API / 服务对外提供；
 - **商业授权与贡献者协议（CLA）**：高校科研、论文评测、个人学习与开源社区贡献完全免费；外部贡献适用 [`CONTRIBUTING.md`](CONTRIBUTING.md) 中的双授权贡献者许可条款（CLA）。如需用于闭源商业产品或商业教育智能体 SaaS 服务，请联系 MathCrowd 获取商业授权。
 
 教材出处（Euclid *Elements*、Hartshorne *Geometry: Euclid and Beyond*、Larson *Geometry*、Leonard 等 *Classical Geometry*）仅保留规范定理编号索引；本仓库所有形式化陈述、证明与中英双语文本均为原创。
