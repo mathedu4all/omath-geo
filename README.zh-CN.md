@@ -11,13 +11,13 @@
 
 OMathGeo 提供一套人类可读的教科书级合成几何证明 DSL（配套中英双语 `i18n`、两栏证明、证明树与代数推导展开渲染），以及一个**零 `sorry`、零黑盒搜索策略**（不使用 `simp`/`linarith`/`nlinarith`/`omega`，无 SMT 求解器）的 Lean 4 确定性编译器。
 
-首期开源覆盖美国主流中学教材 Larson *Geometry* 第 1–11 章平面几何核心定理集 `basic`（**137/137 = 100% 已证 `basic` 定理通过 Lean 4 内核验真**；全库 **183 条**已证定理同时导出为综合证明 `GeoLib.Proofs` 与零自定义公理的原生 Mathlib4 定理包 `GeoLib.Mathlib.Theorems`），并配套在线交互 Blueprint（<https://geo.omath.fun>，**430 节点**、**198 条** `Statements` 零盲区对齐）。
+在线交互 Blueprint（<https://geo.omath.fun>，共 **430 节点**）中已有 **381 个节点实现零自定义公理闭环**——包括 **183 条**已由 `.thm` 综合证明并同时导出至 `GeoLib.Proofs` 与原生 Mathlib4 定理包 `GeoLib.Mathlib.Theorems` 的定理（含 Larson *Geometry* 第 1–11 章 `basic` 已证定理 **137/137 = 100%**），以及 **198 条**无需 `.thm` 证明的已验真底座条目（**21 条**核心公理 + **136 条**谓词定义 + **41 条**在 Mathlib4 `E2` 直接证通的图示与次序原语）；其余 **49 条**开放定理（**6 条** Track 0 新手梯形 + **43 条** Track 1 经典定理）面向社区开放共创。
 
 ---
 
 ## 核心特性
 
-- **教材级全覆盖**：`basic` 已证定理 **137/137（100%）**（全库 **183 条**已证定理）通过 Lean 4 内核编译验真，零 `sorry`、零黑盒搜索策略。
+- **教材级全覆盖与零公理闭环**：Blueprint **430 节点中 381 个已零自定义公理、零 `sorry` 验真**（**183 条** `.thm` 综合已证定理（含 `basic` **137/137**）+ **21 条**公理 + **136 条**谓词定义 + **41 条** Mathlib4 原语）。
 - **拓扑序直连证明**：所有上游已证定理按 DAG 拓扑序直接调用 `proof_<dep>`，`#print axioms` 中 **0 处**已证定理泄漏。
 - **零全局 `axiom` 的教学级公理底座**：整个 `GeoLib` Lean 4 库包含 **0 条全局 `axiom` 声明**；所有几何公设、谓词定义、尺规作图存在性与待消减序引理均显式封装在 `[EuclidGeomAxioms Pt]` Typeclass 中，并由脚本在 [`docs/AXIOMS.md`](docs/AXIOMS.md) 中全自动审计。
 - **双语可读证明渲染**：通过 `lib/viz/` 将 `.thm` 确定性渲染为中/英两栏证明、树状证明流与逐步代数推导。
@@ -46,7 +46,7 @@ OMathGeo 提供一套人类可读的教科书级合成几何证明 DSL（配套�
 不同于从极小一阶公理出发、需要先证数千条点序引理才能触及三角形全等的自底向上 Tarski 路线，OMathGeo 采用与中学/大学合成几何课程粒度对齐的**自顶向下教学级公理架构**（融合 Birkhoff 度量公设、Hilbert 关联/顺序公理与课标核心全等/平行公设）：
 
 - **全库 0 条全局 `axiom` 声明**：运行 `#print axioms GeoLib.Proofs.proof_*` 仅依赖 Lean 标准内核公理（`propext`、`Classical.choice`、`Quot.sound`）。全部几何前提均作为显式 `Prop` 字段收拢于 `[EuclidGeomAxioms Pt]` Typeclass（`lean/GeoLib/`）。
-- **机器自动审计的公理足迹与零公理 Mathlib4 桥接（[`docs/AXIOMS.md`](docs/AXIOMS.md)）**：在 326 条 `basic` 依赖闭环上，`scripts/audit_axioms.py` 精确审计出 `CoreAxioms` 与 **41 条**待综合补证的 `implicit` 图示原语（已通过 `GeoLib.Mathlib` 全部零公理卸载至 Mathlib4）。
+- **机器自动审计的公理足迹与零公理 Mathlib4 桥接（[`docs/AXIOMS.md`](docs/AXIOMS.md)）**：全库无 `.thm` 证明的 **198 条** `Statements.lean` 底座条目已全部形式化验真——其中 **21 条**核心公理与 **136 条**谓词定义在 `GeoLib.Model.R2` / `CoreAxioms` 证通相容性，**41 条**图示与次序原语直接在 `GeoLib.Mathlib` 基于 Mathlib4 `E2` 零公理证通（无需再补 `.thm` 证明）。
 - **零公理原生 Mathlib4 定理包（`GeoLib.Mathlib.Theorems`）**：在 `EuclideanSpace ℝ (Fin 2)` 上完整构造了 `instance : EuclidGeomAxioms E2`（41 条 `implicit` 图示次序原语全部由 Mathlib4 凸分析与球面库零 `sorry`、零自定义公理证通，`#print axioms GeoLib.Mathlib.euclidGeomAxioms_E2_consistent` 严格仅含 Lean 三大标准公理），全部 **183 条**已证定理已自动特化导出为**零 `GeoLib.*` 包装、100% 原生 Mathlib4 签名**的 `GeoLib.Mathlib.Theorems`。
 
 ---
@@ -57,17 +57,17 @@ OMathGeo 提供一套人类可读的教科书级合成几何证明 DSL（配套�
 OMathGeo/
 ├── lib/
 │   ├── dsl/              # 受控欧氏几何证明 DSL 与解析器
-│   ├── theorems/         # 326 条 basic 依赖闭环 (.thm) 与中英双语 i18n/{en,zh}
+│   ├── theorems/         # 429 条 .thm（183 已证、21 公理、136 定义、41 Mathlib4 原语、48 待证）与 i18n/{en,zh}
 │   └── viz/              # 两栏证明与证明树渲染器
 ├── lean/
 │   └── GeoLib/           # 综合证明（GeoLib.Proofs）与原生 Mathlib4 定理包（GeoLib.Mathlib.Theorems）
 ├── benchmark/            # 公开 Track A/B 自动形式化评测集与上游定理签名目录
-├── blueprint/            # 开源 Blueprint 前端（geo.omath.fun）与四赛道任务清单
+├── blueprint/            # 开源 Blueprint 前端（geo.omath.fun）与三赛道任务清单（49 条开放定理）
 ├── scripts/              # i18n 校验、DSL 手册、公理审计、Blueprint 数据与 LLM 基线脚本
 ├── docs/
 │   ├── DSL.md            # 完整 .thm 语法规范、60 个谓词、43 种作图原语与 23 条内建规则手册
 │   └── AXIOMS.md         # 自动生成的 Lean 4 EuclidGeomAxioms 公理足迹审计表
-└── CONTRIBUTING.md       # Blueprint Track 0–3 与证明优化贡献指南
+└── CONTRIBUTING.md       # Blueprint Track 0、Track 1 与证明优化贡献指南
 ```
 
 ---
@@ -167,13 +167,13 @@ python3 scripts/run_benchmark_llm.py \
 > **小白 + AI Agent（WorkBuddy / Claude Code / Cursor / Codex）零门槛流程：**
 > 克隆仓库后直接打开你的 AI 编程助手，它会自动读取根目录的 [`AGENTS.md`](AGENTS.md)（同步镜像为 `CLAUDE.md`）：推荐先从 **Track 0**（6 条经典中学梯形定理，新手首单）或 Track 1 选一个开放定理 → 查 [`docs/DSL.md`](docs/DSL.md) 写 `.thm` 和双语 `i18n` → 本地运行 `scripts/check_thm.py` 校验语法 → 调用托管 Verify API（**前期对个人贡献者与赞助方免费**）拿到编译后的 Lean 4 代码 → 在你本地 `lake env lean` 内核独立验真 → 直接提 PR！
 
-欢迎在 <https://geo.omath.fun/tracks>（国内镜像 <https://geo.mathcrowd.cn/tracks>）认领以下四类任务（详见 [`CONTRIBUTING.md`](CONTRIBUTING.md)）：
+欢迎在 <https://geo.omath.fun/tracks>（国内镜像 <https://geo.mathcrowd.cn/tracks>）认领以下三类开放任务（详见 [`CONTRIBUTING.md`](CONTRIBUTING.md)）：
 
 0. **Track 0 — 新手入门：核心教材剩余 6 条梯形定理（首单推荐 · 零 Lean 门槛）**：题干已锁定、篇幅短且直观的中学等腰梯形与中位线定理，专门留给刚接触 OMathGeo / Lean 4 的新手练手提第一个 PR。
 1. **Track 1 — 经典与竞赛定理形式化（`.thm` + `i18n`，零 Lean 门槛）**：无需懂 Lean 语法，按 DSL 写出清晰合成证明并配中英双语说明，通过 `scripts/check_thm.py` + 托管 Verify API / 本地 Lean 4 复核后提交 PR。
 2. **证明优化挑战 — 改进已有定理的主证明（`--diff-metrics` · 单主证明 DAG）**：为保证全局 DAG 唯一无环，每条定理保留唯一主证明。你可以基于 6 项 Wolfram 元数学量化指标（公理足迹/中性几何、隐式原语、因果深度、前置光锥、DAG 累计步数、辅助构造与步数）优化任意已有 `.thm`，本地运行 `python3 scripts/check_thm.py <id> --diff-metrics` 确认 Pareto 严格更优后提 PR 替换主证明。
-3. **Track 2 — 图示原语的纯综合补证（`implicit .thm` · 可选挑战，已由 Mathlib4 零公理托底）**：41 条图示与次序原语均已在 `GeoLib.Mathlib` 中基于 Mathlib4 `E2` 零自定义公理证通，不再构成公理债；社区可自愿将其改写为纯综合 `.thm` 证明（按解锁下游定理数排序）。
-4. ~~**Track 3 — Lean 4 底层公理归约、`ℝ × ℝ` 模型与 Mathlib4 零公理桥接（已完成 · 100% 本地 `lake build` 可复核）**：`BuiltinHelpers` 已清零（**180 条**辅助引理在 `lean/GeoLib/Builtins.lean` 中由 `[CoreAxioms Pt]` 证完），完整 `ℝ × ℝ` 相容性模型已在 `lean/GeoLib/Model/R2.lean` 中通过 Lean 4 内核验真，且全部 41 条图示原语与 183 条定理已在 Mathlib4 `EuclideanSpace ℝ (Fin 2)` 上零自定义公理证通导出（`GeoLib.Mathlib.Theorems`）。~~（已完成）
+
+> **已收口零公理底座（100% 本地 `lake build` 可复核）：** `BuiltinHelpers` 已清零（**180 条**辅助引理在 `lean/GeoLib/Builtins.lean` 中由 `[CoreAxioms Pt]` 证完），`ℝ × ℝ` 相容性模型已在 `lean/GeoLib/Model/R2.lean` 验真，且全部 **41 条**图示与次序原语（`implicit`）及 **183 条**定理已在 Mathlib4 `EuclideanSpace ℝ (Fin 2)` 上零自定义公理证通导出（`GeoLib.Mathlib.Theorems`）。
 
 ---
 
@@ -206,7 +206,7 @@ python3 scripts/run_benchmark_llm.py \
 OMathGeo 坚持开源开放，对学术研究、数学教学与个人开源贡献永久免费。我们欢迎云厂商、AI 实验室、高校及企业提供**科研算力 / 大模型 API 额度资助**或**资金赞助**，用于持续支持：
 - 面向个人贡献者免费开放的托管 Lean 4 Verify API 与无网沙箱算力；
 - OMathGeo Benchmark 公开集与闭源留出集的多模型持续评测；
-- 扩展经典与竞赛几何定理库及推进 `ℝ × ℝ` 坐标模型相容性证明。
+- 持续扩展经典与竞赛欧氏几何定理库覆盖。
 
 欢迎通过邮件联系合作与资助：**omathfun@gmail.com**。
 

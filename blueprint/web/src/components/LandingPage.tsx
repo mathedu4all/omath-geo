@@ -12,7 +12,7 @@ const COPY = {
     badge: 'OMathGeo · AI × Lean 4 开放欧氏几何计划',
     title: '让机器证明，重归人类可读',
     subtitle:
-      'AI 正在改写数学证明，但大多数形式化系统仍像难以读懂的黑盒。OMathGeo 用零 SMT、零搜索黑盒的合成语言重构两千多年的欧氏几何：每一步推理既直接导出为零自定义公理的原生 Mathlib4 / Lean 4 定理（183 条零 sorry 定理仅依赖 Lean 三大标准公理），又能读成双语两栏证明、证明树与可交互画布——无需懂 Lean，任何人都可以借助 AI 亲手参与共创。',
+      'AI 正在改写数学证明，但大多数形式化系统仍像难以读懂的黑盒。OMathGeo 用零 SMT、零搜索黑盒的合成语言重构两千多年的欧氏几何：全蓝图 430 个节点中已有 381 个实现零自定义公理闭环（183 条综合已证并导出至原生 Mathlib4 定理包、21 条公理、136 条谓词定义与 41 条 Mathlib4 零公理图示原语），同时每一条推理都能读成双语两栏证明、证明树与可交互画布——另有 49 条开放定理，无需懂 Lean 即可借助 AI 参与共创。',
     ctaGraph: '探索几何公理图谱 →',
     ctaExample: '看懂勾股定理如何机检',
     ctaTracks: '用 AI 认领一条定理',
@@ -104,7 +104,7 @@ const COPY = {
     badge: 'OMathGeo · Open AI × Lean 4 Euclidean Geometry',
     title: 'Machine-Verified Proofs, Readable by Humans',
     subtitle:
-      'AI is transforming mathematical proof, yet most formal systems remain opaque black boxes. OMathGeo rebuilds Euclidean geometry with zero SMT and zero search tactics: every proof exports directly to zero-custom-axiom native Mathlib4 / Lean 4 theorems (183 zero-sorry theorems using only Lean’s 3 standard axioms) while staying human-readable as bilingual two-column proofs, proof trees, and live diagrams.',
+      'AI is transforming mathematical proof, yet most formal systems remain opaque black boxes. OMathGeo rebuilds Euclidean geometry with zero SMT and zero search tactics: 381 of 430 Blueprint nodes are kernel-verified with zero custom axioms (183 synthetic theorems exported to native Mathlib4, 21 axioms, 136 predicate definitions, and 41 Mathlib4 diagrammatic primitives), while remaining human-readable as bilingual two-column proofs, proof trees, and live diagrams—leaving 49 open theorems for AI-assisted community co-authoring.',
     ctaGraph: 'Explore Geometry Blueprint →',
     ctaExample: 'See Pythagorean Proof Live',
     ctaTracks: 'Co-Author a Theorem with AI',

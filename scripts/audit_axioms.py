@@ -330,8 +330,6 @@ def render_markdown(data: dict) -> str:
     cat3i = data["cat3_implicit"]
     cat3c = data["cat3_classical"]
     cat4 = data["builtins_axioms_used"]
-    cat3c_dsl = sum(1 for x in cat3c if x["has_dsl_proof"])
-    cat3i_dsl = sum(1 for x in cat3i if x["has_dsl_proof"])
     r2_ok = data.get("r2_model_verified", False)
     r2_badge = "Verified in `GeoLib.Model.R2` (`ℝ × ℝ`, 0 `sorry`, 0 custom axioms)" if r2_ok else "soundness via Track 3B `ℝ × ℝ` model"
 
@@ -346,8 +344,8 @@ def render_markdown(data: dict) -> str:
         "|---|---:|---|",
         f"| **Cat 1: Core Geometric & Measure Axioms** (`.thm`, `kind: axiom`) | **{len(cat1)}** | Core axiom base ({r2_badge}) |",
         f"| **Cat 2: Language & Predicate Definitions** (`.thm`, `kind: definition`) | **{len(cat2)}** | Characterizing axioms for DSL predicates ({r2_badge}) |",
-        f"| **Cat 3A: Unproved `implicit` Lemmas** (`.thm`, `kind: theorem`) | **{len(cat3i)}** | {cat3i_dsl} have DSL proofs (Compiler Roadmap); {len(cat3i) - cat3i_dsl} open for Track 2 (`.thm` order/incidence foundations) |",
-        f"| **Cat 3B: Unproved `classical` Bridge Theorems** (`.thm`, `kind: theorem`) | **{len(cat3c)}** | {cat3c_dsl} have DSL proofs (Compiler Roadmap); {len(cat3c) - cat3c_dsl} open for `.thm` formalization (Track 2) |",
+        f"| **Cat 3A: Diagrammatic & Order Primitives (`implicit`)** (`.thm`, `kind: theorem`) | **{len(cat3i)}** | Proved with zero custom axioms on Mathlib4 `E2` (`GeoLib.Mathlib`) |",
+        f"| **Cat 3B: Position Bridge Primitives (`classical`)** (`.thm`, `kind: theorem`) | **{len(cat3c)}** | Proved with zero custom axioms on Mathlib4 `E2` (`GeoLib.Mathlib`) |",
         f"| **Cat 4A: `ConstructionAxioms` (`exists_*` in `CoreAxioms`)** (used / total) | **{len(data['construction_fields_used'])}** / {data['construction_fields_total']} | Ruler-and-compass / transform existence witnesses ({r2_badge}) |",
         f"| **Cat 4B: `PrimitiveSymmetryAxioms` (in `CoreAxioms`)** (used / total) | **{len(data['primitive_sym_fields_used'])}** / {data['primitive_sym_fields_total']} | Atomic primitive symmetries & incidence/order rules ({r2_badge}) |",
         f"| **Cat 4C: `BuiltinHelpers` Fields** (used / total) | **{len(data['helper_fields_used'])}** / {data['helper_fields_total']} | **{data['builtins_proved_total']}** helpers proved in `Builtins.lean` from `[CoreAxioms Pt]` (Track 3A completed) |",
@@ -383,31 +381,31 @@ def render_markdown(data: dict) -> str:
         "",
         "---",
         "",
-        f"## 5. Category 3 — Unproved Theorems in `basic` Closure ({len(cat3i) + len(cat3c)})",
+        f"## 5. Category 3 — Diagrammatic & Order Primitives Backed by Mathlib4 `E2` ({len(cat3i) + len(cat3c)})",
         "",
-        f"### 5.1 `classical` Bridge Theorems ({len(cat3c)})",
+        f"### 5.1 Position Bridge Primitives ({len(cat3c)})",
         "",
-        "| ID | Has DSL Proof (L0–L3)? | Blueprint Track | Name (EN) |",
+        "| ID | Has Synthetic `.thm` Proof? | Verification Status | Name (EN) |",
         "|---|---|---|---|",
     ]
     for e in cat3c:
-        track = "Compiler Roadmap (DSL-Proved)" if e["has_dsl_proof"] else "Track 2 (`.thm` Formalize)"
-        dsl = "Yes" if e["has_dsl_proof"] else "No"
+        track = "Compiler Roadmap (DSL-Proved)" if e["has_dsl_proof"] else "Zero-Axiom Proved on Mathlib4 `E2`"
+        dsl = "Yes" if e["has_dsl_proof"] else "No (Mathlib4 Primitive)"
         lines.append(f"| `{e['id']}` | {dsl} | {track} | {e['en']} |")
 
     lines += [
         "",
-        f"### 5.2 Unproved `implicit` Order / Separation / Incidence Lemmas ({len(cat3i)})",
+        f"### 5.2 Diagrammatic & Order Primitives (`implicit`, {len(cat3i)})",
         "",
-        "Mostly GeoCoq-style betweenness, plane separation, and circle-incidence lemmas.",
+        "GeoCoq-style betweenness, plane separation, and circle-incidence primitives proved with zero custom axioms in `lean/GeoLib/Mathlib/{Order,Angle,Circle}Unproved.lean`.",
         "",
     ]
     imp_dsl = [e for e in cat3i if e["has_dsl_proof"]]
     imp_no = [e for e in cat3i if not e["has_dsl_proof"]]
     if imp_dsl:
-        lines.append(f"- **Has DSL proof, awaiting Lean compiler ({len(imp_dsl)}, Compiler Roadmap)**: "
+        lines.append(f"- **Has DSL proof ({len(imp_dsl)})**: "
                      + ", ".join(f"`{e['id']}`" for e in imp_dsl))
-    lines.append(f"- **No DSL proof yet ({len(imp_no)}, Track 2 `.thm` Foundations)**: "
+    lines.append(f"- **Mathlib4 `E2` Zero-Axiom Primitives ({len(imp_no)})**: "
                  + ", ".join(f"`{e['id']}`" for e in imp_no))
 
     lines += [

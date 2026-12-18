@@ -199,46 +199,6 @@ export function TracksView({ data, locale }: Props) {
         )}
 
         <section className="track-section">
-          <h2>{t.track2Title} ({implicitTasks.length})</h2>
-          <p className="task-meta" style={{ margin: '-6px 0 12px', fontSize: 13 }}>
-            {t.track2Subtitle}
-          </p>
-          <div className="task-grid">
-            {implicitTasks.map((item) => {
-              const url = `${data.repoUrl}/blob/main/AI_CONTRIBUTE.md#track-2`
-              return (
-                <div key={item.id} className="task-card">
-                  <div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 6, marginBottom: 6 }}>
-                      <span className="badge" style={{ color: '#0f766e', background: '#ccfbf1', borderColor: '#0d9488' }}>
-                        {t.unlocksBadge} {item.unlocksCount}
-                      </span>
-                      {item.modelVerified && (
-                        <span className="badge" style={{ color: '#1d4ed8', background: '#dbeafe', borderColor: '#93c5fd' }}>
-                          {t.tierMathlibBacked}
-                        </span>
-                      )}
-                    </div>
-                    <h4>{locale === 'zh' ? item.title_zh : item.title_en}</h4>
-                    <div className="task-meta" style={{ marginTop: 4 }}>
-                      <code>{item.id}</code>
-                    </div>
-                  </div>
-                  <div className="btn-row">
-                    <Link className="btn" to={`/t/${item.id}`}>
-                      {t.openDetail}
-                    </Link>
-                    <a className="btn primary" href={url} target="_blank" rel="noreferrer">
-                      {t.claimIssue}
-                    </a>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-        </section>
-
-        <section className="track-section">
           <h2>{t.track3Title}</h2>
           <div className="task-grid" style={{ marginBottom: 14 }}>
             {track3_axioms.model_soundness.map((m) => {
@@ -319,6 +279,40 @@ export function TracksView({ data, locale }: Props) {
             )}
           </div>
         </section>
+
+        {implicitTasks.length > 0 && (
+          <section className="track-section">
+            <h2>{t.track2Title} ({implicitTasks.length}/{implicitTasks.length})</h2>
+            <p className="task-meta" style={{ margin: '-6px 0 12px', fontSize: 13 }}>
+              {t.track2Subtitle}
+            </p>
+            <div className="task-grid">
+              {implicitTasks.map((item) => (
+                <div key={item.id} className="task-card">
+                  <div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 6, marginBottom: 6 }}>
+                      <span className="badge" style={{ color: '#0369a1', background: '#e0f2fe', borderColor: '#0284c7' }}>
+                        {t.tierMathlibBacked}
+                      </span>
+                      <span className="badge" style={{ color: '#92400e', background: '#fef3c7', borderColor: '#fcd34d' }}>
+                        {t.implicitRoleBadge}
+                      </span>
+                    </div>
+                    <h4>{locale === 'zh' ? item.title_zh : item.title_en}</h4>
+                    <div className="task-meta" style={{ marginTop: 4 }}>
+                      <code>{item.id}</code> · {t.unlocksBadge} {item.unlocksCount}
+                    </div>
+                  </div>
+                  <div className="btn-row">
+                    <Link className="btn" to={`/t/${item.id}`}>
+                      {t.openDetail}
+                    </Link>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </div>
   )

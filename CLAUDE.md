@@ -9,7 +9,7 @@ This guide is written for AI coding agents (**WorkBuddy**, **Claude Code**, **Cu
 | Path | What it is |
 |---|---|
 | `docs/DSL.md` | **Canonical `.thm` grammar**, 60 geometric predicates, 43 auxiliary constructions, 23 built-in rules, and 23 topic slugs. |
-| `blueprint/tasks.yaml` | Open tasks across **Track 0** (6 beginner-friendly core textbook starter theorems), **Track 1** (classical/olympiad theorems), **Track 2** (optional `implicit .thm` synthetic proofs), and **Track 3** (completed Lean 4 foundations & Mathlib4 bridge). |
+| `blueprint/tasks.yaml` | Open tasks across **Track 0** (6 beginner-friendly core textbook starter theorems) and **Track 1** (classical/olympiad theorems), plus completed Mathlib4 zero-axiom foundation stats. |
 | `benchmark/catalog.jsonl` | One-line formal signatures of all 315 closure axioms, definitions, and theorems (fast lookup before citing a rule). |
 | `lib/theorems/<id>.thm` | Theorem statements & synthetic proofs (`objects:`, `premise:`, `conclude:`, `topic:`, `kind:`, `proof:`). |
 | `lib/theorems/i18n/{en,zh}/<id>.yaml` | Paired English & Chinese theorem titles and statement templates. |
@@ -92,21 +92,11 @@ Before writing any `by <rule_id> [...]` step, verify that the cited rule is perm
 
 | Track | Allowed to Cite | Strictly Forbidden |
 |---|---|---|
-| **Track 0 & Track 1** (`track0_starter`, `track1_theorems`) | • Core axioms (`kind: axiom` in `benchmark/catalog.jsonl`)<br>• 23 built-in rules in `docs/DSL.md`<br>• Definitions & `verified` theorems strictly upstream in the DAG | • `ready`, `planned`, or `compiler_gap` theorems<br>• The target theorem itself or any downstream theorem (no cycles)<br>• Parallel-postulate theorems if the target is **Neutral Geometry** |
-| **Track 2** (`track2_implicit`) | • Core axioms, definitions, built-in rules, and `verified` theorems that do **not** depend on the target lemma | • **Any other unproved `implicit` lemma** (never shift axiom debt)<br>• Any theorem that directly or transitively cites the target lemma |
+| **Track 0 & Track 1** (`track0_starter`, `track1_theorems`) | • Core axioms (`kind: axiom` in `benchmark/catalog.jsonl`)<br>• 23 built-in rules in `docs/DSL.md`<br>• Definitions, Mathlib4-verified `implicit` primitives & `verified` theorems strictly upstream in the DAG | • `ready`, `planned`, or `compiler_gap` theorems<br>• The target theorem itself or any downstream theorem (no cycles)<br>• Parallel-postulate theorems if the target is **Neutral Geometry** |
 
 How to check what exists:
 1. Search `benchmark/catalog.jsonl` for the exact `rule_id` and its required parameter/premise order.
 2. Check `docs/DSL.md` for the 60 predicates, 43 constructions, and 23 built-in rules.
-
----
-
-## 3.6. Track 2 Agent Workflow (`track2_implicit` Foundations)
-
-1. Pick an unclaimed item from `blueprint/tasks.yaml` under `track2_implicit` (sorted by `unlocksCount` descending).
-2. Claim it via `gh issue create --repo mathedu4all/omath-geo --title "[Implicit] <id>" --body "Claiming Track 2 implicit lemma \`<id>\`."`.
-3. Write the synthetic proof in `lib/theorems/<id>.thm` (plus `en`/`zh` YAML in `lib/theorems/i18n/`) using **only** lower-level core axioms, built-in rules, and `verified` theorems that do not depend on `<id>`.
-4. Run `python3 scripts/check_thm.py <id>` (and `--remote --lean` if `OMATH_GEO_API_KEY` is set) and `python3 scripts/check_i18n.py` before opening the PR.
 
 ---
 

@@ -81,8 +81,8 @@ export function buildRouteSeo(
             : 'Verified in Lean 4 & exported to zero-axiom Mathlib4'
           : node.verificationTier === 'mathlib_backed'
             ? isZh
-              ? '已由 Mathlib4 欧氏平面模型零公理托底'
-              : 'Proved in Mathlib4 Euclidean plane model'
+              ? '已在 Mathlib4 欧氏平面 E2 上零自定义公理证通'
+              : 'Proved in Mathlib4 Euclidean plane model with zero custom axioms'
             : isZh
               ? '开放认领的欧氏几何形式化条目'
               : 'Open Euclidean geometry formalization entry'

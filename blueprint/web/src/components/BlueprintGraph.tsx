@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { Tooltip } from 'antd'
 import cytoscape, { type Core } from 'cytoscape'
 import dagre from 'cytoscape-dagre'
 import fcose from 'cytoscape-fcose'
@@ -660,6 +661,13 @@ export function BlueprintGraph({ data, locale }: Props) {
                   <span className="badge" style={{ color: '#1d4ed8', background: '#dbeafe', borderColor: '#93c5fd' }}>
                     {t.tierMathlibBacked}
                   </span>
+                )}
+                {pop.n.isImplicit && (
+                  <Tooltip title={t.implicitRoleTooltip}>
+                    <span className="badge" style={{ color: '#92400e', background: '#fef3c7', borderColor: '#fcd34d' }}>
+                      {t.implicitRoleBadge}
+                    </span>
+                  </Tooltip>
                 )}
               </div>
               <button

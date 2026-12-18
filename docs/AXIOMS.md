@@ -54,8 +54,8 @@ The transitive Lean proof closure of `basic.set` spans **326** `.thm` entries
 |---|---:|---|
 | **Cat 1: Core Geometric & Measure Axioms** (`.thm`, `kind: axiom`) | **18** | Core axiom base (Verified in `GeoLib.Model.R2` (`ℝ × ℝ`, 0 `sorry`, 0 custom axioms)) |
 | **Cat 2: Language & Predicate Definitions** (`.thm`, `kind: definition`) | **99** | Characterizing axioms for DSL predicates (Verified in `GeoLib.Model.R2` (`ℝ × ℝ`, 0 `sorry`, 0 custom axioms)) |
-| **Cat 3A: Unproved `implicit` Lemmas** (`.thm`, `kind: theorem`) | **37** | 0 have DSL proofs (Compiler Roadmap); 37 open for Track 2 (`.thm` order/incidence foundations) |
-| **Cat 3B: Unproved `classical` Bridge Theorems** (`.thm`, `kind: theorem`) | **1** | 0 have DSL proofs (Compiler Roadmap); 1 open for `.thm` formalization (Track 2) |
+| **Cat 3A: Diagrammatic & Order Primitives (`implicit`)** (`.thm`, `kind: theorem`) | **37** | Proved with zero custom axioms on Mathlib4 `E2` (`GeoLib.Mathlib`) |
+| **Cat 3B: Position Bridge Primitives (`classical`)** (`.thm`, `kind: theorem`) | **1** | Proved with zero custom axioms on Mathlib4 `E2` (`GeoLib.Mathlib`) |
 | **Cat 4A: `ConstructionAxioms` (`exists_*` in `CoreAxioms`)** (used / total) | **24** / 25 | Ruler-and-compass / transform existence witnesses (Verified in `GeoLib.Model.R2` (`ℝ × ℝ`, 0 `sorry`, 0 custom axioms)) |
 | **Cat 4B: `PrimitiveSymmetryAxioms` (in `CoreAxioms`)** (used / total) | **63** / 96 | Atomic primitive symmetries & incidence/order rules (Verified in `GeoLib.Model.R2` (`ℝ × ℝ`, 0 `sorry`, 0 custom axioms)) |
 | **Cat 4C: `BuiltinHelpers` Fields** (used / total) | **0** / 0 | **180** helpers proved in `Builtins.lean` from `[CoreAxioms Pt]` (Track 3A completed) |
@@ -104,19 +104,19 @@ These `.thm` entries (`kind: definition`) specify the algebraic/logical meaning 
 
 ---
 
-## 5. Category 3 — Unproved Theorems in `basic` Closure (38)
+## 5. Category 3 — Diagrammatic & Order Primitives Backed by Mathlib4 `E2` (38)
 
-### 5.1 `classical` Bridge Theorems (1)
+### 5.1 Position Bridge Primitives (1)
 
-| ID | Has DSL Proof (L0–L3)? | Blueprint Track | Name (EN) |
+| ID | Has Synthetic `.thm` Proof? | Verification Status | Name (EN) |
 |---|---|---|---|
-| `two_interior_cevians_not_parallel` | No | Track 2 (`.thm` Formalize) | Two cevians inside a triangle are not parallel |
+| `two_interior_cevians_not_parallel` | No (Mathlib4 Primitive) | Zero-Axiom Proved on Mathlib4 `E2` | Two cevians inside a triangle are not parallel |
 
-### 5.2 Unproved `implicit` Order / Separation / Incidence Lemmas (37)
+### 5.2 Diagrammatic & Order Primitives (`implicit`, 37)
 
-Mostly GeoCoq-style betweenness, plane separation, and circle-incidence lemmas.
+GeoCoq-style betweenness, plane separation, and circle-incidence primitives proved with zero custom axioms in `lean/GeoLib/Mathlib/{Order,Angle,Circle}Unproved.lean`.
 
-- **No DSL proof yet (37, Track 2 `.thm` Foundations)**: `between_endpoints_distinct`, `between_left_distinct`, `between_right_distinct`, `chord_between_incircle`, `crossbar`, `cyclic_quad_orientation_negative`, `cyclic_quad_orientation_negative_other`, `cyclic_quad_orientation_positive`, `cyclic_quad_orientation_positive_other`, `farthest_point_through_center`, `foot_between_when_angles_acute`, `interior_from_segment_point`, `interior_from_smaller_angle`, `interior_opposite_sides`, `interior_point_angle_greater`, `interior_trans`, `line_circle_two_points`, `line_separation_opposite_ray`, `midpoint_between`, `opposite_side_crossing_between`, `out_same_side`, `para_strict_same_side`, `parallelogram_diagonal_opposite_side`, `parallelogram_vertex_interior_opposite_angle`, `perpendicular_crossing_strict_opposite`, `plane_separation_two_classes`, `ray_shorter_between`, `same_side_opposite_side`, `same_side_transitive`, `segment_crosses_line_opposite_side`, `strict_opposite_to_ts`, `tangent_secant_noncollinear`, `ts2_interior`, `ts_line_swap`, `ts_points_distinct`, `ts_points_swap`, `ts_to_strict_opposite`
+- **Mathlib4 `E2` Zero-Axiom Primitives (37)**: `between_endpoints_distinct`, `between_left_distinct`, `between_right_distinct`, `chord_between_incircle`, `crossbar`, `cyclic_quad_orientation_negative`, `cyclic_quad_orientation_negative_other`, `cyclic_quad_orientation_positive`, `cyclic_quad_orientation_positive_other`, `farthest_point_through_center`, `foot_between_when_angles_acute`, `interior_from_segment_point`, `interior_from_smaller_angle`, `interior_opposite_sides`, `interior_point_angle_greater`, `interior_trans`, `line_circle_two_points`, `line_separation_opposite_ray`, `midpoint_between`, `opposite_side_crossing_between`, `out_same_side`, `para_strict_same_side`, `parallelogram_diagonal_opposite_side`, `parallelogram_vertex_interior_opposite_angle`, `perpendicular_crossing_strict_opposite`, `plane_separation_two_classes`, `ray_shorter_between`, `same_side_opposite_side`, `same_side_transitive`, `segment_crosses_line_opposite_side`, `strict_opposite_to_ts`, `tangent_secant_noncollinear`, `ts2_interior`, `ts_line_swap`, `ts_points_distinct`, `ts_points_swap`, `ts_to_strict_opposite`
 
 ---
 

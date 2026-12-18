@@ -64,15 +64,10 @@ cd lean && lake exe cache get && lake build
   6. **Local Conciseness** (fewer auxiliary constructions and DSL steps).
 - Run `python3 scripts/check_thm.py <theorem_id> --diff-metrics` before opening your PR; `STRICTLY_BETTER` (Pareto improvement with zero cycles + Lean 4 pass) replaces the canonical proof directly.
 
-### Track 2: Optional Synthetic Proofs for Implicit Primitives (`implicit .thm` + `i18n`) — *Already Mathlib4-Backed*
-- All 41 `implicit` diagram-order primitives are already proved with zero custom axioms in `lean/GeoLib/Mathlib/` on Mathlib4 `E2`; writing pure synthetic `.thm` proofs for them is an optional community challenge (zero Lean experience needed).
-- Pick an item on <https://geo.omath.fun/tracks> (sorted by downstream *Unlock Count*) and prove it purely in `.thm` using strictly lower-level core axioms, definitions, built-in rules, and `verified` theorems that do **not** transitively depend on the target lemma (**never cite another unproved `implicit` lemma**).
-- If you hit a missing predicate/construction or an unsupported algebraic step (such as `unsupported_algebra_nonlinear`), **do not invent fake rules** — open a **Feature Request** or **Compiler Gap** issue with your minimal `.thm` reproducer.
-
-### Track 3: Lean 4 Axiom Discharge, `ℝ × ℝ` Model & Mathlib4 Bridge (`lean/GeoLib/`) — *Completed (100% Local Verification)*
-- **Track 3A (Completed)**: `class BuiltinHelpers` has been eliminated (178 → 0); all **180** helper lemmas are proved in `lean/GeoLib/Builtins.lean` directly from `[CoreAxioms Pt]` with zero `sorry` and zero global `axiom`s.
-- **Track 3B (Completed)**: `lean/GeoLib/Model/R2.lean` instantiates `EuclidGeom (ℝ × ℝ)` and `CoreAxioms (ℝ × ℝ)` (proving relative consistency of all Cat 1 axioms, Cat 2 definitions, `ConstructionAxioms`, and `PrimitiveSymmetryAxioms` without importing `Mathlib.Geometry.*`).
-- **Track 3C (Completed)**: `lean/GeoLib/Mathlib/` discharges all 41 `UnprovedStatements` on Mathlib4 `EuclideanSpace ℝ (Fin 2)` and exports all **183** proved theorems into `GeoLib.Mathlib.Theorems` with zero `GeoLib.*` wrappers and strictly Lean's 3 standard axioms.
+### Completed Zero-Axiom Foundations: Lean 4 Axiom Discharge, `ℝ × ℝ` Model & Mathlib4 Bridge (`lean/GeoLib/`)
+- **BuiltinHelpers Discharged**: `class BuiltinHelpers` has been eliminated (178 → 0); all **180** helper lemmas are proved in `lean/GeoLib/Builtins.lean` directly from `[CoreAxioms Pt]` with zero `sorry` and zero global `axiom`s.
+- **`ℝ × ℝ` Coordinate Model**: `lean/GeoLib/Model/R2.lean` instantiates `EuclidGeom (ℝ × ℝ)` and `CoreAxioms (ℝ × ℝ)` (proving relative consistency of all Cat 1 axioms, Cat 2 definitions, `ConstructionAxioms`, and `PrimitiveSymmetryAxioms` without importing `Mathlib.Geometry.*`).
+- **Mathlib4 Zero-Axiom Bridge**: `lean/GeoLib/Mathlib/` discharges all **41** diagrammatic/order primitives (`UnprovedStatements E2`) on Mathlib4 `EuclideanSpace ℝ (Fin 2)` and exports all **183** proved theorems into `GeoLib.Mathlib.Theorems` with zero `GeoLib.*` wrappers and strictly Lean's 3 standard axioms.
 - Any PR modifying core axioms or predicate definitions must keep `cd lean && lake build` (both `GeoLib` and `GeoLibModel`) green and update [`docs/AXIOMS.md`](docs/AXIOMS.md):
   ```bash
   cd lean && lake build
@@ -83,11 +78,10 @@ cd lean && lake exe cache get && lake build
 
 ## Allowed Dependencies & Textual Proof Checklist
 
-When contributing to **Track 1** or **Track 2** without running the Lean 4 compiler locally, check every proof against these rules before opening a PR:
+When contributing to **Track 0** or **Track 1** without running the Lean 4 compiler locally, check every proof against these rules before opening a PR:
 
 1. **Allowed Citations**:
-   - **Track 1**: You may cite core axioms (`kind: axiom` in `benchmark/catalog.jsonl`), the 23 built-in rules in `docs/DSL.md`, definitions, and strictly upstream `verified` theorems. Never cite `ready` / `planned` theorems, the theorem itself, or parallel-postulate theorems if the target is Neutral Geometry.
-   - **Track 2 (`implicit` lemmas)**: You may only cite lower-level core axioms, built-in rules, definitions, and `verified` theorems that do **not** depend on the target lemma. **Never cite another unproved `implicit` lemma.**
+   - You may cite core axioms (`kind: axiom` in `benchmark/catalog.jsonl`), the 23 built-in rules in `docs/DSL.md`, definitions, Mathlib4-verified `implicit` primitives, and strictly upstream `verified` theorems. Never cite `ready` / `planned` theorems, the theorem itself, or parallel-postulate theorems if the target is Neutral Geometry.
 2. **Well-Definedness (`wfd`)**: Explicitly prove `A != B` before using `line(A, B)` or segment denominators, `ncoll(A, B, C)` before `angle(A, B, C)`, and non-parallelism / non-collinearity before `intersection`, `foot`, or `circumcenter`.
 3. **No Skipped Side Conditions**: Every `step` must list all required premises (`ncoll`, `between`, `!=`) in `[p1, p2, ...]`; geometric splits (`segment_sum_split`, `angle_sum`, `triangle_angle_sum`) must appear explicitly before `by algebra`.
 4. **No Redundant Premises**: Every `premise:` hypothesis must be used in `proof:`.

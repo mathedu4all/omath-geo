@@ -436,6 +436,13 @@ export function TheoremDetail({ data, locale, embedAvailableIds }: Props) {
                 {t.modelVerifiedBadge}
               </span>
             )}
+            {node.isImplicit && (
+              <Tooltip title={t.implicitRoleTooltip}>
+                <span className="badge" style={{ color: '#92400e', background: '#fef3c7', borderColor: '#fcd34d', cursor: 'help' }}>
+                  {t.implicitRoleBadge}
+                </span>
+              </Tooltip>
+            )}
             {!node.hasProof && node.unlocksCount !== undefined && node.unlocksCount > 0 && (
               <span className="badge" style={{ color: '#0f766e', background: '#ccfbf1', borderColor: '#5eead4' }}>
                 {t.unlocksBadge} {node.unlocksCount}
@@ -832,17 +839,19 @@ export function TheoremDetail({ data, locale, embedAvailableIds }: Props) {
                 >
                   <strong style={{ color: '#0369a1' }}>
                     {isZh
-                      ? '已由 Mathlib4 零公理证通 · 可选纯综合补证（Track 2）'
-                      : 'Already Proved in Mathlib4 · Optional Synthetic Proof Challenge (Track 2)'}
+                      ? '✓ 图示与次序原语 · 已在 Mathlib4 欧氏平面 E2 零公理证通'
+                      : '✓ Diagrammatic & Order Primitive · Zero-Axiom Proved on Mathlib4 E2'}
                   </strong>
                   <p style={{ margin: '6px 0 10px', fontSize: 13, color: '#334155' }}>
                     {isZh
-                      ? '该图示/次序原语已在 GeoLib.Mathlib（EuclideanSpace ℝ (Fin 2)）上零自定义公理证通，不再构成公理债。如果你希望用纯综合 .thm 推导取代它，仍欢迎认领挑战！'
-                      : 'This diagrammatic/order primitive is already proved with zero custom axioms in GeoLib.Mathlib on EuclideanSpace ℝ (Fin 2). Writing a pure synthetic .thm proof is an optional community challenge.'}
+                      ? `该条目在中学综合几何层作为可读的图示/次序原语边界（双栏证明默认可折叠），底层已在 ${node.modelProofSource || 'lean/GeoLib/Mathlib'} 中基于 Mathlib4 EuclideanSpace ℝ (Fin 2) 零自定义公理、零 sorry 证通。`
+                      : `Serves as a clean diagrammatic/order primitive boundary at the synthetic curriculum layer, and is proved with zero custom axioms and zero sorry on Mathlib4 EuclideanSpace ℝ (Fin 2) in ${node.modelProofSource || 'lean/GeoLib/Mathlib'}.`}
                   </p>
-                  <a className="btn primary" href={`${data.repoUrl}/blob/main/AI_CONTRIBUTE.md#track-2`} target="_blank" rel="noreferrer">
-                    {t.claimIssue}
-                  </a>
+                  {tab !== 'lean' && (
+                    <button type="button" className="btn" onClick={() => setTab('lean')}>
+                      {isZh ? '查看 Mathlib4 Lean 4 证明源码 →' : 'View Mathlib4 Lean 4 Proof →'}
+                    </button>
+                  )}
                 </div>
               )
             }
@@ -933,6 +942,34 @@ export function TheoremDetail({ data, locale, embedAvailableIds }: Props) {
                   <pre className="code-block">{node.leanStatement}</pre>
                 </>
               )}
+              {node.modelProof && !node.leanProof && (
+                <div style={{ marginTop: 12 }}>
+                  <div className="code-header">
+                    <strong>
+                      {node.verificationTier === 'mathlib_backed'
+                        ? t.mathlibPrimitiveProofHeader
+                        : t.r2ModelProofHeader}
+                      {node.modelProofSource ? ` · ${node.modelProofSource}` : ''}
+                    </strong>
+                    <div style={{ display: 'inline-flex', gap: 6 }}>
+                      {node.modelProofSource && (
+                        <a
+                          className="chip"
+                          href={`${data.repoUrl}/blob/main/${node.modelProofSource}`}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          GitHub ↗
+                        </a>
+                      )}
+                      <button className="chip" onClick={() => copyText('modelProof', node.modelProof || '')}>
+                        {copiedKey === 'modelProof' ? t.copied : t.copyCode}
+                      </button>
+                    </div>
+                  </div>
+                  <pre className="code-block">{node.modelProof}</pre>
+                </div>
+              )}
               {node.leanProof && (
                 <div id="lean-proof-section" ref={leanProofRef} style={{ marginTop: node.mathlibTheorem ? 12 : 0 }}>
                   <div className="code-header">
@@ -946,11 +983,23 @@ export function TheoremDetail({ data, locale, embedAvailableIds }: Props) {
                   </pre>
                 </div>
               )}
-              {(node.mathlibTheorem || node.leanProof) && (() => {
-                const targetMod = node.mathlibTheorem ? 'GeoLib.Mathlib.Theorems' : 'GeoLib.Proofs'
+              {(node.mathlibTheorem || node.leanProof || node.modelProof) && (() => {
+                const isMathlibPrim = !node.mathlibTheorem && !node.leanProof && node.verificationTier === 'mathlib_backed'
+                const isR2Model = !node.mathlibTheorem && !node.leanProof && !isMathlibPrim
+                const targetMod = node.mathlibTheorem
+                  ? 'GeoLib.Mathlib.Theorems'
+                  : isMathlibPrim
+                    ? 'GeoLib.Mathlib'
+                    : isR2Model
+                      ? 'GeoLib.Model.R2'
+                      : 'GeoLib.Proofs'
                 const targetSym = node.mathlibTheorem
                   ? `GeoLib.Mathlib.Theorems.${node.id}`
-                  : `GeoLib.Proofs.proof_${node.id}`
+                  : isMathlibPrim
+                    ? 'GeoLib.Mathlib.euclidGeomAxioms_E2_consistent'
+                    : isR2Model
+                      ? 'GeoLib.Model.R2.coreAxioms_R2_consistent'
+                      : `GeoLib.Proofs.proof_${node.id}`
                 const verifyCmd = [
                   '# 1. Install Lean 4 toolchain manager (elan), if not installed',
                   'curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y',

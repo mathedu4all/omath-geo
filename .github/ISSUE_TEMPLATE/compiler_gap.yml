@@ -1,17 +1,17 @@
-name: "Track 2: Extend DSL -> Lean 4 Compiler"
-description: Claim a compiler gap (nonlinear algebra, case splits, contradiction pairs)
-title: "[Compiler] <target_feature_or_theorem>"
-labels: ["track:compiler"]
+name: "DSL Feature Request / Elaborator Limitation Report"
+description: Report a missing DSL predicate/construction or unsupported algebraic certificate with a minimal .thm reproducer
+title: "[DSL/Elaborator] <feature_or_theorem>"
+labels: ["type:enhancement"]
 body:
   - type: input
     id: target
     attributes:
-      label: Target Failure Category / Theorem IDs
-      placeholder: e.g., unsupported_algebra_nonlinear (apollonius_theorem)
+      label: Theorem ID or Missing DSL Feature
+      placeholder: e.g., unsupported_algebra_nonlinear on <theorem_id>
     validations:
       required: true
   - type: textarea
     id: approach
     attributes:
-      label: Deterministic Proof Term Strategy (zero sorry, zero search tactics)
-      placeholder: Describe how to generate an explicit Lean proof term without simp/linarith/nlinarith/omega.
+      label: Minimal .thm Reproducer & Diagnostic Output
+      placeholder: Paste the minimal .thm snippet and the diagnostic returned by check_thm.py --remote.

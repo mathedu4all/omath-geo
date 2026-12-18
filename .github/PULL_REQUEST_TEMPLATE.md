@@ -1,11 +1,11 @@
 ## Summary
-<!-- Briefly describe the theorem, compiler gap reproducer, or axiom reduction in this PR. -->
+<!-- Briefly describe the theorem formalization, proof optimization, or documentation improvement in this PR. -->
 
 ## Track
-- [ ] Track 1: New Theorem (`.thm` + `i18n/en` + `i18n/zh`)
-- [ ] Track 2: Compiler Gap Reproducer
-- [ ] Track 3: Axiom Reduction / `ℝ × ℝ` Model Soundness (`lean/GeoLib/`)
-- [ ] Other (docs / benchmark / blueprint)
+- [ ] Track 0: Beginner Starter Theorem (`.thm` + `i18n/en` + `i18n/zh`)
+- [ ] Track 1: New Classical / Olympiad Theorem (`.thm` + `i18n/en` + `i18n/zh`)
+- [ ] Proof Optimization: Pareto Improvement (`--diff-metrics`)
+- [ ] Other (docs / benchmark / blueprint / Lean)
 
 ## Related Issue
 Closes #

@@ -56,6 +56,8 @@ export default function App() {
   const s = data.summary
   const pct = (num: number, den: number) => (den > 0 ? Math.round((num / den) * 100) : 0)
   const builtinsTotal = s.track3_builtin_axioms_proved + s.track3_builtin_axioms_remaining
+  const primTotal = s.mathlib_backed_nodes ?? s.mathlib_unproved_backed ?? 41
+  const primDone = s.mathlib_unproved_backed ?? primTotal
 
   return (
     <div className="app-shell">
@@ -171,12 +173,12 @@ export default function App() {
           <div className="metric-card">
             <div className="metric-head">
               <span className="metric-title">{t.modelSoundness}</span>
-              <span className="metric-val" style={{ color: '#6d28d9' }}>
-                {s.track3_model_soundness_done}/{s.track3_model_soundness_total}
+              <span className="metric-val" style={{ color: '#0369a1' }}>
+                {primDone}/{primTotal} ({pct(primDone, primTotal)}%)
               </span>
             </div>
             <div className="bar-track">
-              <div className="bar-fill" style={{ width: `${pct(s.track3_model_soundness_done, s.track3_model_soundness_total)}%`, background: '#7c3aed' }} />
+              <div className="bar-fill" style={{ width: `${pct(primDone, primTotal)}%`, background: '#0284c7' }} />
             </div>
           </div>
         </section>

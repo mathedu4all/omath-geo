@@ -55,8 +55,9 @@ def _extract_lean_statements() -> dict[str, str]:
     txt = p.read_text(encoding="utf-8")
     out: dict[str, list[str]] = {}
     # Match `  name : ∀ ...` fields inside CoreStatementAxioms and UnprovedStatements
+    # NOTE: Use `\Z` (NOT `$`, because `re.M` makes `$` match end-of-line and truncate at line 1!)
     pat = re.compile(
-        r"(^  ([a-z][A-Za-z0-9_]+) : ∀.*?)(?=\n  [a-z][A-Za-z0-9_]+ : ∀|\n\n(?:--|class|end|theorem)|$)",
+        r"(^  ([a-z][A-Za-z0-9_]+) : ∀.*?)(?=\n  [a-z][A-Za-z0-9_]+ : ∀|\n\n(?:--|class|end|theorem)|\Z)",
         re.M | re.S,
     )
     for m in pat.finditer(txt):
@@ -67,10 +68,13 @@ def _extract_lean_statements() -> dict[str, str]:
     return {k: "\n\n".join(v) for k, v in out.items()}
 
 
-def _extract_mathlib_data() -> tuple[dict[str, str], set[str], set[str]]:
-    """Return `(mathlib_theorems, model_verified_ids, witness_audited_ids)`."""
+def _extract_mathlib_data() -> tuple[dict[str, str], set[str], set[str], dict[str, str], dict[str, str]]:
+    """Return `(mathlib_theorems, model_verified_ids, witness_audited_ids, model_proofs, model_proof_sources)`."""
     mathlib_dir = LEAN_DIR / "Mathlib"
     mathlib_theorems: dict[str, str] = {}
+    model_proofs_raw: dict[str, list[str]] = {}
+    model_proof_sources: dict[str, str] = {}
+
     thm_file = mathlib_dir / "Theorems.lean"
     if thm_file.exists():
         txt = thm_file.read_text(encoding="utf-8")
@@ -78,7 +82,7 @@ def _extract_mathlib_data() -> tuple[dict[str, str], set[str], set[str]]:
         for part in parts:
             m = re.match(r"^theorem\s+([A-Za-z0-9_]+)\s*\n", part)
             if m:
-                code = re.sub(r"\nend\s+GeoLib\.Mathlib\.Theorems\s*$", "", part.strip()).strip()
+                code = re.sub(r"\nend\s+GeoLib\.Mathlib\.Theorems\s*\Z", "", part.strip()).strip()
                 mathlib_theorems[m.group(1)] = code
 
     model_verified: set[str] = set(mathlib_theorems.keys())
@@ -92,24 +96,84 @@ def _extract_mathlib_data() -> tuple[dict[str, str], set[str], set[str]]:
         if m_inst:
             for name in re.findall(r"^\s+([a-z][A-Za-z0-9_]+)\s*:=", m_inst.group(1), re.M):
                 model_verified.add(re.sub(r"_c\d+$", "", name))
+
+    # Extract full `lemma u_<id>` / `theorem u_<id>` proofs from Mathlib/*Unproved.lean
+    decl_pat = re.compile(
+        r"(^(?:private\s+)?(?:theorem|lemma)\s+(?:u_([A-Za-z0-9_]+)|([A-Za-z0-9_]+)_R2)\b.*?)"
+        r"(?=\n(?:--\s*──|(?:private\s+)?(?:theorem|lemma|def|instance)\s+|end\s+GeoLib)|\Z)",
+        re.M | re.S,
+    )
     for fname in ("OrderUnproved.lean", "AngleUnproved.lean", "CircleUnproved.lean"):
         p = mathlib_dir / fname
         if p.exists():
             txt = p.read_text(encoding="utf-8")
-            for name in re.findall(r"^(?:theorem|lemma)\s+(?:u_([A-Za-z0-9_]+)|([A-Za-z0-9_]+)_R2)\b", txt, re.M):
-                raw = name[0] or name[1]
-                model_verified.add(re.sub(r"_c\d+$", "", raw))
+            rel_src = f"lean/GeoLib/Mathlib/{fname}"
+            for m in decl_pat.finditer(txt):
+                raw = m.group(2) or m.group(3)
+                base = re.sub(r"_c\d+$", "", raw)
+                block = m.group(1).strip()
+                model_verified.add(base)
+                model_proofs_raw.setdefault(base, []).append(block)
+                model_proof_sources[base] = rel_src
+
+    # Extract `CoreStatementAxioms R2` proofs (axioms & predicate definitions) from Model/R2/CoreAxioms.lean
     core_ax = LEAN_DIR / "Model" / "R2" / "CoreAxioms.lean"
     if core_ax.exists():
-        for name in re.findall(r"\b([a-z][A-Za-z0-9_]+)\s*:=", core_ax.read_text(encoding="utf-8")):
-            model_verified.add(re.sub(r"_c\d+$", "", name))
+        txt = core_ax.read_text(encoding="utf-8")
+        rel_src = "lean/GeoLib/Model/R2/CoreAxioms.lean"
+        # Index helper lemmas in CoreAxioms.lean so 1-line delegations can display their underlying proof too
+        helper_blocks: dict[str, str] = {}
+        helper_pat = re.compile(
+            r"(^(?:private\s+)?(?:theorem|lemma)\s+([A-Za-z0-9_]+)\b.*?)"
+            r"(?=\n(?:--\s|(?:private\s+)?(?:theorem|lemma|def|instance)\s+|end\s+GeoLib)|\Z)",
+            re.M | re.S,
+        )
+        for hm in helper_pat.finditer(txt):
+            helper_blocks[hm.group(2)] = hm.group(1).strip()
+
+        inst_m = re.search(
+            r"^(?:noncomputable\s+)?instance\s*(?:[A-Za-z0-9_]+\s*)?:\s*(?:GeoLib\.)?CoreStatementAxioms\s+R2\s+where\b(.*?)"
+            r"(?=\n^(?:noncomputable\s+)?(?:instance|theorem|lemma|end)\b|\Z)",
+            txt,
+            re.M | re.S,
+        )
+        if inst_m:
+            inst_body = inst_m.group(1)
+            field_pat = re.compile(
+                r"(^  ([a-z][A-Za-z0-9_]+)\b.*?)(?=\n  [a-z][A-Za-z0-9_]+\b|\Z)",
+                re.M | re.S,
+            )
+            for fm in field_pat.finditer(inst_body):
+                raw = fm.group(2)
+                base = re.sub(r"_c\d+$", "", raw)
+                fblock = fm.group(1).rstrip()
+                # Strip trailing top-level section comment lines that belong to the next field
+                fblock_lines = fblock.splitlines()
+                while fblock_lines and fblock_lines[-1].lstrip().startswith("--"):
+                    fblock_lines.pop()
+                fblock = "\n".join(fblock_lines).strip()
+                model_verified.add(base)
+                if base not in model_proofs_raw:
+                    # Check if RHS delegates to a local helper lemma
+                    used_helpers = [
+                        h_code
+                        for h_name, h_code in helper_blocks.items()
+                        if re.search(rf"\b{re.escape(h_name)}\b", fblock)
+                    ]
+                    combined = ("\n\n".join(used_helpers) + "\n\n" + fblock).strip() if used_helpers else fblock
+                    model_proofs_raw.setdefault(base, []).append(combined)
+                    model_proof_sources[base] = rel_src
+        else:
+            for name in re.findall(r"\b([a-z][A-Za-z0-9_]+)\s*:=", txt):
+                model_verified.add(re.sub(r"_c\d+$", "", name))
 
     witness_audited: set[str] = set()
     wfile = mathlib_dir / "WitnessAudit.lean"
     if wfile.exists():
         witness_audited = set(re.findall(r"^theorem\s+witness_([A-Za-z0-9_]+)\s*:", wfile.read_text(encoding="utf-8"), re.M))
 
-    return mathlib_theorems, model_verified, witness_audited
+    model_proofs = {k: "\n\n".join(v) for k, v in model_proofs_raw.items()}
+    return mathlib_theorems, model_verified, witness_audited, model_proofs, model_proof_sources
 
 
 def _extract_lean_proofs() -> dict[str, str]:
@@ -199,7 +263,7 @@ def build_blueprint_data(out_dir: Path, *, write_flows: bool = True) -> dict:
 
     lean_stmts = _extract_lean_statements()
     lean_proofs = _extract_lean_proofs()
-    mathlib_theorems, model_verified_ids, witness_audited_ids = _extract_mathlib_data()
+    mathlib_theorems, model_verified_ids, witness_audited_ids, model_proofs, model_proof_sources = _extract_mathlib_data()
     all_ids = set(lib.keys())
 
     # Determine which IDs belong to the Blueprint graph:
@@ -274,11 +338,14 @@ def build_blueprint_data(out_dir: Path, *, write_flows: bool = True) -> dict:
             "id": tid,
             "kind": t.kind,
             "set": set_name,
+            "isImplicit": tid in implicit,
             "status": status,
             "verificationTier": verification_tier,
             "modelVerified": is_model_verified,
             "witnessAudited": is_witness_audited,
             "mathlibTheorem": mathlib_sig,
+            "modelProof": model_proofs.get(tid, ""),
+            "modelProofSource": model_proof_sources.get(tid, ""),
             "topics": topics,
             "en": {"name": en_name, "statement": en_stmt},
             "zh": {"name": zh_name, "statement": zh_stmt},

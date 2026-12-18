@@ -20,11 +20,14 @@ export interface BlueprintNode {
   id: string
   kind: 'theorem' | 'axiom' | 'definition'
   set: string
+  isImplicit?: boolean
   status: NodeStatus
   verificationTier?: VerificationTier
   modelVerified?: boolean
   witnessAudited?: boolean
   mathlibTheorem?: string
+  modelProof?: string
+  modelProofSource?: string
   topics: string[]
   reference?: string
   difficulty?: string
@@ -136,6 +139,7 @@ export interface BlueprintData {
     mathlib_exported_nodes?: number
     model_verified_nodes?: number
     mathlib_backed_nodes?: number
+    mathlib_unproved_backed?: number
     track0_starter_theorems?: number
     track1_open_theorems: number
     track2_compiler_gaps: number
