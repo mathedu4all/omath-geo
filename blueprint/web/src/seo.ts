@@ -201,11 +201,11 @@ export function buildRouteSeo(
   }
 
   const title = isZh
-    ? 'OMathGeo Blueprint — 人类可读、零公理的 Lean 4 / Mathlib4 欧氏几何蓝图'
-    : 'OMathGeo Blueprint — Human-Readable, Zero-Axiom Lean 4 & Mathlib4 Euclidean Geometry'
+    ? 'OMathGeo Blueprint — 基于无矛盾几何定理库的证明诊断底座 · Lean 4 内核背书'
+    : 'OMathGeo Blueprint — Geometry Proof Diagnostics Backed by a Lean 4-Endorsed Theorem Library'
   const description = isZh
-    ? `OMathGeo 用零 SMT、零搜索黑盒的合成语言重构欧氏几何：${verified} 条零 sorry、零自定义公理的原生 Mathlib4 / Lean 4 定理，同步渲染双语两栏证明、同心圆依赖图与交互几何画布。`
-    : `OMathGeo rebuilds Euclidean geometry with zero SMT and zero search tactics: ${verified} zero-sorry, zero-custom-axiom Mathlib4 & Lean 4 theorems with bilingual two-column proofs, interactive DAG, and live diagrams.`
+    ? `OMathGeo 是依据无矛盾几何定理库构建的证明诊断底座（${verified} 条零 sorry、零自定义公理的原生 Mathlib4 / Lean 4 定理背书），派生双语两栏证明与公理依赖 DAG 图谱，服务于过程诊断、辅助出题解题与公理化教学。`
+    : `OMathGeo is a theorem-library-backed Euclidean geometry proof diagnostics product (${verified} zero-sorry, zero-custom-axiom Mathlib4 & Lean 4 theorems serving as the mathematical trust anchor), with bilingual two-column proofs and an interactive axiom DAG.`
 
   return {
     title,

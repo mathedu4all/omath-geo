@@ -9,10 +9,10 @@ interface Props {
 
 const COPY = {
   zh: {
-    badge: 'OMathGeo · AI × Lean 4 开放欧氏几何计划',
-    title: '让机器证明，重归人类可读',
+    badge: 'OMathGeo · 几何证明诊断底座 × Lean 4 内核背书',
+    title: '基于无矛盾几何定理库的证明诊断底座，由 Lean 4 为诊断结果提供数学背书',
     subtitle:
-      'AI 正在改写数学证明，但大多数形式化系统仍像难以读懂的黑盒。OMathGeo 用零 SMT、零搜索黑盒的合成语言重构两千多年的欧氏几何：全蓝图 430 个节点中已有 381 个实现零自定义公理闭环（183 条综合已证并导出至原生 Mathlib4 定理包、21 条公理、136 条谓词定义与 41 条 Mathlib4 零公理图示原语），同时每一条推理都能读成双语两栏证明、证明树与可交互画布——另有 49 条开放定理，无需懂 Lean 即可借助 AI 参与共创。',
+      'OMathGeo 是面向教育批改、辅助出题解题与 AI 推理评测的平面几何证明诊断产品。我们把人类教材证明（Larson / Leonard / Euclid）规范转写为受控 `.thm` 机器证明并构建 430 节点公理-定理图谱（其中 381 个节点已实现零自定义公理闭环：183 条综合已证定理、21 条公理、136 条谓词定义与 41 条 Mathlib4 图示原语）；在这里，诊断引擎负责精准定位跳步、漏前提与伪命题反例，而 Lean 4 与原生 Mathlib4 导出则作为信任背书，确保通过诊断的证明在数学上绝对无误。',
     ctaGraph: '探索几何公理图谱 →',
     ctaExample: '看懂勾股定理如何机检',
     ctaTracks: '用 AI 认领一条定理',
@@ -30,9 +30,9 @@ const COPY = {
         bg: '#eff6ff',
       },
       {
-        tag: '02 · 告别黑盒证明',
-        title: '两栏证明、量化指标与原生 Mathlib4 同步',
-        desc: '拒绝 SMT 黑盒“猜过去”。每一步人能看懂的推导都 1-to-1 编译到 Lean 4 并导出原生 Mathlib4 定理；动态画布随步骤高亮联动，配套 6 项 Wolfram 元数学指标与本地一键核验指南。',
+        tag: '02 · 诊断引擎 + Lean 4 背书',
+        title: '双语两栏证明、量化指标与 Lean 4 信任背书',
+        desc: '拒绝黑盒放行跳步。每一条过程推理都有精确的规则与前提约束，既用于诊断解题错误，也可 1-to-1 编译到 Lean 4 与原生 Mathlib4 为结果背书；动态画布随步骤联动，配套 6 项 Wolfram 元数学指标。',
         link: '/t/pythagorean_theorem',
         cta: '体验勾股定理证明 →',
         accent: '#0891b2',
@@ -101,10 +101,10 @@ const COPY = {
     sponsorRepoCta: '前往 GitHub 仓库 →',
   },
   en: {
-    badge: 'OMathGeo · Open AI × Lean 4 Euclidean Geometry',
-    title: 'Machine-Verified Proofs, Readable by Humans',
+    badge: 'OMathGeo · Geometry Proof Diagnostics × Lean 4 Endorsement',
+    title: 'A Theorem-Library-Backed Geometry Proof Diagnostics Product, Endorsed by Lean 4',
     subtitle:
-      'AI is transforming mathematical proof, yet most formal systems remain opaque black boxes. OMathGeo rebuilds Euclidean geometry with zero SMT and zero search tactics: 381 of 430 Blueprint nodes are kernel-verified with zero custom axioms (183 synthetic theorems exported to native Mathlib4, 21 axioms, 136 predicate definitions, and 41 Mathlib4 diagrammatic primitives), while remaining human-readable as bilingual two-column proofs, proof trees, and live diagrams—leaving 49 open theorems for AI-assisted community co-authoring.',
+      'OMathGeo is a step-level Euclidean geometry proof diagnostics engine for grading, problem-solving/setting assistance, and LLM evaluation. Built on 430 curriculum nodes transcribed from textbook proofs (Larson, Leonard, Euclid)—with 381 kernel-verified with zero custom axioms (183 synthetic theorems exported to native Mathlib4, 21 axioms, 136 predicate definitions, and 41 Mathlib4 diagrammatic primitives)—our diagnostic layer pinpoints skipped steps, missing preconditions, and false claims, while Lean 4 serves as the mathematical trust anchor certifying that every approved proof is genuinely sound.',
     ctaGraph: 'Explore Geometry Blueprint →',
     ctaExample: 'See Pythagorean Proof Live',
     ctaTracks: 'Co-Author a Theorem with AI',
@@ -122,9 +122,9 @@ const COPY = {
         bg: '#eff6ff',
       },
       {
-        tag: '02 · Zero Black-Box Rigor',
-        title: 'Two-Column, Proof Metrics & Native Mathlib4',
-        desc: 'No SMT solvers guessing behind the scenes. Every step compiles 1-to-1 to Lean 4 and native Mathlib4 theorems; interactive diagrams sync on click alongside 6 Wolfram metamathematical metrics and local verification commands.',
+        tag: '02 · Diagnostics + Lean 4 Endorsement',
+        title: 'Two-Column Proofs, Metrics & Lean 4 Trust Anchor',
+        desc: 'No black-box gap-filling. Step-level rules and preconditions power fine-grained proof diagnostics, while 1-to-1 Lean 4 and native Mathlib4 compilation mathematically endorses every verified proof alongside live diagrams and 6 Wolfram metrics.',
         link: '/t/pythagorean_theorem',
         cta: 'Inspect Pythagorean Proof →',
         accent: '#0891b2',

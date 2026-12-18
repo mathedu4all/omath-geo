@@ -1,6 +1,6 @@
 # OMathGeo
 
-**教材级合成欧氏几何形式化定理库、在线 Blueprint 与自动形式化基准（DSL → Lean 4）**
+**基于无矛盾几何定理库的证明诊断底座，由 Lean 4 为诊断结果提供数学背书**
 
 [English](README.md) | 简体中文
 
@@ -11,9 +11,9 @@
 [![Blueprint](https://img.shields.io/badge/Blueprint-geo.omath.fun-16a34a.svg)](https://geo.omath.fun)
 [![Paper](https://img.shields.io/badge/Paper-PDF-b91c1c.svg)](docs/paper/omathgeo_arxiv.pdf)
 
-OMathGeo 提供一套人类可读的教科书级合成几何证明 DSL（配套中英双语 `i18n`、两栏证明与证明树渲染），并配套一条**零 `sorry`、零黑盒搜索策略**（`GeoLib.Proofs` 中不使用 `simp`/`linarith`/`nlinarith`/`omega`，无 SMT 求解器）的 Lean 4 确定性编译管线。
+OMathGeo 是**依据无矛盾公理-定理库构建的平面几何证明诊断产品**。我们将人类经典教材证明（Larson / Leonard / Euclid）规范转写为受控 `.thm` 机器证明，派生中英双语两栏证明、证明树与全局公理-定理依赖 DAG 图谱用于过程诊断与教学；同时将已证定理 1-to-1 编译至 Lean 4（`GeoLib.Proofs` 中零 `sorry`、零 `simp`/`linarith`/`nlinarith`/`omega` 搜索策略、无 SMT 求解器）与原生 Mathlib4 定理包（`GeoLib.Mathlib.Theorems`）作为**数学信任背书**——证明底座本身零矛盾，且凡是通过我们诊断的证明在数学上均严格成立。
 
-在线交互 Blueprint（<https://geo.omath.fun>，共 **430 节点**）中已有 **381 个节点实现零自定义公理闭环**——包括 **183 条**已由 `.thm` 综合证明并同时导出至 `GeoLib.Proofs` 与原生 Mathlib4 定理包 `GeoLib.Mathlib.Theorems` 的定理（含 Larson *Geometry* 第 1–11 章 `basic` 已证定理 **137/137 = 100%**），以及 **198 条**无需 `.thm` 证明的已验真底座条目（**21 条**核心公理 + **136 条**谓词定义 + **41 条**在 Mathlib4 `E2` 直接证通的图示与次序原语）；其余 **49 条**开放定理（**6 条** Track 0 新手梯形 + **43 条** Track 1 经典定理）面向社区开放共创。
+在线交互 Blueprint（<https://geo.omath.fun>，共 **430 节点**）中已有 **381 个节点实现零自定义公理闭环**——包括 **183 条**已由 `.thm` 综合证明并导出至 `GeoLib.Proofs` 与 `GeoLib.Mathlib.Theorems` 的定理（含 Larson *Geometry* 第 1–11 章 `basic` 核心教材定理 **137/143 = 96%**），以及 **198 条**无需 `.thm` 证明的已验真底座条目（**21 条**核心公理 + **136 条**谓词定义 + **41 条**在 Mathlib4 `E2` 直接证通的图示与次序原语）；其余 **49 条**开放定理（含 Larson 教材剩余 **6 条** Track 0 梯形定理 + **43 条** Track 1 经典定理）面向社区开放共创。
 
 > **开源范围与私有 API 声明：** 本仓库完整开源 `.thm` 定理与证明源码、DSL 解析器、中英双语 `i18n`、两栏证明/证明树文本渲染、Blueprint 前端、公开评测集以及全部编译产出的 Lean 4 / Mathlib4 库（`lean/GeoLib/`），所有数学结论均可本地通过 `cd lean && lake build` **100% 独立核验**。**DSL → Lean 4 编译器**（含 Mathlib4 导出管线）与**交互式几何图形可视化/代数推导渲染引擎**均**不开源**，由 MathCrowd 以私有托管 API / 服务形式提供（详见[开源范围与私有 API 边界](#开源范围与私有-api-边界)）。
 
@@ -21,11 +21,36 @@ OMathGeo 提供一套人类可读的教科书级合成几何证明 DSL（配套�
 
 ## 核心特性
 
-- **教材级全覆盖与零公理闭环**：Blueprint **430 节点中 381 个已零自定义公理、零 `sorry` 验真**（**183 条** `.thm` 综合已证定理（含 `basic` **137/137**）+ **21 条**公理 + **136 条**谓词定义 + **41 条** Mathlib4 原语）。
+- **教材级核心覆盖与零公理闭环**：Blueprint **430 节点中 381 个已零自定义公理、零 `sorry` 验真**（**183 条** `.thm` 综合已证定理（含 Larson 核心教材 **137/143 = 96%**）+ **21 条**公理 + **136 条**谓词定义 + **41 条** Mathlib4 原语）。
 - **拓扑序直连证明**：所有上游已证定理按 DAG 拓扑序直接调用 `proof_<dep>`，`#print axioms` 中 **0 处**已证定理泄漏。
 - **零全局 `axiom` 的教学级公理底座**：整个 `GeoLib` Lean 4 库包含 **0 条全局 `axiom` 声明**；所有几何公设、谓词定义、尺规作图存在性与待消减序引理均显式封装在 `[EuclidGeomAxioms Pt]` Typeclass 中，并由脚本在 [`docs/AXIOMS.md`](docs/AXIOMS.md) 中全自动审计。
 - **双语可读证明渲染**：通过 `lib/viz/text.py` 与 `lib/viz/flow_tree.py` 将 `.thm` 确定性渲染为中/英两栏证明与树状证明流；交互式几何画布与逐步代数推导可视化由 MathCrowd 私有可视化服务提供。
 - **交互式 Blueprint**：访问 <https://geo.omath.fun> 浏览依赖图、证明树、Lean 4 源码、交互几何画布与社区开放赛道。
+
+---
+
+## 项目定位与核心用途
+
+OMathGeo **不是**把黑盒机器搜出的证明“翻译给人看”，也**不是**拿生涩的 Lean 报错直接去教学生；它的定位是**「依据无矛盾定理库的几何证明诊断产品 + Lean 4 数学背书」**：
+
+```text
+人类教材证明与待诊断解答（Larson / Leonard / Euclid / 学生作答）
+   │  转写为受控 .thm DSL（显式写清引用依据与非退化前提）
+   ▼
+诊断与核验引擎（规则合一检查 + 多实例反例探测）
+   │  ├── 精准定位跳步、漏前提、局部伪命题与特例化缩窄
+   │  └── Lean 4 / Mathlib4 信任背书：证明定理库无矛盾，且通过诊断的证明严格成立
+   ▼
+双语两栏证明 · 证明树 · 公理 DAG 图谱 · 批改评分 / 辅助出题解题 / 公理化教学
+```
+
+1. **诊断与检验人类（及 AI）解题过程**：诊断引擎结合规则检查与多实例反例探测，区分合法推理、省略的图示次序、缺失引理、局部伪命题（`CLAIM_FALSE`）与非法特例化（`SCOPE_NARROWING`），绝不靠 SMT 黑盒放行跳步。
+2. **Lean 4 作为诊断体系的数学背书（而非前端界面）**：`GeoLib.Model.R2`、`GeoLib.Mathlib` 与 `GeoLib.Proofs` 证明所依据的整套定理库零自定义公理、零矛盾，并担保**凡是通过我们诊断的证明都可在 Lean 4 内核严格成立**。
+3. **辅助出题解题与公理体系教学**：受控几何词表、显式良定义条件（`wfd`）与完整因果光锥可用于命题约束检查、分步求解引导，以及帮助学生看清中性几何与平行公设（P5）及隐含图示公理的边界。
+4. **开放 DSL 与 Benchmark 供研究者与友商接入**：学术界与商业友商可基于公开 `.thm` DSL 与 `CC BY 4.0` Benchmark 研究并构建自己的诊断评分工作流，并在生产侧通过购买 MathCrowd 商业 API 获得持续服务与授权（见[开源协议与商业双授权](#开源协议与商业双授权)）。
+5. **与 Mathlib4 互补而非重复**：Mathlib4 侧重一般内积空间；OMathGeo 保留贴合中学教材粒度的综合推理路线用于过程诊断与教学，并通过 `GeoLib.Mathlib.Theorems`（Apache-2.0）桥接回原生 Mathlib4。
+
+> **各层策略（Tactic）使用范围说明：** “零搜索策略”（禁用 `simp`/`linarith`/`nlinarith`/`omega`）严格针对 `GeoLib.Proofs` 综合编译证明层。底层的相容性坐标模型（`GeoLib.Model.R2`）、Mathlib4 桥接层（`GeoLib.Mathlib`）与导出封装（`GeoLib.Mathlib.Theorems`）正常使用 Lean 标准策略，全库所有证明项均由 Lean 4 内核独立复核。
 
 ---
 
@@ -210,7 +235,7 @@ python3 scripts/run_benchmark_llm.py \
 
 ```bibtex
 @misc{bao2026omathgeo,
-  title  = {OMathGeo: A Bilingual, Zero-SMT Pedagogical Euclidean Geometry Formalization, Interactive Blueprint, and Step-Level Autoformalization Benchmark in Lean 4},
+  title  = {OMathGeo: Formalizing Textbook Euclidean Geometry in Lean 4 for Axiom-DAG Exploration, Step-Level Proof Diagnostics, and Autoformalization},
   author = {Charles Bao and {MathCrowd Team}},
   year   = {2026},
   url    = {https://github.com/mathedu4all/omath-geo}
@@ -237,6 +262,7 @@ OMathGeo 坚持开源开放，对学术研究、数学教学与个人开源贡�
 - **自动形式化评测基准集**（`benchmark/**`）：采用 [CC BY 4.0](LICENSE-BENCHMARK)（署名即可使用，允许高校及商业 AI 实验室无障碍开展模型评测与发表榜单）；
 - **定理库、双语 i18n 与 Blueprint 任务清单**（`lib/theorems/`、`blueprint/tasks.yaml`）：采用 [CC BY-NC-SA 4.0](LICENSE-DATA)（署名-非商业性使用-相同方式共享）；
 - **闭源托管服务声明**：DSL → Lean 4 编译器（含 Mathlib4 导出脚本）以及交互式几何可视化/题图渲染引擎归 MathCrowd 私有，不在本仓库开源，通过私有托管 API / 服务对外提供；
-- **CLA 与 Hosted Verify API 边界**：仅主动向本仓库提交的 Pull Request 与 Issue 补丁适用 [`CONTRIBUTING.md`](CONTRIBUTING.md) 中的双授权贡献者许可条款（CLA）。通过 Hosted Verify API（`POST /api/verify`）进行本地调试或提交大模型输出做 Benchmark 评分**明确不适用 CLA**——请求仅在内存中编译返回诊断，不落盘保存提交内容用于训练或分发。如需将 AGPL-3.0 工具链或 CC BY-NC-SA 4.0 定理语料用于闭源商业产品或教育 SaaS，请联系 MathCrowd 获取商业授权。
+- **CLA 与 Hosted Verify API 边界**：仅主动向本仓库提交的 Pull Request 与 Issue 补丁适用 [`CONTRIBUTING.md`](CONTRIBUTING.md) 中的双授权贡献者许可条款（CLA）。通过 Hosted Verify API（`POST /api/verify`）进行本地调试或提交大模型输出做 Benchmark 评分**明确不适用 CLA**——请求仅在内存中编译返回诊断，不落盘保存提交内容用于训练或分发。
+- **商业 API 与友商接入授权**：高校科研与论文评测完全免费；欢迎友商基于 `.thm` DSL 与 `CC BY 4.0` Benchmark 研究并构建自己的诊断评分系统——在商业产品中使用时需**购买 MathCrowd 商业 API 套餐**（订阅商业 API 自动包含通过 API 在商业产品中使用 `.thm` DSL 与定理目录的运行时商业授权；离线重分发 `lib/theorems/` 或将 `AGPL-3.0` 组件部署为竞品服务仍需单独获取商业源码授权）。商务合作请联系 `omathfun@gmail.com`。
 
 教材出处（Euclid *Elements*、Hartshorne *Geometry: Euclid and Beyond*、Larson *Geometry*、Leonard 等 *Classical Geometry*）仅保留规范定理编号索引；本仓库所有形式化陈述、证明与中英双语文本均为原创。

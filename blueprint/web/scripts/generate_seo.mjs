@@ -116,8 +116,8 @@ function main() {
   fs.writeFileSync(path.join(DIST_DIR, 'robots.txt'), robotsTxt, 'utf8')
 
   // 2. Top-level pages pre-rendered HTML
-  const homeTitle = 'OMathGeo Blueprint — Human-Readable, Zero-Axiom Lean 4 & Mathlib4 Euclidean Geometry'
-  const homeDesc = `OMathGeo rebuilds Euclidean geometry with zero SMT and zero search tactics: ${verifiedCount} zero-sorry, zero-custom-axiom Mathlib4 & Lean 4 theorems, bilingual (EN/ZH) two-column proofs, interactive dependency graph, and live diagrams.`
+  const homeTitle = 'OMathGeo Blueprint — Geometry Proof Diagnostics Backed by a Lean 4-Endorsed Theorem Library'
+  const homeDesc = `OMathGeo is a theorem-library-backed Euclidean geometry proof diagnostics product (${verifiedCount} zero-sorry, zero-custom-axiom Mathlib4 & Lean 4 theorems serving as the mathematical trust anchor), with bilingual (EN/ZH) two-column proofs and an interactive axiom-dependency DAG.`
   const featuredNodes = nodes
     .filter((n) => n.verificationTier === 'mathlib_proved')
     .sort((a, b) => (b.unlocksCount ?? 0) - (a.unlocksCount ?? 0))
@@ -151,7 +151,7 @@ function main() {
     },
     bodyHtml: `
       <header>
-        <h1>OMathGeo Blueprint — Machine-Verified Euclidean Geometry, Readable by Humans</h1>
+        <h1>OMathGeo Blueprint — Geometry Proof Diagnostics Backed by a Lean 4-Endorsed Theorem Library</h1>
         <p>${escHtml(homeDesc)}</p>
         <nav>
           <a href="/graph">Dependency Graph (${graphNodes} nodes / ${graphEdges} edges)</a> ·
