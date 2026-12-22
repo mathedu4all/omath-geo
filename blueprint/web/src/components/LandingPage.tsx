@@ -9,15 +9,15 @@ interface Props {
 
 const COPY = {
   zh: {
-    badge: 'OMathGeo · 几何证明诊断底座 × Lean 4 内核背书',
-    title: '基于无矛盾几何定理库的证明诊断底座，由 Lean 4 为诊断结果提供数学背书',
+    badge: 'OMathGeo · 步级几何证明诊断 × Lean 4 内核背书',
+    title: '步级几何证明诊断引擎，由 Lean 4 提供数学背书',
     subtitle:
-      'OMathGeo 是面向教育批改、辅助出题解题与 AI 推理评测的平面几何证明诊断产品。我们把人类教材证明（Larson / Leonard / Euclid）规范转写为受控 `.thm` 机器证明并构建 430 节点公理-定理图谱（其中 381 个节点已实现零自定义公理闭环：183 条综合已证定理、21 条公理、136 条谓词定义与 41 条 Mathlib4 图示原语）；在这里，诊断引擎负责精准定位跳步、漏前提与伪命题反例，而 Lean 4 与原生 Mathlib4 导出则作为信任背书，确保通过诊断的证明在数学上绝对无误。',
-    ctaGraph: '探索几何公理图谱 →',
-    ctaExample: '看懂勾股定理如何机检',
-    ctaTracks: '用 AI 认领一条定理',
+      '基于 381 节点零自定义公理的欧氏几何定理库（Larson / Leonard / Euclid），绝不靠 SMT 暗中补洞——既通过 API 为 LLM 与学生证明精准定位跳步、漏前提与伪命题反例，也让任何人用 AI 零 Lean 门槛参与共建 Apache-2.0 Mathlib4 定理库。',
+    ctaPlayground: '在线试玩诊断 / API →',
+    ctaTracks: '用 AI 认领首条定理',
+    ctaGraph: '探索 430 节点公理图谱',
     videoHint: '33 秒真实页面演示（支持切换中/英文）',
-    secTitle: '从“看懂 AI 证明”到“亲手参与共创”',
+    secTitle: '从“诊断 AI 证明”到“亲手参与共创”',
     secSub: '打开任意模块，近距离观察机器推理如何一步步落到严谨公理之上',
     cards: [
       {
@@ -41,7 +41,7 @@ const COPY = {
       {
         tag: '03 · 人人可用 AI 参与',
         title: '零 Lean 门槛：新手首单与证明优化',
-        desc: '无需掌握 Lean 4 也能参与形式化数学。从 Track 0 新手梯形首单或 Track 1 经典定理起步，或挑战优化已有主证明（单主证明 DAG + Pareto 自动评分），让 Lean 4 内核为你的证明背书。',
+        desc: '无需掌握 Lean 4 也能参与形式化数学。从 Track 0 新手梯形首单或 Track 1 经典定理起步，或挑战优化已有主证明（单主证明 DAG + Pareto 自动评分），成果永久回馈开源 Mathlib4 生态。',
         link: '/tracks',
         cta: '进入开放认领赛道 →',
         accent: '#16a34a',
@@ -55,16 +55,38 @@ const COPY = {
       { key: 'nodes', label: '蓝图节点 / 依赖边' },
       { key: 'axioms', label: '底层公理归约（已完成）' },
     ],
-    quickTitle: '开发者与研究者快速上手',
-    quickSub: '无论你是想直接导入 Lean 4 定理包、用 AI 参与贡献，还是跑 LLM 自动形式化评测，都可以按需一键开始',
+    quickTitle: '按角色快速上手',
+    quickSub: '无论你是想接入校验诊断 API、零门槛用 AI 贡献定理、导入 Lean 4 定理包，还是跑零 SMT Benchmark，都可以一键开始',
     copyBtn: '复制',
     copiedBtn: '已复制',
     quickCards: [
       {
+        id: 'verify-api',
+        tag: 'AI / Agent 开发者 · 在线诊断与编译',
+        title: '调用校验 API 检查 LLM 几何证明',
+        desc: '提交 .thm 证明即返回行号、缺失前提、候选规则与 Lean 4 源码（纯内存运行、不落盘、不用于训练）：',
+        code:
+          'curl -s -X POST https://geo.omath.fun/api/verify \\\n  -H "Content-Type: application/json" \\\n  -d \'{"thm": "<your .thm proof>"}\'',
+        cta: '打开 Playground 在线试玩 →',
+        href: '/playground',
+        internal: true,
+      },
+      {
+        id: 'contribute',
+        tag: '开源贡献者 · 零 Lean 门槛',
+        title: '用 AI 15 分钟拿下首个 Lean 4 PR',
+        desc: '从 Track 0（6 条中学梯形首单）或 Track 1 认领定理，或用 6 项指标优化已有主证明（个人贡献者免费配额）：',
+        code:
+          'git clone https://github.com/mathedu4all/omath-geo.git\n# 校验语法/DAG 并查看证明指标或 Pareto 对比\npython3 scripts/check_thm.py pythagorean_theorem --metrics\npython3 scripts/check_thm.py <id> --diff-metrics',
+        cta: '浏览开放赛道与 AI 认领指南 →',
+        href: '/tracks',
+        internal: true,
+      },
+      {
         id: 'lean-pkg',
-        tag: 'Lean 4 定理包 · 零自定义公理',
+        tag: 'Lean 4 / Mathlib4 用户 · Apache-2.0',
         title: '在你的 Lean 4 项目中安装使用',
-        desc: '将全套 183 条原生 Mathlib4 欧氏几何定理直接引入你的 Lake 工程（严格仅依赖 Lean 三大标准公理，零 sorry）：',
+        desc: '将全套 183 条原生 Mathlib4 欧氏几何定理直接引入 Lake 工程（严格仅依赖 Lean 三大标准公理，零 sorry）：',
         code:
           'require GeoLib from git\n  "https://github.com/mathedu4all/omath-geo.git" @ "main" / "lean"\n\n-- 你的 .lean 文件中直接导入：\nimport GeoLib.Mathlib.Theorems\n#check @GeoLib.Mathlib.Theorems.pythagorean_theorem',
         cta: '查看 Mathlib4 定理清单 →',
@@ -72,19 +94,8 @@ const COPY = {
         internal: false,
       },
       {
-        id: 'contribute',
-        tag: '零 Lean 门槛 · AI Agent 协作',
-        title: '参与贡献：新手首单 & 证明优化',
-        desc: '从 Track 0（6 条中学梯形首单）或 Track 1 认领新定理，也可基于 6 项 Wolfram 量化指标优化已有主证明（单主证明 DAG）：',
-        code:
-          'git clone https://github.com/mathedu4all/omath-geo.git\n# 校验语法/DAG 并查看证明指标或 Pareto 对比\npython3 scripts/check_thm.py pythagorean_theorem --metrics\npython3 scripts/check_thm.py <id> --diff-metrics',
-        cta: '浏览开放赛道与优化榜 →',
-        href: '/tracks',
-        internal: true,
-      },
-      {
         id: 'benchmark',
-        tag: '132 题双语评测 · Track A / B',
+        tag: 'LLM 研究者 · CC BY 4.0 零 SMT',
         title: '运行 LLM 自动形式化评测',
         desc: '在 132 道 Lean 4 核验几何题上评测任意 OpenAI 兼容模型（支持英文/中文分步大纲与端到端无大纲证明）：',
         code:
@@ -101,15 +112,15 @@ const COPY = {
     sponsorRepoCta: '前往 GitHub 仓库 →',
   },
   en: {
-    badge: 'OMathGeo · Geometry Proof Diagnostics × Lean 4 Endorsement',
-    title: 'A Theorem-Library-Backed Geometry Proof Diagnostics Product, Endorsed by Lean 4',
+    badge: 'OMathGeo · Step-Level Proof Diagnostics × Lean 4 Endorsement',
+    title: 'Step-Level Geometry Proof Diagnostics, Mathematically Endorsed by Lean 4',
     subtitle:
-      'OMathGeo is a step-level Euclidean geometry proof diagnostics engine for grading, problem-solving/setting assistance, and LLM evaluation. Built on 430 curriculum nodes transcribed from textbook proofs (Larson, Leonard, Euclid)—with 381 kernel-verified with zero custom axioms (183 synthetic theorems exported to native Mathlib4, 21 axioms, 136 predicate definitions, and 41 Mathlib4 diagrammatic primitives)—our diagnostic layer pinpoints skipped steps, missing preconditions, and false claims, while Lean 4 serves as the mathematical trust anchor certifying that every approved proof is genuinely sound.',
-    ctaGraph: 'Explore Geometry Blueprint →',
-    ctaExample: 'See Pythagorean Proof Live',
-    ctaTracks: 'Co-Author a Theorem with AI',
+      'Backed by a 381-node, zero-custom-axiom Euclidean theorem library—with zero SMT gap-filling. Pinpoint skipped steps, missing preconditions, and false claims in human or LLM proofs via API, or co-author Apache-2.0 Mathlib4 theorems with zero Lean barrier.',
+    ctaPlayground: 'Try Diagnostics / API →',
+    ctaTracks: 'Co-Author with AI',
+    ctaGraph: 'Explore 430-Node Graph',
     videoHint: '33s live walkthrough (EN / 中文)',
-    secTitle: 'From Understanding AI Proofs to Co-Authoring Them',
+    secTitle: 'From Diagnosing AI Proofs to Co-Authoring Them',
     secSub: 'Open any view to see how machine rigor connects step-by-step to human intuition',
     cards: [
       {
@@ -133,7 +144,7 @@ const COPY = {
       {
         tag: '03 · Open to Everyone + AI',
         title: 'Zero Lean Barrier: Starter PRs & Proof Golf',
-        desc: 'Start with a beginner-friendly Track 0 trapezoid theorem, formalize a Track 1 classical theorem, or submit a Pareto-better proof scored on a single canonical DAG—all with step-level AI diagnostics and Lean 4 verification.',
+        desc: 'Start with a beginner-friendly Track 0 trapezoid theorem, formalize a Track 1 classical theorem, or submit a Pareto-better proof scored on a single canonical DAG—contributing permanently to Apache-2.0 Mathlib4.',
         link: '/tracks',
         cta: 'Browse Open Tracks →',
         accent: '#16a34a',
@@ -147,14 +158,36 @@ const COPY = {
       { key: 'nodes', label: 'Graph Nodes / Edges' },
       { key: 'axioms', label: 'Axiom Discharge (Done)' },
     ],
-    quickTitle: 'Quickstart for Lean Developers, Contributors & Researchers',
-    quickSub: 'Install our native Mathlib4 theorem package, co-author or optimize proofs with AI, or benchmark your LLM in minutes',
+    quickTitle: 'Quickstart by Role',
+    quickSub: 'Verify LLM proofs via API, co-author theorems with AI, import our native Mathlib4 package, or run the zero-SMT benchmark',
     copyBtn: 'Copy',
     copiedBtn: 'Copied',
     quickCards: [
       {
+        id: 'verify-api',
+        tag: 'AI / Agent Builders · Live API',
+        title: 'Verify & Diagnose LLM Proofs via API',
+        desc: 'Submit a .thm proof to receive line-level missing-premise diagnostics and deterministic Lean 4 code (in-memory only, never stored or used for training):',
+        code:
+          'curl -s -X POST https://geo.omath.fun/api/verify \\\n  -H "Content-Type: application/json" \\\n  -d \'{"thm": "<your .thm proof>"}\'',
+        cta: 'Open Live Playground →',
+        href: '/playground',
+        internal: true,
+      },
+      {
+        id: 'contribute',
+        tag: 'Contributors · Zero Lean Barrier',
+        title: 'Ship Your First Lean 4 PR in 15 Minutes',
+        desc: 'Claim a Track 0 starter or Track 1 classical theorem, or submit a Pareto-better proof scored by 6 Wolfram metrics (free API keys for contributors):',
+        code:
+          'git clone https://github.com/mathedu4all/omath-geo.git\n# Check syntax/DAG and inspect or diff proof metrics\npython3 scripts/check_thm.py pythagorean_theorem --metrics\npython3 scripts/check_thm.py <id> --diff-metrics',
+        cta: 'Open Tracks & AI Guide →',
+        href: '/tracks',
+        internal: true,
+      },
+      {
         id: 'lean-pkg',
-        tag: 'Lean 4 Package · Zero Custom Axioms',
+        tag: 'Lean 4 / Mathlib4 · Apache-2.0',
         title: 'Use in Your Lean 4 Project',
         desc: 'Require GeoLib via Lake to import all 183 native Mathlib4 Euclidean geometry theorems (zero sorry, strictly standard Lean axioms):',
         code:
@@ -164,19 +197,8 @@ const COPY = {
         internal: false,
       },
       {
-        id: 'contribute',
-        tag: 'Zero Lean Barrier · AI-Agent Ready',
-        title: 'Contribute: Track 0 Starter & Proof Golf',
-        desc: 'Claim a Track 0 starter theorem or Track 1 classical theorem, or submit a Pareto-better proof scored by 6 Wolfram metrics (single-DAG):',
-        code:
-          'git clone https://github.com/mathedu4all/omath-geo.git\n# Check syntax/DAG and inspect or diff proof metrics\npython3 scripts/check_thm.py pythagorean_theorem --metrics\npython3 scripts/check_thm.py <id> --diff-metrics',
-        cta: 'Open Tracks & Optimization Board →',
-        href: '/tracks',
-        internal: true,
-      },
-      {
         id: 'benchmark',
-        tag: '132 Verified Problems · Track A / B',
+        tag: 'LLM Researchers · CC BY 4.0 Zero-SMT',
         title: 'Run the LLM Autoformalization Benchmark',
         desc: 'Evaluate any OpenAI-compatible model on 132 Lean-verified geometry theorems across bilingual outline (Track A) and outline-free (Track B):',
         code:
@@ -224,14 +246,14 @@ export function LandingPage({ data, locale }: Props) {
             <h1 className="landing-title">{t.title}</h1>
             <p className="landing-subtitle">{t.subtitle}</p>
             <div className="landing-cta-row">
-              <Link to="/graph" className="btn primary landing-btn-lg">
-                {t.ctaGraph}
-              </Link>
-              <Link to="/t/pythagorean_theorem" className="btn landing-btn-lg">
-                {t.ctaExample}
+              <Link to="/playground" className="btn primary landing-btn-lg">
+                {t.ctaPlayground}
               </Link>
               <Link to="/tracks" className="btn landing-btn-lg">
                 {t.ctaTracks}
+              </Link>
+              <Link to="/graph" className="btn landing-btn-lg">
+                {t.ctaGraph}
               </Link>
             </div>
           </div>
@@ -297,7 +319,7 @@ export function LandingPage({ data, locale }: Props) {
             <h2>{t.quickTitle}</h2>
             <p>{t.quickSub}</p>
           </div>
-          <div className="landing-cards">
+          <div className="landing-cards" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))' }}>
             {t.quickCards.map((q) => (
               <div key={q.id} className="landing-feature-card">
                 <div>

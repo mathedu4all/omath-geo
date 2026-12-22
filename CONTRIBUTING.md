@@ -48,7 +48,7 @@ cd lean && lake exe cache get && lake build
    ```
 6. Open a PR!
 
-> **Hosted Verify API (`POST https://geo.omath.fun/api/verify`, rolling out)**
+> **Hosted Verify API (`POST https://geo.omath.fun/api/verify`)**
 > To keep the benchmark and anti-cheating compiler sound while keeping contributions zero-friction, the DSL → Lean 4 compiler is exposed as a hosted Verify API. It compiles your `.thm` and returns both step-level diagnostics (for rapid human/AI-agent iteration) and the generated Lean 4 proof so you can run `lake env lean` **locally** with zero trust required.
 > **Free API keys** are provided to individual open-source contributors, academic researchers, and sponsors (open an issue or contact MathCrowd to request one). Even without an API key, you can open a PR after passing local `check_thm.py` and maintainers' CI will run full Lean 4 verification and post feedback on your PR.
 

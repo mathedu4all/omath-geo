@@ -14,13 +14,41 @@ interface QuotaInfo {
   reset_at: string
 }
 
+interface StepDiagnosis {
+  step_id: string
+  line?: number
+  dsl_line: string
+  verdict: string
+  l1_pass_count: number
+  l1_total: number
+  missing_premises?: string[]
+  detail: string
+  fix_hint?: string
+}
+
+interface DiagnoseSummary {
+  total_steps: number
+  verified_explicit: number
+  verified_modulo_implicit: number
+  substantive_gap: number
+  claim_false: number
+  scope_narrowing: number
+}
+
 interface VerifyResponse {
   ok: boolean
   id?: string
   category: string
+  status?: string
+  suggested_grade?: string
+  summary?: DiagnoseSummary
+  steps?: StepDiagnosis[]
   gap_type?: string
   missing_symbol?: string
   line?: number
+  step_id?: string
+  step_source?: string
+  missing_premises?: string[]
   detail?: string
   hint?: string
   lean_code?: string
@@ -31,11 +59,75 @@ interface VerifyResponse {
   quota?: QuotaInfo
 }
 
-const PRESETS: { id: string; labelEn: string; labelZh: string; thm: string }[] = [
+type ApiMode = 'diagnose' | 'verify'
+
+const PRESETS: { id: string; mode: ApiMode; labelEn: string; labelZh: string; thm: string }[] = [
+  {
+    id: 'diag_false',
+    mode: 'diagnose',
+    labelEn: 'False Claim (Counterexample)',
+    labelZh: '伪命题反例诊断',
+    thm: `theorem demo_diag_false(A, B, C)
+  objects   :
+    point A, B, C
+  premise   : ncoll(A, B, C)
+  conclude  : cong(A-B, A-C)
+  topic     : triangle
+  kind      : theorem
+  proof     :
+    prove : cong(A-B, A-C)
+    step s1 : cong(A-B, A-C) by algebra [h1]
+    derive cong(A-B, A-C)
+`,
+  },
+  {
+    id: 'diag_gap',
+    mode: 'diagnose',
+    labelEn: 'Substantive Gap (Skipped Step)',
+    labelZh: '跳步 / 缺依据诊断',
+    thm: `theorem demo_diag_gap(A, B, M)
+  objects   :
+    point A, B, M
+  premise   : midp(M, A, B)
+  conclude  : cong(A-M, M-B)
+  topic     : midpoint
+  kind      : theorem
+  witness   :
+    point A, B
+    point M : midpoint(A, B)
+  proof     :
+    prove : cong(A-M, M-B)
+    step s1 : cong(A-M, M-B) by algebra []
+    derive cong(A-M, M-B)
+`,
+  },
+  {
+    id: 'diag_ok',
+    mode: 'diagnose',
+    labelEn: 'Valid Proof (Verified)',
+    labelZh: '合法证明通过',
+    thm: `theorem demo_diag_ok(A, B, M)
+  objects   :
+    point A, B, M
+  premise   : |A-B| > 0
+  premise   : midp(M, A, B)
+  conclude  : cong(A-M, M-B)
+  topic     : midpoint
+  kind      : theorem
+  witness   :
+    point A, B
+    point M : midpoint(A, B)
+  proof     :
+    prove : cong(A-M, M-B)
+    step s1 : cong(A-M, M-B) by midpoint_def [h2]
+    derive cong(A-M, M-B)
+`,
+  },
   {
     id: 'isosceles_ok',
-    labelEn: 'Valid Proof (Isosceles)',
-    labelZh: '合法证明示例（等腰判定）',
+    mode: 'verify',
+    labelEn: 'Valid Proof → Lean 4',
+    labelZh: '合法证明 → Lean 4',
     thm: `theorem demo_isosceles(A, B, C)
   objects   :
     point A, B, C
@@ -52,8 +144,9 @@ const PRESETS: { id: string; labelEn: string; labelZh: string; thm: string }[] =
   },
   {
     id: 'missing_premise',
+    mode: 'verify',
     labelEn: 'Missing Premise Error',
-    labelZh: '缺前提诊断示例',
+    labelZh: '缺前提诊断',
     thm: `theorem demo_missing_premise(A, B, C)
   objects   :
     point A, B, C
@@ -69,8 +162,9 @@ const PRESETS: { id: string; labelEn: string; labelZh: string; thm: string }[] =
   },
   {
     id: 'missing_predicate',
+    mode: 'verify',
     labelEn: 'Missing Predicate (DSL Gap)',
-    labelZh: '谓词不足诊断示例（DSL 缺口）',
+    labelZh: '谓词不足（DSL 缺口）',
     thm: `theorem demo_missing_pred(A, B, C, D)
   objects   :
     point A, B, C, D
@@ -85,14 +179,38 @@ const PRESETS: { id: string; labelEn: string; labelZh: string; thm: string }[] =
   },
 ]
 
+const MCP_CONFIG_SNIPPET = `{
+  "mcpServers": {
+    "omathgeo": {
+      "command": "python3",
+      "args": ["-m", "omathgeo_mcp"],
+      "cwd": "/path/to/omath-geo",
+      "env": {
+        "OMATH_GEO_API_URL": "https://geo.omath.fun",
+        "OMATH_GEO_API_KEY": ""
+      }
+    }
+  }
+}`
+
+const VERDICT_COLORS: Record<string, { color: string; bg: string; border: string }> = {
+  VERIFIED_EXPLICIT: { color: '#15803d', bg: '#dcfce7', border: '#16a34a' },
+  VERIFIED_MODULO_IMPLICIT: { color: '#0369a1', bg: '#e0f2fe', border: '#0284c7' },
+  SUBSTANTIVE_GAP: { color: '#b45309', bg: '#fef3c7', border: '#d97706' },
+  CLAIM_FALSE: { color: '#b91c1c', bg: '#fee2e2', border: '#dc2626' },
+  SCOPE_NARROWING: { color: '#7c2d12', bg: '#ffedd5', border: '#ea580c' },
+}
+
 const API_BASE = ((import.meta as { env?: Record<string, string> }).env?.VITE_VERIFY_API_URL || '').replace(/\/$/, '')
 
 export function PlaygroundView({ locale }: Props) {
   const t = UI[locale]
+  const [mode, setMode] = useState<ApiMode>('diagnose')
   const [thmText, setThmText] = useState(PRESETS[0].thm)
   const [apiKey, setApiKey] = useState('')
   const [loading, setLoading] = useState(false)
   const [copied, setCopied] = useState(false)
+  const [copiedMcp, setCopiedMcp] = useState(false)
   const [quota, setQuota] = useState<QuotaInfo | null>(null)
   const [result, setResult] = useState<VerifyResponse | null>(null)
 
@@ -114,16 +232,27 @@ export function PlaygroundView({ locale }: Props) {
     fetchQuota(apiKey)
   }, [])
 
-  const handleCompile = async () => {
+  const switchMode = (next: ApiMode) => {
+    setMode(next)
+    setResult(null)
+    const first = PRESETS.find((p) => p.mode === next)
+    if (first) setThmText(first.thm)
+  }
+
+  const handleRun = async () => {
     setLoading(true)
     setCopied(false)
+    const endpoint = mode === 'diagnose' ? '/api/diagnose' : '/api/verify'
+    const payload = mode === 'diagnose'
+      ? { thm: thmText, n_instances: 3, include_lean: true }
+      : { thm: thmText }
     try {
       const headers: Record<string, string> = { 'Content-Type': 'application/json' }
       if (apiKey.trim()) headers.Authorization = `Bearer ${apiKey.trim()}`
-      const resp = await fetch(`${API_BASE}/api/verify`, {
+      const resp = await fetch(`${API_BASE}${endpoint}`, {
         method: 'POST',
         headers,
-        body: JSON.stringify({ thm: thmText }),
+        body: JSON.stringify(payload),
       })
       const data: VerifyResponse = await resp.json()
       setResult(data)
@@ -135,8 +264,8 @@ export function PlaygroundView({ locale }: Props) {
         gap_type: 'network_error',
         detail: String(err),
         hint: locale === 'zh'
-          ? '无法连接转写 API 服务，请确认 /api/verify 已部署或检查网络。'
-          : 'Unable to reach /api/verify. Ensure the Verify API container is running.',
+          ? `无法连接 ${endpoint} 服务，请确认 API 已部署或检查网络。`
+          : `Unable to reach ${endpoint}. Ensure the API server is running.`,
       })
     } finally {
       setLoading(false)
@@ -150,6 +279,15 @@ export function PlaygroundView({ locale }: Props) {
       setTimeout(() => setCopied(false), 1500)
     })
   }
+
+  const copyMcp = () => {
+    navigator.clipboard.writeText(MCP_CONFIG_SNIPPET).then(() => {
+      setCopiedMcp(true)
+      setTimeout(() => setCopiedMcp(false), 1500)
+    })
+  }
+
+  const modePresets = PRESETS.filter((p) => p.mode === mode)
 
   return (
     <div className="page-scroll">
@@ -172,8 +310,22 @@ export function PlaygroundView({ locale }: Props) {
           </div>
 
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12, alignItems: 'center' }}>
-            <span style={{ fontSize: 12, color: '#64748b' }}>{locale === 'zh' ? '预设示例：' : 'Presets:'}</span>
-            {PRESETS.map((p) => (
+            <button
+              className={`btn ${mode === 'diagnose' ? 'primary' : ''}`}
+              style={{ padding: '5px 12px', fontSize: 12.5 }}
+              onClick={() => switchMode('diagnose')}
+            >
+              {locale === 'zh' ? '证明过程诊断 (/api/diagnose)' : 'Proof Diagnostics (/api/diagnose)'}
+            </button>
+            <button
+              className={`btn ${mode === 'verify' ? 'primary' : ''}`}
+              style={{ padding: '5px 12px', fontSize: 12.5 }}
+              onClick={() => switchMode('verify')}
+            >
+              {locale === 'zh' ? '定理入库编译 (/api/verify → Lean 4)' : 'Theorem Verify (/api/verify → Lean 4)'}
+            </button>
+            <span style={{ fontSize: 12, color: '#64748b', marginLeft: 8 }}>{locale === 'zh' ? '预设示例：' : 'Presets:'}</span>
+            {modePresets.map((p) => (
               <button
                 key={p.id}
                 className="chip"
@@ -197,7 +349,7 @@ export function PlaygroundView({ locale }: Props) {
                 className="playground-key-input"
                 value={apiKey}
                 onChange={(e) => setApiKey(e.target.value)}
-                placeholder={locale === 'zh' ? '可选：商业版 Bearer API Key' : 'Optional: Commercial API Key'}
+                placeholder={locale === 'zh' ? '可选：Bearer API Key' : 'Optional: Bearer API Key'}
               />
             </div>
             <textarea
@@ -220,21 +372,23 @@ export function PlaygroundView({ locale }: Props) {
             <div className="playground-pane-foot">
               <span style={{ fontSize: 12, color: '#64748b' }}>
                 {locale === 'zh'
-                  ? '注：本 API 仅执行 .thm → Lean 4 确定性转写，不执行 lake build。'
-                  : 'Note: Elaborates .thm → Lean 4 only (no server-side Lean execution).'}
+                  ? '纯内存运行，不落盘、不用于训练、不适用 CLA。'
+                  : 'In-memory only: never stored, never used for training, excluded from CLA.'}
               </span>
-              <button className="btn primary" onClick={handleCompile} disabled={loading}>
+              <button className="btn primary" onClick={handleRun} disabled={loading}>
                 {loading
-                  ? (locale === 'zh' ? '转写中…' : 'Compiling…')
-                  : (locale === 'zh' ? '转写为 Lean 4' : 'Compile to Lean 4')}
+                  ? (locale === 'zh' ? '运行中…' : 'Running…')
+                  : mode === 'diagnose'
+                    ? (locale === 'zh' ? '运行步级诊断' : 'Run Diagnostics')
+                    : (locale === 'zh' ? '转写为 Lean 4' : 'Compile to Lean 4')}
               </button>
             </div>
           </div>
 
           <div className="track-section" style={{ marginBottom: 0 }}>
             <div className="playground-pane-head">
-              <strong>{locale === 'zh' ? '转写结果与诊断' : 'Elaboration Output & Diagnostics'}</strong>
-              {result?.ok && result.lean_code && (
+              <strong>{locale === 'zh' ? '诊断明细与 Lean 4 输出' : 'Diagnostics & Lean 4 Output'}</strong>
+              {result?.lean_code && (
                 <button className="chip" onClick={copyLean}>
                   {copied ? t.copied : t.copyCode}
                 </button>
@@ -243,13 +397,84 @@ export function PlaygroundView({ locale }: Props) {
 
             {!result && (
               <div style={{ padding: 20, color: '#64748b', fontSize: 13, background: '#f8fafc', borderRadius: 8 }}>
-                {locale === 'zh'
-                  ? '点击左侧「转写为 Lean 4」，即可实时查看生成的零 sorry / 零 SMT Lean 4 证明代码，或精准的谓词缺口 / 缺前提诊断。'
-                  : 'Click "Compile to Lean 4" to inspect the generated search-free Lean 4 code or structured predicate-gap / missing-premise diagnostics.'}
+                {mode === 'diagnose'
+                  ? (locale === 'zh'
+                    ? '点击「运行步级诊断」，引擎将联合规则检查与 SymPy 多实例反例探测，精准标出每一步属于 VERIFIED / SUBSTANTIVE_GAP / CLAIM_FALSE。'
+                    : 'Click "Run Diagnostics" to run rule checking + multi-instance counterexample probing across every proof step.')
+                  : (locale === 'zh'
+                    ? '点击「转写为 Lean 4」，即可实时查看生成的零 sorry / 零 SMT Lean 4 证明代码，或精准的谓词缺口 / 缺前提诊断。'
+                    : 'Click "Compile to Lean 4" to inspect the generated search-free Lean 4 code or structured predicate-gap / missing-premise diagnostics.')}
               </div>
             )}
 
-            {result && result.ok && (
+            {result && result.category === 'diagnosed' && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+                  <span
+                    className="badge"
+                    style={{
+                      color: result.ok ? '#15803d' : '#b91c1c',
+                      background: result.ok ? '#dcfce7' : '#fee2e2',
+                      borderColor: result.ok ? '#16a34a' : '#dc2626',
+                    }}
+                  >
+                    {result.suggested_grade || result.status}
+                  </span>
+                  {result.summary && (
+                    <span style={{ fontSize: 12, color: '#475569' }}>
+                      {locale === 'zh'
+                        ? `共 ${result.summary.total_steps} 步：显式通过 ${result.summary.verified_explicit} · 隐含通过 ${result.summary.verified_modulo_implicit} · 跳步/缺依据 ${result.summary.substantive_gap} · 伪命题 ${result.summary.claim_false}`
+                        : `${result.summary.total_steps} steps: ${result.summary.verified_explicit} explicit · ${result.summary.verified_modulo_implicit} modulo-implicit · ${result.summary.substantive_gap} gap · ${result.summary.claim_false} false`}
+                    </span>
+                  )}
+                </div>
+
+                {result.steps && result.steps.length > 0 && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                    {result.steps.map((st) => {
+                      const c = VERDICT_COLORS[st.verdict] || { color: '#334155', bg: '#f1f5f9', border: '#cbd5e1' }
+                      return (
+                        <div
+                          key={st.step_id}
+                          style={{
+                            padding: '10px 12px',
+                            borderRadius: 8,
+                            border: `1px solid ${c.border}`,
+                            background: c.bg,
+                            fontSize: 12.5,
+                          }}
+                        >
+                          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap', marginBottom: 4 }}>
+                            <code>
+                              {st.line ? `L${st.line} · ` : ''}
+                              {st.dsl_line}
+                            </code>
+                            <span className="badge" style={{ color: c.color, background: '#fff', borderColor: c.border }}>
+                              {st.verdict} ({st.l1_pass_count}/{st.l1_total})
+                            </span>
+                          </div>
+                          <div style={{ color: '#1e293b' }}>{st.detail}</div>
+                          {st.fix_hint && (
+                            <div style={{ color: '#475569', marginTop: 4 }}>
+                              <strong>{locale === 'zh' ? '修复建议：' : 'Fix hint: '}</strong>
+                              {st.fix_hint}
+                            </div>
+                          )}
+                        </div>
+                      )
+                    })}
+                  </div>
+                )}
+
+                {result.lean_code && (
+                  <pre className="code-block" style={{ maxHeight: 260, overflow: 'auto', marginTop: 4 }}>
+                    {result.lean_code}
+                  </pre>
+                )}
+              </div>
+            )}
+
+            {result && result.category !== 'diagnosed' && result.ok && (
               <div>
                 <div style={{ marginBottom: 8, display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
                   <span className="badge" style={{ color: '#15803d', background: '#dcfce7', borderColor: '#16a34a' }}>
@@ -267,7 +492,7 @@ export function PlaygroundView({ locale }: Props) {
               </div>
             )}
 
-            {result && !result.ok && (
+            {result && result.category !== 'diagnosed' && !result.ok && (
               <div
                 style={{
                   padding: 14,
@@ -294,6 +519,8 @@ export function PlaygroundView({ locale }: Props) {
                           : (locale === 'zh' ? '证明 / 语法错误' : 'Proof / Syntax Error')}
                   </span>
                   <code style={{ fontSize: 12 }}>{result.category}</code>
+                  {result.line ? <code style={{ fontSize: 12 }}>line={result.line}</code> : null}
+                  {result.step_id ? <code style={{ fontSize: 12 }}>step={result.step_id}</code> : null}
                   {result.missing_symbol && <code style={{ fontSize: 12 }}>symbol={result.missing_symbol}</code>}
                 </div>
                 <pre style={{ whiteSpace: 'pre-wrap', margin: '0 0 8px', fontSize: 12.5, color: '#1e293b' }}>
@@ -308,6 +535,22 @@ export function PlaygroundView({ locale }: Props) {
               </div>
             )}
           </div>
+        </div>
+
+        <div className="track-section" style={{ marginTop: 16 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 8 }}>
+            <strong>
+              {locale === 'zh'
+                ? '在你的 AI Agent 中接入 omathgeo-mcp（Claude Code / Cursor / Codex / Antigravity）'
+                : 'Connect omathgeo-mcp to Your AI Agent (Claude Code / Cursor / Codex / Antigravity)'}
+            </strong>
+            <button className="chip" onClick={copyMcp}>
+              {copiedMcp ? t.copied : t.copyCode}
+            </button>
+          </div>
+          <pre className="code-block" style={{ margin: 0, fontSize: 12 }}>
+            {MCP_CONFIG_SNIPPET}
+          </pre>
         </div>
       </div>
     </div>

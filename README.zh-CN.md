@@ -1,6 +1,6 @@
 # OMathGeo
 
-**基于无矛盾几何定理库的证明诊断底座，由 Lean 4 为诊断结果提供数学背书**
+**步级几何证明诊断引擎，由 Lean 4 为诊断结果提供数学背书**
 
 [English](README.md) | 简体中文
 
@@ -11,11 +11,63 @@
 [![Blueprint](https://img.shields.io/badge/Blueprint-geo.omath.fun-16a34a.svg)](https://geo.omath.fun)
 [![Paper](https://img.shields.io/badge/Paper-PDF-b91c1c.svg)](docs/paper/omathgeo_arxiv.pdf)
 
-OMathGeo 是**依据无矛盾公理-定理库构建的平面几何证明诊断产品**。我们将人类经典教材证明（Larson / Leonard / Euclid）规范转写为受控 `.thm` 机器证明，派生中英双语两栏证明、证明树与全局公理-定理依赖 DAG 图谱用于过程诊断与教学；同时将已证定理 1-to-1 编译至 Lean 4（`GeoLib.Proofs` 中零 `sorry`、零 `simp`/`linarith`/`nlinarith`/`omega` 搜索策略、无 SMT 求解器）与原生 Mathlib4 定理包（`GeoLib.Mathlib.Theorems`）作为**数学信任背书**——证明底座本身零矛盾，且凡是通过我们诊断的证明在数学上均严格成立。
+OMathGeo 是**基于无矛盾公理-定理库构建的平面几何证明诊断引擎**。我们将人类经典教材证明（Larson / Leonard / Euclid）规范转写为受控 `.thm` 机器证明，派生中英双语两栏证明、证明树与公理-定理依赖图谱；同时将已证定理 1-to-1 编译至 Lean 4（`GeoLib.Proofs` 中零 `sorry`、零搜索策略、无 SMT 求解器）与原生 Mathlib4 定理包（`GeoLib.Mathlib.Theorems`）作为**数学信任背书**——证明底座本身零矛盾，且凡是通过诊断的证明在数学上均严格成立。
 
-在线交互 Blueprint（<https://geo.omath.fun>，共 **430 节点**）中已有 **381 个节点实现零自定义公理闭环**——包括 **183 条**已由 `.thm` 综合证明并导出至 `GeoLib.Proofs` 与 `GeoLib.Mathlib.Theorems` 的定理（含 Larson *Geometry* 第 1–11 章 `basic` 核心教材定理 **137/143 = 96%**），以及 **198 条**无需 `.thm` 证明的已验真底座条目（**21 条**核心公理 + **136 条**谓词定义 + **41 条**在 Mathlib4 `E2` 直接证通的图示与次序原语）；其余 **49 条**开放定理（含 Larson 教材剩余 **6 条** Track 0 梯形定理 + **43 条** Track 1 经典定理）面向社区开放共创。
+在线交互 Blueprint（<https://geo.omath.fun>，共 **430 节点**）中已有 **381 个节点实现零自定义公理闭环**（**183 条** `.thm` 综合已证定理（含 Larson *Geometry* 第 1–11 章 `basic` 核心教材 **137/143 = 96%**）+ **21 条**公理 + **136 条**谓词定义 + **41 条**在 Mathlib4 `E2` 直接证通的图示与次序原语）；其余 **49 条**开放定理（**6 条** Track 0 新手梯形首单 + **43 条** Track 1 经典定理）面向社区开放共创。
 
-> **开源范围与私有 API 声明：** 本仓库完整开源 `.thm` 定理与证明源码、DSL 解析器、中英双语 `i18n`、两栏证明/证明树文本渲染、Blueprint 前端、公开评测集以及全部编译产出的 Lean 4 / Mathlib4 库（`lean/GeoLib/`），所有数学结论均可本地通过 `cd lean && lake build` **100% 独立核验**。**DSL → Lean 4 编译器**（含 Mathlib4 导出管线）与**交互式几何图形可视化/代数推导渲染引擎**均**不开源**，由 MathCrowd 以私有托管 API / 服务形式提供（详见[开源范围与私有 API 边界](#开源范围与私有-api-边界)）。
+## 按角色快速开始
+
+| 你是谁 | 你最关心什么 | 立即入口 |
+|---|---|---|
+| **🤖 AI / Agent 开发者** | 校验 LLM 几何证明，精准定位跳步、漏前提与反例（不靠 SMT 暗中补洞） | [API 快速体验](#verify-api-quickstart) · [在线 Playground](https://geo.omath.fun/playground) |
+| **🌱 开源贡献者（零 Lean 门槛）** | 用自己的 AI 助手 15 分钟写一条中学级 `.thm` 证明，拿首个 Lean 4 内核验真 PR | [AI 零门槛认领指南](AI_CONTRIBUTE.md) · [Track 0 新手首单](https://geo.omath.fun/tracks) |
+| **📐 Lean 4 / Mathlib4 用户** | 直接 `import` 183 条零 `sorry`、零自定义公理的原生 Mathlib4 欧氏几何定理 | [在 Lean 4 项目中安装使用](#在你的-lean-4-项目中安装使用) |
+| **📊 LLM 研究者 / 评测团队** | 禁用 SMT 黑盒兜底的几何过程推理与双向忠实批改评测（CC BY 4.0） | [Benchmark 评测基准](#omathgeo-自动形式化评测基准benchmark) |
+
+<a id="verify-api-quickstart"></a>
+## 1 分钟体验校验 API（LLM 证明检查与诊断）
+
+通过托管 Verify API（`POST https://geo.omath.fun/api/verify`）提交 `.thm` 证明，即可获得**行号级缺失前提诊断**与**确定性 Lean 4 源码**（本地可再用开源 `lean/` 内核独立复核）：
+
+```bash
+curl -s -X POST https://geo.omath.fun/api/verify \
+  -H "Content-Type: application/json" \
+  -d '{
+    "thm": "theorem demo(A, B, C)\n  objects   :\n    point A, B, C\n  premise   : eqangle(∠A:B:C, ∠A:C:B)\n  conclude  : cong(A-B, A-C)\n  topic     : isosceles_triangle\n  kind      : theorem\n  proof     :\n    prove : cong(A-B, A-C)\n    step s1 : cong(A-B, A-C) by isosceles_triangle_judgment_angle_equal [h1]\n    derive cong(A-B, A-C)"
+  }'
+```
+
+```json
+{
+  "ok": false,
+  "category": "missing_rule_premise",
+  "line": 10,
+  "detail": "step s1 cites isosceles_triangle_judgment_angle_equal, missing premise ncoll(A, B, C)",
+  "hint": "Add ncoll(A, B, C) to premise or prove it from upstream steps."
+}
+```
+
+> **隐私与路线图说明**：Verify / Diagnose API **纯内存运行、不落盘、不用于模型训练、不适用 CLA**。个人贡献者与学术研究可免费申请高配额 `OMATH_GEO_API_KEY`（联系 `omathfun@gmail.com`）。
+
+### 在你自己的 AI Agent 中接入 `omathgeo-mcp` + Skill
+
+克隆本仓库后，直接在 Claude Code / Cursor / Codex / Antigravity / WorkBuddy 中添加以下 stdio MCP 配置（内置离线词表/定理检索 + 语法预检，并直连托管 `/api/verify` 与 `/api/diagnose`），配合 [`.agents/skills/omathgeo-proof-check/SKILL.md`](.agents/skills/omathgeo-proof-check/SKILL.md) 即可使用：
+
+```json
+{
+  "mcpServers": {
+    "omathgeo": {
+      "command": "python3",
+      "args": ["-m", "omathgeo_mcp"],
+      "cwd": "/path/to/omath-geo",
+      "env": {
+        "OMATH_GEO_API_URL": "https://geo.omath.fun",
+        "OMATH_GEO_API_KEY": ""
+      }
+    }
+  }
+}
+```
 
 ---
 
@@ -31,7 +83,7 @@ OMathGeo 是**依据无矛盾公理-定理库构建的平面几何证明诊断�
 
 ## 项目定位与核心用途
 
-OMathGeo **不是**把黑盒机器搜出的证明“翻译给人看”，也**不是**拿生涩的 Lean 报错直接去教学生；它的定位是**「依据无矛盾定理库的几何证明诊断产品 + Lean 4 数学背书」**：
+OMathGeo **不是**把黑盒机器搜出的证明“翻译给人看”，也**不是**拿生涩的 Lean 报错直接去教学生；它的定位是**「步级几何证明诊断引擎 + Lean 4 数学背书」**：
 
 ```text
 人类教材证明与待诊断解答（Larson / Leonard / Euclid / 学生作答）
@@ -99,7 +151,7 @@ OMathGeo 采用清晰的 Open-Core 边界：**所有数学命题与证明产物 
 OMathGeo/
 ├── lib/
 │   ├── dsl/              # 受控欧氏几何证明 DSL 与解析器
-│   ├── theorems/         # 429 条 .thm（183 已证、21 公理、136 定义、41 Mathlib4 原语、48 待证）与 i18n/{en,zh}
+│   ├── theorems/         # 429 条活跃 .thm（183 已证、21 公理、136 定义、41 Mathlib4 原语、48 待证；另有 1 条归档在 deferred/，共 430 节点）与 i18n/{en,zh}
 │   └── viz/              # 两栏证明与证明树渲染器（text.py、flow_tree.py；交互几何可视化由私有 API 提供）
 ├── lean/
 │   └── GeoLib/           # 综合证明（GeoLib.Proofs）与原生 Mathlib4 定理包（GeoLib.Mathlib.Theorems）

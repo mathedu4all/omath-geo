@@ -1,6 +1,6 @@
 # OMathGeo
 
-**A Theorem-Library-Backed Geometry Proof Diagnostics Product, Mathematically Endorsed by Lean 4**
+**A Step-Level Geometry Proof Diagnostics Engine, Mathematically Endorsed by Lean 4**
 
 English | [简体中文](README.zh-CN.md)
 
@@ -11,9 +11,61 @@ English | [简体中文](README.zh-CN.md)
 [![Blueprint](https://img.shields.io/badge/Blueprint-geo.omath.fun-16a34a.svg)](https://geo.omath.fun)
 [![Paper](https://img.shields.io/badge/Paper-PDF-b91c1c.svg)](docs/paper/omathgeo_arxiv.pdf)
 
-OMathGeo is a **Euclidean geometry proof diagnostics product** backed by a consistent, textbook-scale formal theorem library. We transcribe human textbook proofs (Larson, Leonard, Euclid) into a controlled `.thm` proof DSL and derive bilingual (`en`/`zh`) two-column proofs, proof trees, and an interactive axiom-dependency DAG, while compiling verified proofs 1-to-1 to Lean 4 (`GeoLib.Proofs` — zero `sorry`, zero search tactics such as `simp`/`linarith`/`nlinarith`/`omega`, and no SMT solvers) and native Mathlib4 (`GeoLib.Mathlib.Theorems`) as the **mathematical trust anchor** certifying that every proof passing our diagnostics is genuinely sound. Across the online Blueprint at <https://geo.omath.fun> (**430 nodes**, **381 kernel-verified with zero custom axioms**: **183** proved synthetic theorems, plus **198** verified `Statements.lean` foundations = **21** axioms + **136** predicate definitions + **41** Mathlib4 zero-axiom diagrammatic/order primitives), it proves **137/143 (96%)** core textbook theorems of Larson *Geometry* Chapters 1–11 while leaving **49** open theorems (**6** Track 0 trapezoid starter + **43** Track 1) for community formalization.
+OMathGeo is a **step-level Euclidean geometry proof diagnostics engine** backed by a consistent, textbook-scale formal theorem library. We transcribe human textbook proofs (Larson, Leonard, Euclid) into a controlled `.thm` proof DSL and derive bilingual (`en`/`zh`) two-column proofs, proof trees, and an interactive axiom-dependency DAG, while compiling verified proofs 1-to-1 to Lean 4 (`GeoLib.Proofs` — zero `sorry`, zero search tactics, and zero SMT solvers) and native Mathlib4 (`GeoLib.Mathlib.Theorems`) as the **mathematical trust anchor** certifying that every proof passing our diagnostics is genuinely sound. Across the online Blueprint at <https://geo.omath.fun> (**430 nodes**, **381 kernel-verified with zero custom axioms**: **183** proved synthetic theorems including **137/143 (96%)** core Larson *Geometry* Ch. 1–11 theorems, **21** axioms, **136** predicate definitions, and **41** Mathlib4 zero-axiom diagrammatic/order primitives), **49** open theorems (**6** Track 0 trapezoid starters + **43** Track 1) await community formalization.
 
-> **Open-Source vs. Private API Notice:** All `.thm` sources, DSL parser, bilingual i18n, two-column/proof-tree renderers, Blueprint web frontend, benchmark datasets, and compiled Lean 4 / Mathlib4 libraries (`lean/GeoLib/`) are open-source in this repository and **100% independently verifiable via `cd lean && lake build`**. The **DSL → Lean 4 compiler** (and Mathlib4 export pipeline) and the **interactive geometry visualization / figure rendering engine** are **not open-sourced**; they are operated by MathCrowd and provided through private hosted APIs/services (see [Open-Source vs. Private API Scope](#open-source-vs-private-api-scope)).
+## Quick Navigation by Role
+
+| Who you are | What you get | Start here |
+|---|---|---|
+| **🤖 AI / Agent Builders** | Verify & diagnose LLM geometry proofs with line-level missing-premise diagnostics (no SMT gap-filling) | [Verify API Quickstart](#verify-api-quickstart) · [Live Playground](https://geo.omath.fun/playground) |
+| **🌱 Open-Source Contributors (Zero Lean)** | Co-author a high-school `.thm` proof with your AI agent in 15 min & ship a Lean-verified Apache-2.0 PR | [AI Quickstart Guide](AI_CONTRIBUTE.md) · [Track 0 Starters](https://geo.omath.fun/tracks) |
+| **📐 Lean 4 / Mathlib4 Users** | `import` 183 zero-`sorry`, zero-custom-axiom native Mathlib4 Euclidean geometry theorems | [Use in Your Lean 4 Project](#use-omathgeo-in-your-lean-4-project) |
+| **📊 LLM Researchers / Evaluators** | Zero-SMT geometric reasoning & faithful step-level autoformalization benchmark (`CC BY 4.0`) | [Autoformalization Benchmark](#omathgeo-autoformalization-benchmark) |
+
+<a id="verify-api-quickstart"></a>
+## 1-Minute Verify API Quickstart (Diagnosing LLM Proofs)
+
+Submit a `.thm` proof to the Hosted Verify API (`POST https://geo.omath.fun/api/verify`) to get **line-level missing-premise diagnostics** and **deterministic Lean 4 code** (100% locally re-verifiable via `cd lean && lake build`):
+
+```bash
+curl -s -X POST https://geo.omath.fun/api/verify \
+  -H "Content-Type: application/json" \
+  -d '{
+    "thm": "theorem demo(A, B, C)\n  objects   :\n    point A, B, C\n  premise   : eqangle(∠A:B:C, ∠A:C:B)\n  conclude  : cong(A-B, A-C)\n  topic     : isosceles_triangle\n  kind      : theorem\n  proof     :\n    prove : cong(A-B, A-C)\n    step s1 : cong(A-B, A-C) by isosceles_triangle_judgment_angle_equal [h1]\n    derive cong(A-B, A-C)"
+  }'
+```
+
+```json
+{
+  "ok": false,
+  "category": "missing_rule_premise",
+  "line": 10,
+  "detail": "step s1 cites isosceles_triangle_judgment_angle_equal, missing premise ncoll(A, B, C)",
+  "hint": "Add ncoll(A, B, C) to premise or prove it from upstream steps."
+}
+```
+
+> **Privacy**: Both `/api/verify` and `/api/diagnose` run **strictly in memory** — payloads are never stored, never used for training, and explicitly excluded from the CLA. Free high-quota `OMATH_GEO_API_KEY` grants are available for contributors and researchers (`omathfun@gmail.com`).
+
+### Connect `omathgeo-mcp` + Skill to Your Own AI Agent
+
+Clone this repo and add the lightweight stdio MCP server below to Claude Code, Cursor, Codex, Antigravity, or WorkBuddy (includes offline DSL/rule lookup + syntax check, plus remote `verify_theorem` and `diagnose_proof`), paired with [`.agents/skills/omathgeo-proof-check/SKILL.md`](.agents/skills/omathgeo-proof-check/SKILL.md):
+
+```json
+{
+  "mcpServers": {
+    "omathgeo": {
+      "command": "python3",
+      "args": ["-m", "omathgeo_mcp"],
+      "cwd": "/path/to/omath-geo",
+      "env": {
+        "OMATH_GEO_API_URL": "https://geo.omath.fun",
+        "OMATH_GEO_API_KEY": ""
+      }
+    }
+  }
+}
+```
 
 ---
 
@@ -29,7 +81,7 @@ OMathGeo is a **Euclidean geometry proof diagnostics product** backed by a consi
 
 ## Project Positioning & Use Cases
 
-OMathGeo is **not** an attempt to make opaque machine-discovered proofs look readable, nor is Lean 4 used as a raw grading UI for students. Instead, OMathGeo is a **theorem-library-backed geometry proof diagnostics product** where **Lean 4 serves as the mathematical endorsement (trust anchor)**:
+OMathGeo is **not** an attempt to make opaque machine-discovered proofs look readable, nor is Lean 4 used as a raw grading UI for students. Instead, OMathGeo is a **step-level geometry proof diagnostics engine** where **Lean 4 serves as the mathematical endorsement (trust anchor)**:
 
 ```text
 Human Textbook & Contest Proofs (Larson / Leonard / Euclid / Student Solutions)
@@ -97,7 +149,7 @@ OMathGeo follows a clear open-core boundary so that **every mathematical claim i
 OMathGeo/
 ├── lib/
 │   ├── dsl/              # Controlled Euclidean geometry proof DSL & parser
-│   ├── theorems/         # 429 .thm entries (183 proved, 21 axioms, 136 defs, 41 Mathlib4 primitives, 48 open) + i18n/{en,zh}
+│   ├── theorems/         # 429 active .thm entries (183 proved, 21 axioms, 136 defs, 41 Mathlib4 primitives, 48 open; +1 archived in deferred/ = 430 nodes) + i18n/{en,zh}
 │   └── viz/              # Two-column proof & proof-tree renderers (text.py, flow_tree.py; interactive figure viz via private API)
 ├── lean/
 │   └── GeoLib/           # Synthetic proofs (GeoLib.Proofs) & native Mathlib4 theorem package (GeoLib.Mathlib.Theorems)

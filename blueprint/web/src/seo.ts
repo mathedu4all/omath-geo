@@ -157,8 +157,8 @@ export function buildRouteSeo(
       ? '开放认领赛道与证明优化榜 — OMathGeo Blueprint'
       : 'Open Formalization Tracks & Proof Optimization — OMathGeo Blueprint'
     const description = isZh
-      ? '零 Lean 门槛用 AI 认领欧氏几何形式化定理：Track 0 中学梯形新手首单、Track 1 经典/竞赛定理、Proof Golf 单主证明优化榜与 Track 2 纯综合补证挑战。'
-      : 'Claim open Euclidean geometry theorems with zero Lean barrier: Track 0 beginner starters, Track 1 classical theorems, Proof Golf optimization candidates, and Track 2 synthetic proofs.'
+      ? '零 Lean 门槛用 AI 认领欧氏几何形式化定理：Track 0 中学梯形新手首单、Track 1 经典/竞赛定理，以及基于 6 项指标的 Proof Golf 单主证明优化榜。'
+      : 'Claim open Euclidean geometry theorems with zero Lean barrier: Track 0 beginner starters, Track 1 classical theorems, and Proof Golf canonical proof optimization.'
     return {
       title,
       description,
@@ -201,11 +201,11 @@ export function buildRouteSeo(
   }
 
   const title = isZh
-    ? 'OMathGeo Blueprint — 基于无矛盾几何定理库的证明诊断底座 · Lean 4 内核背书'
-    : 'OMathGeo Blueprint — Geometry Proof Diagnostics Backed by a Lean 4-Endorsed Theorem Library'
+    ? 'OMathGeo Blueprint — 步级几何证明诊断引擎 · Lean 4 内核背书'
+    : 'OMathGeo Blueprint — Step-Level Geometry Proof Diagnostics · Endorsed by Lean 4'
   const description = isZh
-    ? `OMathGeo 是依据无矛盾几何定理库构建的证明诊断底座（${verified} 条零 sorry、零自定义公理的原生 Mathlib4 / Lean 4 定理背书），派生双语两栏证明与公理依赖 DAG 图谱，服务于过程诊断、辅助出题解题与公理化教学。`
-    : `OMathGeo is a theorem-library-backed Euclidean geometry proof diagnostics product (${verified} zero-sorry, zero-custom-axiom Mathlib4 & Lean 4 theorems serving as the mathematical trust anchor), with bilingual two-column proofs and an interactive axiom DAG.`
+    ? `OMathGeo 是基于无矛盾几何定理库构建的步级证明诊断引擎（${verified} 条零 sorry、零自定义公理的原生 Mathlib4 / Lean 4 定理背书），提供 API 校验诊断、双语两栏证明、公理依赖图谱与零门槛 AI 共创赛道。`
+    : `OMathGeo is a step-level Euclidean geometry proof diagnostics engine backed by a Lean 4-endorsed theorem library (${verified} zero-sorry, zero-custom-axiom Mathlib4 & Lean 4 theorems), offering step-level API diagnostics, bilingual two-column proofs, and AI-assisted formalization tracks.`
 
   return {
     title,

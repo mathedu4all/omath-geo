@@ -572,11 +572,11 @@ theorem proof_isosceles_median_bisects_apex {Pt : Type} [EuclidGeom Pt] [CoreAxi
     have s1 : (GeoLib.eqangle A B C A C B) := (proof_isosceles_triangle_property_angle_equal A B C (GeoLib.Builtins.ncoll_ne_12 h2) (GeoLib.Builtins.ncoll_ne_23 h2) h1)
     have s2 : (GeoLib.eqangle A B D A C D) := by
       have h_mc_0 := GeoLib.Builtins.midp_cong h3
-      have h_ray_1 := GeoLib.Builtins.ang_ray_between_right A (GeoLib.Builtins.midp_between_of_ne h3 (GeoLib.Builtins.ncoll_ne_23 h2))
-      have h_ray_2 := GeoLib.Builtins.ang_ray_between_left A (GeoLib.Builtins.midp_between_of_ne h3 (GeoLib.Builtins.ncoll_ne_23 h2))
+      have h_ray_1 := GeoLib.Builtins.ang_ray_between_left A (GeoLib.Builtins.midp_between_of_ne h3 (GeoLib.Builtins.ncoll_ne_23 h2))
+      have h_ray_2 := GeoLib.Builtins.ang_ray_between_right A (GeoLib.Builtins.midp_between_of_ne h3 (GeoLib.Builtins.ncoll_ne_23 h2))
       refine ⟨(GeoLib.Builtins.ncoll_ne_12 h2), (GeoLib.Builtins.between_ne_12 (GeoLib.Builtins.midp_between_of_ne h3 (GeoLib.Builtins.ncoll_ne_23 h2))), (GeoLib.Builtins.ncoll_ne_13 h2), (Ne.symm (GeoLib.Builtins.between_ne_23 (GeoLib.Builtins.midp_between_of_ne h3 (GeoLib.Builtins.ncoll_ne_23 h2)))), ?_⟩
       have s1 := GeoLib.Builtins.eqangle_eq s1
-      linear_combination (1 : ℝ) * s1 + (-1 : ℝ) * h_ray_1 + (1 : ℝ) * h_ray_2
+      linear_combination (1 : ℝ) * s1 + (1 : ℝ) * h_ray_1 + (-1 : ℝ) * h_ray_2
     have s3 : (GeoLib.cong B D C D) := by
       have h_mc_0 := GeoLib.Builtins.midp_cong h3
       unfold GeoLib.cong at ⊢ h_mc_0
@@ -866,15 +866,15 @@ theorem proof_hinge_theorem {Pt : Type} [EuclidGeom Pt] [EuclidGeomAxioms Pt] (A
     have b1 : (GeoLib.eqangle D G E E D G) := (GeoLib.Builtins.eqangle_swap_lhs (proof_isosceles_triangle_property_angle_equal E G D (Ne.symm (GeoLib.Builtins.onCircle_ne_centre h_G_2 h_Wd_1)) (Ne.symm (GeoLib.Builtins.ncoll_ne_13 ((GeoLib.Statements.same_side_noncollinear D E F G i2).2))) (GeoLib.Builtins.cong_swap_rhs (GeoLib.Builtins.cong_symm r1))))
     have b1b : (GeoLib.eqangle E D M E G M) := by
       have h_mc_0 := GeoLib.Builtins.midp_cong h_M
-      have h_ray_1 := GeoLib.Builtins.ang_ray_between_right E (GeoLib.Builtins.midp_between_of_ne h_M (GeoLib.Builtins.ncoll_ne_13 ((GeoLib.Statements.same_side_noncollinear D E F G i2).2)))
-      have h_ray_2 := GeoLib.Builtins.ang_ray_between_left E (GeoLib.Builtins.midp_between_of_ne h_M (GeoLib.Builtins.ncoll_ne_13 ((GeoLib.Statements.same_side_noncollinear D E F G i2).2)))
+      have h_ray_1 := GeoLib.Builtins.ang_ray_between_left E (GeoLib.Builtins.midp_between_of_ne h_M (GeoLib.Builtins.ncoll_ne_13 ((GeoLib.Statements.same_side_noncollinear D E F G i2).2)))
+      have h_ray_2 := GeoLib.Builtins.ang_ray_between_right E (GeoLib.Builtins.midp_between_of_ne h_M (GeoLib.Builtins.ncoll_ne_13 ((GeoLib.Statements.same_side_noncollinear D E F G i2).2)))
       refine ⟨(Ne.symm (GeoLib.Builtins.ncoll_ne_12 h7)), (GeoLib.Builtins.between_ne_12 (GeoLib.Builtins.midp_between_of_ne h_M (GeoLib.Builtins.ncoll_ne_13 ((GeoLib.Statements.same_side_noncollinear D E F G i2).2)))), (Ne.symm (GeoLib.Builtins.onCircle_ne_centre h_G_2 h_Wd_1)), (Ne.symm (GeoLib.Builtins.between_ne_23 (GeoLib.Builtins.midp_between_of_ne h_M (GeoLib.Builtins.ncoll_ne_13 ((GeoLib.Statements.same_side_noncollinear D E F G i2).2))))), ?_⟩
       have b1 := GeoLib.Builtins.eqangle_eq b1
       try rw [GeoLib.Builtins.angMeasure_comm E G D] at b1
       try rw [GeoLib.Builtins.angMeasure_comm E G D] at h_ray_1
       try rw [GeoLib.Builtins.angMeasure_comm E G D] at h_ray_2
       try rw [GeoLib.Builtins.angMeasure_comm E G D]
-      linear_combination (-1 : ℝ) * b1 + (-1 : ℝ) * h_ray_1 + (1 : ℝ) * h_ray_2
+      linear_combination (-1 : ℝ) * b1 + (1 : ℝ) * h_ray_1 + (-1 : ℝ) * h_ray_2
     have b2 : (GeoLib.congtri D E M G E M) := (GeoLib.Statements.congruent_triangle_judgment_sas D E M G E M (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_transfer_between_left (GeoLib.Builtins.ncoll_swap_12 ((GeoLib.Statements.same_side_noncollinear D E F G i2).2)) (GeoLib.Builtins.midp_between_of_ne h_M (GeoLib.Builtins.ncoll_ne_13 ((GeoLib.Statements.same_side_noncollinear D E F G i2).2))))) (GeoLib.Builtins.cong_swap_rhs r1) b1b m4)
     have b3 : (GeoLib.eqangle D E M G E M) := (GeoLib.Statements.congruent_triangle_property_angle_equal_c1 E D M E G M (Ne.symm (GeoLib.Builtins.ncoll_ne_12 h7)) (GeoLib.Builtins.ncoll_coll_ne (GeoLib.Builtins.ncoll_swap_12 ((GeoLib.Statements.same_side_noncollinear D E F G i2).2)) (GeoLib.Builtins.midp_coll h_M)) (Ne.symm (GeoLib.Builtins.onCircle_ne_centre h_G_2 h_Wd_1)) (GeoLib.Builtins.ncoll_coll_ne (GeoLib.Builtins.ncoll_swap_12 ((GeoLib.Statements.same_side_noncollinear D E F G i2).2)) (GeoLib.Builtins.midp_coll h_M)) (GeoLib.Builtins.congtri_swap_12 b2))
     have h1 : (GeoLib.interior M D E G) := (GeoLib.Statements.interior_from_segment_point E D G M (GeoLib.Builtins.ncoll_swap_12 ((GeoLib.Statements.same_side_noncollinear D E F G i2).2)) (GeoLib.Builtins.midp_between_of_ne h_M (GeoLib.Builtins.ncoll_ne_13 ((GeoLib.Statements.same_side_noncollinear D E F G i2).2))))
@@ -1254,15 +1254,15 @@ theorem proof_parallelogram_property_diagonal_bisect {Pt : Type} [EuclidGeom Pt]
     have y3 : (¬ (GeoLib.sameSide_inclusive B D (EuclidGeom.lineOf A C))) := (GeoLib.Statements.opposite_side_strict B D A C x1 (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.parallelogram_ncoll_123 h1)) (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.parallelogram_ncoll_123 (GeoLib.Builtins.parallelogram_rev h1))))
     have y4 : (GeoLib.between B M D) := (GeoLib.Statements.opposite_side_crossing_between B D A C M y3 (GeoLib.Builtins.coll_swap_23 h2) (GeoLib.Builtins.coll_swap_23 h3))
     have s3b : (GeoLib.eqangle B A M D C M) := by
-      have h_ray_0 := GeoLib.Builtins.ang_ray_between_left B y2
-      have h_ray_1 := GeoLib.Builtins.ang_ray_between_right D y2
+      have h_ray_0 := GeoLib.Builtins.ang_ray_between_right D y2
+      have h_ray_1 := GeoLib.Builtins.ang_ray_between_left B y2
       refine ⟨(Ne.symm (GeoLib.Builtins.quad_ne_12_parallelogram h1)), (GeoLib.Builtins.ncoll_coll_ne (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.parallelogram_ncoll_123 (GeoLib.Builtins.parallelogram_rev (GeoLib.Builtins.parallelogram_cycle h1))))) (GeoLib.Builtins.coll_swap_12 (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.coll_swap_12 h3)))), (Ne.symm (GeoLib.Builtins.ncoll_ne_23 (GeoLib.Builtins.parallelogram_ncoll_123 (GeoLib.Builtins.parallelogram_cycle h1)))), (GeoLib.Builtins.ncoll_coll_ne (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.parallelogram_ncoll_123 (GeoLib.Builtins.parallelogram_cycle h1)))) (GeoLib.Builtins.coll_swap_12 (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.coll_swap_12 h3)))), ?_⟩
       have s3 := GeoLib.Builtins.eqangle_eq s3
       try rw [GeoLib.Builtins.angMeasure_comm D C A] at s3
       try rw [GeoLib.Builtins.angMeasure_comm D C A] at h_ray_0
       try rw [GeoLib.Builtins.angMeasure_comm D C A] at h_ray_1
       try rw [GeoLib.Builtins.angMeasure_comm D C A]
-      linear_combination (-1 : ℝ) * s3 + (1 : ℝ) * h_ray_0 + (-1 : ℝ) * h_ray_1
+      linear_combination (-1 : ℝ) * s3 + (-1 : ℝ) * h_ray_0 + (1 : ℝ) * h_ray_1
     have s4b : (GeoLib.eqangle A B M C D M) := by
       have h_ray_0 := GeoLib.Builtins.ang_ray_between_left A y4
       have h_ray_1 := GeoLib.Builtins.ang_ray_between_right C y4
@@ -2458,8 +2458,8 @@ theorem proof_external_tangent_secant_angle_difference {Pt : Type} [EuclidGeom P
     have s3 : ((EuclidGeom.arcMeasure W A T) = ((EuclidGeom.angMeasure A B T) * (2 : ℝ))) := (proof_inscribed_angle_half_arc B A T O W (Ne.symm (GeoLib.Builtins.between_ne_23 h6)) (GeoLib.Builtins.ncoll_ne_13 (GeoLib.Builtins.ccw_ncoll h7)) h_O h5 h4 h3 h7)
     have s4 : (GeoLib.eqangle A T P P B T) := (proof_tangent_chord_angle P T A B W (GeoLib.Builtins.ncoll_ne_23 (GeoLib.Builtins.ccw_ncoll h7)) (GeoLib.Builtins.ncoll_ne_13 (GeoLib.Builtins.ccw_ncoll h7)) h2 h4 h5 h6)
     have s5 : (((EuclidGeom.angMeasure B P T) * (2 : ℝ)) = ((EuclidGeom.arcMeasure W T B) + (-(EuclidGeom.arcMeasure W A T)))) := by
-      have h_ray_0 := GeoLib.Builtins.ang_ray_between_left T h6
-      have h_ray_1 := GeoLib.Builtins.ang_ray_between_right T h6
+      have h_ray_0 := GeoLib.Builtins.ang_ray_between_right T h6
+      have h_ray_1 := GeoLib.Builtins.ang_ray_between_left T h6
       have s4 := GeoLib.Builtins.eqangle_eq s4
       try rw [GeoLib.Builtins.angMeasure_comm P T A] at s1
       try rw [GeoLib.Builtins.angMeasure_comm P T A] at s2
@@ -2503,7 +2503,7 @@ theorem proof_external_tangent_secant_angle_difference {Pt : Type} [EuclidGeom P
       try rw [GeoLib.Builtins.angMeasure_comm T P B] at h_ray_0
       try rw [GeoLib.Builtins.angMeasure_comm T P B] at h_ray_1
       try rw [GeoLib.Builtins.angMeasure_comm T P B]
-      linear_combination (-2 : ℝ) * s1 + (-1 : ℝ) * s2 + (1 : ℝ) * s3 + (-2 : ℝ) * s4 + (-2 : ℝ) * h_ray_0 + (2 : ℝ) * h_ray_1
+      linear_combination (-2 : ℝ) * s1 + (-1 : ℝ) * s2 + (1 : ℝ) * s3 + (-2 : ℝ) * s4 + (2 : ℝ) * h_ray_0 + (-2 : ℝ) * h_ray_1
     exact s5
 
 theorem proof_thales_semicircle_right_angle {Pt : Type} [EuclidGeom Pt] [EuclidGeomAxioms Pt] (A : Pt) (B : Pt) (C : Pt) (O : Pt) (W : EuclidGeom.Circle Pt)
@@ -2533,8 +2533,8 @@ theorem proof_thales_semicircle_right_angle {Pt : Type} [EuclidGeom Pt] [EuclidG
       try rw [GeoLib.Builtins.angMeasure_comm O A C]
       linear_combination h_raw
     have s9 : ((EuclidGeom.angMeasure B A C) = (90 : ℝ)) := by
-      have h_ray_0 := GeoLib.Builtins.ang_ray_between_left A b0
-      have h_ray_1 := GeoLib.Builtins.ang_ray_between_right A b0
+      have h_ray_0 := GeoLib.Builtins.ang_ray_between_right A b0
+      have h_ray_1 := GeoLib.Builtins.ang_ray_between_left A b0
       have s3 := GeoLib.Builtins.eqangle_eq s3
       have s4 := GeoLib.Builtins.eqangle_eq s4
       try rw [GeoLib.Builtins.angMeasure_comm B C A] at s3
@@ -2764,13 +2764,13 @@ theorem proof_congruent_triangle_judgment_ssa_longer_side {Pt : Type} [EuclidGeo
       have v5 : (GeoLib.gt (EuclidGeom.angMeasure A B C) (EuclidGeom.angMeasure A C B)) := (proof_side_angle_inequality A B C h1 h5)
       have v6 : (GeoLib.gt (EuclidGeom.angMeasure A J C) (EuclidGeom.angMeasure A B J)) := ((proof_exterior_angle_inequality B A J C h_J_1 (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.congtri_ncoll_left v1)))).1
       exact False.elim (by
-        have h_rayc_0 := GeoLib.Builtins.ang_ray_between_right A h_J_1
-        have h_rayc_1 := GeoLib.Builtins.ang_ray_between_left A h_J_1
+        have h_rayc_0 := GeoLib.Builtins.ang_ray_between_left A h_J_1
+        have h_rayc_1 := GeoLib.Builtins.ang_ray_between_right A h_J_1
         have h_p1_ := GeoLib.Builtins.gt_sub_pos v5
         have h_p2_ := GeoLib.Builtins.gt_sub_pos v6
         have h_z_ : (((EuclidGeom.angMeasure A B C) - (EuclidGeom.angMeasure A C B)) + ((EuclidGeom.angMeasure A J C) - (EuclidGeom.angMeasure A B J))) = (0 : ℝ) := by
           have v4 := GeoLib.Builtins.eqangle_eq v4
-          linear_combination (-1 : ℝ) * v4 + (1 : ℝ) * h_rayc_0 + (-1 : ℝ) * h_rayc_1
+          linear_combination (-1 : ℝ) * v4 + (-1 : ℝ) * h_rayc_0 + (1 : ℝ) * h_rayc_1
         exact GeoLib.Builtins.pos_add_pos_eq_zero_false h_p1_ h_p2_ h_z_)
     · obtain ⟨H, h_H_1, h_H_2⟩ := GeoLib.Builtins.exists_point_on_segment_len E F B C c2 (GeoLib.Builtins.ncoll_ne_23 h1)
       have t1 : (GeoLib.congtri A B C D E H) := (GeoLib.Builtins.congtri_swap_12 (GeoLib.Statements.congruent_triangle_judgment_sas B A C E D H (GeoLib.Builtins.ncoll_swap_12 h1) (GeoLib.Builtins.cong_swap_rhs (GeoLib.Builtins.cong_swap_lhs h2)) (by
@@ -2801,13 +2801,13 @@ theorem proof_congruent_triangle_judgment_ssa_longer_side {Pt : Type} [EuclidGeo
       have t5 : (GeoLib.gt (EuclidGeom.angMeasure D E F) (EuclidGeom.angMeasure D F E)) := (proof_side_angle_inequality D E F (GeoLib.Builtins.ncoll_transfer_coll_ne (GeoLib.Builtins.congtri_ncoll_right t1) (GeoLib.Builtins.between_coll h_H_1) (GeoLib.Builtins.eqangle_ne_56 h4)) t4b)
       have t6 : (GeoLib.gt (EuclidGeom.angMeasure D H F) (EuclidGeom.angMeasure D E H)) := ((proof_exterior_angle_inequality E D H F h_H_1 (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.congtri_ncoll_right t1)))).1
       exact False.elim (by
-        have h_rayc_0 := GeoLib.Builtins.ang_ray_between_right D h_H_1
-        have h_rayc_1 := GeoLib.Builtins.ang_ray_between_left D h_H_1
+        have h_rayc_0 := GeoLib.Builtins.ang_ray_between_left D h_H_1
+        have h_rayc_1 := GeoLib.Builtins.ang_ray_between_right D h_H_1
         have h_p1_ := GeoLib.Builtins.gt_sub_pos t5
         have h_p2_ := GeoLib.Builtins.gt_sub_pos t6
         have h_z_ : (((EuclidGeom.angMeasure D E F) - (EuclidGeom.angMeasure D F E)) + ((EuclidGeom.angMeasure D H F) - (EuclidGeom.angMeasure D E H))) = (0 : ℝ) := by
           have t4 := GeoLib.Builtins.eqangle_eq t4
-          linear_combination (-1 : ℝ) * t4 + (1 : ℝ) * h_rayc_0 + (-1 : ℝ) * h_rayc_1
+          linear_combination (-1 : ℝ) * t4 + (-1 : ℝ) * h_rayc_0 + (1 : ℝ) * h_rayc_1
         exact GeoLib.Builtins.pos_add_pos_eq_zero_false h_p1_ h_p2_ h_z_)
 
 theorem proof_equidistant_perp_bisector_judgment {Pt : Type} [EuclidGeom Pt] [EuclidGeomAxioms Pt] (O : Pt) (M : Pt) (A : Pt) (C : Pt)
@@ -3244,9 +3244,9 @@ theorem proof_same_side_equal_angle_circle_unique {Pt : Type} [EuclidGeom Pt] [E
     have s6 : (GeoLib.sameSide C E (EuclidGeom.lineOf A M)) := (GeoLib.Builtins.sameSide_line_comm (GeoLib.Statements.out_same_side M A C E (GeoLib.Builtins.coll_swap_12 (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.coll_swap_12 ((GeoLib.Statements.onRay_collinear_forward M C E h_E_1).1)))) (GeoLib.Builtins.not_between_symm (GeoLib.Builtins.not_between_of_onRay h_E_1)) (GeoLib.Builtins.ne_gt_segLen_zero (Ne.symm s2)) (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_transfer_between_left (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_swap_23 ((GeoLib.Statements.same_side_noncollinear A B C D h7).1))) (GeoLib.Builtins.midp_between_of_ne h_M (GeoLib.Builtins.ncoll_ne_12 ((GeoLib.Statements.same_side_noncollinear A B C D h7).1)))))))))
     have s7 : (GeoLib.sameSide C E (EuclidGeom.lineOf A B)) := (GeoLib.Statements.same_side_line_extend C E A M B s6 (GeoLib.Builtins.midp_coll h_M) (GeoLib.Builtins.ne_gt_segLen_zero (GeoLib.Builtins.ncoll_ne_12 ((GeoLib.Statements.same_side_noncollinear A B C D h7).1))))
     have s8 : (GeoLib.sameSide D E (EuclidGeom.lineOf A B)) := (GeoLib.Statements.same_side_transitive C D E (EuclidGeom.lineOf A B) h7 s7)
-    have s9 : (GeoLib.eqangle A D B A E B) := (proof_inscribed_angle_same_arc A B D E W2 (GeoLib.Builtins.ncoll_ne_13 ((GeoLib.Statements.same_side_noncollinear A B C D h7).2)) (GeoLib.Builtins.ncoll_coll_ne ((GeoLib.Statements.same_side_noncollinear A M C E s6).1) (GeoLib.Builtins.coll_swap_12 ((GeoLib.Statements.onRay_collinear_forward M C E h_E_1).1))) (GeoLib.Builtins.ncoll_ne_23 ((GeoLib.Statements.same_side_noncollinear A B C D h7).2)) (Ne.symm (GeoLib.Builtins.ncoll_coll_ne (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_swap_23 ((GeoLib.Statements.same_side_noncollinear A M C E s6).2))) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.midp_coll h_M)))) h4 h5 h6 h_E_2 s8)
+    have s9 : (GeoLib.eqangle A D B A E B) := (proof_inscribed_angle_same_arc A B D E W2 (GeoLib.Builtins.ncoll_ne_13 ((GeoLib.Statements.same_side_noncollinear A B C D h7).2)) (GeoLib.Builtins.ncoll_coll_ne ((GeoLib.Statements.same_side_noncollinear A M C E s6).1) (GeoLib.Builtins.coll_swap_12 ((GeoLib.Statements.onRay_collinear_forward M C E h_E_1).1))) (GeoLib.Builtins.ncoll_ne_23 ((GeoLib.Statements.same_side_noncollinear A B C D h7).2)) (Ne.symm (GeoLib.Builtins.ncoll_coll_ne (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 ((GeoLib.Statements.same_side_noncollinear A M C E s6).2)))) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.coll_swap_12 (GeoLib.Builtins.midp_coll h_M))))) h4 h5 h6 h_E_2 s8)
     have s10 : (GeoLib.eqangle A C B A E B) := by
-      refine ⟨(GeoLib.Builtins.ncoll_ne_13 ((GeoLib.Statements.same_side_noncollinear A B C D h7).1)), (Ne.symm (GeoLib.Builtins.ncoll_ne_23 ((GeoLib.Statements.same_side_noncollinear A B C D h7).1))), (GeoLib.Builtins.ncoll_coll_ne ((GeoLib.Statements.same_side_noncollinear A M C E s6).1) (GeoLib.Builtins.coll_swap_12 ((GeoLib.Statements.onRay_collinear_forward M C E h_E_1).1))), (GeoLib.Builtins.ncoll_coll_ne (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_swap_23 ((GeoLib.Statements.same_side_noncollinear A M C E s6).2))) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.midp_coll h_M))), ?_⟩
+      refine ⟨(GeoLib.Builtins.ncoll_ne_13 ((GeoLib.Statements.same_side_noncollinear A B C D h7).1)), (Ne.symm (GeoLib.Builtins.ncoll_ne_23 ((GeoLib.Statements.same_side_noncollinear A B C D h7).1))), (GeoLib.Builtins.ncoll_coll_ne ((GeoLib.Statements.same_side_noncollinear A M C E s6).1) (GeoLib.Builtins.coll_swap_12 ((GeoLib.Statements.onRay_collinear_forward M C E h_E_1).1))), (GeoLib.Builtins.ncoll_coll_ne (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 ((GeoLib.Statements.same_side_noncollinear A M C E s6).2)))) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.coll_swap_12 (GeoLib.Builtins.midp_coll h_M)))), ?_⟩
       have h8 := GeoLib.Builtins.eqangle_eq h8
       have s9 := GeoLib.Builtins.eqangle_eq s9
       linear_combination (1 : ℝ) * h8 + (1 : ℝ) * s9
@@ -3498,7 +3498,7 @@ theorem proof_cyclic_quadrilateral_judgment_supplementary {Pt : Type} [EuclidGeo
     have e2 : (¬ (GeoLib.between B2 M E)) := (GeoLib.Builtins.not_between_symm ((GeoLib.Statements.onRay_collinear_forward M B2 E h_E_1)).2)
     have e3 : (GeoLib.between B M E) := (GeoLib.Statements.line_separation_opposite_ray M E B2 B (GeoLib.Builtins.between_symm h_B2) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.coll_swap_12 ((GeoLib.Statements.onRay_collinear_forward M B2 E h_E_1).1))) (GeoLib.Builtins.not_between_of_onRay h_E_1) (GeoLib.Builtins.ne_gt_segLen_zero (Ne.symm e0)))
     have e4 : (¬ (GeoLib.sameSide B E (EuclidGeom.lineOf A M))) := (GeoLib.Builtins.not_sameSide_line_comm (GeoLib.Statements.segment_crosses_line_opposite_side B M E A e3 (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 m6))))
-    have e5 : (GeoLib.ncoll A E M) := (proof_collinear_point_off_line E M A A (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_transfer_coll_ne (GeoLib.Builtins.ncoll_swap_23 m6) (GeoLib.Builtins.coll_swap_12 (GeoLib.Builtins.between_coll e3)) (Ne.symm e0))))) (GeoLib.Builtins.coll_refl_13 A E) (GeoLib.Builtins.ne_gt_segLen_zero (GeoLib.Builtins.ncoll_coll_ne m6 (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.between_coll e3)))))
+    have e5 : (GeoLib.ncoll A E M) := (proof_collinear_point_off_line E M A A (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_transfer_coll_ne (GeoLib.Builtins.ncoll_swap_23 m6) (GeoLib.Builtins.coll_swap_12 (GeoLib.Builtins.between_coll e3)) (Ne.symm e0))))) (GeoLib.Builtins.coll_refl_13 A E) (GeoLib.Builtins.ne_gt_segLen_zero (GeoLib.Builtins.ncoll_coll_ne (GeoLib.Builtins.ncoll_swap_23 m6) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.coll_swap_12 (GeoLib.Builtins.between_coll e3))))))
     have e6 : (¬ (GeoLib.sameSide B E (EuclidGeom.lineOf A C))) := (GeoLib.Statements.opposite_side_line_extend B E A M C (GeoLib.Builtins.between_ne_12 (GeoLib.Builtins.midp_between_of_ne h_M (GeoLib.Builtins.ncoll_ne_13 (GeoLib.Builtins.convexQuad_ncoll_123 h6)))) e4 (GeoLib.Builtins.midp_coll h_M) (GeoLib.Builtins.ne_gt_segLen_zero (GeoLib.Builtins.ncoll_ne_13 (GeoLib.Builtins.convexQuad_ncoll_123 h6))))
     have e8 : (GeoLib.ncoll A C E) := (proof_collinear_point_off_line C E A A (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_transfer_coll_ne (GeoLib.Builtins.ncoll_swap_12 e5) (GeoLib.Builtins.midp_coll h_M) (GeoLib.Builtins.ncoll_ne_13 (GeoLib.Builtins.convexQuad_ncoll_123 h6))))) (GeoLib.Builtins.coll_refl_13 A C) (GeoLib.Builtins.ne_gt_segLen_zero (GeoLib.Builtins.ncoll_ne_13 (GeoLib.Builtins.convexQuad_ncoll_123 h6))))
     have e7 : (¬ (GeoLib.sameSide_inclusive B E (EuclidGeom.lineOf A C))) := (GeoLib.Statements.opposite_side_strict B E A C e6 (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.convexQuad_ncoll_123 h6)) (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_swap_23 e8)))
@@ -3508,9 +3508,9 @@ theorem proof_cyclic_quadrilateral_judgment_supplementary {Pt : Type} [EuclidGeo
     · have c1 := h_em
       have p1 : ((EuclidGeom.arcMeasure W C A) = ((EuclidGeom.angMeasure C B A) * (2 : ℝ))) := (proof_inscribed_angle_half_arc B C A O W (GeoLib.Builtins.ncoll_ne_23 (GeoLib.Builtins.convexQuad_ncoll_123 h6)) (Ne.symm (GeoLib.Builtins.ncoll_ne_12 (GeoLib.Builtins.convexQuad_ncoll_123 h6))) h1 h3 h4 h2 (GeoLib.Builtins.ccw_cycle c1))
       have p2 : (GeoLib.ccw A C E) := (GeoLib.Statements.opposite_side_ccw C A B E (GeoLib.Builtins.not_sameSide_inclusive_lineOf_comm e7) (GeoLib.Builtins.ccw_cycle (GeoLib.Builtins.ccw_cycle c1)))
-      have p3 : ((EuclidGeom.arcMeasure W A C) = ((EuclidGeom.angMeasure A E C) * (2 : ℝ))) := (proof_inscribed_angle_half_arc E A C O W (Ne.symm (GeoLib.Builtins.ncoll_coll_ne m6 (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.between_coll e3)))) (GeoLib.Builtins.ncoll_coll_ne (GeoLib.Builtins.ncoll_swap_12 e5) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.midp_coll h_M))) h1 h_E_2 h2 h4 (GeoLib.Builtins.ccw_cycle (GeoLib.Builtins.ccw_cycle p2)))
+      have p3 : ((EuclidGeom.arcMeasure W A C) = ((EuclidGeom.angMeasure A E C) * (2 : ℝ))) := (proof_inscribed_angle_half_arc E A C O W (Ne.symm (GeoLib.Builtins.ncoll_coll_ne (GeoLib.Builtins.ncoll_swap_23 m6) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.coll_swap_12 (GeoLib.Builtins.between_coll e3))))) (GeoLib.Builtins.ncoll_coll_ne (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 e5)) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.coll_swap_12 (GeoLib.Builtins.midp_coll h_M)))) h1 h_E_2 h2 h4 (GeoLib.Builtins.ccw_cycle (GeoLib.Builtins.ccw_cycle p2)))
       have p4 : (GeoLib.eqangle A D C A E C) := by
-        refine ⟨(Ne.symm (GeoLib.Builtins.ncoll_ne_23 (GeoLib.Builtins.convexQuad_ncoll_341 h6))), (Ne.symm (GeoLib.Builtins.ncoll_ne_23 (GeoLib.Builtins.convexQuad_ncoll_234 h6))), (GeoLib.Builtins.ncoll_coll_ne m6 (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.between_coll e3))), (GeoLib.Builtins.ncoll_coll_ne (GeoLib.Builtins.ncoll_swap_12 e5) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.midp_coll h_M))), ?_⟩
+        refine ⟨(Ne.symm (GeoLib.Builtins.ncoll_ne_23 (GeoLib.Builtins.convexQuad_ncoll_341 h6))), (Ne.symm (GeoLib.Builtins.ncoll_ne_23 (GeoLib.Builtins.convexQuad_ncoll_234 h6))), (GeoLib.Builtins.ncoll_coll_ne (GeoLib.Builtins.ncoll_swap_23 m6) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.coll_swap_12 (GeoLib.Builtins.between_coll e3)))), (GeoLib.Builtins.ncoll_coll_ne (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 e5)) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.coll_swap_12 (GeoLib.Builtins.midp_coll h_M)))), ?_⟩
         try rw [GeoLib.Builtins.angMeasure_comm C B A] at p1
         try rw [GeoLib.Builtins.angMeasure_comm C B A] at p3
         try rw [GeoLib.Builtins.angMeasure_comm C B A] at arc
@@ -3528,9 +3528,9 @@ theorem proof_cyclic_quadrilateral_judgment_supplementary {Pt : Type} [EuclidGeo
       have n0 : (GeoLib.ccw A C B) := (GeoLib.Statements.ccw_flip A B C c2 (GeoLib.Builtins.convexQuad_ncoll_123 h6))
       have n1 : ((EuclidGeom.arcMeasure W A C) = ((EuclidGeom.angMeasure A B C) * (2 : ℝ))) := (proof_inscribed_angle_half_arc B A C O W (Ne.symm (GeoLib.Builtins.ncoll_ne_12 (GeoLib.Builtins.convexQuad_ncoll_123 h6))) (GeoLib.Builtins.ncoll_ne_23 (GeoLib.Builtins.convexQuad_ncoll_123 h6)) h1 h3 h2 h4 (GeoLib.Builtins.ccw_cycle (GeoLib.Builtins.ccw_cycle n0)))
       have n2 : (GeoLib.ccw A E C) := (GeoLib.Builtins.ccw_cycle (GeoLib.Statements.opposite_side_ccw A C B E e7 n0))
-      have n3 : ((EuclidGeom.arcMeasure W C A) = ((EuclidGeom.angMeasure C E A) * (2 : ℝ))) := (proof_inscribed_angle_half_arc E C A O W (GeoLib.Builtins.ncoll_coll_ne (GeoLib.Builtins.ncoll_swap_12 e5) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.midp_coll h_M))) (Ne.symm (GeoLib.Builtins.ncoll_coll_ne m6 (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.between_coll e3)))) h1 h_E_2 h4 h2 (GeoLib.Builtins.ccw_cycle n2))
+      have n3 : ((EuclidGeom.arcMeasure W C A) = ((EuclidGeom.angMeasure C E A) * (2 : ℝ))) := (proof_inscribed_angle_half_arc E C A O W (GeoLib.Builtins.ncoll_coll_ne (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 e5)) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.coll_swap_12 (GeoLib.Builtins.midp_coll h_M)))) (Ne.symm (GeoLib.Builtins.ncoll_coll_ne (GeoLib.Builtins.ncoll_swap_23 m6) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.coll_swap_12 (GeoLib.Builtins.between_coll e3))))) h1 h_E_2 h4 h2 (GeoLib.Builtins.ccw_cycle n2))
       have n4 : (GeoLib.eqangle A D C A E C) := by
-        refine ⟨(Ne.symm (GeoLib.Builtins.ncoll_ne_23 (GeoLib.Builtins.convexQuad_ncoll_341 h6))), (Ne.symm (GeoLib.Builtins.ncoll_ne_23 (GeoLib.Builtins.convexQuad_ncoll_234 h6))), (GeoLib.Builtins.ncoll_coll_ne m6 (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.between_coll e3))), (GeoLib.Builtins.ncoll_coll_ne (GeoLib.Builtins.ncoll_swap_12 e5) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.midp_coll h_M))), ?_⟩
+        refine ⟨(Ne.symm (GeoLib.Builtins.ncoll_ne_23 (GeoLib.Builtins.convexQuad_ncoll_341 h6))), (Ne.symm (GeoLib.Builtins.ncoll_ne_23 (GeoLib.Builtins.convexQuad_ncoll_234 h6))), (GeoLib.Builtins.ncoll_coll_ne (GeoLib.Builtins.ncoll_swap_23 m6) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.coll_swap_12 (GeoLib.Builtins.between_coll e3)))), (GeoLib.Builtins.ncoll_coll_ne (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 e5)) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.coll_swap_12 (GeoLib.Builtins.midp_coll h_M)))), ?_⟩
         try rw [GeoLib.Builtins.angMeasure_comm C D A] at n1
         try rw [GeoLib.Builtins.angMeasure_comm C D A] at n3
         try rw [GeoLib.Builtins.angMeasure_comm C D A] at arc
@@ -3639,7 +3639,7 @@ theorem proof_two_rays_order_ccw {Pt : Type} [EuclidGeom Pt] [EuclidGeomAxioms P
     have s1 : (GeoLib.ccw P X Y) := (GeoLib.Builtins.ccw_cycle (GeoLib.Builtins.ccw_cycle (GeoLib.Statements.same_side_ccw X Y U P (GeoLib.Builtins.sameSide_symm s0) (GeoLib.Builtins.ccw_cycle h3))))
     have s2 : (GeoLib.sameSide Y Z (EuclidGeom.lineOf P X)) := (GeoLib.Statements.out_same_side P X Y Z (GeoLib.Builtins.coll_swap_12 (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.between_coll h2))) d5 (GeoLib.Builtins.ne_gt_segLen_zero (GeoLib.Builtins.between_ne_12 h2)) (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_swap_23 ((GeoLib.Statements.same_side_noncollinear X Y P U s0).1))))
     have s3 : (GeoLib.ccw P X Z) := (GeoLib.Statements.same_side_ccw P X Y Z s2 s1)
-    have s4 : (GeoLib.sameSide U X (EuclidGeom.lineOf P Z)) := (GeoLib.Statements.out_same_side P Z U X (GeoLib.Builtins.coll_swap_12 (GeoLib.Builtins.between_coll h1)) d8 (GeoLib.Builtins.ne_gt_segLen_zero (GeoLib.Builtins.between_ne_13 h1)) (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_transfer_coll_ne (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_transfer_coll_ne (GeoLib.Builtins.ncoll_swap_23 ((GeoLib.Statements.same_side_noncollinear X Y P U s0).1)) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.between_coll h2)) (GeoLib.Builtins.between_ne_12 h2))))) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.between_coll h1)) (GeoLib.Builtins.between_ne_12 h1))))
+    have s4 : (GeoLib.sameSide U X (EuclidGeom.lineOf P Z)) := (GeoLib.Statements.out_same_side P Z U X (GeoLib.Builtins.coll_swap_12 (GeoLib.Builtins.between_coll h1)) d8 (GeoLib.Builtins.ne_gt_segLen_zero (GeoLib.Builtins.between_ne_13 h1)) (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_transfer_coll_ne (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_transfer_coll_ne (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 ((GeoLib.Statements.same_side_noncollinear X Y P U s0).1))) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.between_coll h1)) (GeoLib.Builtins.between_ne_12 h1))))) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.between_coll h2)) (GeoLib.Builtins.between_ne_12 h2)))))
     have s5 : (GeoLib.ccw P U Z) := (GeoLib.Builtins.ccw_cycle (GeoLib.Statements.same_side_ccw Z P X U (GeoLib.Builtins.sameSide_line_comm (GeoLib.Builtins.sameSide_symm s4)) (GeoLib.Builtins.ccw_cycle (GeoLib.Builtins.ccw_cycle s3))))
     have s6 : (GeoLib.sameSide Y Z (EuclidGeom.lineOf P U)) := (GeoLib.Statements.out_same_side P U Y Z (GeoLib.Builtins.coll_swap_12 (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.between_coll h2))) d5 (GeoLib.Builtins.ne_gt_segLen_zero (GeoLib.Builtins.between_ne_12 h2)) (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_transfer_coll_ne (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ccw_ncoll h3))) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.coll_swap_12 (GeoLib.Builtins.between_coll h1))) (Ne.symm (GeoLib.Builtins.between_ne_12 h1)))))))
     have s7 : (GeoLib.ccw P U Y) := (GeoLib.Statements.same_side_ccw P U Z Y (GeoLib.Builtins.sameSide_symm s6) s5)
@@ -3664,39 +3664,39 @@ theorem proof_external_secants_angle_difference {Pt : Type} [EuclidGeom Pt] [Euc
     have s4 : (((EuclidGeom.angMeasure X P Y) * (2 : ℝ)) = ((EuclidGeom.arcMeasure W X Y) + (-(EuclidGeom.arcMeasure W Z U)))) := by
       have h_ray_0 := GeoLib.Builtins.ang_ray_between_left Y h5
       have h_ray_1 := GeoLib.Builtins.ang_ray_between_left X h6
-      have h_ray_2 := GeoLib.Builtins.ang_ray_between_left U h6
-      have h_ray_3 := GeoLib.Builtins.ang_ray_between_right U h6
+      have h_ray_2 := GeoLib.Builtins.ang_ray_between_right U h6
+      have h_ray_3 := GeoLib.Builtins.ang_ray_between_left U h6
       try rw [GeoLib.Builtins.angMeasure_comm U Y P] at s1
       try rw [GeoLib.Builtins.angMeasure_comm U Y P] at s2
       try rw [GeoLib.Builtins.angMeasure_comm U Y P] at s3
       try rw [GeoLib.Builtins.angMeasure_comm U Y P] at h_ray_0
-      try rw [GeoLib.Builtins.angMeasure_comm U Y P] at h_ray_3
+      try rw [GeoLib.Builtins.angMeasure_comm U Y P] at h_ray_2
       try rw [GeoLib.Builtins.angMeasure_comm U Y P]
       try rw [GeoLib.Builtins.angMeasure_comm Y P U] at s1
       try rw [GeoLib.Builtins.angMeasure_comm Y P U] at s2
       try rw [GeoLib.Builtins.angMeasure_comm Y P U] at s3
       try rw [GeoLib.Builtins.angMeasure_comm Y P U] at h_ray_0
-      try rw [GeoLib.Builtins.angMeasure_comm Y P U] at h_ray_3
+      try rw [GeoLib.Builtins.angMeasure_comm Y P U] at h_ray_2
       try rw [GeoLib.Builtins.angMeasure_comm Y P U]
       try rw [GeoLib.Builtins.angMeasure_comm Y P X] at s1
       try rw [GeoLib.Builtins.angMeasure_comm Y P X] at s2
       try rw [GeoLib.Builtins.angMeasure_comm Y P X] at s3
       try rw [GeoLib.Builtins.angMeasure_comm Y P X] at h_ray_0
-      try rw [GeoLib.Builtins.angMeasure_comm Y P X] at h_ray_3
+      try rw [GeoLib.Builtins.angMeasure_comm Y P X] at h_ray_2
       try rw [GeoLib.Builtins.angMeasure_comm Y P X]
       try rw [GeoLib.Builtins.angMeasure_comm Y U X] at s1
       try rw [GeoLib.Builtins.angMeasure_comm Y U X] at s2
       try rw [GeoLib.Builtins.angMeasure_comm Y U X] at s3
       try rw [GeoLib.Builtins.angMeasure_comm Y U X] at h_ray_0
-      try rw [GeoLib.Builtins.angMeasure_comm Y U X] at h_ray_3
+      try rw [GeoLib.Builtins.angMeasure_comm Y U X] at h_ray_2
       try rw [GeoLib.Builtins.angMeasure_comm Y U X]
       try rw [GeoLib.Builtins.angMeasure_comm Z Y U] at s1
       try rw [GeoLib.Builtins.angMeasure_comm Z Y U] at s2
       try rw [GeoLib.Builtins.angMeasure_comm Z Y U] at s3
       try rw [GeoLib.Builtins.angMeasure_comm Z Y U] at h_ray_0
-      try rw [GeoLib.Builtins.angMeasure_comm Z Y U] at h_ray_3
+      try rw [GeoLib.Builtins.angMeasure_comm Z Y U] at h_ray_2
       try rw [GeoLib.Builtins.angMeasure_comm Z Y U]
-      linear_combination (-2 : ℝ) * s1 + (-1 : ℝ) * s2 + (1 : ℝ) * s3 + (-2 : ℝ) * h_ray_0 + (2 : ℝ) * h_ray_3
+      linear_combination (-2 : ℝ) * s1 + (-1 : ℝ) * s2 + (1 : ℝ) * s3 + (-2 : ℝ) * h_ray_0 + (2 : ℝ) * h_ray_2
     exact s4
 
 theorem proof_vertical_angle_equal {Pt : Type} [EuclidGeom Pt] [CoreAxioms Pt] (A : Pt) (B : Pt) (C : Pt) (D : Pt) (P : Pt)
@@ -3807,15 +3807,15 @@ theorem proof_parallelogram_judgment_diagonal_bisect {Pt : Type} [EuclidGeom Pt]
     have p2 : (GeoLib.alternate_interior A C D B A C (EuclidGeom.lineOf A C)) := (GeoLib.Builtins.alternate_interior_line_comm (GeoLib.Builtins.alternate_interior_swap_2 (GeoLib.Statements.alternate_interior_on_segment D C A B (GeoLib.Builtins.not_sameSide_line_comm (GeoLib.Builtins.not_sameSide_symm p1)) (GeoLib.Builtins.ncoll_transfer_coll_ne (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.congtri_ncoll_right s4)) (GeoLib.Builtins.coll_swap_12 (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.coll_swap_12 (GeoLib.Builtins.midp_coll h1)))) (Ne.symm (GeoLib.Builtins.ncoll_ne_13 h3))) (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 h3)))))
     have p3 : (GeoLib.eqangle A C D B A C) := by
       have h_mc_0 := GeoLib.Builtins.midp_cong h1
-      have h_ray_1 := GeoLib.Builtins.ang_ray_between_left B (GeoLib.Builtins.midp_between_of_ne h1 (GeoLib.Builtins.ncoll_ne_13 h3))
-      have h_ray_2 := GeoLib.Builtins.ang_ray_between_right D (GeoLib.Builtins.midp_between_of_ne h1 (GeoLib.Builtins.ncoll_ne_13 h3))
+      have h_ray_1 := GeoLib.Builtins.ang_ray_between_right D (GeoLib.Builtins.midp_between_of_ne h1 (GeoLib.Builtins.ncoll_ne_13 h3))
+      have h_ray_2 := GeoLib.Builtins.ang_ray_between_left B (GeoLib.Builtins.midp_between_of_ne h1 (GeoLib.Builtins.ncoll_ne_13 h3))
       refine ⟨(GeoLib.Builtins.ncoll_ne_13 h3), (GeoLib.Builtins.ncoll_ne_12 (GeoLib.Builtins.congtri_ncoll_right s4)), (Ne.symm (GeoLib.Builtins.ncoll_ne_12 h3)), (GeoLib.Builtins.ncoll_ne_13 h3), ?_⟩
       have s6 := GeoLib.Builtins.eqangle_eq s6
       try rw [GeoLib.Builtins.angMeasure_comm D C A] at s6
       try rw [GeoLib.Builtins.angMeasure_comm D C A] at h_ray_1
       try rw [GeoLib.Builtins.angMeasure_comm D C A] at h_ray_2
       try rw [GeoLib.Builtins.angMeasure_comm D C A]
-      linear_combination (-1 : ℝ) * s6 + (1 : ℝ) * h_ray_1 + (-1 : ℝ) * h_ray_2
+      linear_combination (-1 : ℝ) * s6 + (-1 : ℝ) * h_ray_1 + (1 : ℝ) * h_ray_2
     have s7 : (GeoLib.para_strict (EuclidGeom.lineOf A B) (EuclidGeom.lineOf C D)) := (GeoLib.Builtins.para_strict_line_comm_right (GeoLib.Builtins.para_strict_line_comm_left (proof_parallel_judgment_alternate_interior_angle B A C D C A (GeoLib.Builtins.alternate_interior_swap_2 (GeoLib.Builtins.alternate_interior_symm p2)) (GeoLib.Builtins.eqangle_swap_rhs (GeoLib.Builtins.eqangle_symm p3)) (GeoLib.Builtins.ncoll_swap_12 h3) (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_transfer_coll_ne (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.congtri_ncoll_right s4)) (GeoLib.Builtins.coll_swap_12 (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.coll_swap_12 (GeoLib.Builtins.midp_coll h1)))) (Ne.symm (GeoLib.Builtins.ncoll_ne_13 h3)))))))
     have p4 : (GeoLib.interior M A B C) := (GeoLib.Statements.interior_from_segment_point B A C M (GeoLib.Builtins.ncoll_swap_12 h3) (GeoLib.Builtins.midp_between_of_ne h1 (GeoLib.Builtins.ncoll_ne_13 h3)))
     have p5 : (GeoLib.sameSide A M (EuclidGeom.lineOf B C)) := (GeoLib.Builtins.sameSide_line_comm (GeoLib.Builtins.sameSide_symm ((GeoLib.Statements.interior_sides C B A M (GeoLib.Builtins.interior_symm p4))).1))
@@ -4049,7 +4049,7 @@ theorem proof_right_triangle_area {Pt : Type} [EuclidGeom Pt] [EuclidGeomAxioms 
     have s1b : (GeoLib.rectangle A H B Q) := GeoLib.Builtins.rectangle_def_intro_builtin s1 (GeoLib.Builtins.perp_line_comm_right h1)
     have s2 : ((EuclidGeom.quadArea A H B Q) = ((EuclidGeom.segLen A H) * (EuclidGeom.segLen H B))) := (GeoLib.Statements.area_rectangle A H B Q s1b)
     have p1 : (¬ (GeoLib.sameSide H Q (EuclidGeom.lineOf A M))) := (GeoLib.Builtins.not_sameSide_line_comm (GeoLib.Statements.segment_crosses_line_opposite_side H M Q A (GeoLib.Builtins.midp_between_of_ne h_Q (GeoLib.Builtins.quad_ne_13_parallelogram (GeoLib.Builtins.parallelogram_cycle s1))) (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_transfer_between_left (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.right_angle_ncoll s0a)) (GeoLib.Builtins.midp_between_of_ne h_M (GeoLib.Builtins.ncoll_ne_13 (GeoLib.Builtins.right_angle_ncoll s0a)))))))
-    have p2 : (¬ (GeoLib.sameSide H Q (EuclidGeom.lineOf A B))) := (GeoLib.Statements.opposite_side_line_extend H Q A M B (GeoLib.Builtins.ncoll_coll_ne (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.parallelogram_ncoll_123 (GeoLib.Builtins.parallelogram_rev (GeoLib.Builtins.parallelogram_cycle s1))))) (GeoLib.Builtins.coll_swap_12 (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.coll_swap_12 (GeoLib.Builtins.midp_coll h_Q))))) p1 (GeoLib.Builtins.midp_coll h_M) (GeoLib.Builtins.ne_gt_segLen_zero (GeoLib.Builtins.ncoll_ne_13 (GeoLib.Builtins.right_angle_ncoll s0a))))
+    have p2 : (¬ (GeoLib.sameSide H Q (EuclidGeom.lineOf A B))) := (GeoLib.Statements.opposite_side_line_extend H Q A M B (GeoLib.Builtins.ncoll_coll_ne (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.parallelogram_ncoll_123 (GeoLib.Builtins.parallelogram_rev (GeoLib.Builtins.parallelogram_cycle s1)))) (GeoLib.Builtins.midp_coll h_Q)) p1 (GeoLib.Builtins.midp_coll h_M) (GeoLib.Builtins.ne_gt_segLen_zero (GeoLib.Builtins.ncoll_ne_13 (GeoLib.Builtins.right_angle_ncoll s0a))))
     have s3 : ((EuclidGeom.quadArea A H B Q) = ((EuclidGeom.triArea A B Q) + (EuclidGeom.triArea A H B))) := by
       have h_raw := (GeoLib.Statements.area_additivity_diagonal A H B Q (GeoLib.Builtins.ncoll_ne_13 (GeoLib.Builtins.right_angle_ncoll s0a)) p2)
       try rw [GeoLib.Builtins.triArea_swap_23 A H B] at h_raw
@@ -4656,8 +4656,8 @@ theorem proof_parallel_cut_triangle_similar {Pt : Type} [EuclidGeom Pt] [EuclidG
         unfold GeoLib.eqratio at h_er_0
         have h_er_2 : GeoLib.eqratio A C A E B C D E := s8
         unfold GeoLib.eqratio at h_er_2
-        have h_ray_4 := GeoLib.Builtins.ang_ray_between_left C c1
-        have h_ray_5 := GeoLib.Builtins.ang_ray_between_right E c1
+        have h_ray_4 := GeoLib.Builtins.ang_ray_between_right E c1
+        have h_ray_5 := GeoLib.Builtins.ang_ray_between_left C c1
         have h_ea0_ : GeoLib.eqangle B A C D A E := by
           refine ⟨(GeoLib.Builtins.ncoll_coll_ne (GeoLib.Builtins.ncoll_swap_23 ((GeoLib.Statements.para_strict_noncollinear B C D E (GeoLib.Builtins.para_strict_symm h3)).2)) (GeoLib.Builtins.coll_swap_12 h2)), (Ne.symm (GeoLib.Builtins.ncoll_coll_ne (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 ((GeoLib.Statements.para_strict_noncollinear B C D E (GeoLib.Builtins.para_strict_symm h3)).1))) (GeoLib.Builtins.coll_swap_12 h1))), (GeoLib.Builtins.ncoll_coll_ne ((GeoLib.Statements.para_strict_noncollinear D E B C h3).2) (GeoLib.Builtins.coll_swap_12 h2)), (Ne.symm (GeoLib.Builtins.ncoll_coll_ne (GeoLib.Builtins.ncoll_swap_12 ((GeoLib.Statements.para_strict_noncollinear D E B C h3).1)) (GeoLib.Builtins.coll_swap_12 h1))), ?_⟩
           have a2 := GeoLib.Builtins.eqangle_eq a2
@@ -4677,7 +4677,7 @@ theorem proof_parallel_cut_triangle_similar {Pt : Type} [EuclidGeom Pt] [EuclidG
           try rw [GeoLib.Builtins.angMeasure_comm E D B] at h_ray_4
           try rw [GeoLib.Builtins.angMeasure_comm E D B] at h_ray_5
           try rw [GeoLib.Builtins.angMeasure_comm E D B]
-          linear_combination (-1 : ℝ) * a5 + (1 : ℝ) * h_ray_4 + (-1 : ℝ) * h_ray_5
+          linear_combination (-1 : ℝ) * a5 + (-1 : ℝ) * h_ray_4 + (1 : ℝ) * h_ray_5
         have h_ea2_ : GeoLib.eqangle B C A D E A := by
           refine ⟨(GeoLib.Builtins.para_strict_ne_right h3), (GeoLib.Builtins.ncoll_coll_ne (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 ((GeoLib.Statements.para_strict_noncollinear B C D E (GeoLib.Builtins.para_strict_symm h3)).1))) (GeoLib.Builtins.coll_swap_12 h1)), (GeoLib.Builtins.para_strict_ne_left h3), (GeoLib.Builtins.ncoll_coll_ne (GeoLib.Builtins.ncoll_swap_12 ((GeoLib.Statements.para_strict_noncollinear D E B C h3).1)) (GeoLib.Builtins.coll_swap_12 h1)), ?_⟩
           have a2 := GeoLib.Builtins.eqangle_eq a2
@@ -4731,7 +4731,7 @@ theorem proof_parallel_cut_triangle_similar {Pt : Type} [EuclidGeom Pt] [EuclidG
           try rw [GeoLib.Builtins.angMeasure_comm E D B] at h_ray_4
           try rw [GeoLib.Builtins.angMeasure_comm E D B] at h_ray_5
           try rw [GeoLib.Builtins.angMeasure_comm E D B]
-          linear_combination (-1 : ℝ) * a2 + (1 : ℝ) * a5 + (1 : ℝ) * m1 + (-1 : ℝ) * m2 + (-1 : ℝ) * h_ray_4 + (1 : ℝ) * h_ray_5
+          linear_combination (-1 : ℝ) * a2 + (1 : ℝ) * a5 + (1 : ℝ) * m1 + (-1 : ℝ) * m2 + (1 : ℝ) * h_ray_4 + (-1 : ℝ) * h_ray_5
         exact GeoLib.Builtins.simtri_intro h4 ((GeoLib.Statements.para_strict_noncollinear A D E F w1).1) h_ea0_ h_ea1_ h_ea2_ s7 (GeoLib.Builtins.eqratio_swap_4 (GeoLib.Builtins.eqratio_swap_3 (GeoLib.Builtins.eqratio_symm s8)))
       exact a6
     · exact False.elim ((Ne.symm (GeoLib.Builtins.ncoll_coll_ne ((GeoLib.Statements.para_strict_noncollinear D E B C h3).2) (GeoLib.Builtins.coll_swap_12 h2))) c2)
@@ -4743,17 +4743,17 @@ theorem proof_parallel_cut_triangle_similar {Pt : Type} [EuclidGeom Pt] [EuclidG
       have b5 : (GeoLib.corresponding A B C A D E (EuclidGeom.lineOf B D)) := (GeoLib.Builtins.corresponding_swap_2 (GeoLib.Builtins.corresponding_swap_1 (GeoLib.Statements.corresponding_from_position C B A E D A (GeoLib.Builtins.coll_swap_12 (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.coll_swap_12 h1))) (GeoLib.Builtins.coll_swap_12 (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.coll_swap_12 h1))) (GeoLib.Builtins.sameSide_coll_replace b3 (GeoLib.Builtins.coll_refl_23 A B) (GeoLib.Builtins.coll_swap_23 h1) (Ne.symm (GeoLib.Builtins.ncoll_ne_13 ((GeoLib.Statements.para_strict_noncollinear D E B C h3).1)))) (GeoLib.Builtins.ncoll_swap_12 ((GeoLib.Statements.para_strict_noncollinear B C D E (GeoLib.Builtins.para_strict_symm h3)).1)) (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 ((GeoLib.Statements.para_strict_noncollinear D E B C h3).1))) b4 (GeoLib.Builtins.ne_gt_segLen_zero (GeoLib.Builtins.ncoll_coll_ne (GeoLib.Builtins.ncoll_swap_23 ((GeoLib.Statements.para_strict_noncollinear B C D E (GeoLib.Builtins.para_strict_symm h3)).2)) (GeoLib.Builtins.coll_swap_12 h2))) (GeoLib.Builtins.between_symm c3))))
       have b6 : (GeoLib.eqangle A B C A D E) := (GeoLib.Builtins.eqangle_swap_rhs (GeoLib.Builtins.eqangle_swap_lhs (proof_parallel_property_corresponding_angle C B A E D A (GeoLib.Builtins.para_strict_line_comm_right (GeoLib.Builtins.para_strict_line_comm_left (GeoLib.Builtins.para_strict_symm h3))) (GeoLib.Builtins.ncoll_swap_23 ((GeoLib.Statements.para_strict_noncollinear B C D E (GeoLib.Builtins.para_strict_symm h3)).1)) (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_swap_23 ((GeoLib.Statements.para_strict_noncollinear D E B C h3).1))) (GeoLib.Builtins.corresponding_swap_2 (GeoLib.Builtins.corresponding_swap_1 b5)))))
       have b8 : (GeoLib.eqangle B A C D A E) := by
-        have h_ray_0 := GeoLib.Builtins.ang_ray_between_left E c3
-        have h_ray_1 := GeoLib.Builtins.ang_ray_between_left C c3
-        have h_ray_2 := GeoLib.Builtins.ang_ray_between_left D b1
-        have h_ray_3 := GeoLib.Builtins.ang_ray_between_left B b1
+        have h_ray_0 := GeoLib.Builtins.ang_ray_between_left C c3
+        have h_ray_1 := GeoLib.Builtins.ang_ray_between_left E c3
+        have h_ray_2 := GeoLib.Builtins.ang_ray_between_left B b1
+        have h_ray_3 := GeoLib.Builtins.ang_ray_between_left D b1
         refine ⟨(GeoLib.Builtins.ncoll_coll_ne (GeoLib.Builtins.ncoll_swap_23 ((GeoLib.Statements.para_strict_noncollinear B C D E (GeoLib.Builtins.para_strict_symm h3)).2)) (GeoLib.Builtins.coll_swap_12 h2)), (Ne.symm (GeoLib.Builtins.ncoll_coll_ne (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 ((GeoLib.Statements.para_strict_noncollinear B C D E (GeoLib.Builtins.para_strict_symm h3)).1))) (GeoLib.Builtins.coll_swap_12 h1))), (GeoLib.Builtins.ncoll_coll_ne ((GeoLib.Statements.para_strict_noncollinear D E B C h3).2) (GeoLib.Builtins.coll_swap_12 h2)), (Ne.symm (GeoLib.Builtins.ncoll_coll_ne (GeoLib.Builtins.ncoll_swap_12 ((GeoLib.Statements.para_strict_noncollinear D E B C h3).1)) (GeoLib.Builtins.coll_swap_12 h1))), ?_⟩
-        try rw [GeoLib.Builtins.angMeasure_comm C A B] at h_ray_1
-        try rw [GeoLib.Builtins.angMeasure_comm C A B] at h_ray_2
-        try rw [GeoLib.Builtins.angMeasure_comm C A B]
-        try rw [GeoLib.Builtins.angMeasure_comm D A C] at h_ray_1
-        try rw [GeoLib.Builtins.angMeasure_comm D A C] at h_ray_2
-        try rw [GeoLib.Builtins.angMeasure_comm D A C]
+        try rw [GeoLib.Builtins.angMeasure_comm E A B] at h_ray_1
+        try rw [GeoLib.Builtins.angMeasure_comm E A B] at h_ray_2
+        try rw [GeoLib.Builtins.angMeasure_comm E A B]
+        try rw [GeoLib.Builtins.angMeasure_comm E A D] at h_ray_1
+        try rw [GeoLib.Builtins.angMeasure_comm E A D] at h_ray_2
+        try rw [GeoLib.Builtins.angMeasure_comm E A D]
         linear_combination (-1 : ℝ) * h_ray_1 + (-1 : ℝ) * h_ray_2
       have b7 : (GeoLib.simtri A B C A D E) := by
         have h_er_0 : GeoLib.eqratio A B A D B C D E := s7
@@ -4804,17 +4804,17 @@ theorem proof_parallel_cut_triangle_similar {Pt : Type} [EuclidGeom Pt] [EuclidG
       have e5 : (GeoLib.corresponding A B C A D E (EuclidGeom.lineOf B D)) := (GeoLib.Builtins.corresponding_line_comm (GeoLib.Builtins.corresponding_swap_2 (GeoLib.Builtins.corresponding_swap_1 (GeoLib.Builtins.corresponding_symm (GeoLib.Statements.corresponding_from_position E D A C B A (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.coll_swap_12 h1)) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.coll_swap_12 h1)) (GeoLib.Builtins.sameSide_coll_replace (GeoLib.Builtins.sameSide_symm e3) (GeoLib.Builtins.coll_refl_23 A D) h1 (GeoLib.Builtins.ncoll_ne_13 ((GeoLib.Statements.para_strict_noncollinear D E B C h3).1))) (GeoLib.Builtins.ncoll_swap_12 ((GeoLib.Statements.para_strict_noncollinear D E B C h3).1)) (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 ((GeoLib.Statements.para_strict_noncollinear B C D E (GeoLib.Builtins.para_strict_symm h3)).1))) e4 (GeoLib.Builtins.ne_gt_segLen_zero (GeoLib.Builtins.ncoll_coll_ne ((GeoLib.Statements.para_strict_noncollinear D E B C h3).2) (GeoLib.Builtins.coll_swap_12 h2))) (GeoLib.Builtins.between_symm c5))))))
       have e6 : (GeoLib.eqangle A B C A D E) := (GeoLib.Builtins.eqangle_swap_rhs (GeoLib.Builtins.eqangle_swap_lhs (proof_parallel_property_corresponding_angle C B A E D A (GeoLib.Builtins.para_strict_line_comm_right (GeoLib.Builtins.para_strict_line_comm_left (GeoLib.Builtins.para_strict_symm h3))) (GeoLib.Builtins.ncoll_swap_23 ((GeoLib.Statements.para_strict_noncollinear B C D E (GeoLib.Builtins.para_strict_symm h3)).1)) (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_swap_23 ((GeoLib.Statements.para_strict_noncollinear D E B C h3).1))) (GeoLib.Builtins.corresponding_swap_2 (GeoLib.Builtins.corresponding_swap_1 e5)))))
       have e8 : (GeoLib.eqangle B A C D A E) := by
-        have h_ray_0 := GeoLib.Builtins.ang_ray_between_left E c5
-        have h_ray_1 := GeoLib.Builtins.ang_ray_between_left C c5
-        have h_ray_2 := GeoLib.Builtins.ang_ray_between_left D e1
-        have h_ray_3 := GeoLib.Builtins.ang_ray_between_left B e1
+        have h_ray_0 := GeoLib.Builtins.ang_ray_between_left C c5
+        have h_ray_1 := GeoLib.Builtins.ang_ray_between_left E c5
+        have h_ray_2 := GeoLib.Builtins.ang_ray_between_left B e1
+        have h_ray_3 := GeoLib.Builtins.ang_ray_between_left D e1
         refine ⟨(GeoLib.Builtins.ncoll_coll_ne (GeoLib.Builtins.ncoll_swap_23 ((GeoLib.Statements.para_strict_noncollinear B C D E (GeoLib.Builtins.para_strict_symm h3)).2)) (GeoLib.Builtins.coll_swap_12 h2)), (Ne.symm (GeoLib.Builtins.ncoll_coll_ne (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 ((GeoLib.Statements.para_strict_noncollinear B C D E (GeoLib.Builtins.para_strict_symm h3)).1))) (GeoLib.Builtins.coll_swap_12 h1))), (GeoLib.Builtins.ncoll_coll_ne ((GeoLib.Statements.para_strict_noncollinear D E B C h3).2) (GeoLib.Builtins.coll_swap_12 h2)), (Ne.symm (GeoLib.Builtins.ncoll_coll_ne (GeoLib.Builtins.ncoll_swap_12 ((GeoLib.Statements.para_strict_noncollinear D E B C h3).1)) (GeoLib.Builtins.coll_swap_12 h1))), ?_⟩
-        try rw [GeoLib.Builtins.angMeasure_comm C A B] at h_ray_1
-        try rw [GeoLib.Builtins.angMeasure_comm C A B] at h_ray_2
-        try rw [GeoLib.Builtins.angMeasure_comm C A B]
-        try rw [GeoLib.Builtins.angMeasure_comm D A C] at h_ray_1
-        try rw [GeoLib.Builtins.angMeasure_comm D A C] at h_ray_2
-        try rw [GeoLib.Builtins.angMeasure_comm D A C]
+        try rw [GeoLib.Builtins.angMeasure_comm E A B] at h_ray_1
+        try rw [GeoLib.Builtins.angMeasure_comm E A B] at h_ray_2
+        try rw [GeoLib.Builtins.angMeasure_comm E A B]
+        try rw [GeoLib.Builtins.angMeasure_comm E A D] at h_ray_1
+        try rw [GeoLib.Builtins.angMeasure_comm E A D] at h_ray_2
+        try rw [GeoLib.Builtins.angMeasure_comm E A D]
         linear_combination (1 : ℝ) * h_ray_1 + (1 : ℝ) * h_ray_2
       have e7 : (GeoLib.simtri A B C A D E) := by
         have h_er_0 : GeoLib.eqratio A B A D B C D E := s7
@@ -5103,7 +5103,7 @@ theorem proof_similar_triangle_judgment_aa {Pt : Type} [EuclidGeom Pt] [EuclidGe
         have s1 := GeoLib.Builtins.eqangle_eq s1
         have h1 := GeoLib.Builtins.eqangle_eq h1
         linear_combination (1 : ℝ) * s1 + (-1 : ℝ) * h1
-      have s3 : (GeoLib.congtri A G H D E F) := (GeoLib.Statements.congruent_triangle_judgment_sas A G H D E F (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_transfer_coll_ne (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_transfer_coll_ne (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_swap_23 h3)) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.coll_swap_12 ((GeoLib.Statements.onRay_collinear_forward A B G h_G_1).1))) (GeoLib.Builtins.cong_ne_left h_G_2 (Ne.symm (GeoLib.Builtins.eqangle_ne_45 h1))))))) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.coll_swap_12 ((GeoLib.Statements.onRay_collinear_forward A C H h_H_1).1))) (GeoLib.Builtins.cong_ne_left h_H_2 (GeoLib.Builtins.eqangle_ne_56 h1)))) h_G_2 (GeoLib.Builtins.eqangle_symm s2) h_H_2)
+      have s3 : (GeoLib.congtri A G H D E F) := (GeoLib.Statements.congruent_triangle_judgment_sas A G H D E F (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_transfer_coll_ne (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_transfer_coll_ne (GeoLib.Builtins.ncoll_swap_12 h3) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.coll_swap_12 ((GeoLib.Statements.onRay_collinear_forward A C H h_H_1).1))) (GeoLib.Builtins.cong_ne_left h_H_2 (GeoLib.Builtins.eqangle_ne_56 h1)))))) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.coll_swap_12 ((GeoLib.Statements.onRay_collinear_forward A B G h_G_1).1))) (GeoLib.Builtins.cong_ne_left h_G_2 (Ne.symm (GeoLib.Builtins.eqangle_ne_45 h1)))))) h_G_2 (GeoLib.Builtins.eqangle_symm s2) h_H_2)
       have s4 : (GeoLib.eqangle A G H D E F) := (GeoLib.Statements.congruent_triangle_property_angle_equal_c1 G A H E D F (Ne.symm (GeoLib.Builtins.cong_ne_left h_G_2 (Ne.symm (GeoLib.Builtins.eqangle_ne_45 h1)))) (GeoLib.Builtins.ncoll_ne_23 (GeoLib.Builtins.congtri_ncoll_left s3)) (GeoLib.Builtins.eqangle_ne_45 h1) (GeoLib.Builtins.eqangle_ne_56 h2) (GeoLib.Builtins.congtri_swap_12 s3))
       have s5 : (GeoLib.eqangle A B C A G H) := by
         refine ⟨(Ne.symm (GeoLib.Builtins.eqangle_ne_12 h1)), (GeoLib.Builtins.eqangle_ne_23 h2), (GeoLib.Builtins.cong_ne_left h_G_2 (Ne.symm (GeoLib.Builtins.eqangle_ne_45 h1))), (GeoLib.Builtins.ncoll_ne_23 (GeoLib.Builtins.congtri_ncoll_left s3)), ?_⟩
@@ -5130,7 +5130,7 @@ theorem proof_similar_triangle_judgment_aa {Pt : Type} [EuclidGeom Pt] [EuclidGe
         have v1 := GeoLib.Builtins.eqangle_eq v1
         have h1 := GeoLib.Builtins.eqangle_eq h1
         linear_combination (1 : ℝ) * v1 + (-1 : ℝ) * h1
-      have v3 : (GeoLib.congtri A P Q D E F) := (GeoLib.Statements.congruent_triangle_judgment_sas A P Q D E F (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_transfer_coll_ne (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_transfer_coll_ne (GeoLib.Builtins.ncoll_swap_12 h3) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.coll_swap_12 ((GeoLib.Statements.onRay_collinear_forward A C Q h_Q_1).1))) (GeoLib.Builtins.cong_ne_left h_Q_2 (GeoLib.Builtins.eqangle_ne_56 h1)))))) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.coll_swap_12 ((GeoLib.Statements.onRay_collinear_forward A B P h_P_1).1))) (GeoLib.Builtins.cong_ne_left h_P_2 (Ne.symm (GeoLib.Builtins.eqangle_ne_45 h1)))))) h_P_2 (GeoLib.Builtins.eqangle_symm v2) h_Q_2)
+      have v3 : (GeoLib.congtri A P Q D E F) := (GeoLib.Statements.congruent_triangle_judgment_sas A P Q D E F (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_transfer_coll_ne (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_transfer_coll_ne (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_swap_23 h3)) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.coll_swap_12 ((GeoLib.Statements.onRay_collinear_forward A B P h_P_1).1))) (GeoLib.Builtins.cong_ne_left h_P_2 (Ne.symm (GeoLib.Builtins.eqangle_ne_45 h1))))))) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.coll_swap_12 ((GeoLib.Statements.onRay_collinear_forward A C Q h_Q_1).1))) (GeoLib.Builtins.cong_ne_left h_Q_2 (GeoLib.Builtins.eqangle_ne_56 h1)))) h_P_2 (GeoLib.Builtins.eqangle_symm v2) h_Q_2)
       have v4 : (GeoLib.eqangle A P Q D E F) := (GeoLib.Statements.congruent_triangle_property_angle_equal_c1 P A Q E D F (Ne.symm (GeoLib.Builtins.cong_ne_left h_P_2 (Ne.symm (GeoLib.Builtins.eqangle_ne_45 h1)))) (GeoLib.Builtins.ncoll_ne_23 (GeoLib.Builtins.congtri_ncoll_left v3)) (GeoLib.Builtins.eqangle_ne_45 h1) (GeoLib.Builtins.eqangle_ne_56 h2) (GeoLib.Builtins.congtri_swap_12 v3))
       have v5 : (GeoLib.eqangle A B C A P Q) := by
         refine ⟨(Ne.symm (GeoLib.Builtins.eqangle_ne_12 h1)), (GeoLib.Builtins.eqangle_ne_23 h2), (GeoLib.Builtins.cong_ne_left h_P_2 (Ne.symm (GeoLib.Builtins.eqangle_ne_45 h1))), (GeoLib.Builtins.ncoll_ne_23 (GeoLib.Builtins.congtri_ncoll_left v3)), ?_⟩
@@ -7768,7 +7768,7 @@ theorem proof_similar_triangle_judgment_sas {Pt : Type} [EuclidGeom Pt] [EuclidG
         have s1 := GeoLib.Builtins.eqangle_eq s1
         have h2 := GeoLib.Builtins.eqangle_eq h2
         linear_combination (1 : ℝ) * s1 + (-1 : ℝ) * h2
-      have s3 : (GeoLib.congtri A P Q D E F) := (GeoLib.Statements.congruent_triangle_judgment_sas A P Q D E F (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_transfer_coll_ne (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_transfer_coll_ne (GeoLib.Builtins.ncoll_swap_12 h3) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.coll_swap_12 ((GeoLib.Statements.onRay_collinear_forward A C Q h_Q_1).1))) (GeoLib.Builtins.cong_ne_left h_Q_2 (GeoLib.Builtins.eqangle_ne_56 h2)))))) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.coll_swap_12 ((GeoLib.Statements.onRay_collinear_forward A B P h_P_1).1))) (GeoLib.Builtins.cong_ne_left h_P_2 (Ne.symm (GeoLib.Builtins.eqangle_ne_45 h2)))))) h_P_2 (GeoLib.Builtins.eqangle_symm s2) h_Q_2)
+      have s3 : (GeoLib.congtri A P Q D E F) := (GeoLib.Statements.congruent_triangle_judgment_sas A P Q D E F (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_transfer_coll_ne (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_transfer_coll_ne (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_swap_23 h3)) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.coll_swap_12 ((GeoLib.Statements.onRay_collinear_forward A B P h_P_1).1))) (GeoLib.Builtins.cong_ne_left h_P_2 (Ne.symm (GeoLib.Builtins.eqangle_ne_45 h2))))))) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.coll_swap_12 ((GeoLib.Statements.onRay_collinear_forward A C Q h_Q_1).1))) (GeoLib.Builtins.cong_ne_left h_Q_2 (GeoLib.Builtins.eqangle_ne_56 h2)))) h_P_2 (GeoLib.Builtins.eqangle_symm s2) h_Q_2)
       have s3a : (((EuclidGeom.segLen A P) + (EuclidGeom.segLen P B)) = (EuclidGeom.segLen A B)) := (GeoLib.Statements.segment_sum_split A P B (GeoLib.Builtins.between_to_inclusive s0b))
       have s3b : (((EuclidGeom.segLen A Q) + (EuclidGeom.segLen Q C)) = (EuclidGeom.segLen A C)) := (GeoLib.Statements.segment_sum_split A Q C (GeoLib.Builtins.between_to_inclusive s0d))
       have s4 : (GeoLib.eqratio A P A Q B P C Q) := by
@@ -9080,7 +9080,7 @@ theorem proof_median_trisect {Pt : Type} [EuclidGeom Pt] [EuclidGeomAxioms Pt] (
     have n1 : (GeoLib.ncoll A P Q) := (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_swap_23 ((GeoLib.Statements.para_strict_noncollinear P Q A B (GeoLib.Builtins.para_strict_symm m3))).1))
     have n2 : (GeoLib.ncoll B D E) := (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_swap_23 ((GeoLib.Statements.para_strict_noncollinear D E B A (GeoLib.Builtins.para_strict_line_comm_right (GeoLib.Builtins.para_strict_symm m1)))).1))
     have na : (GeoLib.ncoll A D E) := (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_swap_23 ((GeoLib.Statements.para_strict_noncollinear D E A B (GeoLib.Builtins.para_strict_symm m1))).1))
-    have n3 : (GeoLib.ncoll D P Q) := (proof_collinear_point_off_line P Q G D (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_transfer_coll_ne (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_transfer_coll_ne (GeoLib.Builtins.ncoll_swap_23 n0) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.midp_coll h_Q)) (GeoLib.Builtins.between_ne_23 r2))))) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.midp_coll h_P)) (GeoLib.Builtins.between_ne_23 r1)))) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.coll_swap_12 (GeoLib.Builtins.between_coll r1))) (GeoLib.Builtins.ne_gt_segLen_zero (GeoLib.Builtins.between_ne_13 r1)))
+    have n3 : (GeoLib.ncoll D P Q) := (proof_collinear_point_off_line P Q G D (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_transfer_coll_ne (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_transfer_coll_ne (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 n0)) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.midp_coll h_P)) (GeoLib.Builtins.between_ne_23 r1))))) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.midp_coll h_Q)) (GeoLib.Builtins.between_ne_23 r2))) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.coll_swap_12 (GeoLib.Builtins.between_coll r1))) (GeoLib.Builtins.ne_gt_segLen_zero (GeoLib.Builtins.between_ne_13 r1)))
     have n4 : (GeoLib.ncoll D E Q) := (proof_collinear_point_off_line E Q D D (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_transfer_coll_ne (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 ((GeoLib.Statements.same_side_noncollinear B E C D p3).2)))) (GeoLib.Builtins.coll_trans_ne (GeoLib.Builtins.coll_swap_12 h5) (GeoLib.Builtins.coll_swap_12 (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.midp_coll h_Q))) (GeoLib.Builtins.ncoll_coll_ne (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.not_sameSide_inclusive_ncoll_1 q5)) (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.coll_swap_12 h4)))) (GeoLib.Builtins.between_ne_13 r2)))) (GeoLib.Builtins.coll_refl_13 D E) (GeoLib.Builtins.ne_gt_segLen_zero (Ne.symm (GeoLib.Builtins.ncoll_coll_ne (GeoLib.Builtins.ncoll_swap_12 ((GeoLib.Statements.same_side_noncollinear B E C D p3).1)) (GeoLib.Builtins.midp_coll h2)))))
     have t1 : (GeoLib.para_strict (EuclidGeom.lineOf D E) (EuclidGeom.lineOf P Q)) := (proof_parallel_transitive D E P Q A B (GeoLib.Builtins.para_strict_symm m1) (GeoLib.Builtins.para_strict_symm m3) (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_transfer_coll_ne (GeoLib.Builtins.ncoll_swap_12 (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 ((GeoLib.Statements.same_side_noncollinear A D C E q3).2)))) (GeoLib.Builtins.coll_trans_ne (GeoLib.Builtins.coll_swap_12 h4) (GeoLib.Builtins.coll_swap_12 (GeoLib.Builtins.coll_swap_23 (GeoLib.Builtins.midp_coll h_P))) (GeoLib.Builtins.ncoll_coll_ne (GeoLib.Builtins.not_sameSide_inclusive_ncoll_1 p5) (GeoLib.Builtins.coll_swap_23 h5))) (GeoLib.Builtins.between_ne_13 r1))) (GeoLib.Builtins.ncoll_swap_23 (GeoLib.Builtins.ncoll_swap_12 n3)))
     have c1 : (GeoLib.cong D E P Q) := by

@@ -9,7 +9,7 @@ export function detectLocale(): Locale {
 export const UI: Record<Locale, Record<string, string>> = {
   en: {
     title: 'OMathGeo Blueprint',
-    subtitle: 'Theorem-Library-Backed Geometry Proof Diagnostics · Endorsed by Lean 4',
+    subtitle: 'Step-Level Geometry Proof Diagnostics · Endorsed by Lean 4',
     navHome: 'Overview',
     navGraph: 'Dependency Graph',
     navTracks: 'Open Tracks',
@@ -108,7 +108,7 @@ export const UI: Record<Locale, Record<string, string>> = {
   },
   zh: {
     title: 'OMathGeo Blueprint',
-    subtitle: '基于几何定理库的证明诊断底座 · Lean 4 内核背书',
+    subtitle: '步级几何证明诊断引擎 · Lean 4 内核背书',
     navHome: '首页概览',
     navGraph: '依赖蓝图',
     navTracks: '开放认领赛道',
