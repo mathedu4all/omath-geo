@@ -62,12 +62,12 @@ const COPY = {
     quickCards: [
       {
         id: 'verify-api',
-        tag: 'AI / Agent 开发者 · 在线诊断与编译',
-        title: '调用校验 API 检查 LLM 几何证明',
-        desc: '提交 .thm 证明即返回行号、缺失前提、候选规则与 Lean 4 源码（纯内存运行、不落盘、不用于训练）：',
+        tag: 'AI / Agent 开发者 · Skill + 远程 MCP + API',
+        title: '免克隆接入 Skill / MCP 或调用诊断 API',
+        desc: '安装 Skill 并配置远程 MCP（https://geo.omath.fun/mcp），或直接 POST /api/diagnose 与 /api/verify（纯内存运行、不落盘、不用于训练）：',
         code:
-          'curl -s -X POST https://geo.omath.fun/api/verify \\\n  -H "Content-Type: application/json" \\\n  -d \'{"thm": "<your .thm proof>"}\'',
-        cta: '打开 Playground 在线试玩 →',
+          'npx skills add mathedu4all/omath-geo --skill omathgeo-proof-check\n# 远程 MCP: https://geo.omath.fun/mcp\ncurl -s -X POST https://geo.omath.fun/api/diagnose \\\n  -H "Content-Type: application/json" -d \'{"thm": "<your .thm>"}\'',
+        cta: '打开 Playground 获取一键 Agent 指令 →',
         href: '/playground',
         internal: true,
       },
@@ -165,12 +165,12 @@ const COPY = {
     quickCards: [
       {
         id: 'verify-api',
-        tag: 'AI / Agent Builders · Live API',
-        title: 'Verify & Diagnose LLM Proofs via API',
-        desc: 'Submit a .thm proof to receive line-level missing-premise diagnostics and deterministic Lean 4 code (in-memory only, never stored or used for training):',
+        tag: 'AI / Agent Builders · Skill + Remote MCP + API',
+        title: 'Zero-Clone Skill, Remote MCP & Diagnostics API',
+        desc: 'Install the Skill and connect https://geo.omath.fun/mcp, or POST directly to /api/diagnose & /api/verify (in-memory only, never stored or used for training):',
         code:
-          'curl -s -X POST https://geo.omath.fun/api/verify \\\n  -H "Content-Type: application/json" \\\n  -d \'{"thm": "<your .thm proof>"}\'',
-        cta: 'Open Live Playground →',
+          'npx skills add mathedu4all/omath-geo --skill omathgeo-proof-check\n# Remote MCP: https://geo.omath.fun/mcp\ncurl -s -X POST https://geo.omath.fun/api/diagnose \\\n  -H "Content-Type: application/json" -d \'{"thm": "<your .thm>"}\'',
+        cta: 'Open Playground for 1-Click Agent Prompt →',
         href: '/playground',
         internal: true,
       },

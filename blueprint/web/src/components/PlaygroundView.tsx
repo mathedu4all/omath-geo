@@ -51,6 +51,8 @@ interface VerifyResponse {
   missing_premises?: string[]
   detail?: string
   hint?: string
+  report_url?: string
+  contribute_url?: string
   lean_code?: string
   steps_total?: number
   steps_exported?: number
@@ -189,20 +191,20 @@ const MCP_CONFIG_SNIPPET = `{
 }`
 
 const AGENT_PROMPT_ZH = `请帮我接入 OMathGeo 几何证明诊断工具，并校验/诊断下面这道题和解答：
-1. 配置远程 MCP（无需克隆仓库）：在当前客户端添加 HTTP MCP \`omathgeo\`，URL 为 \`https://geo.omath.fun/mcp\`；并参考 https://github.com/mathedu4all/omath-geo/blob/main/.agents/skills/omathgeo-proof-check/SKILL.md 的工作流（也可运行 \`npx skills add mathedu4all/omath-geo --skill omathgeo-proof-check\` 安装）。
+1. 配置远程 MCP（无需克隆仓库）：在当前客户端添加 HTTP MCP \`omathgeo\`，URL 为 \`https://geo.omath.fun/mcp\`；并参考 https://github.com/mathedu4all/omath-geo/blob/main/skills/omathgeo-proof-check/SKILL.md 的工作流（也可运行 \`npx skills add mathedu4all/omath-geo --skill omathgeo-proof-check\` 安装）。
 2. 严格忠实转写我的题目与证明过程为 .thm DSL（绝不替我偷偷补跳步或改对错误）：
    - 先用 \`lookup_geometry\` / \`search_rules\` 查准谓词与定理 ID，再用 \`check_dsl_syntax\` 预检；
    - 检验任意解题过程对错调用 \`diagnose_proof\`；提交定理库 PR 调用 \`verify_theorem\` 拿 Lean 4 代码。
-3. 把每一步的诊断结论（是否跳步、缺什么前提、反例是什么）以及修改建议告诉我。
+3. 解读 API 返回的每一步诊断结论（\`CLAIM_FALSE\` 反例 / \`SUBSTANTIVE_GAP\` 跳步 / \`SCOPE_NARROWING\` 特例化 / 隐含通过）以及修改建议。
 
 【把你的几何题目与解答贴在这里】`
 
 const AGENT_PROMPT_EN = `Set up OMathGeo for geometry proof diagnostics and check my proof:
-1. Configure the zero-clone remote HTTP MCP server \`omathgeo\` at \`https://geo.omath.fun/mcp\`, and follow the \`omathgeo-proof-check\` skill workflow (install via \`npx skills add mathedu4all/omath-geo --skill omathgeo-proof-check\` or read https://github.com/mathedu4all/omath-geo/blob/main/.agents/skills/omathgeo-proof-check/SKILL.md).
+1. Configure the zero-clone remote HTTP MCP server \`omathgeo\` at \`https://geo.omath.fun/mcp\`, and follow the \`omathgeo-proof-check\` skill workflow (install via \`npx skills add mathedu4all/omath-geo --skill omathgeo-proof-check\` or read https://github.com/mathedu4all/omath-geo/blob/main/skills/omathgeo-proof-check/SKILL.md).
 2. Faithfully transcribe the geometry problem and my proof below into .thm DSL without silently fixing mistakes or filling skipped steps:
    - Use \`lookup_geometry\`, \`search_rules\`, and \`check_dsl_syntax\` first;
    - Call \`diagnose_proof\` to grade/diagnose arbitrary proofs, or \`verify_theorem\` for theorem-library PRs.
-3. Report step-by-step verdicts (skipped steps, missing preconditions, counterexamples) and how to fix them.
+3. Interpret the API response (step-level \`CLAIM_FALSE\`, \`SUBSTANTIVE_GAP\`, \`SCOPE_NARROWING\`, counterexamples, and \`fix_hint\`) and explain how to fix the proof.
 
 [Paste your geometry problem & proof here]`
 
@@ -568,6 +570,28 @@ export function PlaygroundView({ locale }: Props) {
                     <strong>{locale === 'zh' ? '建议：' : 'Hint: '}</strong>
                     {result.hint}
                   </p>
+                )}
+                {(result.report_url || result.gap_type === 'dsl_vocabulary_gap' || result.gap_type === 'compiler_gap' || result.category === 'unknown_rule') && (
+                  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 10 }}>
+                    <a
+                      className="btn primary"
+                      style={{ padding: '4px 10px', fontSize: 12 }}
+                      href={result.report_url || 'https://github.com/mathedu4all/omath-geo/issues/new?template=feature_request.yml'}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {locale === 'zh' ? '去 GitHub 提交缺口 Issue →' : 'Report Gap on GitHub →'}
+                    </a>
+                    <a
+                      className="btn"
+                      style={{ padding: '4px 10px', fontSize: 12 }}
+                      href={result.contribute_url || 'https://github.com/mathedu4all/omath-geo/blob/main/AI_CONTRIBUTE.md'}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {locale === 'zh' ? '用 AI 顺手贡献这条定理 PR（赠免费 API Key）' : 'Co-Author Missing Theorem PR (Free API Key)'}
+                    </a>
+                  </div>
                 )}
               </div>
             )}

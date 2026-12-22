@@ -51,7 +51,7 @@ curl -s -X POST https://geo.omath.fun/api/verify \
 
 **Option 1: Zero-Clone Remote HTTP MCP + Skill (Recommended)**
 
-1. Install the Skill (or point your agent to [`.agents/skills/omathgeo-proof-check/SKILL.md`](.agents/skills/omathgeo-proof-check/SKILL.md)):
+1. Install the Skill (or point your agent to [`skills/omathgeo-proof-check/SKILL.md`](skills/omathgeo-proof-check/SKILL.md)):
    ```bash
    npx skills add mathedu4all/omath-geo --skill omathgeo-proof-check
    ```
@@ -78,6 +78,10 @@ Set up OMathGeo for geometry proof diagnostics and check my proof:
 
 [Paste your geometry problem & proof here]
 ```
+
+> **Hit a missing theorem, predicate, or transcription gap?**
+> - **Missing predicate / construction**: open a [Feature Request](https://github.com/mathedu4all/omath-geo/issues/new?template=feature_request.yml) with the minimal snippet;
+> - **Missing textbook/classical theorem**: open a [Theorem Issue](https://github.com/mathedu4all/omath-geo/issues/new?template=claim_theorem.yml) or let your AI agent co-author a `.thm` PR via [`AI_CONTRIBUTE.md`](AI_CONTRIBUTE.md) (**zero Lean barrier — merged proofs enter Apache-2.0 Mathlib4 permanently and unlock a free high-quota contributor API Key**).
 
 ---
 
@@ -167,6 +171,8 @@ OMathGeo/
 │   └── GeoLib/           # Synthetic proofs (GeoLib.Proofs) & native Mathlib4 theorem package (GeoLib.Mathlib.Theorems)
 ├── benchmark/            # Public Track A/B Autoformalization Benchmark & upstream signature catalog
 ├── blueprint/            # Open-source Blueprint web app (geo.omath.fun) & 3-track tasks.yaml (49 open theorems)
+├── omathgeo_mcp/         # Lightweight public stdio MCP server (offline DSL/rule lookup + hosted API bridge)
+├── skills/               # Public Agent Skills (omathgeo-proof-check: transcribe -> submit API -> interpret)
 ├── scripts/              # i18n check, DSL doc gen, axiom audit, Blueprint data & LLM runner
 ├── docs/
 │   ├── DSL.md            # Complete .thm syntax, 60 predicates, 43 constructions & 23 built-in rules

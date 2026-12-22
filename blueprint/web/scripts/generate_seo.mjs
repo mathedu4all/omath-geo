@@ -23,6 +23,12 @@ function escXml(str = '') {
   return escHtml(str)
 }
 
+function truncateDesc(str = '', maxLen = 158) {
+  const clean = String(str).replace(/\s+/g, ' ').trim()
+  if (clean.length <= maxLen) return clean
+  return `${clean.slice(0, maxLen - 1).trimEnd()}…`
+}
+
 function safeJsonLd(obj) {
   return JSON.stringify(obj).replace(/</g, '\\u003c')
 }
@@ -109,6 +115,8 @@ function main() {
     'User-agent: *',
     'Allow: /',
     'Disallow: /api/',
+    'Disallow: /mcp',
+    'Disallow: /metrics',
     '',
     `Sitemap: ${SITE_ORIGIN}/sitemap.xml`,
     '',
@@ -116,8 +124,8 @@ function main() {
   fs.writeFileSync(path.join(DIST_DIR, 'robots.txt'), robotsTxt, 'utf8')
 
   // 2. Top-level pages pre-rendered HTML
-  const homeTitle = 'OMathGeo Blueprint — Geometry Proof Diagnostics Backed by a Lean 4-Endorsed Theorem Library'
-  const homeDesc = `OMathGeo is a theorem-library-backed Euclidean geometry proof diagnostics product (${verifiedCount} zero-sorry, zero-custom-axiom Mathlib4 & Lean 4 theorems serving as the mathematical trust anchor), with bilingual (EN/ZH) two-column proofs and an interactive axiom-dependency DAG.`
+  const homeTitle = 'OMathGeo Blueprint — Step-Level Geometry Proof Diagnostics · Endorsed by Lean 4'
+  const homeDesc = `OMathGeo is a step-level Euclidean geometry proof diagnostics engine backed by a Lean 4-endorsed theorem library (${verifiedCount} zero-sorry, zero-custom-axiom Mathlib4 theorems), offering /api/diagnose, /api/verify, zero-clone remote MCP, and bilingual two-column proofs.`
   const featuredNodes = nodes
     .filter((n) => n.verificationTier === 'mathlib_proved')
     .sort((a, b) => (b.unlocksCount ?? 0) - (a.unlocksCount ?? 0))
@@ -151,12 +159,12 @@ function main() {
     },
     bodyHtml: `
       <header>
-        <h1>OMathGeo Blueprint — Geometry Proof Diagnostics Backed by a Lean 4-Endorsed Theorem Library</h1>
+        <h1>OMathGeo Blueprint — Step-Level Geometry Proof Diagnostics · Endorsed by Lean 4</h1>
         <p>${escHtml(homeDesc)}</p>
         <nav>
-          <a href="/graph">Dependency Graph (${graphNodes} nodes / ${graphEdges} edges)</a> ·
+          <a href="/playground">Diagnostics Playground, API &amp; Remote MCP</a> ·
           <a href="/tracks">Open Formalization Tracks</a> ·
-          <a href="/playground">Online .thm to Lean 4 Playground</a> ·
+          <a href="/graph">Dependency Graph (${graphNodes} nodes / ${graphEdges} edges)</a> ·
           <a href="${escHtml(repoUrl)}">GitHub Repository</a>
         </nav>
       </header>
@@ -193,7 +201,6 @@ function main() {
         <p><a href="/">Overview</a> · <a href="/tracks">Open Tracks</a> · <a href="/playground">Playground</a></p>
         <ul>
           ${nodes
-            .slice(0, 60)
             .map(
               (n) =>
                 `<li><a href="/t/${encodeURIComponent(n.id)}">${escHtml(n.en?.name || n.id)} (${escHtml(n.zh?.name || n.id)})</a></li>`,
@@ -206,7 +213,7 @@ function main() {
       canonicalPath: '/tracks',
       title: 'Open Formalization Tracks & Proof Optimization — OMathGeo Blueprint',
       description:
-        'Claim open Euclidean geometry theorems with zero Lean barrier: Track 0 beginner starters, Track 1 classical theorems, Proof Golf optimization, and Track 2 synthetic proofs.',
+        'Claim open Euclidean geometry theorems with zero Lean barrier: Track 0 beginner starters, Track 1 classical theorems, and Proof Golf canonical proof optimization.',
       jsonLd: {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
@@ -216,27 +223,33 @@ function main() {
       },
       bodyHtml: `
         <h1>Open Formalization Tracks &amp; Proof Optimization</h1>
-        <p>Contribute machine-verified Euclidean geometry theorems in Lean 4 &amp; Mathlib4 using .thm synthetic DSL and AI agents.</p>
+        <p>Contribute machine-verified Euclidean geometry theorems in Lean 4 &amp; Mathlib4 using .thm synthetic DSL and AI agents (zero Lean barrier, Apache-2.0 output, free contributor API keys).</p>
         <p><a href="/">Overview</a> · <a href="/graph">Dependency Graph</a> · <a href="/playground">Playground</a></p>`,
     },
     {
       file: 'playground.html',
       canonicalPath: '/playground',
-      title: 'Online .thm to Lean 4 Proof Playground — OMathGeo Blueprint',
+      title: 'Online Proof Diagnostics, Lean 4 Playground & Remote MCP — OMathGeo',
       description:
-        'Write synthetic Euclidean geometry proofs in .thm DSL and deterministically elaborate them into zero-sorry, zero-SMT Lean 4 code with structured diagnostics.',
+        'Diagnose geometry proofs step-by-step via /api/diagnose, elaborate .thm proofs to zero-SMT Lean 4 via /api/verify, or connect zero-clone remote MCP and omathgeo-proof-check Skill.',
       jsonLd: {
         '@context': 'https://schema.org',
         '@type': 'WebApplication',
-        name: 'OMathGeo .thm to Lean 4 Playground',
+        name: 'OMathGeo Proof Diagnostics & Lean 4 Playground',
         url: `${SITE_ORIGIN}/playground`,
         applicationCategory: 'EducationalApplication',
         operatingSystem: 'Web',
-        description: 'Online deterministic elaborator from .thm Euclidean geometry proofs to zero-SMT Lean 4 code.',
+        featureList: [
+          'DAG-free step-level proof diagnostics (/api/diagnose)',
+          'Deterministic zero-SMT Lean 4 elaboration (/api/verify)',
+          'Zero-clone remote HTTP MCP server (https://geo.omath.fun/mcp)',
+          'Agent Skill (npx skills add mathedu4all/omath-geo --skill omathgeo-proof-check)',
+        ],
+        description: 'Online step-level Euclidean geometry proof diagnostics and deterministic .thm to Lean 4 playground.',
       },
       bodyHtml: `
-        <h1>Online .thm to Lean 4 Proof Playground</h1>
-        <p>Elaborate human-readable synthetic Euclidean geometry proofs into zero-sorry, zero-SMT Lean 4 code directly in your browser.</p>
+        <h1>Online Proof Diagnostics, Lean 4 Playground &amp; Remote MCP</h1>
+        <p>Run DAG-free proof diagnostics (/api/diagnose), compile .thm proofs to zero-SMT Lean 4 (/api/verify), or connect your AI agent directly to https://geo.omath.fun/mcp with the omathgeo-proof-check skill.</p>
         <p><a href="/">Overview</a> · <a href="/graph">Dependency Graph</a> · <a href="/tracks">Open Tracks</a></p>`,
     },
   ]
@@ -264,7 +277,10 @@ function main() {
           : 'Open Euclidean geometry formalization entry in OMathGeo Blueprint.'
 
     const title = `${enName} (${zhName}) — ${kindLabel} | OMathGeo Lean 4`
-    const description = `${enName} (${node.id}): ${enStmt ? `${enStmt}. ` : ''}${tierNote} Bilingual two-column proof, dependency cone, and Lean 4 / Mathlib4 code.`
+    const description = truncateDesc(
+      `${enName} (${node.id}): ${enStmt ? `${enStmt}. ` : ''}${tierNote} Two-column proof & Lean 4 / Mathlib4 code.`,
+      158,
+    )
     const canonicalPath = `/t/${encodeURIComponent(node.id)}`
     const fullUrl = `${SITE_ORIGIN}${canonicalPath}`
 
@@ -366,7 +382,7 @@ function main() {
   const llmsTxt = [
     '# OMathGeo Blueprint',
     '',
-    '> Open-source, bilingual (English / Chinese) synthetic Euclidean geometry formalization, interactive dependency Blueprint, and autoformalization benchmark verified in Lean 4 and exported to zero-custom-axiom Mathlib4.',
+    '> Step-level Euclidean geometry proof diagnostics engine backed by a consistent, zero-custom-axiom Lean 4 & Mathlib4 theorem library—no SMT gap-filling. Supports DAG-free proof diagnostics (/api/diagnose), deterministic Lean 4 elaboration (/api/verify), zero-clone remote HTTP MCP, and an Agent Skill.',
     '',
     '## Key Facts',
     `- Canonical site: ${SITE_ORIGIN}/`,
@@ -376,11 +392,17 @@ function main() {
     `- Core textbook closure (Larson Ch 1-11): ${summary.core_textbook_verified ?? 137}/${summary.core_textbook_total ?? 143} verified`,
     `- OG Cover: ${OG_IMAGE}`,
     '',
+    '## AI Agent Integration (Zero-Clone MCP + Skill)',
+    `- Remote HTTP MCP endpoint: ${SITE_ORIGIN}/mcp (tools: lookup_geometry, search_rules, lookup_rules, check_dsl_syntax, diagnose_proof, verify_theorem)`,
+    `- Agent Skill install: \`npx skills add mathedu4all/omath-geo --skill omathgeo-proof-check\``,
+    `- Skill definition: ${repoUrl}/blob/main/skills/omathgeo-proof-check/SKILL.md`,
+    `- Hosted APIs (in-memory only, never stored or used for training): POST ${SITE_ORIGIN}/api/diagnose (DAG-free grading/diagnostics) and POST ${SITE_ORIGIN}/api/verify (strict theorem-library Lean 4 elaboration)`,
+    '',
     '## Main Pages',
-    `- [Overview](${SITE_ORIGIN}/): Project introduction, live stats, and quickstart snippets`,
+    `- [Overview](${SITE_ORIGIN}/): Project overview, live stats, and role-based quickstart`,
+    `- [Playground & MCP](${SITE_ORIGIN}/playground): Run /api/diagnose & /api/verify live, copy 1-click Agent prompt and MCP config`,
+    `- [Open Tracks](${SITE_ORIGIN}/tracks): Track 0 starter theorems (6 trapezoids), Track 1 classical theorems, Proof Golf optimization`,
     `- [Dependency Graph](${SITE_ORIGIN}/graph): Interactive concentric DAG and causal light cones`,
-    `- [Open Tracks](${SITE_ORIGIN}/tracks): Track 0 starter theorems, Track 1 classical theorems, Proof Golf optimization, Track 2 synthetic proofs`,
-    `- [Online Playground](${SITE_ORIGIN}/playground): Compile .thm synthetic proofs into zero-SMT Lean 4 code`,
     '',
     '## Featured Verified Theorems',
     ...featuredNodes.slice(0, 20).map(

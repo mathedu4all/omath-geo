@@ -11,7 +11,14 @@ export interface SeoConfig {
   path: string
   locale: Locale
   ogType?: 'website' | 'article'
+  noindex?: boolean
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>
+}
+
+function truncateDesc(str: string, maxLen = 158): string {
+  const clean = str.replace(/\s+/g, ' ').trim()
+  if (clean.length <= maxLen) return clean
+  return `${clean.slice(0, maxLen - 1).trimEnd()}…`
 }
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
@@ -90,9 +97,12 @@ export function buildRouteSeo(
       const title = isZh
         ? `${namePrimary}（${nameAlt}）— ${kindLabel} · OMathGeo Lean 4`
         : `${namePrimary} (${node.id}) — ${kindLabel} | OMathGeo Lean 4`
-      const description = isZh
-        ? `${namePrimary}（${node.id}）：${stmt ? `${stmt}。` : ''}${tierText}，支持中英双语两栏证明、证明树、交互几何画布与 Lean 4 / Mathlib4 源码核验。`
-        : `${namePrimary} (${node.id}): ${stmt ? `${stmt}. ` : ''}${tierText}. Inspect bilingual two-column proof, proof tree, interactive geometry canvas, and Lean 4 / Mathlib4 code.`
+      const description = truncateDesc(
+        isZh
+          ? `${namePrimary}（${node.id}）：${stmt ? `${stmt}。` : ''}${tierText}，双语两栏证明与 Lean 4 源码。`
+          : `${namePrimary} (${node.id}): ${stmt ? `${stmt}. ` : ''}${tierText}. Two-column proof & Lean 4 / Mathlib4 code.`,
+        158,
+      )
 
       const url = `${SITE_ORIGIN}/t/${encodeURIComponent(node.id)}`
       const jsonLd: Record<string, unknown> = {
@@ -126,6 +136,15 @@ export function buildRouteSeo(
       }
 
       return { title, description, path: `/t/${encodeURIComponent(node.id)}`, locale, ogType: 'article', jsonLd }
+    }
+    if (data) {
+      return {
+        title: isZh ? `未找到条目 (${id}) — OMathGeo Blueprint` : `Entry Not Found (${id}) — OMathGeo Blueprint`,
+        description: isZh ? `未在 OMathGeo 蓝图中找到条目 ${id}。` : `Theorem entry ${id} was not found in OMathGeo Blueprint.`,
+        path: cleanPath,
+        locale,
+        noindex: true,
+      }
     }
   }
 
@@ -245,6 +264,7 @@ export function useSeo(pathname: string, locale: Locale, data: BlueprintData | n
     document.title = cfg.title
 
     upsertMeta('name', 'description', cfg.description)
+    upsertMeta('name', 'robots', cfg.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1')
     upsertCanonical(canonicalUrl)
 
     upsertMeta('property', 'og:type', cfg.ogType ?? 'website')

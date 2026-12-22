@@ -23,7 +23,7 @@ verify-python:
 
 github_sync:
   stage: sync
-  image: alpine:3.20
+  image: "${GIT_CI_IMAGE:-alpine:3.20}"
   tags:
     - k8s-runner
   needs:
@@ -34,7 +34,7 @@ github_sync:
       when: manual
       allow_failure: true
   script:
-    - apk add --no-cache openssh-client git
+    - command -v git >/dev/null && command -v ssh >/dev/null || apk add --no-cache git openssh-client
     - mkdir -p ~/.ssh && chmod 700 ~/.ssh
     - ssh-keyscan github.com > ~/.ssh/known_hosts
     - chmod 644 ~/.ssh/known_hosts
@@ -59,7 +59,7 @@ github_sync:
 
 github_pull:
   stage: sync
-  image: alpine:3.20
+  image: "${GIT_CI_IMAGE:-alpine:3.20}"
   tags:
     - k8s-runner
   needs: []
@@ -71,7 +71,7 @@ github_pull:
       when: manual
       allow_failure: true
   script:
-    - apk add --no-cache openssh-client git curl
+    - command -v git >/dev/null && command -v ssh >/dev/null && command -v curl >/dev/null || apk add --no-cache git openssh-client curl
     - mkdir -p ~/.ssh && chmod 700 ~/.ssh
     - ssh-keyscan github.com >> ~/.ssh/known_hosts 2>/dev/null
     - ssh-keyscan "${CI_SERVER_HOST}" >> ~/.ssh/known_hosts 2>/dev/null

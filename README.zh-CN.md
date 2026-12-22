@@ -53,7 +53,7 @@ curl -s -X POST https://geo.omath.fun/api/verify \
 
 **方式一：零克隆直连远程 MCP + Skill（推荐）**
 
-1. 安装配套 Skill（或在对话中让 Agent 直接读取 [`.agents/skills/omathgeo-proof-check/SKILL.md`](.agents/skills/omathgeo-proof-check/SKILL.md)）：
+1. 安装配套 Skill（或在对话中让 Agent 直接读取 [`skills/omathgeo-proof-check/SKILL.md`](skills/omathgeo-proof-check/SKILL.md)）：
    ```bash
    npx skills add mathedu4all/omath-geo --skill omathgeo-proof-check
    ```
@@ -80,6 +80,10 @@ curl -s -X POST https://geo.omath.fun/api/verify \
 
 【把你的几何题目与解答贴在这里】
 ```
+
+> **使用中遇到转写不了、缺谓词或缺少常用定理？**
+> - **缺谓词 / 构造 / 表达能力**：带最小题干片段提交 [Feature Request Issue](https://github.com/mathedu4all/omath-geo/issues/new?template=feature_request.yml)；
+> - **缺常用定理**：提交 [Theorem 缺口 Issue](https://github.com/mathedu4all/omath-geo/issues/new?template=claim_theorem.yml)，或直接让你的 AI 助手按 [`AI_CONTRIBUTE.md`](AI_CONTRIBUTE.md) 顺手写成 `.thm` 提 PR（**零 Lean 门槛，合入即永久进入 Apache-2.0 Mathlib4 并赠个人免费高配额 API Key**）！
 
 ---
 
@@ -169,6 +173,8 @@ OMathGeo/
 │   └── GeoLib/           # 综合证明（GeoLib.Proofs）与原生 Mathlib4 定理包（GeoLib.Mathlib.Theorems）
 ├── benchmark/            # 公开 Track A/B 自动形式化评测集与上游定理签名目录
 ├── blueprint/            # 开源 Blueprint 前端（geo.omath.fun）与三赛道任务清单（49 条开放定理）
+├── omathgeo_mcp/         # 轻量公开 stdio MCP Server（离线查词表/语法预检 + 远端 API 代理）
+├── skills/               # 公开 Agent Skill（omathgeo-proof-check：转写 → 提交 API → 解读诊断）
 ├── scripts/              # i18n 校验、DSL 手册、公理审计、Blueprint 数据与 LLM 基线脚本
 ├── docs/
 │   ├── DSL.md            # 完整 .thm 语法规范、60 个谓词、43 种作图原语与 23 条内建规则手册
