@@ -254,7 +254,22 @@ export function PlaygroundView({ locale }: Props) {
         headers,
         body: JSON.stringify(payload),
       })
-      const data: VerifyResponse = await resp.json()
+      const rawText = await resp.text()
+      let data: VerifyResponse
+      try {
+        data = JSON.parse(rawText)
+      } catch {
+        setResult({
+          ok: false,
+          category: `http_${resp.status}`,
+          gap_type: 'network_error',
+          detail: `HTTP ${resp.status} ${resp.statusText}: ${rawText.slice(0, 200)}`,
+          hint: locale === 'zh'
+            ? `服务端未返回 JSON（${endpoint} 可能尚未部署或网关路由未更新）。`
+            : `Non-JSON response from ${endpoint} (check deployment or gateway routing).`,
+        })
+        return
+      }
       setResult(data)
       if (data.quota) setQuota(data.quota)
     } catch (err) {
