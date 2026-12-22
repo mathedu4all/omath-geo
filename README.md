@@ -47,24 +47,36 @@ curl -s -X POST https://geo.omath.fun/api/verify \
 
 > **Privacy**: Both `/api/verify` and `/api/diagnose` run **strictly in memory** — payloads are never stored, never used for training, and explicitly excluded from the CLA. Free high-quota `OMATH_GEO_API_KEY` grants are available for contributors and researchers (`omathfun@gmail.com`).
 
-### Connect `omathgeo-mcp` + Skill to Your Own AI Agent
+### Connect Skill + MCP to Your Own AI Agent (Zero-Clone or Local)
 
-Clone this repo and add the lightweight stdio MCP server below to Claude Code, Cursor, Codex, Antigravity, or WorkBuddy (includes offline DSL/rule lookup + syntax check, plus remote `verify_theorem` and `diagnose_proof`), paired with [`.agents/skills/omathgeo-proof-check/SKILL.md`](.agents/skills/omathgeo-proof-check/SKILL.md):
+**Option 1: Zero-Clone Remote HTTP MCP + Skill (Recommended)**
 
-```json
-{
-  "mcpServers": {
-    "omathgeo": {
-      "command": "python3",
-      "args": ["-m", "omathgeo_mcp"],
-      "cwd": "/path/to/omath-geo",
-      "env": {
-        "OMATH_GEO_API_URL": "https://geo.omath.fun",
-        "OMATH_GEO_API_KEY": ""
-      }
-    }
-  }
-}
+1. Install the Skill (or point your agent to [`.agents/skills/omathgeo-proof-check/SKILL.md`](.agents/skills/omathgeo-proof-check/SKILL.md)):
+   ```bash
+   npx skills add mathedu4all/omath-geo --skill omathgeo-proof-check
+   ```
+2. Add the remote MCP endpoint to Claude Code, Cursor, Codex, or Antigravity:
+   ```json
+   {
+     "mcpServers": {
+       "omathgeo": {
+         "type": "http",
+         "url": "https://geo.omath.fun/mcp"
+       }
+     }
+   }
+   ```
+   *(Or clone this repo and run offline-capable stdio mode: `"command": "python3", "args": ["-m", "omathgeo_mcp"], "cwd": "/path/to/omath-geo"`)*
+
+**Option 2: Copy & Paste This Prompt to Your AI Agent**
+
+```text
+Set up OMathGeo for geometry proof diagnostics and check my proof:
+1. Configure the remote HTTP MCP server `omathgeo` at `https://geo.omath.fun/mcp` and follow the `omathgeo-proof-check` skill workflow.
+2. Faithfully transcribe my problem and proof into .thm DSL without fixing mistakes or filling skipped steps; use `lookup_geometry` / `search_rules` / `check_dsl_syntax` first, then call `diagnose_proof` (or `verify_theorem` for Lean 4).
+3. Report step-by-step verdicts, missing preconditions, counterexamples, and how to fix them.
+
+[Paste your geometry problem & proof here]
 ```
 
 ---

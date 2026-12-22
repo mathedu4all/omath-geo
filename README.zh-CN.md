@@ -49,24 +49,36 @@ curl -s -X POST https://geo.omath.fun/api/verify \
 
 > **隐私与路线图说明**：Verify / Diagnose API **纯内存运行、不落盘、不用于模型训练、不适用 CLA**。个人贡献者与学术研究可免费申请高配额 `OMATH_GEO_API_KEY`（联系 `omathfun@gmail.com`）。
 
-### 在你自己的 AI Agent 中接入 `omathgeo-mcp` + Skill
+### 在你自己的 AI Agent 中接入 Skill + MCP（免克隆 / 本地两种方式）
 
-克隆本仓库后，直接在 Claude Code / Cursor / Codex / Antigravity / WorkBuddy 中添加以下 stdio MCP 配置（内置离线词表/定理检索 + 语法预检，并直连托管 `/api/verify` 与 `/api/diagnose`），配合 [`.agents/skills/omathgeo-proof-check/SKILL.md`](.agents/skills/omathgeo-proof-check/SKILL.md) 即可使用：
+**方式一：零克隆直连远程 MCP + Skill（推荐）**
 
-```json
-{
-  "mcpServers": {
-    "omathgeo": {
-      "command": "python3",
-      "args": ["-m", "omathgeo_mcp"],
-      "cwd": "/path/to/omath-geo",
-      "env": {
-        "OMATH_GEO_API_URL": "https://geo.omath.fun",
-        "OMATH_GEO_API_KEY": ""
-      }
-    }
-  }
-}
+1. 安装配套 Skill（或在对话中让 Agent 直接读取 [`.agents/skills/omathgeo-proof-check/SKILL.md`](.agents/skills/omathgeo-proof-check/SKILL.md)）：
+   ```bash
+   npx skills add mathedu4all/omath-geo --skill omathgeo-proof-check
+   ```
+2. 在 Claude Code / Cursor / Codex / Antigravity 中添加远程 HTTP MCP：
+   ```json
+   {
+     "mcpServers": {
+       "omathgeo": {
+         "type": "http",
+         "url": "https://geo.omath.fun/mcp"
+       }
+     }
+   }
+   ```
+   *(如需离线查词表/语法预检，也可克隆本仓库并用本地 stdio 模式：`"command": "python3", "args": ["-m", "omathgeo_mcp"], "cwd": "/path/to/omath-geo"`)*
+
+**方式二：直接复制下面这段话发给你的 AI Agent**
+
+```text
+请帮我接入 OMathGeo 几何证明诊断工具，并校验/诊断下面这道题和解答：
+1. 在当前客户端配置远程 HTTP MCP `omathgeo`（URL：`https://geo.omath.fun/mcp`），并遵循 `omathgeo-proof-check` Skill 工作流。
+2. 严格忠实转写我的题目与证明为 .thm DSL（绝不偷偷补跳步或改对错误），先用 `lookup_geometry` / `search_rules` / `check_dsl_syntax` 预检，再调用 `diagnose_proof`（诊断对错）或 `verify_theorem`（编译 Lean 4）。
+3. 把每一步的诊断结论、缺失前提、反例与修改建议告诉我。
+
+【把你的几何题目与解答贴在这里】
 ```
 
 ---

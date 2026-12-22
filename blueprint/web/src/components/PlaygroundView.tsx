@@ -182,16 +182,29 @@ const PRESETS: { id: string; mode: ApiMode; labelEn: string; labelZh: string; th
 const MCP_CONFIG_SNIPPET = `{
   "mcpServers": {
     "omathgeo": {
-      "command": "python3",
-      "args": ["-m", "omathgeo_mcp"],
-      "cwd": "/path/to/omath-geo",
-      "env": {
-        "OMATH_GEO_API_URL": "https://geo.omath.fun",
-        "OMATH_GEO_API_KEY": ""
-      }
+      "type": "http",
+      "url": "https://geo.omath.fun/mcp"
     }
   }
 }`
+
+const AGENT_PROMPT_ZH = `请帮我接入 OMathGeo 几何证明诊断工具，并校验/诊断下面这道题和解答：
+1. 配置远程 MCP（无需克隆仓库）：在当前客户端添加 HTTP MCP \`omathgeo\`，URL 为 \`https://geo.omath.fun/mcp\`；并参考 https://github.com/mathedu4all/omath-geo/blob/main/.agents/skills/omathgeo-proof-check/SKILL.md 的工作流（也可运行 \`npx skills add mathedu4all/omath-geo --skill omathgeo-proof-check\` 安装）。
+2. 严格忠实转写我的题目与证明过程为 .thm DSL（绝不替我偷偷补跳步或改对错误）：
+   - 先用 \`lookup_geometry\` / \`search_rules\` 查准谓词与定理 ID，再用 \`check_dsl_syntax\` 预检；
+   - 检验任意解题过程对错调用 \`diagnose_proof\`；提交定理库 PR 调用 \`verify_theorem\` 拿 Lean 4 代码。
+3. 把每一步的诊断结论（是否跳步、缺什么前提、反例是什么）以及修改建议告诉我。
+
+【把你的几何题目与解答贴在这里】`
+
+const AGENT_PROMPT_EN = `Set up OMathGeo for geometry proof diagnostics and check my proof:
+1. Configure the zero-clone remote HTTP MCP server \`omathgeo\` at \`https://geo.omath.fun/mcp\`, and follow the \`omathgeo-proof-check\` skill workflow (install via \`npx skills add mathedu4all/omath-geo --skill omathgeo-proof-check\` or read https://github.com/mathedu4all/omath-geo/blob/main/.agents/skills/omathgeo-proof-check/SKILL.md).
+2. Faithfully transcribe the geometry problem and my proof below into .thm DSL without silently fixing mistakes or filling skipped steps:
+   - Use \`lookup_geometry\`, \`search_rules\`, and \`check_dsl_syntax\` first;
+   - Call \`diagnose_proof\` to grade/diagnose arbitrary proofs, or \`verify_theorem\` for theorem-library PRs.
+3. Report step-by-step verdicts (skipped steps, missing preconditions, counterexamples) and how to fix them.
+
+[Paste your geometry problem & proof here]`
 
 const VERDICT_COLORS: Record<string, { color: string; bg: string; border: string }> = {
   VERIFIED_EXPLICIT: { color: '#15803d', bg: '#dcfce7', border: '#16a34a' },
@@ -211,6 +224,7 @@ export function PlaygroundView({ locale }: Props) {
   const [loading, setLoading] = useState(false)
   const [copied, setCopied] = useState(false)
   const [copiedMcp, setCopiedMcp] = useState(false)
+  const [copiedPrompt, setCopiedPrompt] = useState(false)
   const [quota, setQuota] = useState<QuotaInfo | null>(null)
   const [result, setResult] = useState<VerifyResponse | null>(null)
 
@@ -299,6 +313,14 @@ export function PlaygroundView({ locale }: Props) {
     navigator.clipboard.writeText(MCP_CONFIG_SNIPPET).then(() => {
       setCopiedMcp(true)
       setTimeout(() => setCopiedMcp(false), 1500)
+    })
+  }
+
+  const agentPrompt = locale === 'zh' ? AGENT_PROMPT_ZH : AGENT_PROMPT_EN
+  const copyPrompt = () => {
+    navigator.clipboard.writeText(agentPrompt).then(() => {
+      setCopiedPrompt(true)
+      setTimeout(() => setCopiedPrompt(false), 1500)
     })
   }
 
@@ -556,12 +578,29 @@ export function PlaygroundView({ locale }: Props) {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 8 }}>
             <strong>
               {locale === 'zh'
-                ? '在你的 AI Agent 中接入 omathgeo-mcp（Claude Code / Cursor / Codex / Antigravity）'
-                : 'Connect omathgeo-mcp to Your AI Agent (Claude Code / Cursor / Codex / Antigravity)'}
+                ? '一键复制给你的 AI Agent（免克隆接入 Skill + 远程 MCP）'
+                : 'Copy This Prompt to Your AI Agent (Zero-Clone Skill + Remote MCP)'}
             </strong>
-            <button className="chip" onClick={copyMcp}>
-              {copiedMcp ? t.copied : t.copyCode}
+            <button className="btn primary" style={{ padding: '4px 12px', fontSize: 12 }} onClick={copyPrompt}>
+              {copiedPrompt ? t.copied : (locale === 'zh' ? '复制 Agent 指令' : 'Copy Agent Prompt')}
             </button>
+          </div>
+          <pre className="code-block" style={{ margin: '0 0 12px', fontSize: 12, whiteSpace: 'pre-wrap' }}>
+            {agentPrompt}
+          </pre>
+
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 8 }}>
+            <strong style={{ fontSize: 13 }}>
+              {locale === 'zh'
+                ? '远程 MCP 配置（https://geo.omath.fun/mcp · 也支持本地 stdio: python3 -m omathgeo_mcp）'
+                : 'Remote MCP Config (https://geo.omath.fun/mcp · or local stdio: python3 -m omathgeo_mcp)'}
+            </strong>
+            <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+              <code style={{ fontSize: 11.5 }}>npx skills add mathedu4all/omath-geo --skill omathgeo-proof-check</code>
+              <button className="chip" onClick={copyMcp}>
+                {copiedMcp ? t.copied : t.copyCode}
+              </button>
+            </div>
           </div>
           <pre className="code-block" style={{ margin: 0, fontSize: 12 }}>
             {MCP_CONFIG_SNIPPET}
