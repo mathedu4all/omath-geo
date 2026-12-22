@@ -1,0 +1,17 @@
+name: "Track 0: Good First PR (Core Trapezoids)"
+description: Claim one of the beginner-friendly middle-school trapezoid theorems (zero Lean barrier)
+title: "[Good First] <theorem_id>"
+labels: ["good first issue", "track:starter"]
+body:
+  - type: input
+    id: theorem_id
+    attributes:
+      label: Track 0 Theorem ID
+      placeholder: e.g., isosceles_trapezoid_property_base_angles_equal
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes (Optional)
+      placeholder: Using AI_CONTRIBUTE.md with Claude Code / Cursor / Codex / Antigravity.

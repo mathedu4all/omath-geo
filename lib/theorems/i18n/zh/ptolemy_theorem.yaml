@@ -1,0 +1,6 @@
+schema: 1
+name: 托勒密定理
+template: |-
+  ∵ {A}{B}{C}{D} 是圆 {W} 的内接四边形
+  ∴ |{A}-{C}|·|{B}-{D}| = |{A}-{B}|·|{C}-{D}| + |{B}-{C}|·|{D}-{A}|
+status: draft

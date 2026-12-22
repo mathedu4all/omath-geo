@@ -1,7 +1,7 @@
 import GeoLib.Predicates
 
 /-!
-# GeoLib.Statements — 198/429 `.thm` Statements (219 Lean Declarations, Auto-Generated)
+# GeoLib.Statements — 198/434 `.thm` Statements (219 Lean Declarations, Auto-Generated)
 
 Generated from `lib/theorems/*.thm` by `scripts/export_lean.py`. Do not edit manually.
 Order: axioms -> definitions -> referenced unproved lemmas in topological proof-dependency order.

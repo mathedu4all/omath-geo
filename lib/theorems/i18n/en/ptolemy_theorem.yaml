@@ -1,0 +1,6 @@
+schema: 1
+name: Ptolemy's Theorem
+template: |-
+  ∵ {A}{B}{C}{D} is a cyclic quadrilateral on {W}
+  ∴ |{A}-{C}|·|{B}-{D}| = |{A}-{B}|·|{C}-{D}| + |{B}-{C}|·|{D}-{A}|
+status: draft

@@ -1,0 +1,6 @@
+schema: 1
+name: 婆罗摩笈多定理
+template: |-
+  ∵ 圆 {W} 内接四边形 {A}{B}{C}{D} 的对角线 {A}{C} ⊥ {B}{D} 于 {P}，且 {M} 为 {B}{C} 中点
+  ∴ {P}{M} ⊥ {A}{D}
+status: draft

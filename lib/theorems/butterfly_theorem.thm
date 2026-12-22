@@ -1,0 +1,9 @@
+theorem butterfly_theorem(W, M, P, Q, A, B, C, D, X, Y)
+  objects   :
+    point M, P, Q, A, B, C, D, X, Y
+    circle W
+  premise   : onCircle(P, W), onCircle(Q, W), midp(M, P, Q), ¬same_point(P, Q), onCircle(A, W), onCircle(B, W), onCircle(C, W), onCircle(D, W), coll(M, A, B), coll(M, C, D), ¬same_point(A, B), ¬same_point(C, D), ¬same_point(A, D), ¬same_point(B, C), coll(X, A, D), coll(X, P, Q), coll(Y, B, C), coll(Y, P, Q), ¬sameSide(A, D, line(P, Q), boundary: include), ¬sameSide(B, C, line(P, Q), boundary: include)
+  conclude  : midp(M, X, Y)
+  topic     : circle, similarity
+  kind      : theorem
+  ref       : hartshorne=none

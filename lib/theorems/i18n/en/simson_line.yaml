@@ -1,0 +1,6 @@
+schema: 1
+name: Simson Line Theorem
+template: |-
+  ∵ {A}, {B}, {C}, {P} lie on circle {W}, and {D}, {E}, {F} are the feet of perpendiculars from {P} to {B}{C}, {C}{A}, {A}{B}
+  ∴ {D}, {E}, {F} are collinear
+status: draft

@@ -56,6 +56,8 @@ jobs:
               sys.exit(0)
 
           print(f"Found {len(thm_files)} added/modified .thm file(s): {[p.stem for p in thm_files]}")
+          report_lines = ["## OMathGeo Automated Proof & Pareto Check\n"]
+          any_failed = False
           for p in thm_files:
               tid = p.stem
               thm = parse_theorem(p.read_text(encoding="utf-8"), p.name)
@@ -63,5 +65,56 @@ jobs:
               if thm.proof_body.strip():
                   cmd.extend(["--remote", "--lean"])
               print(f"==> Running: {' '.join(cmd)}")
-              subprocess.run(cmd, check=True)
+              proc = subprocess.run(cmd, text=True, capture_output=True)
+              sys.stdout.write(proc.stdout)
+              sys.stderr.write(proc.stderr)
+              status_icon = "✅" if proc.returncode == 0 else "❌"
+              if proc.returncode != 0:
+                  any_failed = True
+              tail = (proc.stdout + "\n" + proc.stderr).strip()[-1800:]
+              report_lines.append(f"### {status_icon} `{tid}`\n```text\n{tail}\n```\n")
+
+              if proc.returncode == 0 and thm.proof_body.strip():
+                  diff_proc = subprocess.run(
+                      [sys.executable, "scripts/check_thm.py", tid, "--diff-metrics"],
+                      text=True,
+                      capture_output=True,
+                  )
+                  if diff_proc.stdout.strip():
+                      report_lines.append(f"<details><summary>Pareto Metrics (`--diff-metrics`)</summary>\n\n```text\n{diff_proc.stdout.strip()[-1200:]}\n```\n</details>\n")
+
+          Path("/tmp/pr_verify_report.md").write_text("\n".join(report_lines), encoding="utf-8")
+          if any_failed:
+              sys.exit(1)
           PY
+      - name: Post PR Diagnostic & Pareto Summary Comment
+        if: always() && github.event_name == 'pull_request'
+        continue-on-error: true
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const path = '/tmp/pr_verify_report.md';
+            if (!fs.existsSync(path)) return;
+            const body = fs.readFileSync(path, 'utf8');
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+            });
+            const existing = comments.find(c => c.body && c.body.includes('## OMathGeo Automated Proof & Pareto Check'));
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body,
+              });
+            }

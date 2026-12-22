@@ -1,0 +1,6 @@
+schema: 1
+name: Van Schooten's Theorem
+template: |-
+  ∵ △{A}{B}{C} is equilateral inscribed in {W} and {P} lies on arc {B}{C} opposite {A}
+  ∴ |{P}-{A}| = |{P}-{B}| + |{P}-{C}|
+status: draft

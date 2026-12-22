@@ -31,6 +31,51 @@ export function TracksView({ data, locale }: Props) {
               ? '无需 Lean 4 基础，挑一条开放定理或高收益优化候选，用 AI 协作提交经过 Lean 4 与 Mathlib4 内核校验的 PR。'
               : 'Pick a starter theorem, classical theorem, or proof-golf candidate and submit a Lean 4 / Mathlib4 kernel-verified PR with AI.'}
           </p>
+          <div
+            style={{
+              marginTop: 12,
+              padding: '12px 14px',
+              borderRadius: 10,
+              background: '#f0fdf4',
+              border: '1px solid #bbf7d0',
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: 10,
+              fontSize: 13,
+              color: '#14532d',
+            }}
+          >
+            <div>
+              <strong>
+                {locale === 'zh'
+                  ? '🎁 贡献者权益：'
+                  : '🎁 Contributor Perks: '}
+              </strong>
+              {locale === 'zh'
+                ? '合入的定理永久以 Apache-2.0 进入 Mathlib4 生态；PR 自动回复 Lean 4 诊断与 Pareto 指标；合并首条 PR 即赠个人免费高配额 API Key。'
+                : 'Merged proofs enter Apache-2.0 Mathlib4 permanently; CI Bot posts step-level Lean 4 & Pareto feedback on every PR; first merged PR unlocks a free high-quota API Key.'}
+            </div>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              <a
+                className="btn"
+                href={`${data.repoUrl}/blob/main/AI_CONTRIBUTE.md`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {locale === 'zh' ? 'AI 零门槛指南' : 'AI Quickstart'}
+              </a>
+              <a
+                className="btn primary"
+                href={`${data.repoUrl}/issues/new?template=request_api_key.yml`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {locale === 'zh' ? '申请免费 API Key →' : 'Request Free API Key →'}
+              </a>
+            </div>
+          </div>
         </header>
         {track0_starter.length > 0 && (
           <section className="track-section">

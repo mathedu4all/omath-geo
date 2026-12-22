@@ -1,0 +1,6 @@
+schema: 1
+name: 西姆松线定理
+template: |-
+  ∵ {A}、{B}、{C}、{P} 共圆 {W}，{D}、{E}、{F} 分别为 {P} 到 {B}{C}、{C}{A}、{A}{B} 的垂足
+  ∴ {D}、{E}、{F} 三点共线
+status: draft

@@ -1,0 +1,9 @@
+theorem van_schooten_theorem(A, B, C, P, W)
+  objects   :
+    point A, B, C, P
+    circle W
+  premise   : onCircle(A, W), onCircle(B, W), onCircle(C, W), onCircle(P, W), cong(A-B, B-C), cong(B-C, C-A), ncoll(A, B, C), ¬sameSide(A, P, line(B, C), boundary: include)
+  conclude  : |P-A| = |P-B| + |P-C|
+  topic     : circle, congruence
+  kind      : theorem
+  ref       : hartshorne=none

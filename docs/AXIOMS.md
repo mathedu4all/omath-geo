@@ -40,7 +40,7 @@ overlap with `UnprovedStatements`, **35/183** proofs carrying pure `[CoreAxioms 
 | `GeoLib.Model.R2.CoreAxioms` | 0 | 9 | 0 | `CoreStatementAxioms (ℝ × ℝ)` (all Cat 1 geometric axioms & Cat 2 predicate definitions) |
 | `GeoLib.Model.R2.Primitives` | 0 | 15 | 0 | `PrimitiveSymmetryAxioms (ℝ × ℝ)` & `ConstructionAxioms (ℝ × ℝ)` existence witnesses |
 | `GeoLib.Model.R2` | 0 | 2 | 0 | `instance : CoreAxioms (ℝ × ℝ)` consistency theorem (`coreAxioms_R2_consistent`, separate Lake target) |
-| `GeoLib.OpenProblems` | 0 | 0 | 48 |  |
+| `GeoLib.OpenProblems` | 0 | 0 | 53 |  |
 | `GeoLib.Predicates` | 0 | 2 | 69 | Predicate definitions (67 geometric predicates) |
 | `GeoLib.Proofs` | 0 | 183 | 0 | Deterministically compiled Lean 4 proofs (35 pure `[CoreAxioms Pt]`, 148 `[EuclidGeomAxioms Pt]`) |
 | `GeoLib.Statements` | 0 | 219 | 2 | `CoreStatementAxioms` + strictly disjoint `UnprovedStatements` (proved theorems excluded) |

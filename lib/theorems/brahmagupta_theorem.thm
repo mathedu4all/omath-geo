@@ -1,0 +1,9 @@
+theorem brahmagupta_theorem(A, B, C, D, P, M, W)
+  objects   :
+    point A, B, C, D, P, M
+    circle W
+  premise   : onCircle(A, W), onCircle(B, W), onCircle(C, W), onCircle(D, W), coll(P, A, C), coll(P, B, D), perp(line(A, C), line(B, D)), midp(M, B, C), ¬same_point(P, M), ¬same_point(A, D)
+  conclude  : perp(line(P, M), line(A, D))
+  topic     : circle, cyclic_quadrilateral, perpendicular
+  kind      : theorem
+  ref       : hartshorne=none

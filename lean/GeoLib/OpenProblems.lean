@@ -1,7 +1,7 @@
 import GeoLib.Predicates
 
 /-!
-# GeoLib.OpenProblems — 48 Unreferenced Open Theorem Statements (Auto-Generated)
+# GeoLib.OpenProblems — 53 Unreferenced Open Theorem Statements (Auto-Generated)
 
 Standalone `Prop` definitions for unproved `.thm` theorems not referenced by `GeoLib.Proofs`.
 Never imported by `GeoLib.Builtins` or `GeoLib.Proofs`, so they cannot pollute `EuclidGeomAxioms`.
@@ -63,6 +63,44 @@ def between_inner_transitivity_stmt {Pt : Type} [EuclidGeom Pt] (A : Pt) (B : Pt
   (GeoLib.between A B D) →
   (GeoLib.between B C D) →
   (GeoLib.between A B C)
+
+/-- `brahmagupta_theorem` (open theorem statement) -/
+def brahmagupta_theorem_stmt {Pt : Type} [EuclidGeom Pt] (A : Pt) (B : Pt) (C : Pt) (D : Pt) (P : Pt) (M : Pt) (W : EuclidGeom.Circle Pt) : Prop :=
+  (GeoLib.onCircle A W) →
+  (GeoLib.onCircle B W) →
+  (GeoLib.onCircle C W) →
+  (GeoLib.onCircle D W) →
+  (GeoLib.coll P A C) →
+  (GeoLib.coll P B D) →
+  (GeoLib.perp (EuclidGeom.lineOf A C) (EuclidGeom.lineOf B D)) →
+  (GeoLib.midp M B C) →
+  (¬ (GeoLib.same_point P M)) →
+  (¬ (GeoLib.same_point A D)) →
+  (GeoLib.perp (EuclidGeom.lineOf M P) (EuclidGeom.lineOf A D))
+
+/-- `butterfly_theorem` (open theorem statement) -/
+def butterfly_theorem_stmt {Pt : Type} [EuclidGeom Pt] (W : EuclidGeom.Circle Pt) (M : Pt) (P : Pt) (Q : Pt) (A : Pt) (B : Pt) (C : Pt) (D : Pt) (X : Pt) (Y : Pt) : Prop :=
+  (GeoLib.onCircle P W) →
+  (GeoLib.onCircle Q W) →
+  (GeoLib.midp M P Q) →
+  (¬ (GeoLib.same_point P Q)) →
+  (GeoLib.onCircle A W) →
+  (GeoLib.onCircle B W) →
+  (GeoLib.onCircle C W) →
+  (GeoLib.onCircle D W) →
+  (GeoLib.coll M A B) →
+  (GeoLib.coll M C D) →
+  (¬ (GeoLib.same_point A B)) →
+  (¬ (GeoLib.same_point C D)) →
+  (¬ (GeoLib.same_point A D)) →
+  (¬ (GeoLib.same_point B C)) →
+  (GeoLib.coll X A D) →
+  (GeoLib.coll X P Q) →
+  (GeoLib.coll Y B C) →
+  (GeoLib.coll Y P Q) →
+  (¬ (GeoLib.sameSide_inclusive A D (EuclidGeom.lineOf P Q))) →
+  (¬ (GeoLib.sameSide_inclusive B C (EuclidGeom.lineOf P Q))) →
+  (GeoLib.midp M X Y)
 
 /-- `ceva_necessity` (open theorem statement) -/
 def ceva_necessity_stmt {Pt : Type} [EuclidGeom Pt] (A : Pt) (B : Pt) (C : Pt) (D : Pt) (E : Pt) (F : Pt) : Prop :=
@@ -445,6 +483,15 @@ def power_of_point_secants_unsigned_stmt {Pt : Type} [EuclidGeom Pt] (P : Pt) (A
   (GeoLib.coll P C D) →
   (((EuclidGeom.segLen P A) * (EuclidGeom.segLen P B)) = ((EuclidGeom.segLen P C) * (EuclidGeom.segLen P D)))
 
+/-- `ptolemy_theorem` (open theorem statement) -/
+def ptolemy_theorem_stmt {Pt : Type} [EuclidGeom Pt] (A : Pt) (B : Pt) (C : Pt) (D : Pt) (W : EuclidGeom.Circle Pt) : Prop :=
+  (GeoLib.onCircle A W) →
+  (GeoLib.onCircle B W) →
+  (GeoLib.onCircle C W) →
+  (GeoLib.onCircle D W) →
+  (¬ (GeoLib.sameSide_inclusive B D (EuclidGeom.lineOf A C))) →
+  (((EuclidGeom.segLen A C) * (EuclidGeom.segLen B D)) = (((EuclidGeom.segLen A B) * (EuclidGeom.segLen C D)) + ((EuclidGeom.segLen B C) * (EuclidGeom.segLen D A))))
+
 /-- `reflections_in_intersecting_lines` (open theorem statement) -/
 def reflections_in_intersecting_lines_stmt {Pt : Type} [EuclidGeom Pt] (P : Pt) (A : Pt) (B : Pt) (K : EuclidGeom.Line Pt) (M : EuclidGeom.Line Pt) (FK : EuclidGeom.Transform Pt) (FM : EuclidGeom.Transform Pt) (U : EuclidGeom.Transform Pt) (A2 : Pt) : Prop :=
   (A2 ≠ P) →
@@ -470,6 +517,26 @@ def reflections_in_parallel_lines_stmt {Pt : Type} [EuclidGeom Pt] (K : EuclidGe
   (GeoLib.onLine P K) →
   (GeoLib.pointImage A2 U A) →
   ((GeoLib.translationTransform U) ∧ (GeoLib.perp (EuclidGeom.lineOf A A2) K) ∧ (GeoLib.perp (EuclidGeom.lineOf A A2) M) ∧ ((EuclidGeom.segLen A A2) = ((EuclidGeom.ptLineDist P M) * (2 : ℝ))))
+
+/-- `simson_line` (open theorem statement) -/
+def simson_line_stmt {Pt : Type} [EuclidGeom Pt] (A : Pt) (B : Pt) (C : Pt) (P : Pt) (D : Pt) (E : Pt) (F : Pt) (W : EuclidGeom.Circle Pt) : Prop :=
+  (GeoLib.onCircle A W) →
+  (GeoLib.onCircle B W) →
+  (GeoLib.onCircle C W) →
+  (GeoLib.onCircle P W) →
+  (¬ (GeoLib.same_point A B)) →
+  (¬ (GeoLib.same_point B C)) →
+  (¬ (GeoLib.same_point C A)) →
+  (¬ (GeoLib.same_point P A)) →
+  (¬ (GeoLib.same_point P B)) →
+  (¬ (GeoLib.same_point P C)) →
+  (GeoLib.coll D B C) →
+  (GeoLib.perp (EuclidGeom.lineOf D P) (EuclidGeom.lineOf B C)) →
+  (GeoLib.coll E C A) →
+  (GeoLib.perp (EuclidGeom.lineOf E P) (EuclidGeom.lineOf A C)) →
+  (GeoLib.coll F A B) →
+  (GeoLib.perp (EuclidGeom.lineOf F P) (EuclidGeom.lineOf A B)) →
+  (GeoLib.coll D E F)
 
 /-- `steiner_lehmus_theorem` (open theorem statement) -/
 def steiner_lehmus_theorem_stmt {Pt : Type} [EuclidGeom Pt] (A : Pt) (B : Pt) (C : Pt) (D : Pt) (E : Pt) : Prop :=
@@ -507,5 +574,17 @@ def ts_conga_parallel_stmt {Pt : Type} [EuclidGeom Pt] (A : Pt) (B : Pt) (C : Pt
   (GeoLib.ts A C B D) →
   (GeoLib.eqangle B A C A C D) →
   (GeoLib.para (EuclidGeom.lineOf A B) (EuclidGeom.lineOf C D))
+
+/-- `van_schooten_theorem` (open theorem statement) -/
+def van_schooten_theorem_stmt {Pt : Type} [EuclidGeom Pt] (A : Pt) (B : Pt) (C : Pt) (P : Pt) (W : EuclidGeom.Circle Pt) : Prop :=
+  (GeoLib.onCircle A W) →
+  (GeoLib.onCircle B W) →
+  (GeoLib.onCircle C W) →
+  (GeoLib.onCircle P W) →
+  (GeoLib.cong A B B C) →
+  (GeoLib.cong B C A C) →
+  (GeoLib.ncoll A B C) →
+  (¬ (GeoLib.sameSide_inclusive A P (EuclidGeom.lineOf B C))) →
+  ((EuclidGeom.segLen P A) = ((EuclidGeom.segLen P B) + (EuclidGeom.segLen P C)))
 
 end GeoLib.OpenProblems

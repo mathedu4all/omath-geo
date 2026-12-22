@@ -1,0 +1,9 @@
+theorem simson_line(A, B, C, P, D, E, F, W)
+  objects   :
+    point A, B, C, P, D, E, F
+    circle W
+  premise   : onCircle(A, W), onCircle(B, W), onCircle(C, W), onCircle(P, W), ¬same_point(A, B), ¬same_point(B, C), ¬same_point(C, A), ¬same_point(P, A), ¬same_point(P, B), ¬same_point(P, C), coll(D, B, C), perp(line(P, D), line(B, C)), coll(E, C, A), perp(line(P, E), line(C, A)), coll(F, A, B), perp(line(P, F), line(A, B))
+  conclude  : coll(D, E, F)
+  topic     : circle, perpendicular
+  kind      : theorem
+  ref       : hartshorne=none

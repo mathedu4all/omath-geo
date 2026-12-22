@@ -1,0 +1,9 @@
+theorem ptolemy_theorem(A, B, C, D, W)
+  objects   :
+    point A, B, C, D
+    circle W
+  premise   : onCircle(A, W), onCircle(B, W), onCircle(C, W), onCircle(D, W), ¬sameSide(B, D, line(A, C), boundary: include)
+  conclude  : |A-C| * |B-D| = |A-B| * |C-D| + |B-C| * |D-A|
+  topic     : circle, cyclic_quadrilateral
+  kind      : theorem
+  ref       : euclid=VI.D

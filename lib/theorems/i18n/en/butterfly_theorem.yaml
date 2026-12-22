@@ -1,0 +1,6 @@
+schema: 1
+name: Butterfly Theorem
+template: |-
+  ∵ {M} is the midpoint of chord {P}{Q} on {W}, chords {A}{B} and {C}{D} pass through {M}, and {A}{D}, {B}{C} meet {P}{Q} at {X}, {Y}
+  ∴ {M} is the midpoint of {X}{Y}
+status: draft

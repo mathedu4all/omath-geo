@@ -1,0 +1,26 @@
+name: "Proof Optimization (Proof Golf)"
+description: Improve an existing canonical proof on the single-DAG (--diff-metrics Pareto improvement)
+title: "[Proof Golf] <theorem_id>"
+labels: ["track:optimization"]
+body:
+  - type: input
+    id: theorem_id
+    attributes:
+      label: Theorem ID to Optimize
+      placeholder: e.g., pythagorean_theorem
+    validations:
+      required: true
+  - type: checkboxes
+    id: targets
+    attributes:
+      label: Target Metric Improvements
+      options:
+        - label: Remove Parallel Postulate P5 (Neutral Geometry)
+        - label: Reduce implicit diagrammatic dependencies
+        - label: Reduce causal depth / past light cone
+        - label: Reduce DAG total steps / auxiliary constructions
+  - type: textarea
+    id: diff_metrics_output
+    attributes:
+      label: Output of `python3 scripts/check_thm.py <theorem_id> --diff-metrics`
+      render: text

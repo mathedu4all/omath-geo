@@ -1,0 +1,27 @@
+name: "Request Free Contributor / Academic API Key"
+description: Request a free high-quota OMATH_GEO_API_KEY for open-source contributions or academic evaluation
+title: "[API Key] Request for <GitHub_Handle_or_Affiliation>"
+labels: ["api-key"]
+body:
+  - type: dropdown
+    id: usage_type
+    attributes:
+      label: Intended Use
+      options:
+        - Individual Open-Source Contributor (Track 0 / Track 1 / Proof Golf)
+        - Academic Research / Benchmark Evaluation
+        - Classroom / Educational Tooling Demo
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: GitHub Handle or Institutional Email
+      placeholder: "@your-handle or name@university.edu"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Brief Description
+      placeholder: Which theorems or benchmark track are you working on?

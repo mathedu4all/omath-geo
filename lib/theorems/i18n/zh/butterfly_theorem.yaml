@@ -1,0 +1,6 @@
+schema: 1
+name: 蝴蝶定理
+template: |-
+  ∵ {M} 为圆 {W} 弦 {P}{Q} 的中点，弦 {A}{B}、{C}{D} 过 {M}，且 {A}{D}、{B}{C} 分别交 {P}{Q} 于 {X}、{Y}
+  ∴ {M} 是 {X}{Y} 的中点
+status: draft

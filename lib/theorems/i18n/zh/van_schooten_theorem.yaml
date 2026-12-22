@@ -1,0 +1,6 @@
+schema: 1
+name: 范·斯霍滕定理
+template: |-
+  ∵ 正三角形 △{A}{B}{C} 内接于圆 {W}，点 {P} 在不含 {A} 的弧 {B}{C} 上
+  ∴ |{P}-{A}| = |{P}-{B}| + |{P}-{C}|
+status: draft

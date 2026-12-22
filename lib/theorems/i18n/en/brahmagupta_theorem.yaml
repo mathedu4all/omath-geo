@@ -1,0 +1,6 @@
+schema: 1
+name: Brahmagupta's Perpendicular Diagonals Theorem
+template: |-
+  ∵ cyclic quadrilateral {A}{B}{C}{D} on {W} has {A}{C} ⊥ {B}{D} at {P}, and {M} is the midpoint of {B}{C}
+  ∴ {P}{M} ⊥ {A}{D}
+status: draft
