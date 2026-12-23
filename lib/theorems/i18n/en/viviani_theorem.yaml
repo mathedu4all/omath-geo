@@ -1,0 +1,6 @@
+schema: 1
+name: Viviani's theorem
+template: |-
+  ∵ △{A}{B}{C} is equilateral and {P} lies in its interior
+  ∴ dist({P}, {B}{C}) + dist({P}, {C}{A}) + dist({P}, {A}{B}) = dist({A}, {B}{C})
+status: draft

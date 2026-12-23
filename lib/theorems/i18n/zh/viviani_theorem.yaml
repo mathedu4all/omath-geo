@@ -1,0 +1,6 @@
+schema: 1
+name: 维维亚尼定理
+template: |-
+  ∵ △{A}{B}{C} 为等边三角形，且点 {P} 在 △{A}{B}{C} 内部
+  ∴ {P} 到 {B}{C}、{C}{A}、{A}{B} 三边的距离之和等于 {A} 到 {B}{C} 的高
+status: draft
