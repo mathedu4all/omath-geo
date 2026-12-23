@@ -10,3 +10,16 @@ theorem equal_altitudes_isosceles(A, B, C, D, E)
   conclude  : |A-C| = |B-C|
   topic     : triangle, isosceles_triangle, perpendicular
   kind      : theorem
+  proof     :
+    prove : |A-C| = |B-C|
+    case c1 : same_point(A, D)
+      step k1 : coll(B, C, A) by same_point_substitute [h2, c1]
+      contradiction by contradicts [h1, k1]
+    case c2 : ¬same_point(A, D)
+      step s1 : area(A:B:C) = |B-C| * |A-D| / 2   by triangle_area_base_height [h2, h3]
+      step s2 : area(B:A:C) = |A-C| * |B-E| / 2   by triangle_area_base_height [h4, h5]
+      step s3 : |A-D| > 0                         by distinct_points_positive_length [c2]
+      step s4 : |A-D| ≠ 0                         by algebra [s3]
+      step s5 : |A-C| = |B-C|                     by algebra [s1, s2, h6, s4]
+      derive |A-C| = |B-C|
+    prove : |A-C| = |B-C| by cases [c1, c2] covers excluded_middle(same_point(A, D))
