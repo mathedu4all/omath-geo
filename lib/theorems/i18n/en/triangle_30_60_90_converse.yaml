@@ -1,0 +1,6 @@
+schema: 1
+name: Converse of 30°-60°-90° triangle
+template: |-
+  ∵ ∠{A}{B}{C} = 90° and {A}{C} = 2·{B}{C}
+  ∴ ∠{B}{A}{C} = 30° and ∠{B}{C}{A} = 60°
+status: draft
