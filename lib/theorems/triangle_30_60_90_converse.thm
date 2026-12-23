@@ -1,0 +1,38 @@
+theorem triangle_30_60_90_converse(A, B, C)
+  objects   :
+    point A, B, C
+  premise   : ∠A:B:C = 90
+  premise   : |A-C| = 2 * |B-C|
+  conclude  : ∠B:A:C = 30
+  conclude  : ∠B:C:A = 60
+  topic     : right_triangle, trigonometry
+  kind      : theorem
+  proof     :
+    point M : midpoint(A, C)
+    prove : ∠B:A:C = 30
+    prove : ∠B:C:A = 60
+    step a0 : ∠A:B:C > 0                         by algebra [h1]
+    step a1 : 180 > ∠A:B:C                       by algebra [h1]
+    step s0 : ncoll(A, B, C)                     by angle_range_noncollinear [a0, a1]
+    step d0 : ¬same_point(C, A)                  by ncoll_distinct [s0]
+    step d1 : |A-C| > 0                          by distinct_points_positive_length [d0]
+    step s1 : cong(M-A, M-B)                     by right_triangle_hypotenuse_midpoint [h1, M]
+    step s2 : cong(M-A, M-C)                     by midpoint_def [M]
+    step s3 : coll(A, M, C)                      by midpoint_def [M]
+    step s4 : |A-C| = 2 * |A-M|                  by midpoint_def [M]
+    step s5 : between(A, M, C)                   by midpoint_between [M, d1]
+    step s6 : cong(M-B, M-C)                     by algebra [s1, s2]
+    step s7 : cong(C-M, C-B)                     by algebra [h2, s2, s4]
+    step s9 : eqangle(∠M:B:C, ∠M:C:B)            by isosceles_triangle_property_angle_equal [s6]
+    step s10 : eqangle(∠C:M:B, ∠C:B:M)           by isosceles_triangle_property_angle_equal [s7]
+    step m0 : ¬same_point(M, C)                  by between_right_distinct [s5]
+    step m1 : |C-M| > 0                          by distinct_points_positive_length [m0]
+    step s11 : ncoll(M, C, B)                    by collinear_point_off_line [s0, s3, m1]
+    step s12 : ∠M:B:C + ∠B:C:M + ∠C:M:B = 180    by triangle_angle_sum [s11]
+    step s13 : ∠M:C:B = 60                       by algebra [s9, s10, s12]
+    step s14 : eqangle(∠M:C:B, ∠A:C:B)           by algebra [s5]
+    step s15 : ∠B:C:A = 60                       by algebra [s13, s14]
+    step s16 : ∠A:B:C + ∠B:C:A + ∠C:A:B = 180    by triangle_angle_sum [s0]
+    step s17 : ∠B:A:C = 30                       by algebra [h1, s15, s16]
+    derive ∠B:A:C = 30
+    derive ∠B:C:A = 60
