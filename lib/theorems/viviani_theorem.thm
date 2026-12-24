@@ -1,0 +1,66 @@
+theorem viviani_theorem(A, B, C, P)
+  objects   :
+    point A, B, C, P
+  premise   : ncoll(A, B, C)
+  premise   : cong(A-B, B-C), cong(B-C, C-A)
+  premise   : interior(P, ∠C:A:B)
+  premise   : interior(P, ∠A:B:C)
+  conclude  : dist(P, line(B, C)) + dist(P, line(C, A)) + dist(P, line(A, B)) = dist(A, line(B, C))
+  topic     : triangle, distance, area
+  kind      : theorem
+  proof     :
+    prove : dist(P, line(B, C)) + dist(P, line(C, A)) + dist(P, line(A, B)) = dist(A, line(B, C))
+    step s1  : ¬sameSide(B, C, line(A, P), boundary: include) by interior_opposite_sides [h4]
+    step s2  : sameSide(P, C, line(A, B))       by interior_sides [h4]
+    step s3  : sameSide(P, B, line(A, C))       by interior_sides [h4]
+    step s4  : sameSide(P, A, line(B, C))       by interior_sides [h5]
+    step np1 : ncoll(A, B, P)                   by same_side_noncollinear [s2]
+    step np2 : ncoll(A, C, P)                   by same_side_noncollinear [s3]
+    step np3 : ncoll(B, C, P)                   by same_side_noncollinear [s4]
+    step nbc : ¬same_point(B, C)                by ncoll_distinct [h1]
+    step lbc : |B-C| > 0                        by distinct_points_positive_length [nbc]
+    step nzb : |B-C| ≠ 0                        by algebra [lbc]
+    step s6  : ¬para(line(A, P), line(B, C), mode:strict) by opposite_sides_not_parallel [s1, nbc]
+    point X  : intersection(line(A, P), line(B, C), select: index=0)
+    step s7  : between(B, X, C)                 by opposite_side_crossing_between [s1, X]
+    step s8  : ¬between(B, C, X)                by between_unique_middle [s7]
+    step s9  : ¬same_point(X, C)                by between_right_distinct [s7]
+    step s10 : |X-C| > 0                        by distinct_points_positive_length [s9]
+    step s11 : sameSide(B, X, line(C, A))       by out_same_side [X, s8, s10, h1]
+    step s12 : sameSide(P, X, line(A, C))       by same_side_transitive [s3, s11]
+    step s13 : ¬between(X, A, P)                by same_side_not_between [s12]
+    point H  : foot(A, line(B, C))
+    point D  : foot(P, line(B, C))
+    point E  : foot(P, line(C, A))
+    point F  : foot(P, line(A, B))
+    step dh  : dist(A, line(B, C)) = |A-H|      by point_line_distance_def [H]
+    step dd  : dist(P, line(B, C)) = |P-D|      by point_line_distance_def [D]
+    step de  : dist(P, line(C, A)) = |P-E|      by point_line_distance_def [E]
+    step df  : dist(P, line(A, B)) = |P-F|      by point_line_distance_def [F]
+    step ah  : area(A:B:C) = |B-C| * |A-H| / 2  by triangle_area_base_height [H]
+    step ad  : area(P:B:C) = |B-C| * |P-D| / 2  by triangle_area_base_height [D]
+    step ae  : area(P:C:A) = |C-A| * |P-E| / 2  by triangle_area_base_height [E]
+    step af  : area(P:A:B) = |A-B| * |P-F| / 2  by triangle_area_base_height [F]
+    case c1 : between(P, A, X)
+      contradiction by contradicts [c1, s13]
+    case c2 : same_point(P, A)
+      step k2 : ¬same_point(P, A)               by ncoll_distinct [np2]
+      contradiction by contradicts [c2, k2]
+    case c3 : between(A, P, X)
+      step a1 : area(A:B:C) = area(A:B:X) + area(A:X:C) by area_additivity_cevian [s7]
+      step a2 : area(B:A:X) = area(B:A:P) + area(B:P:X) by area_additivity_cevian [c3]
+      step a3 : area(C:A:X) = area(C:A:P) + area(C:P:X) by area_additivity_cevian [c3]
+      step a4 : area(P:B:C) = area(P:B:X) + area(P:X:C) by area_additivity_cevian [s7]
+      step a5 : area(A:B:C) = area(P:B:C) + area(P:C:A) + area(P:A:B) by algebra [a1, a2, a3, a4]
+      step a6 : |P-D| + |P-E| + |P-F| = |A-H|   by algebra [a5, ah, ad, ae, af, h2, h3, nzb]
+      step a7 : dist(P, line(B, C)) + dist(P, line(C, A)) + dist(P, line(A, B)) = dist(A, line(B, C)) by algebra [a6, dh, dd, de, df]
+      derive dist(P, line(B, C)) + dist(P, line(C, A)) + dist(P, line(A, B)) = dist(A, line(B, C))
+    case c4 : same_point(P, X)
+      step k4 : coll(B, C, P)                   by same_point_substitute [X, c4]
+      contradiction by contradicts [np3, k4]
+    case c5 : between(A, X, P)
+      step t1 : sameSide(P, A, line(C, X))      by same_side_line_extend [s4, X, s10]
+      step t2 : ncoll(C, X, A)                  by same_side_noncollinear [t1]
+      step t3 : ¬sameSide(A, P, line(X, C))     by segment_crosses_line_opposite_side [c5, t2]
+      contradiction by contradicts [t1, t3]
+    prove : dist(P, line(B, C)) + dist(P, line(C, A)) + dist(P, line(A, B)) = dist(A, line(B, C)) by cases [c1, c2, c3, c4, c5] covers point_position_on_line(P, A, X)
